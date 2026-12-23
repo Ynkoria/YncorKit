@@ -1,0 +1,8 @@
+channel = "System"
+sources = ["Service Control Manager"]
+event_ids = [7000, 7023, 7031, 7034]
+days = 7
+min_count = 3
+status = "manual"
+priority = 6
+group_by = 0

@@ -1,0 +1,46 @@
+title = "Datenträgerbereinigung"
+description = "Zeigt Datei für Datei, was gelöscht wird. Ohne Ihre Bestätigung wird nichts gelöscht."
+
+[category.user_temp]
+title = "Temporäre Dateien"
+effect = "Seit 24 Stunden unbenutzt. Programme legen sie bei Bedarf neu an."
+
+[category.browser_cache]
+title = "Browser-Cache"
+effect = "Passwörter und Anmeldungen bleiben. Seiten öffnen beim ersten Mal etwas langsamer."
+
+[category.windows_update]
+title = "Windows-Update-Cache"
+effect = "Heruntergeladene Update-Dateien."
+
+[category.windows_logs]
+title = "Systemprotokolle"
+effect = "Protokolldateien von Windows."
+
+[category.downloads]
+title = "Downloads, älter als 30 Tage"
+effect = "Dateien im Ordner Downloads. Ordner darin werden nicht angetastet."
+
+[category.recycle_bin]
+title = "Papierkorb"
+effect = "Alles darin wird endgültig gelöscht."
+
+[category.shader_cache]
+title = "Grafik-Cache von Spielen"
+effect = "Spiele starten beim ersten Mal vielleicht langsamer. Schließen Sie Spiele vorher."
+
+[category.old_windows]
+title = "Vorherige Windows-Installation"
+effect = "Ohne sie können Sie nicht zur vorherigen Windows-Version zurück."
+
+[category.browser_cookies]
+title = "Browser-Cookies"
+effect = "Meldet Sie von allen Websites ab."
+
+[category.crash_reports]
+title = "Fehlerberichte von Programmen"
+effect = "Berichte abgestürzter Programme. Behalten Sie sie, wenn Sie ein Problem untersuchen."
+
+[category.large_files]
+title = "Große Dateien"
+effect = "Persönliche Dateien über 100 MB."

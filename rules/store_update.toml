@@ -1,0 +1,14 @@
+channel = "System"
+sources = ["Microsoft-Windows-WindowsUpdateClient"]
+event_ids = [20]
+days = 7
+min_count = 3
+status = "manual"
+priority = 6
+contains_any = ["{855E8A7C-ECB4-4CA3-B045-1DFA50104289}"]
+group_by = 1
+store_name = true
+
+[resolved_by]
+event_id = 19
+index = 0

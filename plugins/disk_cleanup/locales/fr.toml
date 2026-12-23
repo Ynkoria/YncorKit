@@ -1,0 +1,46 @@
+title = "Nettoyage du disque"
+description = "Montre ce qui sera supprimé, fichier par fichier. Rien n'est supprimé avant votre confirmation."
+
+[category.user_temp]
+title = "Fichiers temporaires"
+effect = "Inutilisés depuis 24 heures. Les programmes les recréent si besoin."
+
+[category.browser_cache]
+title = "Cache du navigateur"
+effect = "Vos mots de passe et connexions restent. Les sites s'ouvrent un peu plus lentement la première fois."
+
+[category.windows_update]
+title = "cache de Windows Update"
+effect = "Fichiers de mise à jour téléchargés."
+
+[category.windows_logs]
+title = "Journaux système"
+effect = "Fichiers journaux conservés par Windows."
+
+[category.downloads]
+title = "Téléchargements de plus de 30 jours"
+effect = "Fichiers du dossier Téléchargements. Les dossiers qu'il contient ne sont pas touchés."
+
+[category.recycle_bin]
+title = "Corbeille"
+effect = "Tout son contenu est supprimé définitivement."
+
+[category.shader_cache]
+title = "Cache graphique des jeux"
+effect = "Le premier lancement des jeux peut être plus long une fois. Fermez d'abord les jeux."
+
+[category.old_windows]
+title = "Installation Windows précédente"
+effect = "Sans elle, vous ne pouvez pas revenir à la version précédente de Windows."
+
+[category.browser_cookies]
+title = "Cookies du navigateur"
+effect = "Vous déconnecte de tous les sites web."
+
+[category.crash_reports]
+title = "Rapports d'erreurs des programmes"
+effect = "Rapports des programmes plantés. Gardez-les si vous étudiez un problème."
+
+[category.large_files]
+title = "Gros fichiers"
+effect = "Fichiers personnels de plus de 100 Mo."

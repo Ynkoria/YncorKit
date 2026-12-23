@@ -1,0 +1,61 @@
+[[category]]
+name = "user_temp"
+place = "user_temp"
+group = "safe"
+selected = true
+min_age_hours = 24
+
+[[category]]
+name = "browser_cache"
+place = "browser_cache"
+group = "safe"
+selected = true
+
+[[category]]
+name = "windows_update"
+place = "windows_update"
+group = "safe"
+
+[[category]]
+name = "windows_logs"
+place = "windows_logs"
+group = "safe"
+
+[[category]]
+name = "downloads"
+place = "downloads"
+group = "suggestion"
+min_age_hours = 720
+
+[[category]]
+name = "recycle_bin"
+place = "recycle_bin"
+group = "suggestion"
+
+[[category]]
+name = "shader_cache"
+place = "shader_cache"
+group = "suggestion"
+
+[[category]]
+name = "old_windows"
+place = "old_windows"
+group = "suggestion"
+
+[[category]]
+name = "browser_cookies"
+place = "browser_cookies"
+group = "caution"
+risk = "medium"
+
+[[category]]
+name = "crash_reports"
+place = "crash_reports"
+group = "caution"
+risk = "low"
+
+[[category]]
+name = "large_files"
+place = "large_files"
+group = "large"
+min_size_mb = 100

@@ -1,0 +1,8 @@
+channel = "Application"
+sources = ["Application Error"]
+event_ids = [1000]
+days = 7
+min_count = 2
+status = "manual"
+priority = 4
+contains_any = ["explorer.exe"]

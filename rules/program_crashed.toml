@@ -1,0 +1,8 @@
+channel = "Application"
+sources = ["Application Error"]
+event_ids = [1000]
+days = 7
+min_count = 3
+status = "manual"
+priority = 6
+group_by = 0

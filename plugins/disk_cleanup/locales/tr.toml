@@ -1,0 +1,46 @@
+title = "Disk temizliği"
+description = "Neyin silineceğini dosya dosya gösterir. Siz onaylamadan hiçbir şey silinmez."
+
+[category.user_temp]
+title = "Geçici dosyalar"
+effect = "24 saattir kullanılmayanlar. Programlar gerekirse yeniden oluşturur."
+
+[category.browser_cache]
+title = "Tarayıcı önbelleği"
+effect = "Şifreleriniz ve oturumlarınız kalır. Siteler ilk seferde biraz yavaş açılır."
+
+[category.windows_update]
+title = "Windows Update önbelleği"
+effect = "İndirilmiş güncelleme dosyaları."
+
+[category.windows_logs]
+title = "Sistem günlükleri"
+effect = "Windows'un tuttuğu kayıt dosyaları."
+
+[category.downloads]
+title = "30 günden eski indirilenler"
+effect = "İndirilenler klasöründeki dosyalar. İçindeki klasörlere dokunulmaz."
+
+[category.recycle_bin]
+title = "Geri Dönüşüm Kutusu"
+effect = "İçindekilerin hepsi kalıcı olarak silinir."
+
+[category.shader_cache]
+title = "Oyun grafik önbelleği"
+effect = "Oyunların ilk açılışı bir kez daha uzun sürebilir. Önce oyunları kapatın."
+
+[category.old_windows]
+title = "Eski Windows kurulumu"
+effect = "Silinirse önceki Windows sürümüne dönülemez."
+
+[category.browser_cookies]
+title = "Tarayıcı çerezleri"
+effect = "Bütün sitelerdeki oturumlarınız kapanır."
+
+[category.crash_reports]
+title = "Program hata raporları"
+effect = "Çöken programların raporları. Sorun araştırıyorsanız silmeyin."
+
+[category.large_files]
+title = "Büyük dosyalar"
+effect = "100 MB'tan büyük kişisel dosyalar."

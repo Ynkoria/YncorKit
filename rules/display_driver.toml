@@ -1,0 +1,7 @@
+channel = "System"
+sources = ["Display"]
+event_ids = [4101]
+days = 7
+min_count = 3
+status = "manual"
+priority = 5

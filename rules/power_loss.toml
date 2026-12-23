@@ -1,0 +1,12 @@
+channel = "System"
+sources = ["Microsoft-Windows-Kernel-Power"]
+event_ids = [41]
+days = 7
+min_count = 1
+status = "manual"
+priority = 5
+
+[data]
+index = 0
+value = "0"
+equals = true

@@ -1,0 +1,16 @@
+id = "disk_cleanup"
+version = "1.0.0"
+needs_app = "0.1.0"
+places = [
+    "user_temp",
+    "browser_cache",
+    "windows_update",
+    "windows_logs",
+    "downloads",
+    "recycle_bin",
+    "shader_cache",
+    "old_windows",
+    "browser_cookies",
+    "crash_reports",
+    "large_files",
+]

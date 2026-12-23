@@ -1,0 +1,791 @@
+language_name = "English"
+
+[app]
+name = "YncorKit"
+brand = "YNCOR"
+window_name = "YncorKit • Control Center"
+
+[header]
+search = "Search problems, tools or notes..."
+warnings_found = "Warnings: {count}"
+
+[menu]
+home = "Home"
+warnings = "Warnings"
+wheel = "Wheel Editor"
+tools = "Tools"
+speed = "Speed Test"
+notes = "Notes"
+screenshots = "Screenshots"
+history = "History"
+theme = "Theme & Look"
+settings = "Settings"
+
+[home]
+problems_found = "Problems found: {count}"
+no_problems = "No known problems found"
+scanning = "Scanning..."
+reading = "Reading Windows records. Nothing is being changed."
+last_scan = "Last scan: {time} • {period} checked"
+check_failed = "Could not check: {names}"
+scan = "Scan again"
+warnings = "Windows Warnings"
+see_all = "See all"
+no_results = "Nothing to show."
+
+[status]
+fixable = "Fix available"
+manual = "Needs your action"
+unknown = "No known fix"
+past = "In the past"
+hidden = "Minor"
+
+[button]
+cancel = "Cancel"
+continue = "Continue"
+what_to_do = "What should I do?"
+repair = "Repair"
+details = "Details"
+done = "Done"
+
+[warnings]
+show_record = "Show the original Windows message"
+current = "Current state"
+once = "Seen once"
+repeated = "Repeated {count} times"
+unrecognized = "Unrecognized records"
+unrecognized_description = "No known fix. A healthy computer has records like these too."
+past = "Past problems"
+past_description = "Nothing to do unless they happen again."
+hidden_summary = "Minor or one-time records hidden: {count}"
+show = "Show"
+hide = "Hide"
+windows_says = "Windows' own description"
+record = "Record: {address}"
+
+[time]
+date = "{year}-{month}-{day}"
+today = "Today"
+yesterday = "Yesterday"
+
+[check]
+system_records = "system records"
+application_records = "program records"
+print_records = "print records"
+services = "services"
+printing = "print queue"
+network = "internet"
+disk = "disk"
+
+[history]
+empty = "No tool has been run in this session."
+not_saved = "This list is not saved. It is gone when you close the app."
+
+[settings]
+language = "Language"
+language_description = "All texts switch to the selected language right away."
+streaming = "Streaming mode"
+streaming_description = "Hides program names, network details and Windows records on every screen."
+on = "On"
+off = "Off"
+wheel = "Shortcut wheel"
+wheel_description = "Opens next to the pointer when you press the shortcut. Change it on the Wheel Editor page."
+tray = "Run in the system tray"
+tray_description = "YncorKit keeps running next to the clock when you close or minimize the window. Right-click its icon there and choose Quit to close it."
+components = "Third-party components"
+
+[rule.name_lookup_failed]
+title = "Connected, but internet addresses can't be found"
+description = "The computer is on a network, but looking up an internet address got no answer."
+steps = "Turn the modem off and back on after 30 seconds."
+
+[rule.dns_timeout]
+title = "An internet address was slow to respond"
+description = "An internet address could not be found at that moment. Your connection is checked separately."
+steps = "You don't need to do anything."
+
+[rule.network_service]
+title = "A network service is not running"
+description = "A Windows service needed for internet access stopped and is not running now."
+steps = "Restarting the computer is often enough."
+
+[rule.offline]
+title = "No internet connection"
+description = "The computer does not appear to be connected to a network."
+steps = "Check your Wi-Fi or network cable."
+
+[rule.power_loss]
+title = "The computer restarted without shutting down properly"
+description = "A power cut, holding the power button or a freeze can cause this."
+steps = "If the power went out, you don't need to do anything.\nIf it keeps happening, check the power cable and whether the computer overheats."
+
+[rule.power_loss_summary]
+title = "Unexpected shutdown record"
+description = "Windows noted that the previous shutdown was unexpected."
+steps = "You don't need to do anything."
+
+[rule.print_failed]
+title = "A document could not be printed"
+description = "A print job did not finish. Waiting jobs are checked separately."
+steps = "You don't need to do anything."
+
+[rule.dcom_permission]
+title = "Windows component permission record"
+description = "Microsoft states that this record can be safely ignored."
+steps = "You don't need to do anything."
+
+[rule.disk_failing]
+title = "A disk may fail soon"
+description = "The disk reported that it may fail soon."
+steps = "1. Back up your important files to another disk now.\n2. Plan to replace the disk."
+
+[rule.disk_bad_sector]
+title = "Bad sector found on a disk"
+description = "Windows could not read part of the disk. Software cannot fix this."
+steps = "1. Back up your important files to another disk.\n2. Check the disk with its manufacturer's tool."
+
+[rule.disk_full]
+private = "low"
+title = "The Windows disk is running out of space"
+description = "Free space: {subject}. Updates may fail because of this."
+steps = "Remove files you don't need from Settings > System > Storage."
+
+[rule.disk_slow]
+title = "A disk often responds slowly"
+description = "The disk did not respond in time on several occasions."
+steps = "1. Back up your important files.\n2. On a desktop computer, check that the disk cable is firmly connected."
+
+[rule.hardware_error]
+title = "Hardware error reported"
+description = "The processor, memory or another part reported errors more than once."
+steps = "1. If you use overclocking, turn it off.\n2. If it continues, contact the computer's manufacturer."
+
+[rule.file_system]
+title = "The disk's file system is damaged"
+description = "Windows found damage in how files are organized on the disk."
+steps = "1. Back up your important files first.\n2. In File Explorer, right-click the disk and choose Properties > Tools > Check."
+
+[rule.display_driver]
+title = "The display driver keeps stopping"
+description = "The display driver stopped and recovered several times."
+steps = "Update your graphics driver from the manufacturer's website."
+
+[rule.explorer_crashed]
+title = "File Explorer crashed"
+description = "The program that shows the taskbar and folders closed more than once."
+steps = "Restarting the computer is often enough."
+
+[rule.update_connection]
+private = "An update"
+title = "An update failed because of the connection"
+description = "{subject}\nWindows could not reach the update server."
+steps = "Check your internet connection and try the update again."
+
+[rule.update_store]
+private = "An update"
+title = "An update failed because of a missing file"
+description = "{subject}\nWindows could not find a file the update needs."
+steps = "Windows 11: Use \"Reinstall now\" under Settings > System > Recovery. Your files and programs stay.\nWindows 10: Try the update again."
+
+[rule.update_service]
+title = "The update service is not running"
+description = "A service needed for Windows updates stopped and is not running now."
+steps = "Restart the computer and check for updates again."
+
+[rule.update_failed]
+private = "An update"
+title = "A Windows update could not be installed"
+description = "{subject}\nThis update has not been installed since then either."
+steps = "Restart the computer and try again from Settings > Windows Update."
+
+[rule.store_update]
+private = "An app"
+title = "{subject} could not be updated"
+description = "Microsoft Store failed to update this app several times. An app cannot be updated while it is open."
+steps = "1. Close the app.\n2. Update it again from Microsoft Store > Library."
+
+[rule.blue_screen]
+title = "A blue screen error occurred"
+description = "Windows stopped because of a serious error and restarted."
+steps = "1. Install Windows updates and drivers.\n2. If you recently added hardware or a program, try removing it."
+
+[rule.program_crashed]
+private = "A program"
+title = "{subject} keeps crashing"
+description = "This program closed unexpectedly several times."
+steps = "1. Update the program.\n2. If it continues, uninstall and reinstall it."
+
+[rule.program_hung]
+private = "A program"
+title = "{subject} keeps freezing"
+description = "This program stopped responding several times."
+steps = "Update the program. If it continues, uninstall and reinstall it."
+
+[rule.service_stopped]
+private = "hidden"
+title = "The {subject} service keeps stopping"
+description = "This background service stopped or failed to start several times."
+steps = "1. If it belongs to a program you know, update that program.\n2. If it belongs to Windows and you notice no problem, you don't need to do anything."
+
+[rule.service_slow_start]
+private = "hidden"
+title = "A service was slow to start"
+description = "The {subject} service did not start in the expected time."
+steps = "You don't need to do anything."
+
+[rule.service_disabled]
+private = "hidden"
+title = "A Windows service is turned off: {subject}"
+description = "This service is disabled. Printing, sound, internet or updates may not work."
+steps = "If you turned it off on purpose, you don't need to do anything.\nIf not, turn it back on from the Services app."
+
+[rule.unrecognized]
+private = "hidden"
+title = "Unrecognized record: {subject}"
+description = "YncorKit does not recognize this record. It may not matter, but YncorKit cannot say it is harmless."
+steps = "If you don't notice a problem, you don't need to do anything."
+
+[rule.print_service]
+title = "The print service is not running"
+description = "The Windows service that manages printers stopped and is not running now."
+steps = "Restarting the computer is often enough."
+
+[rule.print_queue_stuck]
+title = "The print queue is stuck"
+description = "At least one document has been waiting to print for more than 10 minutes."
+steps = "Check that the printer is on, connected and has paper."
+
+[rule.restart_pending]
+title = "Windows is waiting for a restart"
+description = "The computer must restart to finish an update."
+steps = "Save your work and restart the computer."
+
+[window]
+minimize = "Minimize"
+maximize = "Maximize"
+close = "Close"
+
+[problem]
+settings_not_saved = "The settings could not be saved. Your changes last until the app closes."
+damaged_settings = "The settings file was damaged. Readable settings were kept and the old file was saved as settings-damaged.toml."
+unreadable_settings = "The settings file could not be read. To keep your file safe, settings will not be saved this time."
+colors_not_saved = "The recent colors could not be saved."
+no_capture = "The screen could not be read, so the tool did not open."
+
+[period]
+week = "Last 7 days"
+month = "Last 30 days"
+all = "All records"
+
+[tools]
+internet = "Internet"
+store = "Microsoft Store"
+screen = "Windows screen"
+cleaning = "Cleaning"
+run = "Run"
+open = "Open"
+running = "Running..."
+undo = "Undo"
+undone = "The previous setting is back."
+failed = "Could not finish."
+nothing_to_do = "There is no proxy setting to turn off. Nothing was changed."
+not_installed = "Microsoft Store was not found on this computer."
+already_solved = "The problem is already gone. Nothing was changed."
+not_solved = "It ran, but the problem is still there. You can try the step in the details."
+declined = "Permission was not given. Nothing was changed."
+
+[number]
+decimal = "."
+group = ","
+
+[privacy]
+title = "Private details will be shown"
+connection_warning = "Details of your connection will appear on the screen: Wi-Fi, VPN, proxy and router state.\nDo not continue if you are streaming or sharing your screen."
+record_warning = "The original Windows record will appear on the screen. It can contain program names, file paths, your user name or device codes.\nDo not continue if you are streaming or sharing your screen."
+confirm = "I understand, nobody else can see my screen"
+show = "Show"
+streaming = "Streaming mode"
+streaming_on = "Streaming mode on"
+hidden_while_streaming = "Hidden in streaming mode."
+
+[shortcut.speed]
+title = "Internet Speed Test"
+description = "Measure and find causes"
+
+[shortcut.internet]
+title = "Internet Tools"
+description = "DNS cache and proxy"
+
+[shortcut.cleaning]
+title = "Cleaning"
+description = "See what is deleted and free up space"
+
+[tool.dns_cache]
+title = "Clear the DNS cache"
+description = "Removes old address records when some sites do not open. Windows creates them again."
+done = "DNS cache cleared."
+
+[tool.proxy]
+title = "Turn off the proxy"
+description = "Turns off a proxy setting that a program left behind and that blocks the internet."
+effect = "The proxy setting of your account will be turned off. A work, school or VPN connection that needs the proxy may stop working.\nThe current setting is kept, and \"Undo\" brings it back."
+done = "Proxy turned off."
+
+[tool.store_downloads]
+title = "Open Store downloads"
+description = "Opens the downloads page of Microsoft Store so you can see and retry a stuck download."
+done = "Downloads page opened."
+
+[tool.store_cache]
+title = "Clear the Store cache"
+description = "Try this when Microsoft Store does not open or download."
+effect = "WSReset, Microsoft's own tool, will run and open the Store when it is done.\nYour apps and games are not removed."
+done = "Store cache cleared."
+
+[tool.explorer]
+title = "Restart File Explorer"
+description = "Use this when the taskbar or folders are stuck."
+effect = "The taskbar will disappear for a few seconds and come back. Open folder windows may close.\nIf files are being copied, wait for that to finish first."
+done = "File Explorer restarted."
+
+[tool.display]
+title = "Refresh the display driver"
+description = "Use this when the picture is stuck or broken."
+effect = "The screen may go black for a moment. Close any running game first."
+done = "Refresh command sent. If the screen went black for a moment, it worked."
+
+[tool.name_lookup]
+title = "Fix the address lookup"
+effect = "Old address records kept by Windows will be cleared, then internet addresses are looked up again.\nWindows creates these records again by itself. No other setting changes."
+done = "Internet addresses are found again."
+
+[tool.print_queue]
+title = "Clear the print queue"
+effect = "Your own print jobs that have waited for more than 10 minutes will be removed from the queue. Your documents are not deleted, but you need to print them again. This cannot be undone.\nFirst check that the printer is on and connected, the job may continue by itself."
+done = "The waiting print jobs were removed."
+
+[tool.print_service]
+title = "Start the print service"
+effect = "The stopped print service will be started again.\nWindows' own tool does this and asks for administrator permission. Without it nothing changes. No setting is changed."
+done = "The print service is running."
+
+[tool.network_service]
+title = "Start the network services"
+effect = "The stopped Windows services needed for the internet will be started again.\nWindows' own tool does this and asks for administrator permission. Without it nothing changes. No setting is changed."
+done = "The network services are running."
+
+[tool.update_service]
+title = "Start the update services"
+effect = "The stopped Windows services needed for updates will be started again.\nWindows' own tool does this and asks for administrator permission. Without it nothing changes. No setting is changed."
+done = "The update services are running."
+
+[speed]
+title = "Internet Speed Test"
+start = "Run speed test"
+test_title = "Measure the connection speed"
+test_description = "Opens Cloudflare's speed test site in your browser."
+warning = "Cloudflare's speed test site will open in your browser. The site shows your IP address and approximate location on the screen.\nDo not continue if you are streaming or sharing your screen."
+open = "Open site"
+causes_title = "Find causes of a slow connection"
+causes_description = "Checks Wi-Fi, cable, VPN, proxy, DNS and the router. Changes nothing."
+check = "Check"
+checking = "Checking..."
+no_causes = "No known cause of slowness was found."
+causes_found = "Possible causes found: {count}"
+show_details = "Show details"
+hide_details = "Hide details"
+
+[cause.weak_wifi]
+title = "Weak Wi-Fi signal: {value}%"
+advice = "Move closer to the router or use a cable."
+
+[cause.slow_wifi_band]
+title = "Wi-Fi is on the slower 2.4 GHz band"
+advice = "If your router has a 5 GHz network, connect to it."
+
+[cause.slow_cable]
+title = "The cable connection runs at only {value} Mbps"
+advice = "Try another cable. The router or the computer may also not support more."
+
+[cause.vpn]
+title = "A VPN is on"
+advice = "If speed matters, also test with the VPN off."
+
+[cause.proxy]
+title = "A proxy is on"
+advice = "If you did not turn it on yourself, you can turn it off on the Tools page."
+
+[cause.slow_name_lookup]
+title = "Internet addresses are found slowly: {value} ms"
+advice = "Sites may take longer to start opening. Download speed is not affected."
+
+[cause.slow_router]
+title = "The router answers slowly: {value} ms"
+advice = "Restart the router. If you use Wi-Fi, move closer to it."
+
+[cause.busy_network]
+title = "The internet is in use right now: {value} Mbps"
+advice = "Pause running downloads or uploads and check again."
+
+[cleanup]
+scanning = "Scanning..."
+measuring = "Measuring"
+empty = "Empty"
+amount = "{files} files • {size}"
+selected = "Selected total: {amount}"
+administrator = "Needs administrator rights. Not cleaned in this version."
+low_risk = "Low risk"
+medium_risk = "Medium risk"
+show_files = "Show files"
+hide_files = "Hide files"
+names_hidden = "File names are hidden in streaming mode."
+no_large_files = "No personal files larger than 100 MB were found."
+confirm_title = "Clean the selected items?"
+will_delete = "{files} files ({size}) will be deleted permanently. This cannot be undone."
+will_recycle = "{files} files ({size}) will move to the Recycle Bin. Space is freed when you empty it."
+in_use_note = "Files in use are skipped."
+confirm = "Clean"
+cleaning = "Cleaning: {done} / {count}"
+stop = "Stop"
+finished = "Cleaning finished"
+deleted = "{files} files deleted permanently, {size} freed."
+recycled = "{files} files ({size}) moved to the Recycle Bin. Space is freed when you empty it."
+nothing_deleted = "No files were deleted."
+in_use = "Files skipped because they are in use: {count}"
+no_room = "Files left in place because they do not fit in the Recycle Bin: {count}"
+left = "Files left in place because they changed after the scan or access was denied: {count}"
+stopped = "You stopped the cleaning."
+
+[cleanup.safe]
+title = "Safe to delete"
+description = "Created again when needed"
+
+[cleanup.suggestion]
+title = "Suggestions"
+description = "Other items that can free up space"
+
+[cleanup.caution]
+title = "Needs care"
+description = "Read the effect before you delete"
+
+[cleanup.large]
+title = "Large files"
+description = "What you pick goes to the Recycle Bin"
+
+[notes]
+stay_here = "Notes and screenshots stay on this computer and are never sent anywhere."
+no_notes = "No notes yet. Add one with Quick Note on the wheel."
+no_screenshots = "No screenshots yet."
+unreadable = "The notes could not be read. You can open the folder and check the files."
+open_folder = "Open folder"
+copy = "Copy"
+note_removed = "Note deleted."
+undo = "Undo"
+delete = "Delete"
+note_failed = "That did not work. The note file may have changed or be locked."
+
+[gallery]
+unreadable = "The screenshots could not be read. You can open the folder and check it."
+count = "{count} screenshots • {size}"
+more = "Showing the newest {count}. The rest are in the folder."
+removed = "Moved to the Recycle Bin. You can restore it from there."
+failed = "The screenshot could not be moved and is still in place."
+
+[plugins]
+title = "Plugins"
+built_in = "Version {version} • Comes with the app"
+added = "Version {version} • Added later"
+remove = "Remove"
+add = "Add a plugin"
+add_description = "Drag a .{extension} file onto this window or choose one."
+choose = "Choose file"
+confirm_title = "Install this plugin?"
+places = "Places it can touch: {places}"
+install = "Install"
+installed = "The plugin was installed."
+removed = "The plugin was removed."
+unreadable = "The file could not be read or saved."
+not_a_package = "This is not a YncorKit plugin."
+no_key = "This version does not accept plugins from outside yet."
+bad_signature = "The signature could not be verified. The file was changed or is not from YncorKit. Not installed."
+bad_content = "The plugin file is damaged or incomplete. Not installed."
+needs_newer_app = "This plugin needs a newer version of YncorKit."
+older = "A newer version of this plugin is already here."
+
+[place]
+user_temp = "temporary files"
+browser_cache = "browser cache"
+browser_cookies = "browser cookies"
+shader_cache = "game graphics cache"
+crash_reports = "program error reports"
+downloads = "Downloads"
+large_files = "large files in personal folders"
+recycle_bin = "Recycle Bin"
+windows_update = "Windows Update cache"
+windows_logs = "system logs"
+old_windows = "previous Windows installation"
+
+[wheel]
+preview = "WHEEL EDITOR • LIVE PREVIEW"
+preview_hint = "Click a slice to change it"
+choose_tool = "SLICE {count} • Choose / Change Tool"
+look = "WHEEL THEME & LOOK"
+accent = "Accent Color"
+size = "Wheel Size"
+slices = "Slices"
+animation = "Animation"
+shortcut = "Shortcut: {mouse} or {keyboard}"
+press_keys = "Press the new shortcut • Esc cancels"
+shortcut_taken = "Another program uses {shortcut}. Choose a different shortcut."
+turned_off = "The wheel is off. You can turn it on in Settings."
+save = "Save"
+saved = "Saved"
+reset = "Reset"
+system_state = "System state"
+more_problems = "{count} more problems on the Warnings page."
+apply = "Apply"
+confirm = "Confirm"
+all_settings = "All settings"
+quick_note_hint = "Enter saves, Shift + Enter starts a new line."
+quick_note_example = "Type your note..."
+note_saved = "Note saved."
+note_failed = "The note could not be saved."
+calculator_hint = "Enter calculates, Shift + Enter opens the large panel."
+calculator_example = "Example: 1250 x 3 + 20%"
+copied = "Copied"
+picker_hint = "Click to copy • Scroll to zoom • Shift for several colors"
+screenshot_hint = "Drag to select an area • Enter takes the whole screen • Esc cancels"
+screenshot_saved = "Saved and copied"
+screenshot_failed = "The screenshot could not be taken"
+ruler_hint = "Drag to measure • Shift keeps the line straight • Esc closes"
+enlarge = "Large panel"
+tray_open = "Open YncorKit"
+tray_quit = "Quit"
+clearness_and_size = "Transparency & Size"
+
+[wheel.colors]
+0 = "Rose gold"
+1 = "Orange"
+2 = "Dark orange"
+3 = "Purple"
+4 = "Green"
+5 = "Turquoise"
+
+[wheel.tool]
+scan = "Quick Scan"
+speed = "Speed Test"
+cleanup = "Disk Cleanup"
+warnings = "Warnings"
+history = "History"
+internet = "Internet Tools"
+tools = "Tools"
+settings = "Settings"
+quick_note = "Quick Note"
+calculator = "Calculator"
+color_picker = "Color Picker"
+screenshot = "Screenshot"
+ruler = "Screen Ruler"
+sound = "Sound Control"
+system = "System Status"
+
+[calculator]
+not_captured = "The screen could not be read."
+normal = "Standard"
+scientific = "Scientific"
+units = "Units"
+degrees = "Degrees"
+radians = "Radians"
+history = "Recent"
+no_history = "Your calculations appear here. They are cleared when this window closes."
+units_hint = "Type a number above, then click its unit."
+length = "Length"
+mass = "Weight"
+temperature = "Temperature"
+area = "Area"
+volume = "Volume"
+speed = "Speed"
+data = "File size"
+time = "Time"
+currency = "Currency"
+choose_on_screen = "Drag over a sum or a number on the screen."
+reading = "Reading..."
+read = "Read from the screen."
+nothing_read = "No readable sum here. Select a slightly larger area."
+paused = "Screen selection is paused, you can use other windows."
+pause = "Pause selection"
+resume = "Select on screen"
+rates_loading = "Getting exchange rates..."
+rates_failed = "Exchange rates are not available. Check your internet connection."
+rates_old = "New rates are not available, using the last saved ones."
+rates_source = "Source: European Central Bank, {date}. Rates are calculated through the euro. For information only, your bank may use a different rate."
+retry = "Try again"
+
+[unit]
+mm = "Millimeter"
+cm = "Centimeter"
+m = "Meter"
+km = "Kilometer"
+inch = "Inch"
+foot = "Foot"
+yard = "Yard"
+mile = "Mile"
+mg = "Milligram"
+g = "Gram"
+kg = "Kilogram"
+tonne = "Tonne"
+ounce = "Ounce"
+pound = "Pound"
+celsius = "Celsius (°C)"
+fahrenheit = "Fahrenheit (°F)"
+kelvin = "Kelvin (K)"
+cm2 = "Square centimeter"
+m2 = "Square meter"
+decare = "Decare"
+hectare = "Hectare"
+km2 = "Square kilometer"
+acre = "Acre"
+ml = "Milliliter"
+liter = "Liter"
+m3 = "Cubic meter"
+teaspoon = "Teaspoon (5 ml)"
+tablespoon = "Tablespoon (15 ml)"
+gallon = "Gallon (US)"
+meter_second = "Meter/second"
+km_hour = "Kilometer/hour"
+mile_hour = "Mile/hour"
+knot = "Knot"
+byte = "Byte"
+kb = "KB"
+mb = "MB"
+gb = "GB"
+tb = "TB"
+millisecond = "Millisecond"
+second = "Second"
+minute = "Minute"
+hour = "Hour"
+day = "Day"
+week = "Week"
+
+[colors]
+write = "Type a color code: #B76E79"
+chooser = "Picker"
+palette = "Palette"
+theory = "Theory"
+pick = "Pick from screen"
+recent = "Recent colors"
+close = "Close"
+expand = "Open the color panel"
+collapse = "Collapse the color panel"
+analogous = "Analogous"
+complementary = "Complementary"
+split = "Split"
+triadic = "Triadic"
+square = "Square"
+monochrome = "Monochrome"
+lock = "Lock the color"
+unlock = "Unlock the color"
+lock_hint = "Click a color to keep it."
+shuffle = "Random (Space)"
+copy_css = "Copy CSS"
+copy_hex = "Copy HEX"
+shades = "Light and dark shades"
+on_white = "On white"
+on_black = "On black"
+readable = "easy to read"
+large_only = "large text only"
+unreadable = "hard to read"
+
+[tool_options]
+title = "{tool} settings"
+rescan = "Scan again when opened"
+note_stays = "Stay open"
+calculator_copies = "Copy the result on Enter"
+calculator_radians = "Use radians for angles"
+start_mode = "First tab"
+color_strip = "Keep the picked color at the top right of the screen"
+color_panel = "Open the panel after picking"
+color_format = "Copy format"
+place = "Where should it open?"
+beside_wheel = "Beside the wheel"
+in_app = "Main window"
+large_panel = "Large panel"
+after_note = "After saving"
+note_closes = "Close"
+screenshot_place = "Where to save?"
+folder = "Folder"
+clipboard = "Clipboard"
+both = "Both"
+ruler_line = "Line"
+free = "Free"
+straight = "Straight"
+hex = "HEX"
+rgb = "RGB"
+hsl = "HSL"
+sound_step = "Volume step"
+two = "2%"
+five = "5%"
+ten = "10%"
+system_pace = "Refresh"
+one_second = "1 s"
+two_seconds = "2 s"
+five_seconds = "5 s"
+more = "More settings"
+
+[sound]
+change_failed = "The sound could not be changed."
+output = "Main volume"
+system = "System sounds"
+program = "Program {count}"
+mute = "Mute"
+unmute = "Unmute"
+no_output = "No sound output was found."
+no_programs = "No program is using sound right now."
+
+[system]
+percent = "{count}%"
+processor = "Processor"
+memory = "Memory"
+disk = "Windows disk ({drive})"
+battery = "Battery"
+plugged_in = "Plugged in"
+on_battery = "On battery"
+unknown = "..."
+running = "Windows has been running for {days} d {hours} h {minutes} min."
+
+[theme]
+studio = "THEME & LOOK STUDIO"
+studio_hint = "Change the theme, colors and visual effects of YncorKit"
+presets = "Ready Themes"
+colors = "Colors"
+accent = "Accent Color"
+glow = "Second Glow"
+add_color = "Add Custom Color"
+use_as_accent = "Use as accent"
+use_as_glow = "Use as glow"
+effects = "Surface & Effects"
+glass = "Glass Effect"
+clearness = "Background Clearness"
+corner = "Corner Roundness"
+glow_strength = "Glow Strength"
+pixels = "{count} px"
+writing = "Font & Animation"
+font = "Font:"
+small = "Small"
+medium = "Medium"
+large = "Large"
+fast = "Fast"
+smooth = "Smooth"
+off = "Off"
+preview = "LIVE PREVIEW"
+preview_hint = "Shows the chosen theme right away"
+try_it = "Try it now with {shortcut}"
+sample = "Sample Buttons"
+sample_filled = "Filled"
+sample_outlined = "Outlined"
+
+[theme.preset]
+graphite = "Rose Gold & Graphite"
+onyx = "Luxury Gold & Onyx"
+obsidian = "Obsidian Dark"
+neon = "Cyber Neon"
+ice = "Ice (Light Glass)"

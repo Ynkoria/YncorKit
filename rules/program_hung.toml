@@ -1,0 +1,8 @@
+channel = "Application"
+sources = ["Application Hang"]
+event_ids = [1002]
+days = 7
+min_count = 3
+status = "manual"
+priority = 7
+group_by = 0

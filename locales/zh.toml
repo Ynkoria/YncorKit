@@ -1,0 +1,791 @@
+language_name = "简体中文"
+
+[app]
+name = "YncorKit"
+brand = "YNCOR"
+window_name = "YncorKit • 控制中心"
+
+[header]
+search = "搜索问题、工具或笔记..."
+warnings_found = "警告: {count}"
+
+[menu]
+home = "主页"
+warnings = "警告"
+wheel = "轮盘编辑器"
+tools = "工具"
+speed = "速度测试"
+notes = "笔记"
+screenshots = "截图"
+history = "历史记录"
+theme = "主题与外观"
+settings = "设置"
+
+[home]
+problems_found = "发现的问题: {count}"
+no_problems = "未发现已知问题"
+scanning = "正在扫描..."
+reading = "正在读取 Windows 记录。不会更改任何内容。"
+last_scan = "上次扫描: {time} • 范围: {period}"
+check_failed = "无法检查: {names}"
+scan = "重新扫描"
+warnings = "Windows 警告"
+see_all = "查看全部"
+no_results = "没有可显示的内容。"
+
+[status]
+fixable = "可修复"
+manual = "需要您处理"
+unknown = "暂无已知解决办法"
+past = "过去的问题"
+hidden = "次要"
+
+[button]
+cancel = "取消"
+continue = "继续"
+what_to_do = "我该怎么做?"
+repair = "修复"
+details = "详细信息"
+done = "完成"
+
+[warnings]
+show_record = "显示 Windows 原始消息"
+current = "当前状态"
+once = "出现 1 次"
+repeated = "出现 {count} 次"
+unrecognized = "未识别的记录"
+unrecognized_description = "暂无已知解决办法。正常的电脑也会有这类记录。"
+past = "过去的问题"
+past_description = "如果不再出现，则无需处理。"
+hidden_summary = "已隐藏的次要或一次性记录: {count}"
+show = "显示"
+hide = "隐藏"
+windows_says = "Windows 的说明"
+record = "记录: {address}"
+
+[time]
+date = "{year}/{month}/{day}"
+today = "今天"
+yesterday = "昨天"
+
+[check]
+system_records = "系统记录"
+application_records = "程序记录"
+print_records = "打印记录"
+services = "服务"
+printing = "打印队列"
+network = "互联网"
+disk = "磁盘"
+
+[history]
+empty = "本次使用中尚未运行任何工具。"
+not_saved = "此列表不会保存。关闭应用后即消失。"
+
+[settings]
+language = "语言"
+language_description = "所有文字会立即切换为所选语言。"
+streaming = "直播模式"
+streaming_description = "在所有页面隐藏程序名称、网络信息和 Windows 记录。"
+on = "开"
+off = "关"
+wheel = "快捷轮盘"
+wheel_description = "按下快捷键后在鼠标指针旁打开。可在轮盘编辑器页面更改。"
+tray = "在系统托盘中运行"
+tray_description = "关闭或最小化窗口后，YncorKit 会继续在时钟旁运行。要退出，请右键单击其图标并选择“退出”。"
+components = "第三方组件"
+
+[rule.name_lookup_failed]
+title = "已连接，但找不到互联网地址"
+description = "电脑已连接网络，但查询互联网地址没有得到响应。"
+steps = "关闭调制解调器，30 秒后重新打开。"
+
+[rule.dns_timeout]
+title = "某个互联网地址响应缓慢"
+description = "当时找不到某个互联网地址。您的连接会单独检查。"
+steps = "您无需执行任何操作。"
+
+[rule.network_service]
+title = "有网络服务未运行"
+description = "上网所需的一项 Windows 服务已停止，目前未运行。"
+steps = "通常重启电脑即可解决。"
+
+[rule.offline]
+title = "没有互联网连接"
+description = "电脑似乎没有连接到网络。"
+steps = "请检查 Wi-Fi 或网线。"
+
+[rule.power_loss]
+title = "电脑未正常关机就重新启动了"
+description = "断电、长按电源键或死机都可能导致这种情况。"
+steps = "如果是停电，您无需执行任何操作。\n如果反复发生，请检查电源线以及电脑是否过热。"
+
+[rule.power_loss_summary]
+title = "意外关机记录"
+description = "Windows 记录了上次关机是意外的。"
+steps = "您无需执行任何操作。"
+
+[rule.print_failed]
+title = "有文档无法打印"
+description = "某个打印任务没有完成。等待中的任务会单独检查。"
+steps = "您无需执行任何操作。"
+
+[rule.dcom_permission]
+title = "Windows 组件权限记录"
+description = "Microsoft 表示可以放心忽略此记录。"
+steps = "您无需执行任何操作。"
+
+[rule.disk_failing]
+title = "有磁盘可能即将损坏"
+description = "磁盘报告自己可能即将损坏。"
+steps = "1. 请立即将重要文件备份到其他磁盘。\n2. 请计划更换该磁盘。"
+
+[rule.disk_bad_sector]
+title = "在磁盘上发现坏扇区"
+description = "Windows 无法读取磁盘的一部分。软件无法修复此问题。"
+steps = "1. 请将重要文件备份到其他磁盘。\n2. 请使用厂商的工具检查磁盘。"
+
+[rule.disk_full]
+private = "不足"
+title = "Windows 所在磁盘空间不足"
+description = "可用空间: {subject}。更新可能因此失败。"
+steps = "请在 设置 > 系统 > 存储 中删除不需要的文件。"
+
+[rule.disk_slow]
+title = "有磁盘经常响应缓慢"
+description = "磁盘多次未能及时响应。"
+steps = "1. 请备份重要文件。\n2. 如果是台式机，请检查磁盘数据线是否插紧。"
+
+[rule.hardware_error]
+title = "报告了硬件错误"
+description = "处理器、内存或其他部件多次报告错误。"
+steps = "1. 如果您在使用超频，请将其关闭。\n2. 如果问题仍然存在，请联系电脑厂商。"
+
+[rule.file_system]
+title = "磁盘的文件系统已损坏"
+description = "Windows 发现磁盘上的文件组织结构有损坏。"
+steps = "1. 请先备份重要文件。\n2. 在文件资源管理器中右键单击该磁盘，选择 属性 > 工具 > 检查。"
+
+[rule.display_driver]
+title = "显示驱动程序反复停止"
+description = "显示驱动程序多次停止并恢复。"
+steps = "请从厂商网站更新显卡驱动程序。"
+
+[rule.explorer_crashed]
+title = "文件资源管理器崩溃"
+description = "显示任务栏和文件夹的程序多次关闭。"
+steps = "通常重启电脑即可解决。"
+
+[rule.update_connection]
+private = "某个更新"
+title = "由于连接问题，更新失败"
+description = "{subject}\nWindows 无法连接到更新服务器。"
+steps = "请检查互联网连接，然后重试更新。"
+
+[rule.update_store]
+private = "某个更新"
+title = "由于缺少文件，更新失败"
+description = "{subject}\nWindows 找不到更新所需的文件。"
+steps = "Windows 11: 使用 设置 > 系统 > 恢复 中的“立即重新安装”。您的文件和程序会保留。\nWindows 10: 请重试更新。"
+
+[rule.update_service]
+title = "更新服务未运行"
+description = "Windows 更新所需的一项服务已停止，目前未运行。"
+steps = "请重启电脑，然后重新检查更新。"
+
+[rule.update_failed]
+private = "某个更新"
+title = "有 Windows 更新无法安装"
+description = "{subject}\n此后该更新也一直没有安装成功。"
+steps = "请重启电脑，然后在 设置 > Windows 更新 中重试。"
+
+[rule.store_update]
+private = "某个应用"
+title = "{subject} 无法更新"
+description = "Microsoft Store 多次未能更新此应用。应用打开时无法更新。"
+steps = "1. 请关闭该应用。\n2. 在 Microsoft Store > 库 中重新更新。"
+
+[rule.blue_screen]
+title = "发生了蓝屏错误"
+description = "Windows 因严重错误停止并重新启动。"
+steps = "1. 请安装 Windows 更新和驱动程序。\n2. 如果最近添加了硬件或程序，请尝试将其移除。"
+
+[rule.program_crashed]
+private = "某个程序"
+title = "{subject} 反复崩溃"
+description = "此程序多次意外关闭。"
+steps = "1. 请更新该程序。\n2. 如果问题仍然存在，请卸载后重新安装。"
+
+[rule.program_hung]
+private = "某个程序"
+title = "{subject} 反复卡死"
+description = "此程序多次停止响应。"
+steps = "请更新该程序。如果问题仍然存在，请卸载后重新安装。"
+
+[rule.service_stopped]
+private = "已隐藏"
+title = "服务反复停止: {subject}"
+description = "此后台服务多次停止或无法启动。"
+steps = "1. 如果它属于您熟悉的程序，请更新该程序。\n2. 如果它属于 Windows 且您没有遇到问题，则无需处理。"
+
+[rule.service_slow_start]
+private = "已隐藏"
+title = "有服务启动缓慢"
+description = "服务未在预期时间内启动: {subject}"
+steps = "您无需执行任何操作。"
+
+[rule.service_disabled]
+private = "已隐藏"
+title = "有 Windows 服务已关闭: {subject}"
+description = "此服务已禁用。打印、声音、互联网或更新可能无法使用。"
+steps = "如果是您有意关闭的，则无需处理。\n如果不是，请在“服务”应用中重新启用。"
+
+[rule.unrecognized]
+private = "已隐藏"
+title = "未识别的记录: {subject}"
+description = "YncorKit 无法识别此记录。它可能无关紧要，但 YncorKit 不能断定它无害。"
+steps = "如果您没有遇到问题，则无需处理。"
+
+[rule.print_service]
+title = "打印服务未运行"
+description = "管理打印机的 Windows 服务已停止，目前未运行。"
+steps = "通常重启电脑即可解决。"
+
+[rule.print_queue_stuck]
+title = "打印队列卡住了"
+description = "至少有一个文档等待打印超过 10 分钟。"
+steps = "请检查打印机是否已开机、已连接并且有纸。"
+
+[rule.restart_pending]
+title = "Windows 正在等待重启"
+description = "电脑必须重启才能完成更新。"
+steps = "请保存您的工作并重启电脑。"
+
+[window]
+minimize = "最小化"
+maximize = "最大化"
+close = "关闭"
+
+[problem]
+settings_not_saved = "无法保存设置。您的更改在应用关闭前有效。"
+damaged_settings = "设置文件已损坏。可读取的设置已保留，旧文件已另存为 settings-damaged.toml。"
+unreadable_settings = "无法读取设置文件。为保护您的文件，本次不会保存设置。"
+colors_not_saved = "无法保存最近使用的颜色。"
+no_capture = "无法读取屏幕，因此未打开工具。"
+
+[period]
+week = "最近 7 天"
+month = "最近 30 天"
+all = "所有记录"
+
+[tools]
+internet = "互联网"
+store = "Microsoft Store"
+screen = "Windows 屏幕"
+cleaning = "清理"
+run = "运行"
+open = "打开"
+running = "正在运行..."
+undo = "撤消"
+undone = "已恢复之前的设置。"
+failed = "未能完成。"
+nothing_to_do = "没有需要关闭的代理设置。未更改任何内容。"
+not_installed = "在此电脑上找不到 Microsoft Store。"
+already_solved = "问题已不存在。未更改任何内容。"
+not_solved = "已执行，但问题仍然存在。您可以尝试详细信息中的步骤。"
+declined = "未授予权限。未更改任何内容。"
+
+[number]
+decimal = "."
+group = ","
+
+[privacy]
+title = "将显示私密信息"
+connection_warning = "屏幕上将显示您的连接详情: Wi-Fi、VPN、代理和路由器状态。\n如果您正在直播或共享屏幕，请不要继续。"
+record_warning = "屏幕上将显示 Windows 原始记录。其中可能包含程序名称、文件路径、您的用户名或设备代码。\n如果您正在直播或共享屏幕，请不要继续。"
+confirm = "我明白，没有其他人能看到我的屏幕"
+show = "显示"
+streaming = "直播模式"
+streaming_on = "直播模式已开启"
+hidden_while_streaming = "直播模式下已隐藏。"
+
+[shortcut.speed]
+title = "网速测试"
+description = "测速并查找原因"
+
+[shortcut.internet]
+title = "互联网工具"
+description = "DNS 缓存和代理"
+
+[shortcut.cleaning]
+title = "清理"
+description = "查看将删除的内容并释放空间"
+
+[tool.dns_cache]
+title = "清除 DNS 缓存"
+description = "部分网站打不开时，删除旧的地址记录。Windows 会重新创建。"
+done = "DNS 缓存已清除。"
+
+[tool.proxy]
+title = "关闭代理"
+description = "关闭某个程序遗留的、阻碍上网的代理设置。"
+effect = "将关闭您账户的代理设置。需要代理的工作、学校或 VPN 连接可能无法使用。\n当前设置会被保留，点击“撤消”即可恢复。"
+done = "代理已关闭。"
+
+[tool.store_downloads]
+title = "打开 Store 下载页面"
+description = "打开 Microsoft Store 的下载页面，以便查看并重试卡住的下载。"
+done = "已打开下载页面。"
+
+[tool.store_cache]
+title = "清除 Store 缓存"
+description = "Microsoft Store 打不开或无法下载时可以尝试。"
+effect = "将运行 Microsoft 自带的工具 WSReset，完成后会打开 Store。\n您的应用和游戏不会被删除。"
+done = "Store 缓存已清除。"
+
+[tool.explorer]
+title = "重启文件资源管理器"
+description = "任务栏或文件夹卡住时使用。"
+effect = "任务栏会消失几秒钟后恢复。打开的文件夹窗口可能会关闭。\n如果正在复制文件，请先等待完成。"
+done = "文件资源管理器已重启。"
+
+[tool.display]
+title = "刷新显示驱动程序"
+description = "画面卡住或异常时使用。"
+effect = "屏幕可能会短暂变黑。请先关闭正在运行的游戏。"
+done = "已发送刷新命令。如果屏幕短暂变黑，说明已生效。"
+
+[tool.name_lookup]
+title = "修复地址查询"
+effect = "将清除 Windows 保存的旧地址记录，然后重新查询互联网地址。\nWindows 会自动重新创建这些记录。其他设置不会改变。"
+done = "现在可以找到互联网地址了。"
+
+[tool.print_queue]
+title = "清空打印队列"
+effect = "将从队列中删除您自己的、等待超过 10 分钟的打印任务。您的文档不会被删除，但需要重新打印。此操作无法撤消。\n请先检查打印机是否已开机并连接，任务可能会自动继续。"
+done = "等待中的打印任务已删除。"
+
+[tool.print_service]
+title = "启动打印服务"
+effect = "将重新启动已停止的打印服务。\n此操作由 Windows 自带的工具执行，并会请求管理员权限。如果您不允许，则不会有任何改变。不会更改任何设置。"
+done = "打印服务正在运行。"
+
+[tool.network_service]
+title = "启动网络服务"
+effect = "将重新启动上网所需的、已停止的 Windows 服务。\n此操作由 Windows 自带的工具执行，并会请求管理员权限。如果您不允许，则不会有任何改变。不会更改任何设置。"
+done = "网络服务正在运行。"
+
+[tool.update_service]
+title = "启动更新服务"
+effect = "将重新启动更新所需的、已停止的 Windows 服务。\n此操作由 Windows 自带的工具执行，并会请求管理员权限。如果您不允许，则不会有任何改变。不会更改任何设置。"
+done = "更新服务正在运行。"
+
+[speed]
+title = "网速测试"
+start = "运行速度测试"
+test_title = "测量连接速度"
+test_description = "在浏览器中打开 Cloudflare 的测速网站。"
+warning = "将在浏览器中打开 Cloudflare 的测速网站。该网站会在屏幕上显示您的 IP 地址和大致位置。\n如果您正在直播或共享屏幕，请不要继续。"
+open = "打开网站"
+causes_title = "查找连接缓慢的原因"
+causes_description = "检查 Wi-Fi、网线、VPN、代理、DNS 和路由器。不会更改任何内容。"
+check = "检查"
+checking = "正在检查..."
+no_causes = "未发现导致缓慢的已知原因。"
+causes_found = "发现的可能原因: {count}"
+show_details = "显示详细信息"
+hide_details = "隐藏详细信息"
+
+[cause.weak_wifi]
+title = "Wi-Fi 信号弱: {value}%"
+advice = "请靠近路由器或使用网线。"
+
+[cause.slow_wifi_band]
+title = "Wi-Fi 使用的是较慢的 2.4 GHz 频段"
+advice = "如果您的路由器有 5 GHz 网络，请连接到该网络。"
+
+[cause.slow_cable]
+title = "有线连接的速度仅为 {value} Mbps"
+advice = "请换一根网线试试。也可能是路由器或电脑不支持更高速度。"
+
+[cause.vpn]
+title = "VPN 已开启"
+advice = "如果在意速度，请关闭 VPN 后再测试一次。"
+
+[cause.proxy]
+title = "代理已开启"
+advice = "如果不是您自己开启的，可以在工具页面将其关闭。"
+
+[cause.slow_name_lookup]
+title = "查找互联网地址较慢: {value} 毫秒"
+advice = "网站开始打开的时间可能更长。下载速度不受影响。"
+
+[cause.slow_router]
+title = "路由器响应缓慢: {value} 毫秒"
+advice = "请重启路由器。如果使用 Wi-Fi，请靠近一些。"
+
+[cause.busy_network]
+title = "当前正在使用网络: {value} Mbps"
+advice = "请暂停正在进行的下载或上传，然后重新检查。"
+
+[cleanup]
+scanning = "正在扫描..."
+measuring = "正在计算"
+empty = "空"
+amount = "{files} 个文件 • {size}"
+selected = "所选总计: {amount}"
+administrator = "需要管理员权限。此版本不清理。"
+low_risk = "低风险"
+medium_risk = "中等风险"
+show_files = "显示文件"
+hide_files = "隐藏文件"
+names_hidden = "直播模式下隐藏文件名。"
+no_large_files = "未找到大于 100 MB 的个人文件。"
+confirm_title = "要清理所选项目吗?"
+will_delete = "{files} 个文件 ({size}) 将被永久删除。此操作无法撤消。"
+will_recycle = "{files} 个文件 ({size}) 将移到回收站。清空回收站后才会释放空间。"
+in_use_note = "正在使用的文件会被跳过。"
+confirm = "清理"
+cleaning = "正在清理: {done} / {count}"
+stop = "停止"
+finished = "清理完成"
+deleted = "已永久删除 {files} 个文件，释放 {size}。"
+recycled = "已将 {files} 个文件 ({size}) 移到回收站。清空回收站后才会释放空间。"
+nothing_deleted = "没有删除任何文件。"
+in_use = "因正在使用而跳过的文件: {count}"
+no_room = "因回收站放不下而保留的文件: {count}"
+left = "因扫描后有变化或无权访问而保留的文件: {count}"
+stopped = "您已停止清理。"
+
+[cleanup.safe]
+title = "可以放心删除"
+description = "需要时会重新创建"
+
+[cleanup.suggestion]
+title = "建议"
+description = "其他可以释放空间的项目"
+
+[cleanup.caution]
+title = "需要谨慎"
+description = "删除前请阅读影响说明"
+
+[cleanup.large]
+title = "大文件"
+description = "您选择的文件会移到回收站"
+
+[notes]
+stay_here = "笔记和截图只保存在这台电脑上，不会发送到任何地方。"
+no_notes = "还没有笔记。可以用轮盘上的快速笔记添加。"
+no_screenshots = "还没有截图。"
+unreadable = "无法读取笔记。您可以打开文件夹检查文件。"
+open_folder = "打开文件夹"
+copy = "复制"
+note_removed = "笔记已删除。"
+undo = "撤消"
+delete = "删除"
+note_failed = "操作失败。笔记文件可能已更改或被锁定。"
+
+[gallery]
+unreadable = "无法读取截图。您可以打开文件夹检查。"
+count = "{count} 张截图 • {size}"
+more = "显示最新的 {count} 张。其余的在文件夹中。"
+removed = "已移到回收站。您可以从那里恢复。"
+failed = "无法移动截图，它仍在原处。"
+
+[plugins]
+title = "插件"
+built_in = "版本 {version} • 应用自带"
+added = "版本 {version} • 后来添加"
+remove = "移除"
+add = "添加插件"
+add_description = "将 .{extension} 文件拖到此窗口，或选择一个文件。"
+choose = "选择文件"
+confirm_title = "要安装此插件吗?"
+places = "它可以操作的位置: {places}"
+install = "安装"
+installed = "插件已安装。"
+removed = "插件已移除。"
+unreadable = "无法读取或保存文件。"
+not_a_package = "这不是 YncorKit 插件。"
+no_key = "此版本尚不接受外部插件。"
+bad_signature = "无法验证签名。文件已被更改或不是来自 YncorKit。未安装。"
+bad_content = "插件文件已损坏或不完整。未安装。"
+needs_newer_app = "此插件需要更新版本的 YncorKit。"
+older = "已经有此插件的更新版本。"
+
+[place]
+user_temp = "临时文件"
+browser_cache = "浏览器缓存"
+browser_cookies = "浏览器 Cookie"
+shader_cache = "游戏图形缓存"
+crash_reports = "程序错误报告"
+downloads = "下载"
+large_files = "个人文件夹中的大文件"
+recycle_bin = "回收站"
+windows_update = "Windows 更新缓存"
+windows_logs = "系统日志"
+old_windows = "以前的 Windows 安装"
+
+[wheel]
+preview = "轮盘编辑器 • 实时预览"
+preview_hint = "单击某一格即可更改"
+choose_tool = "第 {count} 格 • 选择 / 更改工具"
+look = "轮盘主题与外观"
+accent = "强调色"
+size = "轮盘大小"
+slices = "格数"
+animation = "动画"
+shortcut = "快捷键: {mouse} 或 {keyboard}"
+press_keys = "请按下新的快捷键 • Esc 取消"
+shortcut_taken = "其他程序正在使用 {shortcut}。请选择其他快捷键。"
+turned_off = "轮盘已关闭。您可以在设置中打开。"
+save = "保存"
+saved = "已保存"
+reset = "重置"
+system_state = "系统状态"
+more_problems = "警告页面还有 {count} 个问题。"
+apply = "应用"
+confirm = "确认"
+all_settings = "所有设置"
+quick_note_hint = "Enter 保存，Shift + Enter 换行。"
+quick_note_example = "输入笔记..."
+note_saved = "笔记已保存。"
+note_failed = "无法保存笔记。"
+calculator_hint = "Enter 计算，Shift + Enter 打开大面板。"
+calculator_example = "示例: 1250 x 3 + 20%"
+copied = "已复制"
+picker_hint = "单击复制 • 滚动缩放 • 按住 Shift 选取多个颜色"
+screenshot_hint = "拖动选择区域 • Enter 截取全屏 • Esc 取消"
+screenshot_saved = "已保存并复制"
+screenshot_failed = "无法截图"
+ruler_hint = "拖动测量 • Shift 保持直线 • Esc 关闭"
+enlarge = "大面板"
+tray_open = "打开 YncorKit"
+tray_quit = "退出"
+clearness_and_size = "透明度与大小"
+
+[wheel.colors]
+0 = "玫瑰金"
+1 = "橙色"
+2 = "深橙色"
+3 = "紫色"
+4 = "绿色"
+5 = "青绿色"
+
+[wheel.tool]
+scan = "快速扫描"
+speed = "速度测试"
+cleanup = "磁盘清理"
+warnings = "警告"
+history = "历史记录"
+internet = "互联网工具"
+tools = "工具"
+settings = "设置"
+quick_note = "快速笔记"
+calculator = "计算器"
+color_picker = "取色器"
+screenshot = "截图"
+ruler = "屏幕标尺"
+sound = "声音控制"
+system = "系统概况"
+
+[calculator]
+not_captured = "无法读取屏幕。"
+normal = "标准"
+scientific = "科学"
+units = "单位"
+degrees = "角度"
+radians = "弧度"
+history = "最近"
+no_history = "您的计算会显示在这里。关闭此窗口后即清除。"
+units_hint = "在上方输入数字，然后单击它的单位。"
+length = "长度"
+mass = "重量"
+temperature = "温度"
+area = "面积"
+volume = "体积"
+speed = "速度"
+data = "文件大小"
+time = "时间"
+currency = "货币"
+choose_on_screen = "在屏幕上拖动选择一个算式或数字。"
+reading = "正在读取..."
+read = "已从屏幕读取。"
+nothing_read = "这里没有可读取的算式。请选择稍大的区域。"
+paused = "屏幕选择已暂停，您可以使用其他窗口。"
+pause = "暂停选择"
+resume = "在屏幕上选择"
+rates_loading = "正在获取汇率..."
+rates_failed = "汇率不可用。请检查互联网连接。"
+rates_old = "无法获取新汇率，正在使用上次保存的汇率。"
+rates_source = "来源: 欧洲中央银行，{date}。汇率通过欧元换算。仅供参考，您的银行可能使用不同的汇率。"
+retry = "重试"
+
+[unit]
+mm = "毫米"
+cm = "厘米"
+m = "米"
+km = "千米"
+inch = "英寸"
+foot = "英尺"
+yard = "码"
+mile = "英里"
+mg = "毫克"
+g = "克"
+kg = "千克"
+tonne = "吨"
+ounce = "盎司"
+pound = "磅"
+celsius = "Celsius (°C)"
+fahrenheit = "Fahrenheit (°F)"
+kelvin = "Kelvin (K)"
+cm2 = "平方厘米"
+m2 = "平方米"
+decare = "十公亩"
+hectare = "公顷"
+km2 = "平方千米"
+acre = "英亩"
+ml = "毫升"
+liter = "升"
+m3 = "立方米"
+teaspoon = "茶匙 (5 ml)"
+tablespoon = "汤匙 (15 ml)"
+gallon = "加仑 (美制)"
+meter_second = "米/秒"
+km_hour = "千米/小时"
+mile_hour = "英里/小时"
+knot = "节"
+byte = "字节"
+kb = "KB"
+mb = "MB"
+gb = "GB"
+tb = "TB"
+millisecond = "毫秒"
+second = "秒"
+minute = "分钟"
+hour = "小时"
+day = "天"
+week = "周"
+
+[colors]
+write = "输入颜色代码: #B76E79"
+chooser = "选色"
+palette = "调色板"
+theory = "理论"
+pick = "从屏幕取色"
+recent = "最近的颜色"
+close = "关闭"
+expand = "打开颜色面板"
+collapse = "收起颜色面板"
+analogous = "类似色"
+complementary = "互补色"
+split = "分裂互补"
+triadic = "三角配色"
+square = "四方配色"
+monochrome = "单色"
+lock = "锁定颜色"
+unlock = "解锁颜色"
+lock_hint = "单击颜色即可保留。"
+shuffle = "随机 (空格键)"
+copy_css = "复制 CSS"
+copy_hex = "复制 HEX"
+shades = "深浅色调"
+on_white = "白底"
+on_black = "黑底"
+readable = "易于阅读"
+large_only = "仅限大号文字"
+unreadable = "难以阅读"
+
+[tool_options]
+title = "{tool}设置"
+rescan = "打开时重新扫描"
+note_stays = "保持打开"
+calculator_copies = "按 Enter 时复制结果"
+calculator_radians = "角度使用弧度"
+start_mode = "首个标签页"
+color_strip = "将所选颜色保留在屏幕右上角"
+color_panel = "取色后打开面板"
+color_format = "复制格式"
+place = "在哪里打开?"
+beside_wheel = "轮盘旁边"
+in_app = "主窗口"
+large_panel = "大面板"
+after_note = "保存后"
+note_closes = "关闭"
+screenshot_place = "保存到哪里?"
+folder = "文件夹"
+clipboard = "剪贴板"
+both = "两者"
+ruler_line = "线条"
+free = "自由"
+straight = "直线"
+hex = "HEX"
+rgb = "RGB"
+hsl = "HSL"
+sound_step = "音量步进"
+two = "2%"
+five = "5%"
+ten = "10%"
+system_pace = "刷新"
+one_second = "1 秒"
+two_seconds = "2 秒"
+five_seconds = "5 秒"
+more = "更多设置"
+
+[sound]
+change_failed = "无法更改声音。"
+output = "主音量"
+system = "系统声音"
+program = "程序 {count}"
+mute = "静音"
+unmute = "取消静音"
+no_output = "未找到声音输出设备。"
+no_programs = "目前没有程序在使用声音。"
+
+[system]
+percent = "{count}%"
+processor = "处理器"
+memory = "内存"
+disk = "Windows 磁盘 ({drive})"
+battery = "电池"
+plugged_in = "已接通电源"
+on_battery = "使用电池"
+unknown = "..."
+running = "Windows 已运行 {days} 天 {hours} 小时 {minutes} 分钟。"
+
+[theme]
+studio = "主题与外观工作室"
+studio_hint = "更改 YncorKit 的主题、颜色和视觉效果"
+presets = "现成主题"
+colors = "颜色"
+accent = "强调色"
+glow = "辅助光晕"
+add_color = "添加自定义颜色"
+use_as_accent = "用作强调色"
+use_as_glow = "用作光晕"
+effects = "表面与效果"
+glass = "玻璃效果"
+clearness = "背景透明度"
+corner = "圆角大小"
+glow_strength = "光晕强度"
+pixels = "{count} px"
+writing = "字体与动画"
+font = "字体:"
+small = "小"
+medium = "中"
+large = "大"
+fast = "快速"
+smooth = "平滑"
+off = "关"
+preview = "实时预览"
+preview_hint = "立即显示所选主题"
+try_it = "现在就用 {shortcut} 试试"
+sample = "示例按钮"
+sample_filled = "填充"
+sample_outlined = "描边"
+
+[theme.preset]
+graphite = "玫瑰金与石墨"
+onyx = "奢华金与玛瑙"
+obsidian = "暗黑曜石"
+neon = "赛博霓虹"
+ice = "冰川 (浅色玻璃)"

@@ -1,0 +1,28 @@
+[package]
+name = "yncorkit-ui"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+async-channel.workspace = true
+gpui.workspace = true
+gpui-platform.workspace = true
+raw-window-handle.workspace = true
+serde.workspace = true
+toml.workspace = true
+yncorkit-actions.workspace = true
+yncorkit-calculator.workspace = true
+yncorkit-colors.workspace = true
+yncorkit-connection.workspace = true
+yncorkit-notebook.workspace = true
+yncorkit-platform.workspace = true
+yncorkit-plugins.workspace = true
+yncorkit-scan.workspace = true
+
+[build-dependencies]
+yncorkit-embed.workspace = true

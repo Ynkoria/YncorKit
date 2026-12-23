@@ -1,0 +1,7 @@
+channel = "System"
+sources = ["Microsoft-Windows-DNS-Client"]
+event_ids = [1014]
+days = 7
+min_count = 1
+status = "hidden"
+priority = 9

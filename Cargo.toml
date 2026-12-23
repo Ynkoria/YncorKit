@@ -1,0 +1,56 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+exclude = ["vendor"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["YNCOR"]
+publish = false
+
+[workspace.dependencies]
+gpui = { package = "gpui-fast", version = "0.1.24", default-features = false }
+gpui-platform = { package = "gpui-fast-platform", version = "0.1.24", default-features = false }
+serde = { version = "1", features = ["derive"] }
+toml = "0.9"
+async-channel = "2"
+png = "0.18"
+raw-window-handle = "0.6"
+embed-resource = "3"
+minisign = "0.11"
+minisign-verify = "0.3"
+windows = "0.62"
+windows-core = "0.62"
+yncorkit-actions = { path = "crates/actions" }
+yncorkit-cleanup = { path = "crates/cleanup" }
+yncorkit-calculator = { path = "crates/calculator" }
+yncorkit-colors = { path = "crates/colors" }
+yncorkit-connection = { path = "crates/connection" }
+yncorkit-embed = { path = "crates/embed" }
+yncorkit-notebook = { path = "crates/notebook" }
+yncorkit-platform = { path = "crates/platform" }
+yncorkit-plugins = { path = "crates/plugins" }
+yncorkit-scan = { path = "crates/scan" }
+yncorkit-ui = { path = "crates/ui" }
+
+[workspace.lints.rust]
+unused = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+
+[profile.dev]
+debug = false
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[patch.crates-io]
+gpui-fast-d3d11 = { path = "vendor/gpui-fast-d3d11" }

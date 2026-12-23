@@ -1,0 +1,19 @@
+[package]
+name = "yncorkit"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "YncorKit"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+yncorkit-ui.workspace = true
+
+[build-dependencies]
+embed-resource.workspace = true

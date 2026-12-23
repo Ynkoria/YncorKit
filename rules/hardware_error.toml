@@ -1,0 +1,6 @@
+channel = "System"
+sources = ["Microsoft-Windows-WHEA-Logger"]
+days = 30
+min_count = 2
+status = "manual"
+priority = 2

@@ -1,0 +1,791 @@
+language_name = "Türkçe"
+
+[app]
+name = "YncorKit"
+brand = "YNCOR"
+window_name = "YncorKit • Kontrol Merkezi"
+
+[header]
+search = "Sorun, araç veya not ara..."
+warnings_found = "{count} uyarı bulundu"
+
+[menu]
+home = "Ana Sayfa"
+warnings = "Uyarılar"
+wheel = "Çark Düzenleyici"
+tools = "Araçlar"
+speed = "Hız Testi"
+notes = "Notlar"
+screenshots = "Görüntüler"
+history = "Geçmiş"
+theme = "Tema & Görünüm"
+settings = "Ayarlar"
+
+[home]
+problems_found = "{count} sorun bulundu"
+no_problems = "Bilinen bir sorun bulunmadı"
+scanning = "Taranıyor..."
+reading = "Windows kayıtları okunuyor, hiçbir şey değiştirilmiyor."
+last_scan = "Son tarama: {time} • {period} incelendi"
+check_failed = "Denetlenemeyen: {names}"
+scan = "Yeniden tara"
+warnings = "Windows Uyarıları"
+see_all = "Tümünü gör"
+no_results = "Gösterilecek bir şey yok."
+
+[status]
+fixable = "Çözümü var"
+manual = "Elle müdahale gerekli"
+unknown = "Çözümü bilinmiyor"
+past = "Eskide kaldı"
+hidden = "Önemsiz"
+
+[button]
+cancel = "Vazgeç"
+continue = "Devam et"
+what_to_do = "Ne yapmalıyım?"
+repair = "Onar"
+details = "Ayrıntılar"
+done = "Tamam"
+
+[warnings]
+show_record = "Windows'un kendi açıklamasını göster"
+current = "Şu anki durum"
+once = "1 kez görüldü"
+repeated = "{count} kez tekrarlandı"
+unrecognized = "Tanınmayan kayıtlar"
+unrecognized_description = "Çözümü bilinmiyor. Sağlam bir bilgisayarda da böyle kayıtlar olur."
+past = "Eski sorunlar"
+past_description = "Yeniden yaşanmadıkça bir şey yapmanız gerekmez."
+hidden_summary = "{count} önemsiz veya tek seferlik kayıt gizlendi"
+show = "Göster"
+hide = "Gizle"
+windows_says = "Windows'un kendi açıklaması"
+record = "Kayıt: {address}"
+
+[time]
+date = "{day}.{month}.{year}"
+today = "Bugün"
+yesterday = "Dün"
+
+[check]
+system_records = "sistem kayıtları"
+application_records = "program kayıtları"
+print_records = "yazdırma kayıtları"
+services = "servisler"
+printing = "yazdırma kuyruğu"
+network = "internet"
+disk = "disk"
+
+[history]
+empty = "Bu oturumda henüz bir araç çalıştırılmadı."
+not_saved = "Bu liste kaydedilmez, uygulama kapanınca silinir."
+
+[settings]
+language = "Dil"
+language_description = "Bütün yazılar seçilen dile hemen geçer."
+streaming = "Yayın modu"
+streaming_description = "Program adlarını, ağ bilgilerini ve Windows kayıtlarını bütün ekranlarda gizler."
+on = "Açık"
+off = "Kapalı"
+wheel = "Kısayol çarkı"
+wheel_description = "Kısayola basınca imlecin yanında açılır. Çark Düzenleyici sayfasından değiştirilir."
+tray = "Sistem tepsisinde çalış"
+tray_description = "Pencere kapanınca veya küçülünce YncorKit saatin yanında çalışmayı sürdürür. Tamamen kapatmak için oradaki simgeye sağ tıklayıp Çıkış'ı seçin."
+components = "Üçüncü taraf bileşenler"
+
+[rule.name_lookup_failed]
+title = "Bağlantı var ama internet adresleri bulunamıyor"
+description = "Bilgisayar ağa bağlı, ancak internet adresi araması yanıt vermedi."
+steps = "Modemi kapatıp 30 saniye sonra yeniden açın."
+
+[rule.dns_timeout]
+title = "İnternet adresi geç yanıt verdi"
+description = "Bir internet adresi o an bulunamadı. Bağlantınız şu an ayrıca denetlenir."
+steps = "Bir şey yapmanız gerekmez."
+
+[rule.network_service]
+title = "Bir ağ servisi çalışmıyor"
+description = "İnternet bağlantısı için gereken bir Windows servisi durdu ve şu an çalışmıyor."
+steps = "Bilgisayarı yeniden başlatmak çoğu zaman yeterli olur."
+
+[rule.offline]
+title = "İnternet bağlantısı yok"
+description = "Bilgisayar şu an bir ağa bağlı görünmüyor."
+steps = "Wi-Fi'yi veya ağ kablosunu kontrol edin."
+
+[rule.power_loss]
+title = "Bilgisayar düzgün kapanmadan yeniden başladı"
+description = "Elektrik kesilmesi, güç düğmesine basılı tutma veya donma buna yol açabilir."
+steps = "Elektrik kesildiyse bir şey yapmanız gerekmez.\nTekrarlıyorsa güç kablosunu ve bilgisayarın ısınıp ısınmadığını kontrol edin."
+
+[rule.power_loss_summary]
+title = "Beklenmeyen kapanma kaydı"
+description = "Windows, önceki kapanmanın beklenmedik olduğunu not etmiş."
+steps = "Bir şey yapmanız gerekmez."
+
+[rule.print_failed]
+title = "Bir belge yazdırılamadı"
+description = "Bir yazdırma işi tamamlanamadı. Bekleyen işler ayrıca denetlenir."
+steps = "Bir şey yapmanız gerekmez."
+
+[rule.dcom_permission]
+title = "Windows bileşeni izin kaydı"
+description = "Microsoft bu kaydın güvenle yok sayılabileceğini belirtiyor."
+steps = "Bir şey yapmanız gerekmez."
+
+[rule.disk_failing]
+title = "Disk arızalanabilir"
+description = "Disk, yakında bozulabileceğini bildirdi."
+steps = "1. Önemli dosyalarınızı hemen başka bir diske yedekleyin.\n2. Diski değiştirmeyi planlayın."
+
+[rule.disk_bad_sector]
+title = "Diskte bozuk bölüm bulundu"
+description = "Windows, diskin bir bölümünü okuyamadı. Yazılım bunu düzeltemez."
+steps = "1. Önemli dosyalarınızı başka bir diske yedekleyin.\n2. Diski üreticisinin kontrol aracıyla denetleyin."
+
+[rule.disk_full]
+private = "az"
+title = "Windows diskinde az yer kaldı"
+description = "Boş alan: {subject}. Güncellemeler bu yüzden yüklenemeyebilir."
+steps = "Ayarlar > Sistem > Depolama bölümünden gereksiz dosyaları temizleyin."
+
+[rule.disk_slow]
+title = "Disk sık sık geç yanıt veriyor"
+description = "Disk birkaç kez zamanında yanıt vermedi."
+steps = "1. Önemli dosyalarınızı yedekleyin.\n2. Masaüstü bilgisayarda disk kablosunun tam oturduğunu kontrol edin."
+
+[rule.hardware_error]
+title = "Donanım hatası bildirildi"
+description = "İşlemci, bellek veya başka bir donanım birden çok kez hata bildirdi."
+steps = "1. Hız aşırtma kullanıyorsanız kapatın.\n2. Sürerse bilgisayarın üreticisinden destek alın."
+
+[rule.file_system]
+title = "Diskin dosya sistemi bozulmuş"
+description = "Windows, diskteki dosya düzeninde bozulma buldu."
+steps = "1. Önce önemli dosyalarınızı yedekleyin.\n2. Dosya Gezgini'nde diske sağ tıklayıp Özellikler > Araçlar > Denetle yolunu izleyin."
+
+[rule.display_driver]
+title = "Ekran sürücüsü sık sık duruyor"
+description = "Ekran sürücüsü birkaç kez durdu ve kendini toparladı."
+steps = "Ekran kartınızın sürücüsünü üreticisinin sitesinden güncelleyin."
+
+[rule.explorer_crashed]
+title = "Dosya Gezgini çöktü"
+description = "Görev çubuğunu ve klasörleri gösteren program birden çok kez kapandı."
+steps = "Bilgisayarı yeniden başlatmak çoğu zaman yeterli olur."
+
+[rule.update_connection]
+private = "Bir güncelleme"
+title = "Güncelleme bağlantı yüzünden yüklenemedi"
+description = "{subject}\nWindows, güncelleme sunucusuna ulaşamadı."
+steps = "İnternet bağlantınızı kontrol edip güncellemeyi yeniden deneyin."
+
+[rule.update_store]
+private = "Bir güncelleme"
+title = "Güncelleme eksik dosya yüzünden yüklenemedi"
+description = "{subject}\nWindows, güncelleme için gereken bir dosyayı bulamadı."
+steps = "Windows 11: Ayarlar > Sistem > Kurtarma altındaki \"Şimdi yeniden yükle\" seçeneğini kullanın. Dosyalarınız ve programlarınız kalır.\nWindows 10: Güncellemeyi yeniden deneyin."
+
+[rule.update_service]
+title = "Güncelleme servisi çalışmıyor"
+description = "Windows güncellemeleri için gereken bir servis durdu ve şu an çalışmıyor."
+steps = "Bilgisayarı yeniden başlatıp güncellemeleri yeniden denetleyin."
+
+[rule.update_failed]
+private = "Bir güncelleme"
+title = "Windows güncellemesi yüklenemedi"
+description = "{subject}\nBu güncelleme sonradan da yüklenmedi."
+steps = "Bilgisayarı yeniden başlatıp Ayarlar > Windows Update üzerinden yeniden deneyin."
+
+[rule.store_update]
+private = "Bir uygulama"
+title = "{subject} güncellenemedi"
+description = "Microsoft Store bu uygulamayı birkaç kez güncelleyemedi. Uygulama açıkken güncelleme yapılamaz."
+steps = "1. Uygulamayı kapatın.\n2. Microsoft Store > Kitaplık bölümünden yeniden güncelleyin."
+
+[rule.blue_screen]
+title = "Mavi ekran hatası oluştu"
+description = "Windows ciddi bir hata yüzünden durdu ve yeniden başladı."
+steps = "1. Windows güncellemelerini ve sürücüleri yükleyin.\n2. Yeni taktığınız bir donanım veya kurduğunuz bir program varsa kaldırıp deneyin."
+
+[rule.program_crashed]
+private = "Bir program"
+title = "{subject} sık sık çöküyor"
+description = "Bu program birkaç kez beklenmedik şekilde kapandı."
+steps = "1. Programı güncelleyin.\n2. Sürerse kaldırıp yeniden kurun."
+
+[rule.program_hung]
+private = "Bir program"
+title = "{subject} sık sık donuyor"
+description = "Bu program birkaç kez yanıt vermeyi bıraktı."
+steps = "Programı güncelleyin. Sürerse kaldırıp yeniden kurun."
+
+[rule.service_stopped]
+private = "Bir programın"
+title = "{subject} servisi sık sık duruyor"
+description = "Arka planda çalışan bu servis birkaç kez durdu veya başlayamadı."
+steps = "1. Tanıdığınız bir programa aitse programı güncelleyin.\n2. Windows'a aitse ve bir sorun yaşamıyorsanız bir şey yapmanız gerekmez."
+
+[rule.service_slow_start]
+private = "Bir programın"
+title = "Bir servis geç başladı"
+description = "{subject} servisi beklenen sürede başlamadı."
+steps = "Bir şey yapmanız gerekmez."
+
+[rule.service_disabled]
+private = "gizli"
+title = "Bir Windows servisi kapatılmış: {subject}"
+description = "Bu servis devre dışı bırakılmış. Yazdırma, ses, internet veya güncellemeler çalışmayabilir."
+steps = "Bilerek kapattıysanız bir şey yapmanız gerekmez.\nKapatmadıysanız Hizmetler uygulamasından yeniden açın."
+
+[rule.unrecognized]
+private = "gizli"
+title = "Tanınmayan kayıt: {subject}"
+description = "YncorKit bu kaydı tanımıyor. Önemli olmayabilir, ama zararsız olduğunu da söyleyemez."
+steps = "Bilgisayarınızda bir sorun fark etmiyorsanız bir şey yapmanız gerekmez."
+
+[rule.print_service]
+title = "Yazdırma servisi çalışmıyor"
+description = "Yazıcıları yöneten Windows servisi durdu ve şu an çalışmıyor."
+steps = "Bilgisayarı yeniden başlatmak çoğu zaman yeterli olur."
+
+[rule.print_queue_stuck]
+title = "Yazdırma kuyruğu takıldı"
+description = "En az bir belge 10 dakikadan uzun süredir yazdırılmayı bekliyor."
+steps = "Yazıcının açık, bağlı ve kâğıdının dolu olduğunu kontrol edin."
+
+[rule.restart_pending]
+title = "Windows yeniden başlatılmayı bekliyor"
+description = "Bir güncellemenin tamamlanması için bilgisayarın yeniden başlatılması gerekiyor."
+steps = "Açık işlerinizi kaydedip bilgisayarı yeniden başlatın."
+
+[window]
+minimize = "Küçült"
+maximize = "Büyüt"
+close = "Kapat"
+
+[problem]
+settings_not_saved = "Ayarlar kaydedilemedi. Değişiklikler uygulama kapanana kadar geçerli."
+damaged_settings = "Ayar dosyası bozuktu. Okunabilen ayarlar korundu, eski dosya settings-damaged.toml adıyla saklandı."
+unreadable_settings = "Ayar dosyası okunamadı. Dosyanızın üzerine yazılmasın diye ayarlar bu sefer kaydedilmeyecek."
+colors_not_saved = "Son seçilen renkler kaydedilemedi."
+no_capture = "Ekran okunamadı, araç açılmadı."
+
+[period]
+week = "Son 7 gün"
+month = "Son 30 gün"
+all = "Tüm kayıtlar"
+
+[tools]
+internet = "İnternet"
+store = "Microsoft Store"
+screen = "Windows ekranı"
+cleaning = "Temizlik"
+run = "Çalıştır"
+open = "Aç"
+running = "Çalışıyor..."
+undo = "Geri al"
+undone = "Eski ayar geri getirildi."
+failed = "Tamamlanamadı."
+nothing_to_do = "Kapatılacak bir proxy ayarı yok. Hiçbir şey değiştirilmedi."
+not_installed = "Microsoft Store bu bilgisayarda bulunamadı."
+already_solved = "Sorun zaten kalmamış. Hiçbir şey değiştirilmedi."
+not_solved = "Yapıldı ama sorun sürüyor. Ayrıntılardaki adımı deneyebilirsiniz."
+declined = "İzin verilmedi. Hiçbir şey değiştirilmedi."
+
+[number]
+decimal = ","
+group = "."
+
+[privacy]
+title = "Gizli bilgiler gösterilecek"
+connection_warning = "Bağlantınızın ayrıntıları ekranda görünecek: Wi-Fi, VPN, proxy ve modem durumu.\nYayındaysanız veya ekranınızı paylaşıyorsanız devam etmeyin."
+record_warning = "Windows'un kendi kaydı ekranda görünecek. İçinde program adları, dosya yolları, kullanıcı adınız veya cihaz kodları olabilir.\nYayındaysanız veya ekranınızı paylaşıyorsanız devam etmeyin."
+confirm = "Anladım, ekranımı başkası görmüyor"
+show = "Göster"
+streaming = "Yayın modu"
+streaming_on = "Yayın modu açık"
+hidden_while_streaming = "Yayın modu açıkken gizli."
+
+[shortcut.speed]
+title = "İnternet Hız Testi"
+description = "Hızı ölç, nedenleri bul"
+
+[shortcut.internet]
+title = "İnternet Araçları"
+description = "DNS önbelleği ve proxy"
+
+[shortcut.cleaning]
+title = "Temizlik"
+description = "Neyin silineceğini görerek yer aç"
+
+[tool.dns_cache]
+title = "DNS önbelleğini temizle"
+description = "Bazı siteler açılmıyorsa eski adres kayıtlarını siler. Windows bunları yeniden oluşturur."
+done = "DNS önbelleği temizlendi."
+
+[tool.proxy]
+title = "Proxy ayarını kapat"
+description = "Bir programdan kalan proxy ayarı interneti engelliyorsa kapatır."
+effect = "Hesabınızdaki proxy ayarı kapatılacak. İş, okul veya VPN bağlantınız proxy kullanıyorsa o bağlantı çalışmayabilir.\nŞimdiki ayar saklanır, \"Geri al\" ile geri dönebilirsiniz."
+done = "Proxy kapatıldı."
+
+[tool.store_downloads]
+title = "Store indirmelerini aç"
+description = "Takılan indirmeyi görmek ve yeniden denemek için Microsoft Store'un indirme sayfasını açar."
+done = "İndirme sayfası açıldı."
+
+[tool.store_cache]
+title = "Store önbelleğini temizle"
+description = "Microsoft Store açılmıyor veya indirmiyorsa deneyin."
+effect = "Microsoft'un kendi aracı WSReset çalışacak ve bitince Store açılacak.\nUygulamalarınız ve oyunlarınız silinmez."
+done = "Store önbelleği temizlendi."
+
+[tool.explorer]
+title = "Dosya Gezgini'ni yeniden başlat"
+description = "Görev çubuğu veya klasörler takıldığında kullanın."
+effect = "Görev çubuğu birkaç saniye kaybolup geri gelecek. Açık klasör pencereleri kapanabilir.\nSüren bir dosya kopyalama varsa önce bitmesini bekleyin."
+done = "Dosya Gezgini yeniden başladı."
+
+[tool.display]
+title = "Ekran sürücüsünü yenile"
+description = "Görüntü takıldığında veya bozulduğunda kullanın."
+effect = "Ekran bir an kararabilir. Açık bir oyun varsa önce kapatın."
+done = "Yenileme komutu gönderildi. Ekran bir an karardıysa işe yaramıştır."
+
+[tool.name_lookup]
+title = "İnternet adresi aramasını düzelt"
+effect = "Windows'un sakladığı eski adres kayıtları silinecek, sonra internet adresleri yeniden aranacak.\nWindows bu kayıtları kendisi yeniden oluşturur. Başka bir ayar değişmez."
+done = "İnternet adresleri yeniden bulunuyor."
+
+[tool.print_queue]
+title = "Yazdırma kuyruğunu temizle"
+effect = "10 dakikadan uzun süredir bekleyen kendi yazdırma işleriniz kuyruktan silinecek. Belgeleriniz silinmez, yazdırmayı yeniden başlatmanız gerekir. Bu işlem geri alınamaz.\nÖnce yazıcının açık ve bağlı olduğunu kontrol edin, iş kendiliğinden devam edebilir."
+done = "Bekleyen yazdırma işleri silindi."
+
+[tool.print_service]
+title = "Yazdırma servisini başlat"
+effect = "Durmuş olan yazdırma servisi yeniden başlatılacak.\nBunu Windows'un kendi aracı yapar ve yönetici izni sorar. İzin vermezseniz hiçbir şey değişmez. Ayarlar değiştirilmez."
+done = "Yazdırma servisi çalışıyor."
+
+[tool.network_service]
+title = "Ağ servislerini başlat"
+effect = "İnternet için gereken durmuş Windows servisleri yeniden başlatılacak.\nBunu Windows'un kendi aracı yapar ve yönetici izni sorar. İzin vermezseniz hiçbir şey değişmez. Ayarlar değiştirilmez."
+done = "Ağ servisleri çalışıyor."
+
+[tool.update_service]
+title = "Güncelleme servislerini başlat"
+effect = "Güncellemeler için gereken durmuş Windows servisleri yeniden başlatılacak.\nBunu Windows'un kendi aracı yapar ve yönetici izni sorar. İzin vermezseniz hiçbir şey değişmez. Ayarlar değiştirilmez."
+done = "Güncelleme servisleri çalışıyor."
+
+[speed]
+title = "İnternet Hız Testi"
+start = "Hız testi yap"
+test_title = "Bağlantı hızını ölç"
+test_description = "Cloudflare'in hız testi sitesini tarayıcınızda açar."
+warning = "Cloudflare'in hız testi sitesi tarayıcınızda açılacak. Site IP adresinizi ve yaklaşık konumunuzu ekranda gösterir.\nYayındaysanız veya ekranınızı paylaşıyorsanız devam etmeyin."
+open = "Siteyi aç"
+causes_title = "Yavaşlatan nedenleri bul"
+causes_description = "Wi-Fi, kablo, VPN, proxy, DNS ve modemi denetler. Hiçbir şeyi değiştirmez."
+check = "Denetle"
+checking = "Denetleniyor..."
+no_causes = "Yavaşlatan bilinen bir neden bulunmadı."
+causes_found = "{count} olası neden bulundu."
+show_details = "Ayrıntıları göster"
+hide_details = "Ayrıntıları gizle"
+
+[cause.weak_wifi]
+title = "Wi-Fi sinyali zayıf: %{value}"
+advice = "Modeme yaklaşın veya kablo kullanın."
+
+[cause.slow_wifi_band]
+title = "Wi-Fi yavaş olan 2,4 GHz bandında"
+advice = "Modeminizde 5 GHz ağı varsa ona bağlanın."
+
+[cause.slow_cable]
+title = "Kablo bağlantısı {value} Mbps hızda kalmış"
+advice = "Kabloyu değiştirmeyi deneyin. Modem veya bilgisayar daha hızlısını desteklemiyor da olabilir."
+
+[cause.vpn]
+title = "VPN açık"
+advice = "Hız önemliyse VPN kapalıyken de deneyin."
+
+[cause.proxy]
+title = "Proxy ayarı açık"
+advice = "Bilerek açmadıysanız Araçlar sayfasından kapatabilirsiniz."
+
+[cause.slow_name_lookup]
+title = "İnternet adresleri geç bulunuyor: {value} ms"
+advice = "Siteler geç açılmaya başlayabilir. İndirme hızını etkilemez."
+
+[cause.slow_router]
+title = "Modem geç yanıt veriyor: {value} ms"
+advice = "Modemi yeniden başlatın. Wi-Fi kullanıyorsanız modeme yaklaşın."
+
+[cause.busy_network]
+title = "İnternet şu an kullanılıyor: {value} Mbps"
+advice = "Süren indirmeleri veya yüklemeleri durdurup yeniden deneyin."
+
+[cleanup]
+scanning = "Taranıyor..."
+measuring = "Ölçülüyor"
+empty = "Boş"
+amount = "{files} dosya • {size}"
+selected = "Seçilen toplam: {amount}"
+administrator = "Yönetici izni gerekir. Bu sürümde temizlenmez."
+low_risk = "Düşük risk"
+medium_risk = "Orta risk"
+show_files = "Dosyaları göster"
+hide_files = "Dosyaları gizle"
+names_hidden = "Dosya adları yayın modunda gizlidir."
+no_large_files = "100 MB'tan büyük kişisel dosya bulunamadı."
+confirm_title = "Seçilenler temizlensin mi?"
+will_delete = "{files} dosya ({size}) kalıcı olarak silinecek ve geri alınamaz."
+will_recycle = "{files} dosya ({size}) Geri Dönüşüm Kutusu'na taşınacak. Yer, kutuyu boşaltınca açılır."
+in_use_note = "Kullanımdaki dosyalar atlanır."
+confirm = "Temizle"
+cleaning = "Temizleniyor: {done} / {count}"
+stop = "Durdur"
+finished = "Temizlik bitti"
+deleted = "{files} dosya kalıcı olarak silindi, {size} yer açıldı."
+recycled = "{files} dosya ({size}) Geri Dönüşüm Kutusu'na taşındı. Yer, kutuyu boşaltınca açılır."
+nothing_deleted = "Hiçbir dosya silinmedi."
+in_use = "{count} dosya kullanımda olduğu için atlandı."
+no_room = "{count} dosya Geri Dönüşüm Kutusu'na sığmadığı için yerinde bırakıldı."
+left = "{count} dosya taramadan sonra değiştiği veya izin verilmediği için yerinde bırakıldı."
+stopped = "Temizliği siz durdurdunuz."
+
+[cleanup.safe]
+title = "Güvenle silinebilir"
+description = "Gerekirse yeniden oluşur"
+
+[cleanup.suggestion]
+title = "Öneriler"
+description = "Yer açabilecek diğer öğeler"
+
+[cleanup.caution]
+title = "Dikkat isteyenler"
+description = "Silmeden önce etkisini okuyun"
+
+[cleanup.large]
+title = "Büyük dosyalar"
+description = "Seçilen, Geri Dönüşüm Kutusu'na gider"
+
+[notes]
+stay_here = "Notlar ve ekran görüntüleri yalnızca bu bilgisayarda durur, hiçbir yere gönderilmez."
+no_notes = "Henüz not yok. Çarktan Hızlı Not ile ekleyebilirsiniz."
+no_screenshots = "Henüz ekran görüntüsü yok."
+unreadable = "Notlar okunamadı. Klasörü açıp dosyaları kontrol edebilirsiniz."
+open_folder = "Klasörü aç"
+copy = "Kopyala"
+note_removed = "Not silindi."
+undo = "Geri al"
+delete = "Sil"
+note_failed = "Yapılamadı. Not dosyası bu sırada değişmiş veya kilitli olabilir."
+
+[gallery]
+unreadable = "Görüntüler okunamadı. Klasörü açıp kontrol edebilirsiniz."
+count = "{count} görüntü • {size}"
+more = "En yeni {count} görüntü gösteriliyor. Gerisi klasörde duruyor."
+removed = "Görüntü Geri Dönüşüm Kutusu'na taşındı. Oradan geri yükleyebilirsiniz."
+failed = "Görüntü taşınamadı, yerinde duruyor."
+
+[plugins]
+title = "Eklentiler"
+built_in = "Sürüm {version} • Uygulamayla gelir"
+added = "Sürüm {version} • Sonradan eklendi"
+remove = "Kaldır"
+add = "Eklenti ekle"
+add_description = "Bir .{extension} dosyasını bu pencereye sürükleyin veya seçin."
+choose = "Dosya seç"
+confirm_title = "Eklenti kurulsun mu?"
+places = "Dokunabileceği yerler: {places}"
+install = "Kur"
+installed = "Eklenti kuruldu."
+removed = "Eklenti kaldırıldı."
+unreadable = "Dosya okunamadı veya kaydedilemedi."
+not_a_package = "Bu bir YncorKit eklentisi değil."
+no_key = "Bu sürüm henüz dışarıdan eklenti kabul etmiyor."
+bad_signature = "İmza doğrulanamadı. Dosya değiştirilmiş veya YncorKit'e ait değil. Kurulmadı."
+bad_content = "Eklenti dosyası bozuk veya eksik. Kurulmadı."
+needs_newer_app = "Bu eklenti daha yeni bir YncorKit sürümü istiyor."
+older = "Bu eklentinin daha yeni bir sürümü zaten var."
+
+[place]
+user_temp = "geçici dosyalar"
+browser_cache = "tarayıcı önbelleği"
+browser_cookies = "tarayıcı çerezleri"
+shader_cache = "oyun grafik önbelleği"
+crash_reports = "program hata raporları"
+downloads = "İndirilenler"
+large_files = "kişisel klasörlerdeki büyük dosyalar"
+recycle_bin = "Geri Dönüşüm Kutusu"
+windows_update = "Windows Update önbelleği"
+windows_logs = "sistem günlükleri"
+old_windows = "eski Windows kurulumu"
+
+[wheel]
+preview = "ÇARK DÜZENLEYİCİ • CANLI ÖNİZLEME"
+preview_hint = "Düzenlemek için bir dilime tıklayın"
+choose_tool = "DİLİM {count} • Özellik Seç / Değiştir"
+look = "ÇARK TEMASI & GÖRÜNÜMÜ"
+accent = "Vurgu Rengi"
+size = "Çark Boyutu"
+slices = "Dilim Sayısı"
+animation = "Animasyon"
+shortcut = "Kısayol: {mouse} veya {keyboard}"
+press_keys = "Yeni kısayola basın • Esc vazgeçer"
+shortcut_taken = "{shortcut} başka bir program tarafından kullanılıyor. Başka bir kısayol seçin."
+turned_off = "Çark şu an kapalı. Ayarlar'dan açabilirsiniz."
+save = "Kaydet"
+saved = "Kaydedildi"
+reset = "Varsayılana Dön"
+system_state = "Sistem durumu"
+more_problems = "{count} sorun daha var. Hepsi Uyarılar sayfasında."
+apply = "Uygula"
+confirm = "Onayla"
+all_settings = "Bütün ayarlar"
+quick_note_hint = "Enter kaydeder, Shift + Enter alt satıra geçer."
+quick_note_example = "Notunuzu yazın..."
+note_saved = "Not kaydedildi."
+note_failed = "Not kaydedilemedi."
+calculator_hint = "Enter hesaplar, Shift + Enter büyük paneli açar."
+calculator_example = "Örnek: 1250 x 3 + 20%"
+copied = "Kopyalandı"
+picker_hint = "Tıklayınca kopyalanır • Tekerlek yakınlaştırır • Shift ile birden çok renk"
+screenshot_hint = "Alanı seçmek için sürükleyin • Enter bütün ekranı alır • Esc vazgeçer"
+screenshot_saved = "Kaydedildi ve kopyalandı"
+screenshot_failed = "Ekran görüntüsü alınamadı"
+ruler_hint = "Ölçmek için sürükleyin • Shift düz çizgi çizer • Esc kapatır"
+enlarge = "Büyük panel"
+tray_open = "YncorKit'i aç"
+tray_quit = "Çıkış"
+clearness_and_size = "Saydamlık & Boyut"
+
+[wheel.colors]
+0 = "Gül altını"
+1 = "Turuncu"
+2 = "Koyu turuncu"
+3 = "Mor"
+4 = "Yeşil"
+5 = "Turkuaz"
+
+[wheel.tool]
+scan = "Hızlı Tarama"
+speed = "Hız Testi"
+cleanup = "Disk Temizle"
+warnings = "Uyarılar"
+history = "Geçmiş"
+internet = "İnternet Araçları"
+tools = "Araçlar"
+settings = "Ayarlar"
+quick_note = "Hızlı Not"
+calculator = "Hesap Makinesi"
+color_picker = "Renk Seçici"
+screenshot = "Ekran Görüntüsü"
+ruler = "Ekran Cetveli"
+sound = "Ses Kontrol"
+system = "Sistem Durumu"
+
+[calculator]
+not_captured = "Ekran okunamadı."
+normal = "Normal"
+scientific = "Bilimsel"
+units = "Birim"
+degrees = "Derece"
+radians = "Radyan"
+history = "Son işlemler"
+no_history = "Yaptığınız işlemler burada görünür. Pencere kapanınca silinir."
+units_hint = "Yukarıya sayıyı yazın, sonra o sayının birimine tıklayın."
+length = "Uzunluk"
+mass = "Ağırlık"
+temperature = "Sıcaklık"
+area = "Alan"
+volume = "Hacim"
+speed = "Hız"
+data = "Dosya boyutu"
+time = "Süre"
+currency = "Döviz"
+choose_on_screen = "Ekrandaki bir işlemin veya sayının üzerini sürükleyerek seçin."
+reading = "Okunuyor..."
+read = "Ekrandan okundu."
+nothing_read = "Burada okunabilen bir işlem yok. Biraz daha geniş seçin."
+paused = "Ekran seçimi durdu, diğer pencereleri kullanabilirsiniz."
+pause = "Seçimi durdur"
+resume = "Ekrandan seç"
+rates_loading = "Kurlar alınıyor..."
+rates_failed = "Kurlar alınamadı. İnternet bağlantınızı kontrol edin."
+rates_old = "Yeni kurlar alınamadı, son kayıtlı kurlar kullanılıyor."
+rates_source = "Kaynak: Avrupa Merkez Bankası, {date}. Kurlar euro üzerinden hesaplanır. Bilgi amaçlıdır, bankanızın kuru farklı olabilir."
+retry = "Tekrar dene"
+
+[unit]
+mm = "Milimetre"
+cm = "Santimetre"
+m = "Metre"
+km = "Kilometre"
+inch = "İnç"
+foot = "Fit"
+yard = "Yarda"
+mile = "Mil"
+mg = "Miligram"
+g = "Gram"
+kg = "Kilogram"
+tonne = "Ton"
+ounce = "Ons"
+pound = "Libre"
+celsius = "Santigrat (°C)"
+fahrenheit = "Fahrenhayt (°F)"
+kelvin = "Kelvin (K)"
+cm2 = "Santimetrekare"
+m2 = "Metrekare"
+decare = "Dönüm"
+hectare = "Hektar"
+km2 = "Kilometrekare"
+acre = "Akre"
+ml = "Mililitre"
+liter = "Litre"
+m3 = "Metreküp"
+teaspoon = "Çay kaşığı (5 ml)"
+tablespoon = "Yemek kaşığı (15 ml)"
+gallon = "Galon (ABD)"
+meter_second = "Metre/saniye"
+km_hour = "Kilometre/saat"
+mile_hour = "Mil/saat"
+knot = "Deniz mili/saat"
+byte = "Bayt"
+kb = "KB"
+mb = "MB"
+gb = "GB"
+tb = "TB"
+millisecond = "Milisaniye"
+second = "Saniye"
+minute = "Dakika"
+hour = "Saat"
+day = "Gün"
+week = "Hafta"
+
+[colors]
+write = "Renk kodu yazın: #B76E79"
+chooser = "Seçici"
+palette = "Palet"
+theory = "Teori"
+pick = "Ekrandan renk al"
+recent = "Son seçilenler"
+close = "Kapat"
+expand = "Renk panelini aç"
+collapse = "Renk panelini küçült"
+analogous = "Benzer"
+complementary = "Karşıt"
+split = "Bölünmüş karşıt"
+triadic = "Üçlü"
+square = "Dörtlü"
+monochrome = "Tek renk"
+lock = "Rengi kilitle"
+unlock = "Kilidi aç"
+lock_hint = "Bir rengi sabit tutmak için üzerine tıklayın."
+shuffle = "Rastgele (Boşluk)"
+copy_css = "CSS kopyala"
+copy_hex = "HEX kopyala"
+shades = "Açık ve koyu tonlar"
+on_white = "Beyaz üstünde"
+on_black = "Siyah üstünde"
+readable = "rahat okunur"
+large_only = "yalnız büyük yazı"
+unreadable = "zor okunur"
+
+[tool_options]
+title = "{tool} ayarları"
+rescan = "Açılınca yeniden tara"
+note_stays = "Açık kalsın"
+calculator_copies = "Enter'a basınca sonucu kopyala"
+calculator_radians = "Açılarda radyan kullan"
+start_mode = "Açılış sekmesi"
+color_strip = "Seçilen rengi ekranın sağ üstünde tut"
+color_panel = "Renk seçince paneli aç"
+color_format = "Kopyalama biçimi"
+place = "Nerede açılsın?"
+beside_wheel = "Çarkın yanında"
+in_app = "Ana pencerede"
+large_panel = "Büyük panel"
+after_note = "Kaydedince"
+note_closes = "Kapansın"
+screenshot_place = "Nereye kaydedilsin?"
+folder = "Klasör"
+clipboard = "Pano"
+both = "İkisi"
+ruler_line = "Çizgi"
+free = "Serbest"
+straight = "Düz"
+hex = "HEX"
+rgb = "RGB"
+hsl = "HSL"
+sound_step = "Ses adımı"
+two = "%2"
+five = "%5"
+ten = "%10"
+system_pace = "Yenileme"
+one_second = "1 sn"
+two_seconds = "2 sn"
+five_seconds = "5 sn"
+more = "Diğer ayarlar"
+
+[sound]
+change_failed = "Ses değiştirilemedi."
+output = "Ana ses"
+system = "Sistem sesleri"
+program = "Program {count}"
+mute = "Sesi kapat"
+unmute = "Sesi aç"
+no_output = "Ses çıkışı bulunamadı."
+no_programs = "Şu an ses kullanan program yok."
+
+[system]
+percent = "%{count}"
+processor = "İşlemci"
+memory = "Bellek"
+disk = "Windows diski ({drive})"
+battery = "Pil"
+plugged_in = "Prize takılı"
+on_battery = "Pilden çalışıyor"
+unknown = "..."
+running = "Windows {days} gün {hours} saat {minutes} dakikadır açık."
+
+[theme]
+studio = "TEMA & GÖRÜNÜM STÜDYOSU"
+studio_hint = "YncorKit arayüz teması, renkleri ve görsel efektlerini özelleştirin"
+presets = "Hazır Temalar"
+colors = "Renk & Vurgu Özelleştirme"
+accent = "Vurgu Rengi"
+glow = "İkincil Parlama"
+add_color = "Özel Renk Ekle"
+use_as_accent = "Vurgu rengi yap"
+use_as_glow = "Parlama rengi yap"
+effects = "Yüzey & Efekt Ayarları"
+glass = "Cam Efekti"
+clearness = "Arka Plan Saydamlığı"
+corner = "Köşe Yuvarlaklığı"
+glow_strength = "Parlama Yoğunluğu"
+pixels = "{count} px"
+writing = "Yazı Tipi & Animasyon"
+font = "Yazı Tipi:"
+small = "Küçük"
+medium = "Orta"
+large = "Büyük"
+fast = "Hızlı"
+smooth = "Yumuşak"
+off = "Kapalı"
+preview = "CANLI ÖNİZLEME"
+preview_hint = "Uygulanan tema gerçek zamanlı olarak gösterilmektedir"
+try_it = "{shortcut} ile hemen test edin"
+sample = "Örnek Düğmeler"
+sample_filled = "Dolu"
+sample_outlined = "Çizgili"
+
+[theme.preset]
+graphite = "Rose Gold & Graphite"
+onyx = "Luxury Gold & Onyx"
+obsidian = "Obsidian Dark"
+neon = "Cyber Neon"
+ice = "Buzul (Açık Cam)"

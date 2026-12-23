@@ -1,0 +1,13 @@
+channel = "System"
+sources = ["Microsoft-Windows-WindowsUpdateClient"]
+event_ids = [20]
+days = 7
+min_count = 1
+status = "manual"
+priority = 3
+contains_any = ["0x80072ee2", "0x80072ee7", "0x80072efd", "0x8024401c", "0x8024402c", "0x80240438"]
+group_by = 1
+
+[resolved_by]
+event_id = 19
+index = 0

@@ -1,0 +1,7 @@
+channel = "System"
+sources = ["Ntfs", "Microsoft-Windows-Ntfs"]
+event_ids = [55, 98]
+days = 30
+min_count = 1
+status = "manual"
+priority = 1

@@ -1,0 +1,12 @@
+channel = "System"
+sources = ["Microsoft-Windows-WindowsUpdateClient"]
+event_ids = [20]
+days = 7
+min_count = 1
+status = "manual"
+priority = 3
+group_by = 1
+
+[resolved_by]
+event_id = 19
+index = 0

@@ -1,0 +1,791 @@
+language_name = "日本語"
+
+[app]
+name = "YncorKit"
+brand = "YNCOR"
+window_name = "YncorKit • コントロールセンター"
+
+[header]
+search = "問題、ツール、メモを検索..."
+warnings_found = "警告: {count}"
+
+[menu]
+home = "ホーム"
+warnings = "警告"
+wheel = "ホイール編集"
+tools = "ツール"
+speed = "速度テスト"
+notes = "メモ"
+screenshots = "スクリーンショット"
+history = "履歴"
+theme = "テーマと外観"
+settings = "設定"
+
+[home]
+problems_found = "見つかった問題: {count}"
+no_problems = "既知の問題は見つかりませんでした"
+scanning = "スキャン中..."
+reading = "Windows の記録を読み取っています。何も変更しません。"
+last_scan = "前回のスキャン: {time} • 対象: {period}"
+check_failed = "確認できませんでした: {names}"
+scan = "再スキャン"
+warnings = "Windows の警告"
+see_all = "すべて表示"
+no_results = "表示する項目はありません。"
+
+[status]
+fixable = "修復できます"
+manual = "対応が必要"
+unknown = "既知の解決策なし"
+past = "過去の問題"
+hidden = "軽微"
+
+[button]
+cancel = "キャンセル"
+continue = "続行"
+what_to_do = "対処方法"
+repair = "修復"
+details = "詳細"
+done = "完了"
+
+[warnings]
+show_record = "Windows の元のメッセージを表示"
+current = "現在の状態"
+once = "1 回発生"
+repeated = "{count} 回発生"
+unrecognized = "不明な記録"
+unrecognized_description = "既知の解決策はありません。正常なパソコンにもこのような記録があります。"
+past = "過去の問題"
+past_description = "再発しない限り、対応は不要です。"
+hidden_summary = "非表示の軽微な記録または 1 回限りの記録: {count}"
+show = "表示"
+hide = "非表示"
+windows_says = "Windows による説明"
+record = "記録: {address}"
+
+[time]
+date = "{year}/{month}/{day}"
+today = "今日"
+yesterday = "昨日"
+
+[check]
+system_records = "システムの記録"
+application_records = "プログラムの記録"
+print_records = "印刷の記録"
+services = "サービス"
+printing = "印刷キュー"
+network = "インターネット"
+disk = "ディスク"
+
+[history]
+empty = "今回の起動中に実行したツールはありません。"
+not_saved = "この一覧は保存されません。アプリを閉じると消えます。"
+
+[settings]
+language = "言語"
+language_description = "選択した言語にすべての表示がすぐに切り替わります。"
+streaming = "配信モード"
+streaming_description = "プログラム名、ネットワーク情報、Windows の記録をすべての画面で隠します。"
+on = "オン"
+off = "オフ"
+wheel = "ショートカットホイール"
+wheel_description = "ショートカットを押すとポインターのそばに開きます。変更はホイール編集ページで行えます。"
+tray = "通知領域で動作"
+tray_description = "ウィンドウを閉じたり最小化したりしても、YncorKit は時計の横で動作を続けます。終了するには、アイコンを右クリックして「終了」を選んでください。"
+components = "サードパーティ製コンポーネント"
+
+[rule.name_lookup_failed]
+title = "接続されていますが、インターネットのアドレスが見つかりません"
+description = "パソコンはネットワークに接続されていますが、アドレスの検索に応答がありませんでした。"
+steps = "モデムの電源を切り、30 秒後に入れ直してください。"
+
+[rule.dns_timeout]
+title = "インターネットのアドレスの応答が遅れました"
+description = "その時点でアドレスが見つかりませんでした。接続は別に確認しています。"
+steps = "対応は不要です。"
+
+[rule.network_service]
+title = "ネットワークのサービスが動作していません"
+description = "インターネット接続に必要な Windows サービスが停止し、現在動作していません。"
+steps = "多くの場合、パソコンの再起動で解決します。"
+
+[rule.offline]
+title = "インターネットに接続されていません"
+description = "パソコンがネットワークに接続されていないようです。"
+steps = "Wi-Fi またはネットワークケーブルを確認してください。"
+
+[rule.power_loss]
+title = "パソコンが正しくシャットダウンされずに再起動しました"
+description = "停電、電源ボタンの長押し、フリーズなどが原因で起こります。"
+steps = "停電が原因なら対応は不要です。\n繰り返す場合は、電源ケーブルとパソコンの過熱を確認してください。"
+
+[rule.power_loss_summary]
+title = "予期しないシャットダウンの記録"
+description = "前回のシャットダウンが予期しないものだったと Windows が記録しました。"
+steps = "対応は不要です。"
+
+[rule.print_failed]
+title = "文書を印刷できませんでした"
+description = "印刷ジョブが完了しませんでした。待機中のジョブは別に確認しています。"
+steps = "対応は不要です。"
+
+[rule.dcom_permission]
+title = "Windows コンポーネントのアクセス許可の記録"
+description = "この記録は無視しても問題ないと Microsoft が説明しています。"
+steps = "対応は不要です。"
+
+[rule.disk_failing]
+title = "ディスクがまもなく故障する可能性があります"
+description = "ディスクが、まもなく故障する可能性があると報告しました。"
+steps = "1. 大切なファイルを今すぐ別のディスクにバックアップしてください。\n2. ディスクの交換を計画してください。"
+
+[rule.disk_bad_sector]
+title = "ディスクに不良セクターが見つかりました"
+description = "Windows がディスクの一部を読み取れませんでした。ソフトウェアでは直せません。"
+steps = "1. 大切なファイルを別のディスクにバックアップしてください。\n2. メーカーのツールでディスクを検査してください。"
+
+[rule.disk_full]
+private = "残りわずか"
+title = "Windows のディスクの空き容量が少なくなっています"
+description = "空き容量: {subject}。このため更新に失敗することがあります。"
+steps = "設定 > システム > ストレージ で不要なファイルを削除してください。"
+
+[rule.disk_slow]
+title = "ディスクの応答がたびたび遅れています"
+description = "ディスクが時間内に応答しないことが何度かありました。"
+steps = "1. 大切なファイルをバックアップしてください。\n2. デスクトップパソコンでは、ディスクのケーブルがしっかり接続されているか確認してください。"
+
+[rule.hardware_error]
+title = "ハードウェアエラーが報告されました"
+description = "プロセッサ、メモリなどの部品が複数回エラーを報告しました。"
+steps = "1. オーバークロックをしている場合は解除してください。\n2. 続く場合は、パソコンのメーカーに問い合わせてください。"
+
+[rule.file_system]
+title = "ディスクのファイルシステムが破損しています"
+description = "ディスク上のファイルの管理情報に破損が見つかりました。"
+steps = "1. 先に大切なファイルをバックアップしてください。\n2. エクスプローラーでディスクを右クリックし、プロパティ > ツール > チェック を選んでください。"
+
+[rule.display_driver]
+title = "ディスプレイドライバーがたびたび停止しています"
+description = "ディスプレイドライバーが何度か停止し、回復しました。"
+steps = "メーカーのサイトからグラフィックドライバーを更新してください。"
+
+[rule.explorer_crashed]
+title = "エクスプローラーがクラッシュしました"
+description = "タスクバーとフォルダーを表示するプログラムが 2 回以上終了しました。"
+steps = "多くの場合、パソコンの再起動で解決します。"
+
+[rule.update_connection]
+private = "更新プログラム"
+title = "接続の問題で更新に失敗しました"
+description = "{subject}\nWindows が更新サーバーに接続できませんでした。"
+steps = "インターネット接続を確認し、もう一度更新してください。"
+
+[rule.update_store]
+private = "更新プログラム"
+title = "ファイルが足りないため更新に失敗しました"
+description = "{subject}\n更新に必要なファイルが見つかりませんでした。"
+steps = "Windows 11: 設定 > システム > 回復 の「今すぐ再インストール」を使ってください。ファイルとプログラムは残ります。\nWindows 10: もう一度更新してください。"
+
+[rule.update_service]
+title = "更新サービスが動作していません"
+description = "Windows の更新に必要なサービスが停止し、現在動作していません。"
+steps = "パソコンを再起動し、もう一度更新を確認してください。"
+
+[rule.update_failed]
+private = "更新プログラム"
+title = "Windows の更新をインストールできませんでした"
+description = "{subject}\nこの更新はその後もインストールされていません。"
+steps = "パソコンを再起動し、設定 > Windows Update でもう一度試してください。"
+
+[rule.store_update]
+private = "アプリ"
+title = "{subject} を更新できませんでした"
+description = "Microsoft Store がこのアプリの更新に何度か失敗しました。開いているアプリは更新できません。"
+steps = "1. アプリを閉じてください。\n2. Microsoft Store > ライブラリ でもう一度更新してください。"
+
+[rule.blue_screen]
+title = "ブルースクリーンエラーが発生しました"
+description = "重大なエラーのため Windows が停止し、再起動しました。"
+steps = "1. Windows の更新とドライバーをインストールしてください。\n2. 最近追加した機器やプログラムがあれば、取り外すか削除してみてください。"
+
+[rule.program_crashed]
+private = "プログラム"
+title = "{subject} がたびたびクラッシュしています"
+description = "このプログラムが何度か予期せず終了しました。"
+steps = "1. プログラムを更新してください。\n2. 続く場合は、アンインストールして入れ直してください。"
+
+[rule.program_hung]
+private = "プログラム"
+title = "{subject} がたびたびフリーズしています"
+description = "このプログラムが何度か応答しなくなりました。"
+steps = "プログラムを更新してください。続く場合は、アンインストールして入れ直してください。"
+
+[rule.service_stopped]
+private = "非公開"
+title = "サービスがたびたび停止しています: {subject}"
+description = "このバックグラウンドサービスが何度か停止したか、開始に失敗しました。"
+steps = "1. 知っているプログラムのものなら、そのプログラムを更新してください。\n2. Windows のもので、困っていることがなければ対応は不要です。"
+
+[rule.service_slow_start]
+private = "非公開"
+title = "サービスの開始に時間がかかりました"
+description = "サービスが予定の時間内に開始しませんでした: {subject}"
+steps = "対応は不要です。"
+
+[rule.service_disabled]
+private = "非公開"
+title = "Windows サービスがオフになっています: {subject}"
+description = "このサービスは無効です。印刷、音声、インターネット、更新が動作しないことがあります。"
+steps = "意図してオフにした場合、対応は不要です。\nそうでない場合は、「サービス」アプリで有効に戻してください。"
+
+[rule.unrecognized]
+private = "非公開"
+title = "不明な記録: {subject}"
+description = "YncorKit はこの記録を認識できません。問題ないかもしれませんが、無害とは言い切れません。"
+steps = "困っていることがなければ、対応は不要です。"
+
+[rule.print_service]
+title = "印刷サービスが動作していません"
+description = "プリンターを管理する Windows サービスが停止し、現在動作していません。"
+steps = "多くの場合、パソコンの再起動で解決します。"
+
+[rule.print_queue_stuck]
+title = "印刷キューが止まっています"
+description = "10 分以上印刷を待っている文書が 1 つ以上あります。"
+steps = "プリンターの電源、接続、用紙を確認してください。"
+
+[rule.restart_pending]
+title = "Windows が再起動を待っています"
+description = "更新を完了するにはパソコンの再起動が必要です。"
+steps = "作業を保存して、パソコンを再起動してください。"
+
+[window]
+minimize = "最小化"
+maximize = "最大化"
+close = "閉じる"
+
+[problem]
+settings_not_saved = "設定を保存できませんでした。変更はアプリを閉じるまで有効です。"
+damaged_settings = "設定ファイルが破損していました。読み取れた設定は維持し、古いファイルは settings-damaged.toml として保存しました。"
+unreadable_settings = "設定ファイルを読み取れませんでした。ファイルを守るため、今回は設定を保存しません。"
+colors_not_saved = "最近使った色を保存できませんでした。"
+no_capture = "画面を読み取れなかったため、ツールを開きませんでした。"
+
+[period]
+week = "過去 7 日間"
+month = "過去 30 日間"
+all = "すべての記録"
+
+[tools]
+internet = "インターネット"
+store = "Microsoft Store"
+screen = "Windows の画面"
+cleaning = "クリーンアップ"
+run = "実行"
+open = "開く"
+running = "実行中..."
+undo = "元に戻す"
+undone = "以前の設定に戻しました。"
+failed = "完了できませんでした。"
+nothing_to_do = "オフにするプロキシ設定はありません。何も変更していません。"
+not_installed = "このパソコンに Microsoft Store が見つかりませんでした。"
+already_solved = "問題はすでに解消しています。何も変更していません。"
+not_solved = "実行しましたが、問題が残っています。詳細にある手順を試してください。"
+declined = "許可されませんでした。何も変更していません。"
+
+[number]
+decimal = "."
+group = ","
+
+[privacy]
+title = "非公開の情報が表示されます"
+connection_warning = "接続の詳細 (Wi-Fi、VPN、プロキシ、ルーターの状態) が画面に表示されます。\n配信中または画面共有中の場合は続行しないでください。"
+record_warning = "Windows の元の記録が画面に表示されます。プログラム名、ファイルの場所、ユーザー名、機器のコードが含まれることがあります。\n配信中または画面共有中の場合は続行しないでください。"
+confirm = "理解しました。ほかの人に画面は見えていません"
+show = "表示"
+streaming = "配信モード"
+streaming_on = "配信モード オン"
+hidden_while_streaming = "配信モードのため非表示です。"
+
+[shortcut.speed]
+title = "インターネット速度テスト"
+description = "測定して原因を探す"
+
+[shortcut.internet]
+title = "インターネットツール"
+description = "DNS キャッシュとプロキシ"
+
+[shortcut.cleaning]
+title = "クリーンアップ"
+description = "削除内容を確認して空き容量を増やす"
+
+[tool.dns_cache]
+title = "DNS キャッシュをクリア"
+description = "開かないサイトがあるとき、古いアドレスの記録を消します。Windows が作り直します。"
+done = "DNS キャッシュをクリアしました。"
+
+[tool.proxy]
+title = "プロキシをオフにする"
+description = "プログラムが残した、インターネットを妨げるプロキシ設定をオフにします。"
+effect = "あなたのアカウントのプロキシ設定をオフにします。プロキシが必要な職場、学校、VPN の接続は使えなくなることがあります。\n現在の設定は保存され、「元に戻す」で戻せます。"
+done = "プロキシをオフにしました。"
+
+[tool.store_downloads]
+title = "Store のダウンロードを開く"
+description = "Microsoft Store のダウンロードページを開き、止まったダウンロードを確認してやり直せます。"
+done = "ダウンロードページを開きました。"
+
+[tool.store_cache]
+title = "Store のキャッシュをクリア"
+description = "Microsoft Store が開かない、またはダウンロードできないときに試してください。"
+effect = "Microsoft のツール WSReset を実行し、終わると Store が開きます。\nアプリやゲームは削除されません。"
+done = "Store のキャッシュをクリアしました。"
+
+[tool.explorer]
+title = "エクスプローラーを再起動"
+description = "タスクバーやフォルダーが固まったときに使います。"
+effect = "タスクバーが数秒間消えて、また表示されます。開いているフォルダーが閉じることがあります。\nファイルをコピー中なら、先に終わるのを待ってください。"
+done = "エクスプローラーを再起動しました。"
+
+[tool.display]
+title = "ディスプレイドライバーを更新表示"
+description = "画面が固まったり乱れたりしたときに使います。"
+effect = "画面が一瞬暗くなることがあります。先に実行中のゲームを閉じてください。"
+done = "コマンドを送信しました。画面が一瞬暗くなったら成功です。"
+
+[tool.name_lookup]
+title = "アドレス検索を修復"
+effect = "Windows が保存している古いアドレスの記録を消し、インターネットのアドレスを検索し直します。\nこの記録は Windows が自動で作り直します。ほかの設定は変わりません。"
+done = "インターネットのアドレスが見つかるようになりました。"
+
+[tool.print_queue]
+title = "印刷キューをクリア"
+effect = "10 分以上待機しているあなたの印刷ジョブをキューから削除します。文書は削除されませんが、もう一度印刷する必要があります。この操作は元に戻せません。\n先にプリンターの電源と接続を確認してください。ジョブが自動で再開することがあります。"
+done = "待機中の印刷ジョブを削除しました。"
+
+[tool.print_service]
+title = "印刷サービスを開始"
+effect = "停止している印刷サービスを開始します。\nWindows のツールが行い、管理者の許可を求めます。許可しなければ何も変わりません。設定は変更しません。"
+done = "印刷サービスは動作しています。"
+
+[tool.network_service]
+title = "ネットワークのサービスを開始"
+effect = "インターネットに必要な、停止している Windows サービスを開始します。\nWindows のツールが行い、管理者の許可を求めます。許可しなければ何も変わりません。設定は変更しません。"
+done = "ネットワークのサービスは動作しています。"
+
+[tool.update_service]
+title = "更新サービスを開始"
+effect = "更新に必要な、停止している Windows サービスを開始します。\nWindows のツールが行い、管理者の許可を求めます。許可しなければ何も変わりません。設定は変更しません。"
+done = "更新サービスは動作しています。"
+
+[speed]
+title = "インターネット速度テスト"
+start = "速度テストを実行"
+test_title = "接続速度を測定"
+test_description = "Cloudflare の速度テストサイトをブラウザーで開きます。"
+warning = "Cloudflare の速度テストサイトがブラウザーで開きます。サイトには IP アドレスとおおよその位置が表示されます。\n配信中または画面共有中の場合は続行しないでください。"
+open = "サイトを開く"
+causes_title = "接続が遅い原因を探す"
+causes_description = "Wi-Fi、ケーブル、VPN、プロキシ、DNS、ルーターを確認します。何も変更しません。"
+check = "確認"
+checking = "確認中..."
+no_causes = "遅さの既知の原因は見つかりませんでした。"
+causes_found = "考えられる原因: {count}"
+show_details = "詳細を表示"
+hide_details = "詳細を隠す"
+
+[cause.weak_wifi]
+title = "Wi-Fi の電波が弱い: {value}%"
+advice = "ルーターに近づくか、ケーブルを使ってください。"
+
+[cause.slow_wifi_band]
+title = "Wi-Fi が遅い 2.4 GHz 帯を使っています"
+advice = "ルーターに 5 GHz のネットワークがあれば、そちらに接続してください。"
+
+[cause.slow_cable]
+title = "ケーブル接続の速度が {value} Mbps しか出ていません"
+advice = "別のケーブルを試してください。ルーターやパソコンがそれ以上に対応していない場合もあります。"
+
+[cause.vpn]
+title = "VPN がオンです"
+advice = "速度を重視する場合は、VPN をオフにしても試してください。"
+
+[cause.proxy]
+title = "プロキシがオンです"
+advice = "自分でオンにしていない場合は、ツールページでオフにできます。"
+
+[cause.slow_name_lookup]
+title = "アドレスの検索が遅い: {value} ミリ秒"
+advice = "サイトが開き始めるまで時間がかかることがあります。ダウンロード速度には影響しません。"
+
+[cause.slow_router]
+title = "ルーターの応答が遅い: {value} ミリ秒"
+advice = "ルーターを再起動してください。Wi-Fi の場合は近づいてください。"
+
+[cause.busy_network]
+title = "現在インターネットを使用中: {value} Mbps"
+advice = "実行中のダウンロードやアップロードを一時停止して、もう一度確認してください。"
+
+[cleanup]
+scanning = "スキャン中..."
+measuring = "計測中"
+empty = "なし"
+amount = "{files} ファイル • {size}"
+selected = "選択の合計: {amount}"
+administrator = "管理者権限が必要です。このバージョンでは削除しません。"
+low_risk = "リスク低"
+medium_risk = "リスク中"
+show_files = "ファイルを表示"
+hide_files = "ファイルを隠す"
+names_hidden = "配信モードではファイル名を表示しません。"
+no_large_files = "100 MB を超える個人ファイルは見つかりませんでした。"
+confirm_title = "選択した項目を削除しますか?"
+will_delete = "{files} ファイル ({size}) を完全に削除します。この操作は元に戻せません。"
+will_recycle = "{files} ファイル ({size}) をごみ箱に移動します。ごみ箱を空にすると容量が空きます。"
+in_use_note = "使用中のファイルはスキップします。"
+confirm = "削除する"
+cleaning = "クリーンアップ中: {done} / {count}"
+stop = "停止"
+finished = "クリーンアップが完了しました"
+deleted = "{files} ファイルを完全に削除し、{size} を空けました。"
+recycled = "{files} ファイル ({size}) をごみ箱に移動しました。ごみ箱を空にすると容量が空きます。"
+nothing_deleted = "削除したファイルはありません。"
+in_use = "使用中のためスキップしたファイル: {count}"
+no_room = "ごみ箱に入らないため残したファイル: {count}"
+left = "スキャン後に変更された、またはアクセスできなかったため残したファイル: {count}"
+stopped = "クリーンアップを停止しました。"
+
+[cleanup.safe]
+title = "削除しても問題ない項目"
+description = "必要になれば作り直されます"
+
+[cleanup.suggestion]
+title = "おすすめ"
+description = "容量を増やせるその他の項目"
+
+[cleanup.caution]
+title = "注意が必要"
+description = "削除する前に影響を確認してください"
+
+[cleanup.large]
+title = "大きなファイル"
+description = "選んだものはごみ箱に移動します"
+
+[notes]
+stay_here = "メモとスクリーンショットはこのパソコンにだけ保存され、どこにも送信されません。"
+no_notes = "メモはまだありません。ホイールのクイックメモで追加できます。"
+no_screenshots = "スクリーンショットはまだありません。"
+unreadable = "メモを読み取れませんでした。フォルダーを開いてファイルを確認できます。"
+open_folder = "フォルダーを開く"
+copy = "コピー"
+note_removed = "メモを削除しました。"
+undo = "元に戻す"
+delete = "削除"
+note_failed = "できませんでした。メモのファイルが変更されたか、ロックされている可能性があります。"
+
+[gallery]
+unreadable = "スクリーンショットを読み取れませんでした。フォルダーを開いて確認できます。"
+count = "スクリーンショット {count} 枚 • {size}"
+more = "新しい {count} 枚を表示しています。残りはフォルダーにあります。"
+removed = "ごみ箱に移動しました。ごみ箱から元に戻せます。"
+failed = "スクリーンショットを移動できませんでした。元の場所に残っています。"
+
+[plugins]
+title = "プラグイン"
+built_in = "バージョン {version} • アプリに付属"
+added = "バージョン {version} • 後から追加"
+remove = "削除する"
+add = "プラグインを追加"
+add_description = ".{extension} ファイルをこのウィンドウにドラッグするか、選択してください。"
+choose = "ファイルを選択"
+confirm_title = "このプラグインをインストールしますか?"
+places = "操作できる場所: {places}"
+install = "インストール"
+installed = "プラグインをインストールしました。"
+removed = "プラグインを削除しました。"
+unreadable = "ファイルを読み取れないか、保存できませんでした。"
+not_a_package = "これは YncorKit のプラグインではありません。"
+no_key = "このバージョンは外部のプラグインにまだ対応していません。"
+bad_signature = "署名を確認できませんでした。ファイルが変更されたか、YncorKit のものではありません。インストールしていません。"
+bad_content = "プラグインのファイルが破損しているか不完全です。インストールしていません。"
+needs_newer_app = "このプラグインには新しいバージョンの YncorKit が必要です。"
+older = "このプラグインの新しいバージョンがすでにあります。"
+
+[place]
+user_temp = "一時ファイル"
+browser_cache = "ブラウザーのキャッシュ"
+browser_cookies = "ブラウザーの Cookie"
+shader_cache = "ゲームのグラフィックキャッシュ"
+crash_reports = "プログラムのエラー報告"
+downloads = "ダウンロード"
+large_files = "個人フォルダーの大きなファイル"
+recycle_bin = "ごみ箱"
+windows_update = "Windows Update のキャッシュ"
+windows_logs = "システムログ"
+old_windows = "以前の Windows"
+
+[wheel]
+preview = "ホイール編集 • ライブプレビュー"
+preview_hint = "区画をクリックして変更します"
+choose_tool = "区画 {count} • ツールを選択 / 変更"
+look = "ホイールのテーマと外観"
+accent = "アクセントカラー"
+size = "ホイールのサイズ"
+slices = "区画の数"
+animation = "アニメーション"
+shortcut = "ショートカット: {mouse} または {keyboard}"
+press_keys = "新しいショートカットを押してください • Esc で中止"
+shortcut_taken = "{shortcut} はほかのプログラムが使用しています。別のショートカットを選んでください。"
+turned_off = "ホイールはオフです。設定でオンにできます。"
+save = "保存"
+saved = "保存しました"
+reset = "既定に戻す"
+system_state = "システムの状態"
+more_problems = "警告ページにさらに {count} 件の問題があります。"
+apply = "適用"
+confirm = "確認する"
+all_settings = "すべての設定"
+quick_note_hint = "Enter で保存、Shift + Enter で改行します。"
+quick_note_example = "メモを入力..."
+note_saved = "メモを保存しました。"
+note_failed = "メモを保存できませんでした。"
+calculator_hint = "Enter で計算、Shift + Enter で大きなパネルを開きます。"
+calculator_example = "例: 1250 x 3 + 20%"
+copied = "コピーしました"
+picker_hint = "クリックでコピー • スクロールで拡大 • Shift で複数の色"
+screenshot_hint = "ドラッグで範囲を選択 • Enter で画面全体 • Esc で中止"
+screenshot_saved = "保存してコピーしました"
+screenshot_failed = "スクリーンショットを撮れませんでした"
+ruler_hint = "ドラッグで計測 • Shift で直線 • Esc で閉じる"
+enlarge = "大きなパネル"
+tray_open = "YncorKit を開く"
+tray_quit = "終了"
+clearness_and_size = "透明度とサイズ"
+
+[wheel.colors]
+0 = "ローズゴールド"
+1 = "オレンジ"
+2 = "濃いオレンジ"
+3 = "紫"
+4 = "緑"
+5 = "ターコイズ"
+
+[wheel.tool]
+scan = "クイックスキャン"
+speed = "速度テスト"
+cleanup = "ディスク整理"
+warnings = "警告"
+history = "履歴"
+internet = "インターネットツール"
+tools = "ツール"
+settings = "設定"
+quick_note = "クイックメモ"
+calculator = "電卓"
+color_picker = "カラーピッカー"
+screenshot = "画面撮影"
+ruler = "画面定規"
+sound = "音量調節"
+system = "システム状況"
+
+[calculator]
+not_captured = "画面を読み取れませんでした。"
+normal = "標準"
+scientific = "関数"
+units = "単位"
+degrees = "度"
+radians = "ラジアン"
+history = "最近の計算"
+no_history = "計算がここに表示されます。このウィンドウを閉じると消えます。"
+units_hint = "上に数値を入力し、その単位をクリックしてください。"
+length = "長さ"
+mass = "重さ"
+temperature = "温度"
+area = "面積"
+volume = "体積"
+speed = "速度"
+data = "ファイルサイズ"
+time = "時間"
+currency = "通貨"
+choose_on_screen = "画面上の計算式か数値をドラッグして選んでください。"
+reading = "読み取り中..."
+read = "画面から読み取りました。"
+nothing_read = "読み取れる計算式がありません。少し広い範囲を選んでください。"
+paused = "画面の選択を一時停止しています。ほかのウィンドウを使えます。"
+pause = "選択を一時停止"
+resume = "画面から選択"
+rates_loading = "為替レートを取得中..."
+rates_failed = "為替レートを利用できません。インターネット接続を確認してください。"
+rates_old = "新しいレートを取得できないため、最後に保存したレートを使います。"
+rates_source = "出典: 欧州中央銀行、{date}。レートはユーロを介して計算しています。参考用です。銀行のレートとは異なる場合があります。"
+retry = "再試行"
+
+[unit]
+mm = "ミリメートル"
+cm = "センチメートル"
+m = "メートル"
+km = "キロメートル"
+inch = "インチ"
+foot = "フィート"
+yard = "ヤード"
+mile = "マイル"
+mg = "ミリグラム"
+g = "グラム"
+kg = "キログラム"
+tonne = "トン"
+ounce = "オンス"
+pound = "ポンド"
+celsius = "Celsius (°C)"
+fahrenheit = "Fahrenheit (°F)"
+kelvin = "Kelvin (K)"
+cm2 = "平方センチメートル"
+m2 = "平方メートル"
+decare = "デカール"
+hectare = "ヘクタール"
+km2 = "平方キロメートル"
+acre = "エーカー"
+ml = "ミリリットル"
+liter = "リットル"
+m3 = "立方メートル"
+teaspoon = "小さじ (5 ml)"
+tablespoon = "大さじ (15 ml)"
+gallon = "ガロン (米)"
+meter_second = "メートル/秒"
+km_hour = "キロメートル/時"
+mile_hour = "マイル/時"
+knot = "ノット"
+byte = "バイト"
+kb = "KB"
+mb = "MB"
+gb = "GB"
+tb = "TB"
+millisecond = "ミリ秒"
+second = "秒"
+minute = "分"
+hour = "時間"
+day = "日"
+week = "週"
+
+[colors]
+write = "カラーコードを入力: #B76E79"
+chooser = "選択"
+palette = "パレット"
+theory = "理論"
+pick = "画面から取得"
+recent = "最近の色"
+close = "閉じる"
+expand = "カラーパネルを開く"
+collapse = "カラーパネルをたたむ"
+analogous = "類似色"
+complementary = "補色"
+split = "分裂補色"
+triadic = "3 色配色"
+square = "4 色配色"
+monochrome = "単色"
+lock = "色を固定"
+unlock = "色の固定を解除"
+lock_hint = "残したい色をクリックしてください。"
+shuffle = "ランダム (Space)"
+copy_css = "CSS をコピー"
+copy_hex = "HEX をコピー"
+shades = "明るい色と暗い色"
+on_white = "白地"
+on_black = "黒地"
+readable = "読みやすい"
+large_only = "大きな文字のみ"
+unreadable = "読みにくい"
+
+[tool_options]
+title = "{tool} の設定"
+rescan = "開いたときに再スキャン"
+note_stays = "開いたままにする"
+calculator_copies = "Enter で結果をコピー"
+calculator_radians = "角度にラジアンを使う"
+start_mode = "最初のタブ"
+color_strip = "選んだ色を画面の右上に残す"
+color_panel = "選んだ後にパネルを開く"
+color_format = "コピー形式"
+place = "開く場所"
+beside_wheel = "ホイールの横"
+in_app = "メイン画面"
+large_panel = "大きなパネル"
+after_note = "保存した後"
+note_closes = "閉じる"
+screenshot_place = "保存先"
+folder = "フォルダー"
+clipboard = "クリップボード"
+both = "両方"
+ruler_line = "線"
+free = "自由"
+straight = "直線"
+hex = "HEX"
+rgb = "RGB"
+hsl = "HSL"
+sound_step = "音量の刻み"
+two = "2%"
+five = "5%"
+ten = "10%"
+system_pace = "更新間隔"
+one_second = "1 秒"
+two_seconds = "2 秒"
+five_seconds = "5 秒"
+more = "その他の設定"
+
+[sound]
+change_failed = "音量を変更できませんでした。"
+output = "主音量"
+system = "システム音"
+program = "プログラム {count}"
+mute = "ミュート"
+unmute = "ミュート解除"
+no_output = "音声の出力先が見つかりませんでした。"
+no_programs = "現在、音を使っているプログラムはありません。"
+
+[system]
+percent = "{count}%"
+processor = "プロセッサ"
+memory = "メモリ"
+disk = "Windows のディスク ({drive})"
+battery = "バッテリー"
+plugged_in = "電源に接続"
+on_battery = "バッテリー駆動"
+unknown = "..."
+running = "Windows の稼働時間: {days} 日 {hours} 時間 {minutes} 分"
+
+[theme]
+studio = "テーマと外観スタジオ"
+studio_hint = "YncorKit のテーマ、色、視覚効果を変更します"
+presets = "テーマ一覧"
+colors = "色"
+accent = "アクセントカラー"
+glow = "サブの光彩"
+add_color = "色を追加"
+use_as_accent = "アクセントに使う"
+use_as_glow = "光彩に使う"
+effects = "表面と効果"
+glass = "ガラス効果"
+clearness = "背景の透明度"
+corner = "角の丸み"
+glow_strength = "光彩の強さ"
+pixels = "{count} px"
+writing = "フォントとアニメーション"
+font = "フォント:"
+small = "小"
+medium = "中"
+large = "大"
+fast = "速い"
+smooth = "なめらか"
+off = "オフ"
+preview = "ライブプレビュー"
+preview_hint = "選んだテーマをすぐに表示します"
+try_it = "{shortcut} で今すぐ試せます"
+sample = "ボタンの例"
+sample_filled = "塗り"
+sample_outlined = "枠線"
+
+[theme.preset]
+graphite = "ローズゴールドとグラファイト"
+onyx = "ゴールドとオニキス"
+obsidian = "黒曜石ダーク"
+neon = "サイバーネオン"
+ice = "氷 (明るいガラス)"

@@ -1,0 +1,7 @@
+channel = "System"
+sources = ["disk", "storahci", "stornvme", "iaStorA", "iaStorAC", "iaStorVD"]
+event_ids = [129, 153]
+days = 30
+min_count = 5
+status = "manual"
+priority = 2

@@ -1,0 +1,46 @@
+title = "Limpeza de disco"
+description = "Mostra o que será excluído, arquivo por arquivo. Nada é excluído até você confirmar."
+
+[category.user_temp]
+title = "Arquivos temporários"
+effect = "Sem uso há 24 horas. Os programas os criam de novo se precisarem."
+
+[category.browser_cache]
+title = "Cache do navegador"
+effect = "Suas senhas e logins continuam. Os sites abrem um pouco mais devagar na primeira vez."
+
+[category.windows_update]
+title = "cache do Windows Update"
+effect = "Arquivos de atualização baixados."
+
+[category.windows_logs]
+title = "Logs do sistema"
+effect = "Arquivos de log guardados pelo Windows."
+
+[category.downloads]
+title = "Downloads com mais de 30 dias"
+effect = "Arquivos da pasta Downloads. As pastas dentro dela não são tocadas."
+
+[category.recycle_bin]
+title = "Lixeira"
+effect = "Tudo o que está nela é excluído para sempre."
+
+[category.shader_cache]
+title = "Cache gráfico dos jogos"
+effect = "O primeiro início dos jogos pode demorar mais uma vez. Feche os jogos antes."
+
+[category.old_windows]
+title = "Instalação anterior do Windows"
+effect = "Sem ela, você não pode voltar à versão anterior do Windows."
+
+[category.browser_cookies]
+title = "Cookies do navegador"
+effect = "Desconecta você de todos os sites."
+
+[category.crash_reports]
+title = "Relatórios de erros de programas"
+effect = "Relatórios de programas que falharam. Guarde-os se estiver investigando um problema."
+
+[category.large_files]
+title = "Arquivos grandes"
+effect = "Arquivos pessoais maiores que 100 MB."

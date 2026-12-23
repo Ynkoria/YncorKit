@@ -1,0 +1,46 @@
+title = "Disk cleanup"
+description = "Shows what will be deleted, file by file. Nothing is deleted until you confirm."
+
+[category.user_temp]
+title = "Temporary files"
+effect = "Not used for 24 hours. Programs create them again if needed."
+
+[category.browser_cache]
+title = "Browser cache"
+effect = "Your passwords and sign-ins stay. Sites open a little slower the first time."
+
+[category.windows_update]
+title = "Windows Update cache"
+effect = "Downloaded update files."
+
+[category.windows_logs]
+title = "System logs"
+effect = "Log files kept by Windows."
+
+[category.downloads]
+title = "Downloads older than 30 days"
+effect = "Files in the Downloads folder. Folders inside it are not touched."
+
+[category.recycle_bin]
+title = "Recycle Bin"
+effect = "Everything in it is deleted permanently."
+
+[category.shader_cache]
+title = "Game graphics cache"
+effect = "The first start of games may take longer once. Close games first."
+
+[category.old_windows]
+title = "Previous Windows installation"
+effect = "Without it you cannot go back to the previous Windows version."
+
+[category.browser_cookies]
+title = "Browser cookies"
+effect = "Signs you out of all websites."
+
+[category.crash_reports]
+title = "Program error reports"
+effect = "Reports of crashed programs. Keep them if you are looking into a problem."
+
+[category.large_files]
+title = "Large files"
+effect = "Personal files larger than 100 MB."

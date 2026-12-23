@@ -1,0 +1,7 @@
+channel = "System"
+sources = ["disk"]
+event_ids = [52]
+days = 30
+min_count = 1
+status = "manual"
+priority = 0

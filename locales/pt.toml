@@ -1,0 +1,791 @@
+language_name = "Português (Brasil)"
+
+[app]
+name = "YncorKit"
+brand = "YNCOR"
+window_name = "YncorKit • Central de Controle"
+
+[header]
+search = "Buscar problemas, ferramentas ou notas..."
+warnings_found = "Avisos: {count}"
+
+[menu]
+home = "Início"
+warnings = "Avisos"
+wheel = "Editor da roda"
+tools = "Ferramentas"
+speed = "Velocidade"
+notes = "Notas"
+screenshots = "Capturas de tela"
+history = "Histórico"
+theme = "Tema"
+settings = "Ajustes"
+
+[home]
+problems_found = "Problemas encontrados: {count}"
+no_problems = "Nenhum problema conhecido encontrado"
+scanning = "Verificando..."
+reading = "Lendo os registros do Windows. Nada está sendo alterado."
+last_scan = "Última verificação: {time} • período: {period}"
+check_failed = "Não foi possível verificar: {names}"
+scan = "Verificar de novo"
+warnings = "Avisos do Windows"
+see_all = "Ver tudo"
+no_results = "Nada para mostrar."
+
+[status]
+fixable = "Tem reparo"
+manual = "Precisa de você"
+unknown = "Sem solução conhecida"
+past = "Passado"
+hidden = "Pequeno"
+
+[button]
+cancel = "Cancelar"
+continue = "Continuar"
+what_to_do = "O que devo fazer?"
+repair = "Reparar"
+details = "Detalhes"
+done = "Concluído"
+
+[warnings]
+show_record = "Mostrar a mensagem original do Windows"
+current = "Estado atual"
+once = "Visto uma vez"
+repeated = "Repetido {count} vezes"
+unrecognized = "Registros não reconhecidos"
+unrecognized_description = "Sem solução conhecida. Um computador saudável também tem registros assim."
+past = "Problemas passados"
+past_description = "Nada a fazer, a menos que voltem a acontecer."
+hidden_summary = "Registros pequenos ou únicos ocultos: {count}"
+show = "Mostrar"
+hide = "Ocultar"
+windows_says = "Descrição do próprio Windows"
+record = "Registro: {address}"
+
+[time]
+date = "{day}/{month}/{year}"
+today = "Hoje"
+yesterday = "Ontem"
+
+[check]
+system_records = "registros do sistema"
+application_records = "registros de programas"
+print_records = "registros de impressão"
+services = "serviços"
+printing = "fila de impressão"
+network = "internet"
+disk = "disco"
+
+[history]
+empty = "Nenhuma ferramenta foi usada nesta sessão."
+not_saved = "Esta lista não é salva. Ela some quando você fecha o aplicativo."
+
+[settings]
+language = "Idioma"
+language_description = "Todos os textos mudam na hora para o idioma escolhido."
+streaming = "Modo de transmissão"
+streaming_description = "Oculta nomes de programas, detalhes da rede e registros do Windows em todas as páginas."
+on = "Ligado"
+off = "Desligado"
+wheel = "Roda de atalhos"
+wheel_description = "Abre ao lado do ponteiro quando você pressiona o atalho. Mude na página Editor da roda."
+tray = "Continuar na bandeja do sistema"
+tray_description = "O YncorKit continua ao lado do relógio quando você fecha ou minimiza a janela. Para fechá-lo, clique com o botão direito no ícone e escolha Sair."
+components = "Componentes de terceiros"
+
+[rule.name_lookup_failed]
+title = "Conectado, mas os endereços da internet não são encontrados"
+description = "O computador está em uma rede, mas a busca por um endereço da internet ficou sem resposta."
+steps = "Desligue o modem e ligue de novo após 30 segundos."
+
+[rule.dns_timeout]
+title = "Um endereço da internet demorou a responder"
+description = "Um endereço da internet não foi encontrado naquele momento. Sua conexão é verificada separadamente."
+steps = "Você não precisa fazer nada."
+
+[rule.network_service]
+title = "Um serviço de rede não está funcionando"
+description = "Um serviço do Windows necessário para a internet parou e não está funcionando agora."
+steps = "Reiniciar o computador costuma bastar."
+
+[rule.offline]
+title = "Sem conexão com a internet"
+description = "O computador não parece estar conectado a uma rede."
+steps = "Verifique o Wi-Fi ou o cabo de rede."
+
+[rule.power_loss]
+title = "O computador reiniciou sem desligar corretamente"
+description = "Queda de energia, botão de ligar pressionado por muito tempo ou travamento podem causar isso."
+steps = "Se faltou energia, você não precisa fazer nada.\nSe continuar acontecendo, verifique o cabo de energia e se o computador esquenta demais."
+
+[rule.power_loss_summary]
+title = "Registro de desligamento inesperado"
+description = "O Windows anotou que o último desligamento foi inesperado."
+steps = "Você não precisa fazer nada."
+
+[rule.print_failed]
+title = "Um documento não pôde ser impresso"
+description = "Um trabalho de impressão não terminou. Os trabalhos em espera são verificados separadamente."
+steps = "Você não precisa fazer nada."
+
+[rule.dcom_permission]
+title = "Registro de permissão de um componente do Windows"
+description = "A Microsoft informa que este registro pode ser ignorado com segurança."
+steps = "Você não precisa fazer nada."
+
+[rule.disk_failing]
+title = "Um disco pode falhar em breve"
+description = "O disco informou que pode falhar em breve."
+steps = "1. Copie agora seus arquivos importantes para outro disco.\n2. Planeje a troca do disco."
+
+[rule.disk_bad_sector]
+title = "Setor defeituoso encontrado em um disco"
+description = "O Windows não conseguiu ler uma parte do disco. Nenhum programa pode consertar isso."
+steps = "1. Copie seus arquivos importantes para outro disco.\n2. Verifique o disco com a ferramenta do fabricante."
+
+[rule.disk_full]
+private = "pouco"
+title = "O disco do Windows está ficando sem espaço"
+description = "Espaço livre: {subject}. Por isso, atualizações podem falhar."
+steps = "Remova arquivos de que não precisa em Configurações > Sistema > Armazenamento."
+
+[rule.disk_slow]
+title = "Um disco costuma responder devagar"
+description = "O disco não respondeu a tempo em várias ocasiões."
+steps = "1. Faça uma cópia dos seus arquivos importantes.\n2. Em um computador de mesa, verifique se o cabo do disco está bem encaixado."
+
+[rule.hardware_error]
+title = "Erro de hardware informado"
+description = "O processador, a memória ou outra peça informou erros mais de uma vez."
+steps = "1. Se você usa overclocking, desligue-o.\n2. Se continuar, fale com o fabricante do computador."
+
+[rule.file_system]
+title = "O sistema de arquivos do disco está danificado"
+description = "O Windows encontrou danos na organização dos arquivos do disco."
+steps = "1. Primeiro, faça uma cópia dos seus arquivos importantes.\n2. No Explorador de Arquivos, clique com o botão direito no disco e escolha Propriedades > Ferramentas > Verificar."
+
+[rule.display_driver]
+title = "O driver de vídeo para com frequência"
+description = "O driver de vídeo parou e se recuperou várias vezes."
+steps = "Atualize o driver de vídeo pelo site do fabricante."
+
+[rule.explorer_crashed]
+title = "O Explorador de Arquivos falhou"
+description = "O programa que mostra a barra de tarefas e as pastas fechou mais de uma vez."
+steps = "Reiniciar o computador costuma bastar."
+
+[rule.update_connection]
+private = "Uma atualização"
+title = "Uma atualização falhou por causa da conexão"
+description = "{subject}\nO Windows não conseguiu acessar o servidor de atualização."
+steps = "Verifique a conexão com a internet e tente a atualização de novo."
+
+[rule.update_store]
+private = "Uma atualização"
+title = "Uma atualização falhou porque falta um arquivo"
+description = "{subject}\nO Windows não encontrou um arquivo de que a atualização precisa."
+steps = "Windows 11: use \"Reinstalar agora\" em Configurações > Sistema > Recuperação. Seus arquivos e programas são mantidos.\nWindows 10: tente a atualização de novo."
+
+[rule.update_service]
+title = "O serviço de atualização não está funcionando"
+description = "Um serviço necessário para as atualizações do Windows parou e não está funcionando agora."
+steps = "Reinicie o computador e procure atualizações de novo."
+
+[rule.update_failed]
+private = "Uma atualização"
+title = "Uma atualização do Windows não pôde ser instalada"
+description = "{subject}\nDesde então, esta atualização também não foi instalada."
+steps = "Reinicie o computador e tente de novo em Configurações > Windows Update."
+
+[rule.store_update]
+private = "Um aplicativo"
+title = "{subject} não pôde ser atualizado"
+description = "A Microsoft Store não conseguiu atualizar este aplicativo várias vezes. Um aplicativo aberto não pode ser atualizado."
+steps = "1. Feche o aplicativo.\n2. Atualize-o de novo em Microsoft Store > Biblioteca."
+
+[rule.blue_screen]
+title = "Ocorreu um erro de tela azul"
+description = "O Windows parou por causa de um erro grave e reiniciou."
+steps = "1. Instale as atualizações do Windows e os drivers.\n2. Se você adicionou uma peça ou um programa há pouco tempo, tente removê-lo."
+
+[rule.program_crashed]
+private = "Um programa"
+title = "{subject} falha com frequência"
+description = "Este programa fechou de forma inesperada várias vezes."
+steps = "1. Atualize o programa.\n2. Se continuar, desinstale-o e instale de novo."
+
+[rule.program_hung]
+private = "Um programa"
+title = "{subject} trava com frequência"
+description = "Este programa parou de responder várias vezes."
+steps = "Atualize o programa. Se continuar, desinstale-o e instale de novo."
+
+[rule.service_stopped]
+private = "oculto"
+title = "Um serviço para com frequência: {subject}"
+description = "Este serviço em segundo plano parou ou não conseguiu iniciar várias vezes."
+steps = "1. Se ele for de um programa que você conhece, atualize esse programa.\n2. Se for do Windows e você não notar nenhum problema, não precisa fazer nada."
+
+[rule.service_slow_start]
+private = "oculto"
+title = "Um serviço demorou a iniciar"
+description = "O serviço não iniciou no tempo esperado: {subject}"
+steps = "Você não precisa fazer nada."
+
+[rule.service_disabled]
+private = "oculto"
+title = "Um serviço do Windows está desligado: {subject}"
+description = "Este serviço está desativado. Impressão, som, internet ou atualizações podem não funcionar."
+steps = "Se você o desligou de propósito, não precisa fazer nada.\nSe não, ligue-o de novo no aplicativo Serviços."
+
+[rule.unrecognized]
+private = "oculto"
+title = "Registro não reconhecido: {subject}"
+description = "O YncorKit não reconhece este registro. Talvez não tenha importância, mas o YncorKit não pode dizer que ele é inofensivo."
+steps = "Se você não notar nenhum problema, não precisa fazer nada."
+
+[rule.print_service]
+title = "O serviço de impressão não está funcionando"
+description = "O serviço do Windows que gerencia as impressoras parou e não está funcionando agora."
+steps = "Reiniciar o computador costuma bastar."
+
+[rule.print_queue_stuck]
+title = "A fila de impressão está travada"
+description = "Pelo menos um documento espera para ser impresso há mais de 10 minutos."
+steps = "Verifique se a impressora está ligada, conectada e com papel."
+
+[rule.restart_pending]
+title = "O Windows está esperando ser reiniciado"
+description = "O computador precisa reiniciar para concluir uma atualização."
+steps = "Salve seu trabalho e reinicie o computador."
+
+[window]
+minimize = "Minimizar"
+maximize = "Maximizar"
+close = "Fechar"
+
+[problem]
+settings_not_saved = "Não foi possível salvar as configurações. Suas mudanças valem até o aplicativo fechar."
+damaged_settings = "O arquivo de configurações estava danificado. As configurações legíveis foram mantidas e o arquivo antigo foi salvo como settings-damaged.toml."
+unreadable_settings = "Não foi possível ler o arquivo de configurações. Para proteger seu arquivo, as configurações não serão salvas desta vez."
+colors_not_saved = "Não foi possível salvar as cores recentes."
+no_capture = "Não foi possível ler a tela, por isso a ferramenta não abriu."
+
+[period]
+week = "Últimos 7 dias"
+month = "Últimos 30 dias"
+all = "Todos os registros"
+
+[tools]
+internet = "Internet"
+store = "Microsoft Store"
+screen = "Tela do Windows"
+cleaning = "Limpeza"
+run = "Executar"
+open = "Abrir"
+running = "Em andamento..."
+undo = "Desfazer"
+undone = "A configuração anterior voltou."
+failed = "Não foi possível concluir."
+nothing_to_do = "Não há configuração de proxy para desligar. Nada foi alterado."
+not_installed = "A Microsoft Store não foi encontrada neste computador."
+already_solved = "O problema já não existe. Nada foi alterado."
+not_solved = "Foi executado, mas o problema continua. Você pode tentar o passo indicado nos detalhes."
+declined = "A permissão não foi dada. Nada foi alterado."
+
+[number]
+decimal = ","
+group = "."
+
+[privacy]
+title = "Detalhes particulares serão mostrados"
+connection_warning = "Os detalhes da sua conexão vão aparecer na tela: estado do Wi-Fi, da VPN, do proxy e do roteador.\nNão continue se estiver transmitindo ou compartilhando a tela."
+record_warning = "O registro original do Windows vai aparecer na tela. Ele pode conter nomes de programas, caminhos de arquivos, seu nome de usuário ou códigos de dispositivos.\nNão continue se estiver transmitindo ou compartilhando a tela."
+confirm = "Entendo, ninguém mais vê a minha tela"
+show = "Mostrar"
+streaming = "Modo de transmissão"
+streaming_on = "Modo de transmissão ligado"
+hidden_while_streaming = "Oculto no modo de transmissão."
+
+[shortcut.speed]
+title = "Teste de velocidade da internet"
+description = "Medir e encontrar causas"
+
+[shortcut.internet]
+title = "Ferramentas de internet"
+description = "Cache DNS e proxy"
+
+[shortcut.cleaning]
+title = "Limpeza"
+description = "Veja o que será excluído e libere espaço"
+
+[tool.dns_cache]
+title = "Limpar o cache DNS"
+description = "Remove endereços antigos quando alguns sites não abrem. O Windows os cria de novo."
+done = "Cache DNS limpo."
+
+[tool.proxy]
+title = "Desligar o proxy"
+description = "Desliga uma configuração de proxy deixada por um programa e que bloqueia a internet."
+effect = "A configuração de proxy da sua conta será desligada. Uma conexão de trabalho, escola ou VPN que precise do proxy pode parar de funcionar.\nA configuração atual é guardada, e \"Desfazer\" a traz de volta."
+done = "Proxy desligado."
+
+[tool.store_downloads]
+title = "Abrir os downloads da Store"
+description = "Abre a página de downloads da Microsoft Store para ver e repetir um download travado."
+done = "Página de downloads aberta."
+
+[tool.store_cache]
+title = "Limpar o cache da Store"
+description = "Tente isto quando a Microsoft Store não abrir ou não baixar."
+effect = "O WSReset, ferramenta da própria Microsoft, será executado e abrirá a Store ao terminar.\nSeus aplicativos e jogos não são removidos."
+done = "Cache da Store limpo."
+
+[tool.explorer]
+title = "Reiniciar o Explorador de Arquivos"
+description = "Use quando a barra de tarefas ou as pastas estiverem travadas."
+effect = "A barra de tarefas vai sumir por alguns segundos e voltar. As janelas de pastas abertas podem fechar.\nSe houver arquivos sendo copiados, espere terminar primeiro."
+done = "Explorador de Arquivos reiniciado."
+
+[tool.display]
+title = "Reiniciar o driver de vídeo"
+description = "Use quando a imagem estiver travada ou com defeito."
+effect = "A tela pode ficar preta por um instante. Feche antes qualquer jogo aberto."
+done = "Comando enviado. Se a tela ficou preta por um instante, funcionou."
+
+[tool.name_lookup]
+title = "Reparar a busca de endereços"
+effect = "Os endereços antigos guardados pelo Windows serão apagados e depois os endereços da internet serão procurados de novo.\nO próprio Windows recria esses dados. Nenhuma outra configuração muda."
+done = "Os endereços da internet voltaram a ser encontrados."
+
+[tool.print_queue]
+title = "Limpar a fila de impressão"
+effect = "Seus próprios trabalhos de impressão que esperam há mais de 10 minutos serão removidos da fila. Seus documentos não são excluídos, mas você precisará imprimi-los de novo. Isto não pode ser desfeito.\nPrimeiro verifique se a impressora está ligada e conectada, o trabalho pode continuar sozinho."
+done = "Os trabalhos de impressão em espera foram removidos."
+
+[tool.print_service]
+title = "Iniciar o serviço de impressão"
+effect = "O serviço de impressão parado será iniciado de novo.\nA ferramenta do próprio Windows faz isso e pede permissão de administrador. Sem ela, nada muda. Nenhuma configuração é alterada."
+done = "O serviço de impressão está funcionando."
+
+[tool.network_service]
+title = "Iniciar os serviços de rede"
+effect = "Os serviços parados do Windows necessários para a internet serão iniciados de novo.\nA ferramenta do próprio Windows faz isso e pede permissão de administrador. Sem ela, nada muda. Nenhuma configuração é alterada."
+done = "Os serviços de rede estão funcionando."
+
+[tool.update_service]
+title = "Iniciar os serviços de atualização"
+effect = "Os serviços parados do Windows necessários para as atualizações serão iniciados de novo.\nA ferramenta do próprio Windows faz isso e pede permissão de administrador. Sem ela, nada muda. Nenhuma configuração é alterada."
+done = "Os serviços de atualização estão funcionando."
+
+[speed]
+title = "Teste de velocidade da internet"
+start = "Iniciar o teste"
+test_title = "Medir a velocidade da conexão"
+test_description = "Abre no navegador o site de teste de velocidade da Cloudflare."
+warning = "O site de teste de velocidade da Cloudflare vai abrir no seu navegador. Ele mostra na tela seu endereço IP e sua localização aproximada.\nNão continue se estiver transmitindo ou compartilhando a tela."
+open = "Abrir o site"
+causes_title = "Encontrar causas de conexão lenta"
+causes_description = "Verifica Wi-Fi, cabo, VPN, proxy, DNS e roteador. Não altera nada."
+check = "Verificar"
+checking = "Verificando..."
+no_causes = "Nenhuma causa conhecida de lentidão foi encontrada."
+causes_found = "Possíveis causas encontradas: {count}"
+show_details = "Mostrar detalhes"
+hide_details = "Ocultar detalhes"
+
+[cause.weak_wifi]
+title = "Sinal de Wi-Fi fraco: {value}%"
+advice = "Chegue mais perto do roteador ou use um cabo."
+
+[cause.slow_wifi_band]
+title = "O Wi-Fi está na faixa mais lenta, de 2,4 GHz"
+advice = "Se o seu roteador tiver uma rede de 5 GHz, conecte-se a ela."
+
+[cause.slow_cable]
+title = "A conexão por cabo funciona a apenas {value} Mbps"
+advice = "Tente outro cabo. Talvez o roteador ou o computador também não suporte mais."
+
+[cause.vpn]
+title = "Há uma VPN ligada"
+advice = "Se a velocidade importa, teste também com a VPN desligada."
+
+[cause.proxy]
+title = "Há um proxy ligado"
+advice = "Se você não o ligou, pode desligá-lo na página Ferramentas."
+
+[cause.slow_name_lookup]
+title = "Os endereços da internet são encontrados devagar: {value} ms"
+advice = "Os sites podem demorar mais para começar a abrir. A velocidade de download não é afetada."
+
+[cause.slow_router]
+title = "O roteador responde devagar: {value} ms"
+advice = "Reinicie o roteador. Se usa Wi-Fi, chegue mais perto dele."
+
+[cause.busy_network]
+title = "A internet está em uso agora: {value} Mbps"
+advice = "Pause os downloads ou envios em andamento e verifique de novo."
+
+[cleanup]
+scanning = "Verificando..."
+measuring = "Medindo"
+empty = "Vazio"
+amount = "{files} arquivos • {size}"
+selected = "Total selecionado: {amount}"
+administrator = "Precisa de direitos de administrador. Não é limpo nesta versão."
+low_risk = "Risco baixo"
+medium_risk = "Risco médio"
+show_files = "Mostrar arquivos"
+hide_files = "Ocultar arquivos"
+names_hidden = "Os nomes dos arquivos ficam ocultos no modo de transmissão."
+no_large_files = "Nenhum arquivo pessoal maior que 100 MB foi encontrado."
+confirm_title = "Limpar os itens selecionados?"
+will_delete = "{files} arquivos ({size}) serão excluídos para sempre. Isto não pode ser desfeito."
+will_recycle = "{files} arquivos ({size}) irão para a Lixeira. O espaço é liberado quando você a esvaziar."
+in_use_note = "Arquivos em uso são pulados."
+confirm = "Limpar"
+cleaning = "Limpando: {done} / {count}"
+stop = "Parar"
+finished = "Limpeza concluída"
+deleted = "{files} arquivos excluídos para sempre, {size} liberados."
+recycled = "{files} arquivos ({size}) movidos para a Lixeira. O espaço é liberado quando você a esvaziar."
+nothing_deleted = "Nenhum arquivo foi excluído."
+in_use = "Arquivos pulados por estarem em uso: {count}"
+no_room = "Arquivos mantidos no lugar por não caberem na Lixeira: {count}"
+left = "Arquivos mantidos no lugar porque mudaram após a verificação ou o acesso foi negado: {count}"
+stopped = "Você parou a limpeza."
+
+[cleanup.safe]
+title = "Pode ser excluído"
+description = "É criado de novo quando necessário"
+
+[cleanup.suggestion]
+title = "Sugestões"
+description = "Outros itens que podem liberar espaço"
+
+[cleanup.caution]
+title = "Requer cuidado"
+description = "Leia o efeito antes de excluir"
+
+[cleanup.large]
+title = "Arquivos grandes"
+description = "O que você escolher vai para a Lixeira"
+
+[notes]
+stay_here = "As notas e capturas ficam neste computador e nunca são enviadas a lugar nenhum."
+no_notes = "Ainda não há notas. Adicione uma com Nota rápida na roda."
+no_screenshots = "Ainda não há capturas de tela."
+unreadable = "Não foi possível ler as notas. Você pode abrir a pasta e verificar os arquivos."
+open_folder = "Abrir pasta"
+copy = "Copiar"
+note_removed = "Nota excluída."
+undo = "Desfazer"
+delete = "Excluir"
+note_failed = "Não funcionou. O arquivo de notas pode ter mudado ou estar bloqueado."
+
+[gallery]
+unreadable = "Não foi possível ler as capturas. Você pode abrir a pasta e verificar."
+count = "{count} capturas • {size}"
+more = "Mostrando as {count} mais recentes. O resto está na pasta."
+removed = "Movida para a Lixeira. Você pode restaurá-la de lá."
+failed = "A captura não pôde ser movida e continua no lugar."
+
+[plugins]
+title = "Plugins"
+built_in = "Versão {version} • Vem com o aplicativo"
+added = "Versão {version} • Adicionado depois"
+remove = "Remover"
+add = "Adicionar um plugin"
+add_description = "Arraste um arquivo .{extension} para esta janela ou escolha um."
+choose = "Escolher arquivo"
+confirm_title = "Instalar este plugin?"
+places = "Lugares que ele pode acessar: {places}"
+install = "Instalar"
+installed = "O plugin foi instalado."
+removed = "O plugin foi removido."
+unreadable = "Não foi possível ler ou salvar o arquivo."
+not_a_package = "Isto não é um plugin do YncorKit."
+no_key = "Esta versão ainda não aceita plugins externos."
+bad_signature = "Não foi possível verificar a assinatura. O arquivo foi alterado ou não é do YncorKit. Não instalado."
+bad_content = "O arquivo do plugin está danificado ou incompleto. Não instalado."
+needs_newer_app = "Este plugin precisa de uma versão mais nova do YncorKit."
+older = "Já existe aqui uma versão mais nova deste plugin."
+
+[place]
+user_temp = "arquivos temporários"
+browser_cache = "cache do navegador"
+browser_cookies = "cookies do navegador"
+shader_cache = "cache gráfico dos jogos"
+crash_reports = "relatórios de erros de programas"
+downloads = "Downloads"
+large_files = "arquivos grandes em pastas pessoais"
+recycle_bin = "Lixeira"
+windows_update = "cache do Windows Update"
+windows_logs = "logs do sistema"
+old_windows = "instalação anterior do Windows"
+
+[wheel]
+preview = "EDITOR DA RODA • PRÉVIA AO VIVO"
+preview_hint = "Clique em uma fatia para mudá-la"
+choose_tool = "FATIA {count} • Escolher ferramenta"
+look = "TEMA DA RODA"
+accent = "Cor de destaque"
+size = "Tamanho da roda"
+slices = "Fatias"
+animation = "Animação"
+shortcut = "Atalho: {mouse} ou {keyboard}"
+press_keys = "Pressione o novo atalho • Esc cancela"
+shortcut_taken = "Outro programa usa {shortcut}. Escolha outro atalho."
+turned_off = "A roda está desligada. Você pode ligá-la nos Ajustes."
+save = "Salvar"
+saved = "Salvo"
+reset = "Redefinir"
+system_state = "Estado do sistema"
+more_problems = "Mais {count} problemas na página Avisos."
+apply = "Aplicar"
+confirm = "Confirmar"
+all_settings = "Todas as configurações"
+quick_note_hint = "Enter salva, Shift + Enter começa uma nova linha."
+quick_note_example = "Escreva sua nota..."
+note_saved = "Nota salva."
+note_failed = "Não foi possível salvar a nota."
+calculator_hint = "Enter calcula, Shift + Enter abre o painel grande."
+calculator_example = "Exemplo: 1250 x 3 + 20%"
+copied = "Copiado"
+picker_hint = "Clique para copiar • Role para ampliar • Shift para várias cores"
+screenshot_hint = "Arraste para escolher uma área • Enter captura a tela toda • Esc cancela"
+screenshot_saved = "Salvo e copiado"
+screenshot_failed = "Não foi possível capturar a tela"
+ruler_hint = "Arraste para medir • Shift mantém a linha reta • Esc fecha"
+enlarge = "Painel grande"
+tray_open = "Abrir o YncorKit"
+tray_quit = "Sair"
+clearness_and_size = "Transparência e tamanho"
+
+[wheel.colors]
+0 = "Ouro rosé"
+1 = "Laranja"
+2 = "Laranja escuro"
+3 = "Roxo"
+4 = "Verde"
+5 = "Turquesa"
+
+[wheel.tool]
+scan = "Verificação"
+speed = "Velocidade"
+cleanup = "Limpeza"
+warnings = "Avisos"
+history = "Histórico"
+internet = "Ferramentas de internet"
+tools = "Ferramentas"
+settings = "Ajustes"
+quick_note = "Nota rápida"
+calculator = "Calculadora"
+color_picker = "Conta-gotas"
+screenshot = "Captura de tela"
+ruler = "Régua"
+sound = "Som"
+system = "Estado do sistema"
+
+[calculator]
+not_captured = "Não foi possível ler a tela."
+normal = "Padrão"
+scientific = "Científica"
+units = "Unidades"
+degrees = "Graus"
+radians = "Radianos"
+history = "Recentes"
+no_history = "Seus cálculos aparecem aqui. São apagados quando esta janela fecha."
+units_hint = "Digite um número acima e clique na unidade dele."
+length = "Comprimento"
+mass = "Peso"
+temperature = "Temperatura"
+area = "Área"
+volume = "Volume"
+speed = "Velocidade"
+data = "Tamanho de arquivo"
+time = "Tempo"
+currency = "Moeda"
+choose_on_screen = "Arraste sobre uma conta ou um número na tela."
+reading = "Lendo..."
+read = "Lido da tela."
+nothing_read = "Não há conta legível aqui. Escolha uma área um pouco maior."
+paused = "A seleção na tela está pausada, você pode usar outras janelas."
+pause = "Pausar a seleção"
+resume = "Escolher na tela"
+rates_loading = "Buscando taxas de câmbio..."
+rates_failed = "As taxas de câmbio não estão disponíveis. Verifique a conexão com a internet."
+rates_old = "Novas taxas não estão disponíveis, usando as últimas salvas."
+rates_source = "Fonte: Banco Central Europeu, {date}. As taxas são calculadas pelo euro. Apenas para informação, seu banco pode usar outra taxa."
+retry = "Tentar de novo"
+
+[unit]
+mm = "Milímetro"
+cm = "Centímetro"
+m = "Metro"
+km = "Quilômetro"
+inch = "Polegada"
+foot = "Pé"
+yard = "Jarda"
+mile = "Milha"
+mg = "Miligrama"
+g = "Grama"
+kg = "Quilograma"
+tonne = "Tonelada"
+ounce = "Onça"
+pound = "Libra"
+celsius = "Celsius (°C)"
+fahrenheit = "Fahrenheit (°F)"
+kelvin = "Kelvin (K)"
+cm2 = "Centímetro quadrado"
+m2 = "Metro quadrado"
+decare = "Decare"
+hectare = "Hectare"
+km2 = "Quilômetro quadrado"
+acre = "Acre"
+ml = "Mililitro"
+liter = "Litro"
+m3 = "Metro cúbico"
+teaspoon = "Colher de chá (5 ml)"
+tablespoon = "Colher de sopa (15 ml)"
+gallon = "Galão (EUA)"
+meter_second = "Metro/segundo"
+km_hour = "Quilômetro/hora"
+mile_hour = "Milha/hora"
+knot = "Nó"
+byte = "Byte"
+kb = "KB"
+mb = "MB"
+gb = "GB"
+tb = "TB"
+millisecond = "Milissegundo"
+second = "Segundo"
+minute = "Minuto"
+hour = "Hora"
+day = "Dia"
+week = "Semana"
+
+[colors]
+write = "Digite um código de cor: #B76E79"
+chooser = "Seletor"
+palette = "Paleta"
+theory = "Teoria"
+pick = "Pegar da tela"
+recent = "Cores recentes"
+close = "Fechar"
+expand = "Abrir o painel de cores"
+collapse = "Recolher o painel de cores"
+analogous = "Análogas"
+complementary = "Complementares"
+split = "Divididas"
+triadic = "Tríade"
+square = "Quadrado"
+monochrome = "Monocromática"
+lock = "Travar a cor"
+unlock = "Destravar a cor"
+lock_hint = "Clique em uma cor para mantê-la."
+shuffle = "Aleatório (Espaço)"
+copy_css = "Copiar CSS"
+copy_hex = "Copiar HEX"
+shades = "Tons claros e escuros"
+on_white = "Sobre branco"
+on_black = "Sobre preto"
+readable = "fácil de ler"
+large_only = "só texto grande"
+unreadable = "difícil de ler"
+
+[tool_options]
+title = "Ajustes: {tool}"
+rescan = "Verificar de novo ao abrir"
+note_stays = "Manter aberta"
+calculator_copies = "Copiar o resultado com Enter"
+calculator_radians = "Ângulos em radianos"
+start_mode = "Primeira aba"
+color_strip = "Manter a cor escolhida no canto superior direito da tela"
+color_panel = "Abrir o painel depois de escolher"
+color_format = "Formato de cópia"
+place = "Onde abrir?"
+beside_wheel = "Ao lado da roda"
+in_app = "Janela"
+large_panel = "Painel grande"
+after_note = "Depois de salvar"
+note_closes = "Fechar"
+screenshot_place = "Onde salvar?"
+folder = "Pasta"
+clipboard = "Área de transferência"
+both = "Ambos"
+ruler_line = "Linha"
+free = "Livre"
+straight = "Reta"
+hex = "HEX"
+rgb = "RGB"
+hsl = "HSL"
+sound_step = "Passo do volume"
+two = "2%"
+five = "5%"
+ten = "10%"
+system_pace = "Atualização"
+one_second = "1 s"
+two_seconds = "2 s"
+five_seconds = "5 s"
+more = "Mais ajustes"
+
+[sound]
+change_failed = "Não foi possível mudar o som."
+output = "Volume principal"
+system = "Sons do sistema"
+program = "Programa {count}"
+mute = "Silenciar"
+unmute = "Ativar o som"
+no_output = "Nenhuma saída de som encontrada."
+no_programs = "Nenhum programa está usando o som agora."
+
+[system]
+percent = "{count}%"
+processor = "Processador"
+memory = "Memória"
+disk = "Disco do Windows ({drive})"
+battery = "Bateria"
+plugged_in = "Na tomada"
+on_battery = "Na bateria"
+unknown = "..."
+running = "O Windows está ligado há {days} d {hours} h {minutes} min."
+
+[theme]
+studio = "TEMA E APARÊNCIA"
+studio_hint = "Mude o tema, as cores e os efeitos do YncorKit"
+presets = "Temas prontos"
+colors = "Cores"
+accent = "Cor de destaque"
+glow = "Segundo brilho"
+add_color = "Adicionar cor"
+use_as_accent = "Usar como destaque"
+use_as_glow = "Usar como brilho"
+effects = "Superfície e efeitos"
+glass = "Efeito de vidro"
+clearness = "Transparência do fundo"
+corner = "Cantos arredondados"
+glow_strength = "Força do brilho"
+pixels = "{count} px"
+writing = "Fonte e animação"
+font = "Fonte:"
+small = "Peq."
+medium = "Média"
+large = "Grande"
+fast = "Rápida"
+smooth = "Suave"
+off = "Sem"
+preview = "PRÉVIA AO VIVO"
+preview_hint = "Mostra na hora o tema escolhido"
+try_it = "Experimente agora com {shortcut}"
+sample = "Botões de exemplo"
+sample_filled = "Cheio"
+sample_outlined = "Contorno"
+
+[theme.preset]
+graphite = "Ouro rosé e grafite"
+onyx = "Ouro de luxo e ônix"
+obsidian = "Obsidiana escura"
+neon = "Cyber neon"
+ice = "Gelo (vidro claro)"

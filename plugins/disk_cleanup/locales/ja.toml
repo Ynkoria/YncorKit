@@ -1,0 +1,46 @@
+title = "ディスクのクリーンアップ"
+description = "削除するものをファイルごとに表示します。確認するまで何も削除しません。"
+
+[category.user_temp]
+title = "一時ファイル"
+effect = "24 時間使われていないファイルです。必要になればプログラムが作り直します。"
+
+[category.browser_cache]
+title = "ブラウザーのキャッシュ"
+effect = "パスワードとログインは残ります。サイトは最初だけ少し遅く開きます。"
+
+[category.windows_update]
+title = "Windows Update のキャッシュ"
+effect = "ダウンロード済みの更新ファイルです。"
+
+[category.windows_logs]
+title = "システムログ"
+effect = "Windows が保存するログファイルです。"
+
+[category.downloads]
+title = "30 日より古いダウンロード"
+effect = "ダウンロードフォルダー内のファイルです。中のフォルダーには触れません。"
+
+[category.recycle_bin]
+title = "ごみ箱"
+effect = "中身をすべて完全に削除します。"
+
+[category.shader_cache]
+title = "ゲームのグラフィックキャッシュ"
+effect = "ゲームの最初の起動が一度だけ遅くなることがあります。先にゲームを閉じてください。"
+
+[category.old_windows]
+title = "以前の Windows"
+effect = "削除すると以前の Windows に戻せなくなります。"
+
+[category.browser_cookies]
+title = "ブラウザーの Cookie"
+effect = "すべてのサイトからログアウトします。"
+
+[category.crash_reports]
+title = "プログラムのエラー報告"
+effect = "クラッシュしたプログラムの報告です。問題を調べている場合は残してください。"
+
+[category.large_files]
+title = "大きなファイル"
+effect = "100 MB を超える個人ファイルです。"

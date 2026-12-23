@@ -1,0 +1,8 @@
+channel = "System"
+sources = ["Microsoft-Windows-DistributedCOM"]
+event_ids = [10016]
+days = 7
+min_count = 1
+status = "hidden"
+priority = 9
+contains_any = ["{D63B10C5-BB46-4990-A94F-E40B9D520160}", "{260EB9DE-5CBE-4BFF-A99A-3710AF55BF1E}", "{C2F03A33-21F5-47FA-B4BB-156362A2F239}", "{6B3B8D23-FA8D-40B9-8DBD-B950333E2C52}"]

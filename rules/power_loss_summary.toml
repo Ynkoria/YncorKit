@@ -1,0 +1,7 @@
+channel = "System"
+sources = ["EventLog"]
+event_ids = [6008]
+days = 7
+min_count = 1
+status = "hidden"
+priority = 9

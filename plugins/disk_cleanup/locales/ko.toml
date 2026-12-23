@@ -1,0 +1,46 @@
+title = "디스크 정리"
+description = "삭제할 항목을 파일별로 보여 줍니다. 확인하기 전에는 아무것도 삭제하지 않습니다."
+
+[category.user_temp]
+title = "임시 파일"
+effect = "24시간 동안 사용하지 않은 파일입니다. 필요하면 프로그램이 다시 만듭니다."
+
+[category.browser_cache]
+title = "브라우저 캐시"
+effect = "비밀번호와 로그인은 유지됩니다. 사이트가 처음에는 조금 느리게 열립니다."
+
+[category.windows_update]
+title = "Windows 업데이트 캐시"
+effect = "다운로드한 업데이트 파일입니다."
+
+[category.windows_logs]
+title = "시스템 로그"
+effect = "Windows가 보관하는 로그 파일입니다."
+
+[category.downloads]
+title = "30일이 지난 다운로드"
+effect = "다운로드 폴더의 파일입니다. 그 안의 폴더는 건드리지 않습니다."
+
+[category.recycle_bin]
+title = "휴지통"
+effect = "안에 있는 모든 항목이 영구적으로 삭제됩니다."
+
+[category.shader_cache]
+title = "게임 그래픽 캐시"
+effect = "게임을 처음 시작할 때 한 번 더 오래 걸릴 수 있습니다. 먼저 게임을 닫으세요."
+
+[category.old_windows]
+title = "이전 Windows 설치"
+effect = "삭제하면 이전 Windows 버전으로 돌아갈 수 없습니다."
+
+[category.browser_cookies]
+title = "브라우저 쿠키"
+effect = "모든 웹사이트에서 로그아웃됩니다."
+
+[category.crash_reports]
+title = "프로그램 오류 보고서"
+effect = "비정상 종료된 프로그램의 보고서입니다. 문제를 조사 중이면 보관하세요."
+
+[category.large_files]
+title = "큰 파일"
+effect = "100 MB보다 큰 개인 파일입니다."

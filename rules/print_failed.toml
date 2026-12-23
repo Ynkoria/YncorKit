@@ -1,0 +1,7 @@
+channel = "Microsoft-Windows-PrintService/Admin"
+sources = ["Microsoft-Windows-PrintService"]
+event_ids = [372]
+days = 7
+min_count = 1
+status = "hidden"
+priority = 9

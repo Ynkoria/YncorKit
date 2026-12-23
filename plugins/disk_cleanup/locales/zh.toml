@@ -1,0 +1,46 @@
+title = "磁盘清理"
+description = "逐个文件显示将要删除的内容。在您确认之前不会删除任何内容。"
+
+[category.user_temp]
+title = "临时文件"
+effect = "24 小时内未使用。程序会在需要时重新创建。"
+
+[category.browser_cache]
+title = "浏览器缓存"
+effect = "您的密码和登录状态会保留。网站首次打开会稍慢。"
+
+[category.windows_update]
+title = "Windows 更新缓存"
+effect = "已下载的更新文件。"
+
+[category.windows_logs]
+title = "系统日志"
+effect = "Windows 保存的日志文件。"
+
+[category.downloads]
+title = "超过 30 天的下载"
+effect = "“下载”文件夹中的文件。不会触及其中的文件夹。"
+
+[category.recycle_bin]
+title = "回收站"
+effect = "其中的所有内容都会被永久删除。"
+
+[category.shader_cache]
+title = "游戏图形缓存"
+effect = "游戏首次启动可能会变慢一次。请先关闭游戏。"
+
+[category.old_windows]
+title = "以前的 Windows 安装"
+effect = "删除后将无法返回以前的 Windows 版本。"
+
+[category.browser_cookies]
+title = "浏览器 Cookie"
+effect = "您将从所有网站退出登录。"
+
+[category.crash_reports]
+title = "程序错误报告"
+effect = "崩溃程序的报告。如果您正在排查问题，请保留。"
+
+[category.large_files]
+title = "大文件"
+effect = "大于 100 MB 的个人文件。"

@@ -1,0 +1,9 @@
+channel = "System"
+sources = ["Service Control Manager"]
+event_ids = [7000, 7009, 7023, 7031, 7034]
+days = 7
+min_count = 1
+status = "fixable"
+priority = 4
+contains_any = ["wuauserv", "BITS", "UsoSvc", "CryptSvc"]
+check_service = true

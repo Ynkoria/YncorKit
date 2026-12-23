@@ -1,0 +1,32 @@
+YncorKit License
+
+Copyright (c) 2026 YNCOR. All rights not granted here are reserved.
+
+"YncorKit" means the program, its source code and the other files that come
+with it.
+
+You may, free of charge:
+
+- download and use YncorKit,
+- read its source code and build the program from it,
+- change YncorKit for your own use.
+
+You may not publish, distribute, share or sell YncorKit, in its original form
+or changed, in whole or in part, without written permission from YNCOR.
+
+A plugin that you write yourself, without copying parts of YncorKit, is yours.
+This license does not limit how you share it.
+
+Two things are still allowed:
+
+1. Viewing and forking the official repository on GitHub, as the GitHub Terms
+   of Service allow.
+2. Sharing a change or a plugin in order to propose it to the official
+   repository. By proposing it you allow YNCOR to use, change and distribute it
+   as part of YncorKit, free of charge.
+
+The parts made by others keep their own licenses. This license does not limit
+the rights those licenses give you. See THIRD-PARTY-LICENSES.txt and NOTICE.
+
+YncorKit is provided as is, without warranty of any kind. As far as the law
+allows, YNCOR is not liable for any damage that comes from using it.

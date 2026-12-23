@@ -12,6 +12,7 @@
 <p align="center"><img src="assets/icons/logo.svg" width="96" alt=""></p>
 <h1 align="center">YncorKit</h1>
 <p align="center">İmlecinizin yanında açılan araç çarkı ve Windows sorunlarını sade bir dille anlatan denetim, tek küçük uygulamada.</p>
+<p align="center"><a href="https://www.rust-lang.org"><b>Rust</b></a> ile yazıldı, arayüzü <a href="https://www.gpui.rs"><b>GPUI</b></a> ile yapıldı</p>
 <p align="center"><a href="README.md">English</a> · <b>Türkçe</b></p>
 
 <p align="center"><img src="docs/wheel-open-tr.webp" width="440" alt="İmlecin çevresinde açılan araç çarkı"></p>

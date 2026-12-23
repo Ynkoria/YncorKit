@@ -12,6 +12,7 @@
 <p align="center"><img src="assets/icons/logo.svg" width="96" alt=""></p>
 <h1 align="center">YncorKit</h1>
 <p align="center">A tool wheel at your pointer and a plain-language check of Windows problems, in one small app.</p>
+<p align="center">Written in <a href="https://www.rust-lang.org"><b>Rust</b></a>, interface built with <a href="https://www.gpui.rs"><b>GPUI</b></a></p>
 <p align="center"><b>English</b> · <a href="README.tr.md">Türkçe</a></p>
 
 <p align="center"><img src="docs/wheel-open-en.webp" width="440" alt="The tool wheel opening around the pointer"></p>

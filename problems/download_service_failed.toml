@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-Bits-Client"]
+event_ids = [16392]
+days = 7
+min_count = 1
+status = "manual"
+priority = 5
+
+[text.en]
+title = "The background download service could not start"
+description = "Windows Update and other programs use this service, called BITS, to download files. Updates may fail without it."
+steps = "1. Restart the computer.\n2. Search for Services in the Start menu, open Background Intelligent Transfer Service, set the startup type to Manual and choose Start.\n3. If it still does not start, open Command Prompt as administrator, run sc config bits obj= LocalSystem and restart the computer."
+
+[text.tr]
+title = "Arka planda indirme yapan servis başlatılamadı"
+description = "Windows Update ve bazı programlar dosya indirmek için BITS adlı bu servisi kullanır. O olmadan güncellemeler başarısız olabilir."
+steps = "1. Bilgisayarı yeniden başlatın.\n2. Başlat menüsünde Hizmetler'i aratın, Arka Plan Akıllı Aktarım Hizmeti'ni açın, başlangıç türünü El ile yapıp Başlat'ı seçin.\n3. Yine başlamazsa Komut İstemi'ni yönetici olarak açın, sc config bits obj= LocalSystem komutunu çalıştırın ve bilgisayarı yeniden başlatın."
+
+[text.de]
+title = "Der Dienst für Downloads im Hintergrund konnte nicht starten"
+description = "Windows Update und andere Programme laden Dateien mit diesem Dienst namens BITS herunter. Ohne ihn können Updates fehlschlagen."
+steps = "1. Starten Sie den Computer neu.\n2. Suchen Sie im Startmenü nach Dienste, öffnen Sie Intelligenter Hintergrundübertragungsdienst, stellen Sie den Starttyp auf Manuell und wählen Sie Starten.\n3. Startet er weiterhin nicht, öffnen Sie die Eingabeaufforderung als Administrator, führen Sie sc config bits obj= LocalSystem aus und starten Sie den Computer neu."
+
+[text.es]
+title = "No se pudo iniciar el servicio de descargas en segundo plano"
+description = "Windows Update y otros programas usan este servicio, llamado BITS, para descargar archivos. Sin él, las actualizaciones pueden fallar."
+steps = "1. Reinicia el equipo.\n2. Busca Servicios en el menú Inicio, abre Servicio de transferencia inteligente en segundo plano, pon el tipo de inicio en Manual y elige Iniciar.\n3. Si sigue sin iniciarse, abre Símbolo del sistema como administrador, ejecuta sc config bits obj= LocalSystem y reinicia el equipo."
+
+[text.fr]
+title = "Le service de téléchargement en arrière-plan n'a pas pu démarrer"
+description = "Windows Update et d'autres programmes utilisent ce service, appelé BITS, pour télécharger des fichiers. Sans lui, les mises à jour peuvent échouer."
+steps = "1. Redémarrez l'ordinateur.\n2. Recherchez Services dans le menu Démarrer, ouvrez Service de transfert intelligent en arrière-plan, réglez le type de démarrage sur Manuel et choisissez Démarrer.\n3. S'il ne démarre toujours pas, ouvrez l'Invite de commandes en tant qu'administrateur, exécutez sc config bits obj= LocalSystem et redémarrez l'ordinateur."
+
+[text.ja]
+title = "バックグラウンドでダウンロードを行うサービスを開始できませんでした"
+description = "Windows Update などのプログラムは、BITS というこのサービスでファイルをダウンロードします。動いていないと更新に失敗することがあります。"
+steps = "1. パソコンを再起動してください。\n2. スタート メニューで「サービス」を検索し、[Background Intelligent Transfer Service] を開いて、スタートアップの種類を [手動] にし、[開始] を選んでください。\n3. それでも開始しない場合は、コマンド プロンプトを管理者として開き、sc config bits obj= LocalSystem を実行してパソコンを再起動してください。"
+
+[text.ko]
+title = "백그라운드 다운로드 서비스를 시작하지 못했습니다"
+description = "Windows Update와 일부 프로그램은 BITS라는 이 서비스로 파일을 받습니다. 이 서비스가 없으면 업데이트가 실패할 수 있습니다."
+steps = "1. 컴퓨터를 다시 시작하세요.\n2. 시작 메뉴에서 서비스를 검색하고 Background Intelligent Transfer Service를 열어 시작 유형을 수동으로 바꾼 뒤 시작을 선택하세요.\n3. 그래도 시작되지 않으면 명령 프롬프트를 관리자 권한으로 열어 sc config bits obj= LocalSystem을 실행하고 컴퓨터를 다시 시작하세요."
+
+[text.pt]
+title = "O serviço de downloads em segundo plano não pôde ser iniciado"
+description = "O Windows Update e outros programas usam este serviço, chamado BITS, para baixar arquivos. Sem ele, as atualizações podem falhar."
+steps = "1. Reinicie o computador.\n2. Procure Serviços no menu Iniciar, abra Serviço de Transferência Inteligente em Segundo Plano, defina o tipo de inicialização como Manual e escolha Iniciar.\n3. Se ainda não iniciar, abra o Prompt de Comando como administrador, execute sc config bits obj= LocalSystem e reinicie o computador."
+
+[text.ru]
+title = "Не удалось запустить службу фоновых загрузок"
+description = "Центр обновления Windows и другие программы скачивают файлы с помощью этой службы (BITS). Без неё обновления могут не устанавливаться."
+steps = "1. Перезагрузите компьютер.\n2. Найдите Службы в меню «Пуск», откройте Фоновая интеллектуальная служба передачи (BITS), выберите тип запуска Вручную и нажмите Запустить.\n3. Если служба не запускается, откройте командную строку от имени администратора, выполните sc config bits obj= LocalSystem и перезагрузите компьютер."
+
+[text.zh]
+title = "后台下载服务无法启动"
+description = "Windows 更新和其他程序使用名为 BITS 的服务下载文件。没有它，更新可能会失败。"
+steps = "1. 请重启电脑。\n2. 在“开始”菜单中搜索“服务”，打开 Background Intelligent Transfer Service，将启动类型设为“手动”，然后选择“启动”。\n3. 如果仍无法启动，请以管理员身份打开命令提示符，运行 sc config bits obj= LocalSystem 并重启电脑。"

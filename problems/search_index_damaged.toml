@@ -1,0 +1,58 @@
+[rule]
+channel = "Application"
+sources = ["Microsoft-Windows-Search"]
+event_ids = [3028, 3029, 3057, 3058, 7010, 7040, 9000, 9002]
+days = 7
+min_count = 2
+status = "manual"
+priority = 6
+
+[text.en]
+title = "The search index is damaged"
+description = "Windows may not find files and mail, although they are still there."
+steps = "1. Restart the computer.\n2. Search for Indexing Options in the Start menu and choose Advanced > Rebuild. Search may be incomplete until it finishes."
+
+[text.tr]
+title = "Arama dizini bozulmuş"
+description = "Dosyalar ve postalar yerinde dursa da Windows onları bulamayabilir."
+steps = "1. Bilgisayarı yeniden başlatın.\n2. Başlat menüsünde Dizin Oluşturma Seçenekleri'ni aratıp Gelişmiş > Yeniden Oluştur'u seçin. Bitene kadar arama sonuçları eksik olabilir."
+
+[text.de]
+title = "Der Suchindex ist beschädigt"
+description = "Windows findet Dateien und Mails möglicherweise nicht, obwohl sie noch da sind."
+steps = "1. Starten Sie den Computer neu.\n2. Suchen Sie im Startmenü nach Indizierungsoptionen und wählen Sie Erweitert > Neu erstellen. Bis dahin können Suchergebnisse fehlen."
+
+[text.es]
+title = "El índice de búsqueda está dañado"
+description = "Es posible que Windows no encuentre archivos y correos aunque sigan ahí."
+steps = "1. Reinicia el equipo.\n2. Busca Opciones de indización en el menú Inicio y elige Opciones avanzadas > Reconstruir. Hasta que termine, la búsqueda puede estar incompleta."
+
+[text.fr]
+title = "L'index de recherche est endommagé"
+description = "Windows peut ne pas trouver des fichiers et courriers pourtant présents."
+steps = "1. Redémarrez l'ordinateur.\n2. Cherchez Options d'indexation dans le menu Démarrer et choisissez Avancé > Reconstruire. La recherche peut être incomplète en attendant."
+
+[text.ja]
+title = "検索インデックスが壊れています"
+description = "ファイルやメールが残っていても、Windows が見つけられないことがあります。"
+steps = "1. パソコンを再起動してください。\n2. スタート メニューで「インデックスのオプション」を検索し、詳細設定 > 再構築 を選んでください。完了するまで検索結果が不完全な場合があります。"
+
+[text.ko]
+title = "검색 색인이 손상됨"
+description = "파일과 메일이 그대로 있어도 Windows가 찾지 못할 수 있습니다."
+steps = "1. 컴퓨터를 다시 시작하세요.\n2. 시작 메뉴에서 색인 옵션을 검색하고 고급 > 다시 색인을 선택하세요. 끝날 때까지 검색 결과가 완전하지 않을 수 있습니다."
+
+[text.pt]
+title = "O índice de pesquisa está danificado"
+description = "O Windows pode não achar arquivos e e-mails, embora continuem lá."
+steps = "1. Reinicie o computador.\n2. Procure Opções de Indexação no menu Iniciar e escolha Avançado > Recriar. Até terminar, a pesquisa pode ficar incompleta."
+
+[text.ru]
+title = "Поисковый индекс повреждён"
+description = "Windows может не находить файлы и письма, хотя они на месте."
+steps = "1. Перезагрузите компьютер.\n2. Найдите в меню «Пуск» «Параметры индексирования» и выберите Дополнительно > Перестроить. До завершения поиск может быть неполным."
+
+[text.zh]
+title = "搜索索引已损坏"
+description = "文件和邮件虽然仍在，但 Windows 可能找不到它们。"
+steps = "1. 请重启电脑。\n2. 在“开始”菜单中搜索“索引选项”，选择 高级 > 重建。完成之前搜索结果可能不完整。"

@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-Kernel-General"]
+event_ids = [5, 6]
+days = 30
+min_count = 1
+status = "manual"
+priority = 2
+
+[text.en]
+title = "Windows settings were damaged"
+description = "A registry file could not be written or had to be repaired. Some settings may be lost. The disk or a sudden power loss is the usual cause."
+steps = "1. Copy your important files to another disk first.\n2. In File Explorer, right-click the drive and choose Properties > Tools > Check.\n3. Open Terminal as administrator and run these two commands in order: DISM /Online /Cleanup-Image /RestoreHealth and sfc /scannow\n4. Save your work, search for Windows Memory Diagnostic in the Start menu and run the test."
+
+[text.tr]
+title = "Windows ayarları bozulmuş"
+description = "Bir kayıt defteri dosyası yazılamadı veya onarılması gerekti. Bazı ayarlar kaybolmuş olabilir. Neden genellikle disk veya ani elektrik kesintisidir."
+steps = "1. Önce önemli dosyalarınızı başka bir diske kopyalayın.\n2. Dosya Gezgini'nde sürücüye sağ tıklayıp Özellikler > Araçlar > Denetle'yi seçin.\n3. Terminal'i yönetici olarak açıp şu iki komutu sırayla çalıştırın: DISM /Online /Cleanup-Image /RestoreHealth ve sfc /scannow\n4. İşlerinizi kaydedin, Başlat menüsünde Windows Bellek Tanılama'yı aratıp testi çalıştırın."
+
+[text.de]
+title = "Windows-Einstellungen wurden beschädigt"
+description = "Eine Registrierungsdatei konnte nicht geschrieben werden oder musste repariert werden. Einige Einstellungen können fehlen. Meist liegt es am Datenträger oder an einem Stromausfall."
+steps = "1. Kopieren Sie zuerst Ihre wichtigen Dateien auf einen anderen Datenträger.\n2. Klicken Sie im Explorer mit der rechten Maustaste auf das Laufwerk und wählen Sie Eigenschaften > Tools > Prüfen.\n3. Öffnen Sie das Terminal als Administrator und führen Sie nacheinander diese zwei Befehle aus: DISM /Online /Cleanup-Image /RestoreHealth und sfc /scannow\n4. Speichern Sie Ihre Arbeit, suchen Sie im Startmenü nach Windows-Speicherdiagnose und führen Sie den Test aus."
+
+[text.es]
+title = "Se dañó la configuración de Windows"
+description = "Un archivo del Registro no se pudo escribir o tuvo que repararse. Pueden faltar ajustes. Suele deberse al disco o a un corte de luz."
+steps = "1. Primero copia tus archivos importantes a otro disco.\n2. En el Explorador de archivos, haz clic derecho en la unidad y elige Propiedades > Herramientas > Comprobar.\n3. Abre Terminal como administrador y ejecuta estos dos comandos en orden: DISM /Online /Cleanup-Image /RestoreHealth y sfc /scannow\n4. Guarda tu trabajo, busca Diagnóstico de memoria de Windows en el menú Inicio y ejecuta la prueba."
+
+[text.fr]
+title = "Les réglages de Windows ont été endommagés"
+description = "Un fichier du Registre n'a pas pu être écrit ou a dû être réparé. Certains réglages peuvent manquer. Le disque ou une coupure de courant en est souvent la cause."
+steps = "1. Copiez d'abord vos fichiers importants sur un autre disque.\n2. Dans l'Explorateur, faites un clic droit sur le lecteur et choisissez Propriétés > Outils > Vérifier.\n3. Ouvrez le Terminal en tant qu'administrateur et exécutez ces deux commandes dans l'ordre : DISM /Online /Cleanup-Image /RestoreHealth et sfc /scannow\n4. Enregistrez votre travail, cherchez Diagnostic de mémoire Windows dans le menu Démarrer et lancez le test."
+
+[text.ja]
+title = "Windows の設定が壊れました"
+description = "レジストリ ファイルを書き込めなかったか、修復が必要でした。一部の設定が失われた可能性があります。多くはディスクや突然の停電が原因です。"
+steps = "1. まず大切なファイルを別のディスクにコピーしてください。\n2. エクスプローラーでドライブを右クリックし、プロパティ > ツール > チェック を選んでください。\n3. ターミナルを管理者として開き、次の 2 つのコマンドを順に実行してください: DISM /Online /Cleanup-Image /RestoreHealth と sfc /scannow\n4. 作業を保存し、スタート メニューで「Windows メモリ診断」を検索してテストを実行してください。"
+
+[text.ko]
+title = "Windows 설정이 손상됨"
+description = "레지스트리 파일을 쓰지 못했거나 복구해야 했습니다. 일부 설정이 손실되었을 수 있습니다. 대개 디스크나 갑작스러운 정전이 원인입니다."
+steps = "1. 먼저 중요한 파일을 다른 디스크에 복사하세요.\n2. 파일 탐색기에서 드라이브를 마우스 오른쪽 단추로 클릭하고 속성 > 도구 > 검사를 선택하세요.\n3. 터미널을 관리자 권한으로 열고 다음 두 명령을 순서대로 실행하세요: DISM /Online /Cleanup-Image /RestoreHealth 및 sfc /scannow\n4. 작업을 저장하고 시작 메뉴에서 Windows 메모리 진단을 검색하여 검사를 실행하세요."
+
+[text.pt]
+title = "As configurações do Windows foram danificadas"
+description = "Um arquivo do Registro não pôde ser gravado ou precisou de reparo. Algumas configurações podem faltar. Em geral é o disco ou uma queda de energia."
+steps = "1. Primeiro copie seus arquivos importantes para outro disco.\n2. No Explorador de Arquivos, clique com o botão direito na unidade e escolha Propriedades > Ferramentas > Verificar.\n3. Abra o Terminal como administrador e execute estes dois comandos em ordem: DISM /Online /Cleanup-Image /RestoreHealth e sfc /scannow\n4. Salve seu trabalho, procure Diagnóstico de Memória do Windows no menu Iniciar e execute o teste."
+
+[text.ru]
+title = "Настройки Windows были повреждены"
+description = "Файл реестра не удалось записать, или его пришлось исправить. Часть настроек могла пропасть. Обычно причина в диске или внезапном отключении питания."
+steps = "1. Сначала скопируйте важные файлы на другой диск.\n2. В Проводнике щёлкните диск правой кнопкой и выберите Свойства > Сервис > Проверить.\n3. Откройте Терминал от имени администратора и выполните по очереди две команды: DISM /Online /Cleanup-Image /RestoreHealth и sfc /scannow\n4. Сохраните работу, найдите в меню «Пуск» средство проверки памяти Windows и запустите проверку."
+
+[text.zh]
+title = "Windows 设置已损坏"
+description = "某个注册表文件无法写入或需要修复，部分设置可能丢失。原因通常是磁盘问题或突然断电。"
+steps = "1. 请先将重要文件复制到其他磁盘。\n2. 在文件资源管理器中右键单击该驱动器，选择 属性 > 工具 > 检查。\n3. 请以管理员身份打开终端，依次运行以下两条命令：DISM /Online /Cleanup-Image /RestoreHealth 和 sfc /scannow\n4. 请保存工作，在“开始”菜单中搜索“Windows 内存诊断”并运行测试。"

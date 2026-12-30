@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-Time-Service"]
+event_ids = [34, 36]
+days = 7
+min_count = 2
+status = "manual"
+priority = 7
+
+[text.en]
+title = "The clock of the computer is not being synchronized"
+description = "A wrong clock can break websites, sign-ins and updates. If the time is wrong after every start, the small battery on the motherboard may be empty."
+steps = "1. In Settings > Time & language > Date & time, check the time zone and press Sync now.\n2. Check the internet connection. If you use a VPN or proxy, disconnect it and try again."
+
+[text.tr]
+title = "Bilgisayarın saati eşitlenmiyor"
+description = "Yanlış saat, web sitelerini, oturum açmayı ve güncellemeleri bozabilir. Saat her açılışta yanlışsa anakarttaki küçük pil bitmiş olabilir."
+steps = "1. Ayarlar > Saat ve dil > Tarih ve saat bölümünde saat dilimini kontrol edip Şimdi eşitle'ye basın.\n2. İnternet bağlantısını kontrol edin. VPN veya vekil sunucu kullanıyorsanız bağlantısını kesip yeniden deneyin."
+
+[text.de]
+title = "Die Uhr des Computers wird nicht synchronisiert"
+description = "Eine falsche Uhr stört Websites, Anmeldungen und Updates. Ist die Zeit nach jedem Start falsch, ist vermutlich die Mainboard-Batterie leer."
+steps = "1. Prüfen Sie unter Einstellungen > Zeit und Sprache > Datum und Uhrzeit die Zeitzone und wählen Sie Jetzt synchronisieren.\n2. Prüfen Sie die Internetverbindung. Trennen Sie ein verwendetes VPN oder einen Proxy und versuchen Sie es erneut."
+
+[text.es]
+title = "El reloj del equipo no se sincroniza"
+description = "Un reloj incorrecto puede estropear webs, inicios de sesión y actualizaciones. Si la hora falla en cada arranque, puede haberse agotado la pila de la placa base."
+steps = "1. En Configuración > Hora e idioma > Fecha y hora, comprueba la zona horaria y pulsa Sincronizar ahora.\n2. Comprueba la conexión a internet. Si usas una VPN o un proxy, desconéctalo y vuelve a intentarlo."
+
+[text.fr]
+title = "L'horloge de l'ordinateur n'est pas synchronisée"
+description = "Une horloge fausse perturbe sites, connexions et mises à jour. Si l'heure est fausse à chaque démarrage, la pile de la carte mère est peut-être vide."
+steps = "1. Dans Paramètres > Heure et langue > Date et heure, vérifiez le fuseau horaire et appuyez sur Synchroniser maintenant.\n2. Vérifiez la connexion Internet. Si vous utilisez un VPN ou un proxy, déconnectez-le et réessayez."
+
+[text.ja]
+title = "パソコンの時計が同期されていません"
+description = "時計がずれていると、Web サイト、サインイン、更新に支障が出ます。起動のたびに時刻がずれる場合は、マザーボードの電池切れかもしれません。"
+steps = "1. 設定 > 時刻と言語 > 日付と時刻 でタイム ゾーンを確認し、「今すぐ同期」を押してください。\n2. インターネット接続を確認してください。VPN やプロキシを使っている場合は、切断してからもう一度試してください。"
+
+[text.ko]
+title = "컴퓨터 시계가 동기화되지 않음"
+description = "시계가 틀리면 웹사이트, 로그인, 업데이트에 문제가 생길 수 있습니다. 시작할 때마다 시간이 틀리면 메인보드 배터리가 방전되었을 수 있습니다."
+steps = "1. 설정 > 시간 및 언어 > 날짜 및 시간에서 표준 시간대를 확인하고 지금 동기화를 누르세요.\n2. 인터넷 연결을 확인하세요. VPN이나 프록시를 사용 중이면 연결을 끊고 다시 시도하세요."
+
+[text.pt]
+title = "O relógio do computador não está sendo sincronizado"
+description = "Um relógio errado pode atrapalhar sites, logins e atualizações. Se a hora está errada a cada início, a bateria da placa-mãe pode ter acabado."
+steps = "1. Em Configurações > Hora e idioma > Data e hora, confira o fuso horário e clique em Sincronizar agora.\n2. Verifique a conexão com a internet. Se usa VPN ou proxy, desconecte e tente de novo."
+
+[text.ru]
+title = "Часы компьютера не синхронизируются"
+description = "Неверное время мешает сайтам, входу и обновлениям. Если время сбивается при каждом включении, возможно, села батарейка на материнской плате."
+steps = "1. В разделе Параметры > Время и язык > Дата и время проверьте часовой пояс и нажмите «Синхронизировать».\n2. Проверьте подключение к интернету. Если используете VPN или прокси, отключите их и повторите попытку."
+
+[text.zh]
+title = "电脑时钟未同步"
+description = "时钟错误会影响网站、登录和更新。如果每次开机时间都不对，可能是主板电池没电了。"
+steps = "1. 在 设置 > 时间和语言 > 日期和时间 中检查时区，然后点击“立即同步”。\n2. 请检查网络连接。如果使用了 VPN 或代理，请断开后重试。"

@@ -1,0 +1,63 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-Kernel-Power"]
+event_ids = [41]
+days = 30
+min_count = 1
+status = "manual"
+priority = 1
+
+[rule.data]
+index = 0
+values = ["257", "292"]
+equals = true
+
+[text.en]
+title = "Blue screen: hardware fault"
+description = "The processor or another part reported a serious fault. Heat, overclocking or a worn part is the usual cause."
+steps = "1. If you have overclocked the processor, memory or graphics card, go back to the default settings.\n2. Clean the dust from the fans and vents and make sure that every fan turns.\n3. Before you change anything in the BIOS, save your BitLocker recovery key.\n4. Look for a BIOS update on the website of the computer or motherboard manufacturer and follow its instructions.\n5. Save your work, search for Windows Memory Diagnostic in the Start menu and run the test.\n6. If it continues, contact the manufacturer or a repair service."
+
+[text.tr]
+title = "Mavi ekran: donanım arızası"
+description = "İşlemci veya başka bir parça ciddi bir arıza bildirdi. Neden çoğunlukla ısınma, hız aşırtma veya yıpranmış bir parçadır."
+steps = "1. İşlemciye, belleğe veya ekran kartına hız aşırtma yaptıysanız varsayılan ayarlara dönün.\n2. Fanlardaki ve havalandırma deliklerindeki tozu temizleyin, bütün fanların döndüğünden emin olun.\n3. BIOS'ta bir şey değiştirmeden önce BitLocker kurtarma anahtarınızı kaydedin.\n4. Bilgisayar veya anakart üreticisinin sitesinde BIOS güncellemesi arayın ve oradaki yönergeleri izleyin.\n5. İşlerinizi kaydedin, Başlat menüsünde Windows Bellek Tanılama'yı aratıp testi çalıştırın.\n6. Devam ederse üreticiye veya bir servise başvurun."
+
+[text.de]
+title = "Bluescreen: Hardwarefehler"
+description = "Der Prozessor oder ein anderes Bauteil meldete einen schweren Fehler. Meist liegt es an Hitze, Übertaktung oder einem verschlissenen Bauteil."
+steps = "1. Haben Sie Prozessor, Speicher oder Grafikkarte übertaktet, stellen Sie die Standardwerte wieder her.\n2. Entfernen Sie Staub von Lüftern und Lüftungsschlitzen und prüfen Sie, ob sich alle Lüfter drehen.\n3. Sichern Sie Ihren BitLocker-Wiederherstellungsschlüssel, bevor Sie etwas im BIOS ändern.\n4. Suchen Sie auf der Website des Computer- oder Mainboardherstellers nach einem BIOS-Update und folgen Sie der Anleitung.\n5. Speichern Sie Ihre Arbeit, suchen Sie im Startmenü nach Windows-Speicherdiagnose und führen Sie den Test aus.\n6. Bleibt das Problem bestehen, wenden Sie sich an den Hersteller oder eine Werkstatt."
+
+[text.es]
+title = "Pantalla azul: fallo de hardware"
+description = "El procesador u otra pieza informó de un fallo grave. La causa habitual es el calor, el aumento de velocidad o una pieza desgastada."
+steps = "1. Si has aumentado la velocidad del procesador, la memoria o la tarjeta gráfica, vuelve a los valores predeterminados.\n2. Limpia el polvo de los ventiladores y las rejillas y comprueba que todos los ventiladores giren.\n3. Antes de cambiar algo en la BIOS, guarda tu clave de recuperación de BitLocker.\n4. Busca una actualización de BIOS en el sitio web del fabricante del equipo o de la placa base y sigue sus instrucciones.\n5. Guarda tu trabajo, busca Diagnóstico de memoria de Windows en el menú Inicio y ejecuta la prueba.\n6. Si continúa, contacta con el fabricante o un servicio técnico."
+
+[text.fr]
+title = "Écran bleu : panne matérielle"
+description = "Le processeur ou un autre composant a signalé une panne grave. La chaleur, le surcadençage ou une pièce usée en sont souvent la cause."
+steps = "1. Si vous avez surcadencé le processeur, la mémoire ou la carte graphique, revenez aux réglages par défaut.\n2. Dépoussiérez les ventilateurs et les aérations et vérifiez que tous les ventilateurs tournent.\n3. Avant de modifier quoi que ce soit dans le BIOS, enregistrez votre clé de récupération BitLocker.\n4. Cherchez une mise à jour du BIOS sur le site du fabricant de l'ordinateur ou de la carte mère et suivez ses instructions.\n5. Enregistrez votre travail, cherchez Diagnostic de mémoire Windows dans le menu Démarrer et lancez le test.\n6. Si cela continue, contactez le fabricant ou un réparateur."
+
+[text.ja]
+title = "ブルースクリーン: ハードウェアの故障"
+description = "プロセッサまたは他の部品が重大な故障を報告しました。多くは熱、オーバークロック、部品の劣化が原因です。"
+steps = "1. プロセッサ、メモリ、グラフィックスカードをオーバークロックしている場合は、既定の設定に戻してください。\n2. ファンと通気口のほこりを取り除き、すべてのファンが回っているか確認してください。\n3. BIOS の設定を変更する前に、BitLocker の回復キーを保存してください。\n4. パソコンまたはマザーボードのメーカーのサイトで BIOS の更新を探し、その手順に従ってください。\n5. 作業を保存し、スタート メニューで「Windows メモリ診断」を検索してテストを実行してください。\n6. 続く場合は、メーカーまたは修理業者に相談してください。"
+
+[text.ko]
+title = "블루 스크린: 하드웨어 오류"
+description = "프로세서나 다른 부품이 심각한 오류를 보고했습니다. 대개 발열, 오버클럭 또는 노후 부품이 원인입니다."
+steps = "1. 프로세서, 메모리 또는 그래픽 카드를 오버클럭했다면 기본 설정으로 되돌리세요.\n2. 팬과 통풍구의 먼지를 청소하고 모든 팬이 돌아가는지 확인하세요.\n3. BIOS에서 무언가를 변경하기 전에 BitLocker 복구 키를 저장하세요.\n4. 컴퓨터 또는 메인보드 제조업체 웹사이트에서 BIOS 업데이트를 찾아 안내에 따르세요.\n5. 작업을 저장하고 시작 메뉴에서 Windows 메모리 진단을 검색하여 검사를 실행하세요.\n6. 계속되면 제조업체나 수리점에 문의하세요."
+
+[text.pt]
+title = "Tela azul: falha de hardware"
+description = "O processador ou outra peça relatou uma falha grave. Calor, overclock ou uma peça desgastada são as causas mais comuns."
+steps = "1. Se você fez overclock do processador, da memória ou da placa de vídeo, volte às configurações padrão.\n2. Limpe a poeira das ventoinhas e das saídas de ar e verifique se todas giram.\n3. Antes de mudar algo na BIOS, guarde a chave de recuperação do BitLocker.\n4. Procure uma atualização de BIOS no site do fabricante do computador ou da placa-mãe e siga as instruções.\n5. Salve seu trabalho, procure Diagnóstico de Memória do Windows no menu Iniciar e execute o teste.\n6. Se continuar, procure o fabricante ou uma assistência técnica."
+
+[text.ru]
+title = "Синий экран: сбой оборудования"
+description = "Процессор или другая деталь сообщили о серьёзном сбое. Обычно причина в перегреве, разгоне или износе детали."
+steps = "1. Если процессор, память или видеокарта разогнаны, верните стандартные настройки.\n2. Очистите вентиляторы и решётки от пыли и убедитесь, что все вентиляторы вращаются.\n3. Прежде чем что-либо менять в BIOS, сохраните ключ восстановления BitLocker.\n4. Найдите обновление BIOS на сайте производителя компьютера или материнской платы и следуйте его инструкции.\n5. Сохраните работу, найдите в меню «Пуск» средство проверки памяти Windows и запустите проверку.\n6. Если проблема сохраняется, обратитесь к производителю или в сервис."
+
+[text.zh]
+title = "蓝屏：硬件故障"
+description = "处理器或其他部件报告了严重故障。常见原因是过热、超频或部件老化。"
+steps = "1. 如果对处理器、内存或显卡进行了超频，请恢复默认设置。\n2. 请清理风扇和通风口的灰尘，并确认所有风扇都在转动。\n3. 在更改 BIOS 设置之前，请保存 BitLocker 恢复密钥。\n4. 请在电脑或主板制造商的网站查找 BIOS 更新，并按照说明操作。\n5. 请保存工作，在“开始”菜单中搜索“Windows 内存诊断”并运行测试。\n6. 如果问题持续，请联系制造商或维修服务。"

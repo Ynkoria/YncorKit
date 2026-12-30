@@ -1,0 +1,58 @@
+[rule]
+channel = "Application"
+sources = ["Desktop Window Manager"]
+event_ids = [9020]
+days = 7
+min_count = 2
+status = "manual"
+priority = 4
+
+[text.en]
+title = "The part of Windows that draws the screen failed"
+description = "The screen may flicker or go black. The graphics driver is the usual cause."
+steps = "1. Install the latest graphics driver from the website of the graphics card manufacturer.\n2. Restart the computer.\n3. Open Terminal as administrator and run these two commands in order: DISM /Online /Cleanup-Image /RestoreHealth and sfc /scannow"
+
+[text.tr]
+title = "Windows'un ekranı çizen bileşeni hata verdi"
+description = "Ekran titreyebilir veya kararabilir. Neden genellikle ekran kartı sürücüsüdür."
+steps = "1. Ekran kartı üreticisinin sitesinden en yeni ekran kartı sürücüsünü yükleyin.\n2. Bilgisayarı yeniden başlatın.\n3. Terminal'i yönetici olarak açıp şu iki komutu sırayla çalıştırın: DISM /Online /Cleanup-Image /RestoreHealth ve sfc /scannow"
+
+[text.de]
+title = "Die Bildschirmdarstellung von Windows ist ausgefallen"
+description = "Der Bildschirm kann flackern oder schwarz werden. Meist liegt es am Grafiktreiber."
+steps = "1. Installieren Sie den neuesten Grafiktreiber von der Website des Grafikkartenherstellers.\n2. Starten Sie den Computer neu.\n3. Öffnen Sie das Terminal als Administrator und führen Sie nacheinander diese zwei Befehle aus: DISM /Online /Cleanup-Image /RestoreHealth und sfc /scannow"
+
+[text.es]
+title = "Falló el componente de Windows que dibuja la pantalla"
+description = "La pantalla puede parpadear o quedar en negro. La causa habitual es el controlador gráfico."
+steps = "1. Instala el controlador gráfico más reciente desde el sitio web del fabricante de la tarjeta.\n2. Reinicia el equipo.\n3. Abre Terminal como administrador y ejecuta estos dos comandos en orden: DISM /Online /Cleanup-Image /RestoreHealth y sfc /scannow"
+
+[text.fr]
+title = "Le composant de Windows qui dessine l'écran a échoué"
+description = "L'écran peut clignoter ou devenir noir. Le pilote graphique est souvent en cause."
+steps = "1. Installez le dernier pilote graphique depuis le site du fabricant de la carte.\n2. Redémarrez l'ordinateur.\n3. Ouvrez le Terminal en tant qu'administrateur et exécutez ces deux commandes dans l'ordre : DISM /Online /Cleanup-Image /RestoreHealth et sfc /scannow"
+
+[text.ja]
+title = "画面を描画する Windows の部品でエラーが起きました"
+description = "画面がちらついたり黒くなったりすることがあります。多くはグラフィックス ドライバーが原因です。"
+steps = "1. グラフィックスカードのメーカーのサイトから最新のドライバーをインストールしてください。\n2. パソコンを再起動してください。\n3. ターミナルを管理者として開き、次の 2 つのコマンドを順に実行してください: DISM /Online /Cleanup-Image /RestoreHealth と sfc /scannow"
+
+[text.ko]
+title = "화면을 그리는 Windows 구성 요소에 오류 발생"
+description = "화면이 깜박이거나 검게 변할 수 있습니다. 대개 그래픽 드라이버가 원인입니다."
+steps = "1. 그래픽 카드 제조업체 웹사이트에서 최신 그래픽 드라이버를 설치하세요.\n2. 컴퓨터를 다시 시작하세요.\n3. 터미널을 관리자 권한으로 열고 다음 두 명령을 순서대로 실행하세요: DISM /Online /Cleanup-Image /RestoreHealth 및 sfc /scannow"
+
+[text.pt]
+title = "O componente do Windows que desenha a tela falhou"
+description = "A tela pode piscar ou escurecer. Em geral a causa é o driver de vídeo."
+steps = "1. Instale o driver de vídeo mais recente do site do fabricante da placa.\n2. Reinicie o computador.\n3. Abra o Terminal como administrador e execute estes dois comandos em ordem: DISM /Online /Cleanup-Image /RestoreHealth e sfc /scannow"
+
+[text.ru]
+title = "Сбой компонента Windows, который рисует экран"
+description = "Экран может мерцать или гаснуть. Обычно причина в графическом драйвере."
+steps = "1. Установите новейший графический драйвер с сайта производителя видеокарты.\n2. Перезагрузите компьютер.\n3. Откройте Терминал от имени администратора и выполните по очереди две команды: DISM /Online /Cleanup-Image /RestoreHealth и sfc /scannow"
+
+[text.zh]
+title = "Windows 的屏幕绘制组件出错"
+description = "屏幕可能闪烁或变黑。原因通常是显卡驱动程序。"
+steps = "1. 请从显卡制造商的网站安装最新的显卡驱动程序。\n2. 请重启电脑。\n3. 请以管理员身份打开终端，依次运行以下两条命令：DISM /Online /Cleanup-Image /RestoreHealth 和 sfc /scannow"

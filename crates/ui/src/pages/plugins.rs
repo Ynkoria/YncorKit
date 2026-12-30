@@ -1,3 +1,4 @@
+use crate::feature::Feature;
 use crate::main_window::{MainWindow, PluginMessage};
 use crate::style::*;
 use gpui::*;
@@ -11,13 +12,14 @@ impl MainWindow {
             .enumerate()
             .map(|(index, plugin)| self.plugin_row(plugin, index == 0, cx))
             .collect();
+        let features = Feature::ALL.map(|feature| self.feature_row(feature, rows.is_empty(), cx));
         div()
             .flex()
             .flex_col()
             .flex_shrink_0()
             .gap(px(8.))
             .child(title(15., self.text("plugins.title")))
-            .child(panel().children(rows).child(self.add_row(cx)))
+            .child(panel().children(rows).children(features).child(self.add_row(cx)))
     }
 
     fn plugin_row(&self, plugin: &Plugin, first: bool, cx: &mut Context<Self>) -> Div {
@@ -39,6 +41,24 @@ impl MainWindow {
                     .child(muted(12.5).child(details)),
             )
             .children(remove)
+    }
+
+    fn feature_row(&self, feature: Feature, first: bool, cx: &mut Context<Self>) -> Div {
+        let name = format!("plugins.{}", feature.name());
+        let (heading, is_on) = (self.text(&name), self.has(feature));
+        list_row(first && feature == Feature::ALL[0])
+            .child(feature.icon().size(px(20.)).text_color(rgb(highlight_color())))
+            .child(
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .child(title(14.5, heading.clone()))
+                    .child(muted(12.5).child(self.text(&format!("{name}_description")))),
+            )
+            .child(
+                switch(feature.name(), is_on, heading)
+                    .on_click(cx.listener(move |this, _, _, cx| this.toggle_feature(feature, cx))),
+            )
     }
 
     fn add_row(&self, cx: &mut Context<Self>) -> Div {

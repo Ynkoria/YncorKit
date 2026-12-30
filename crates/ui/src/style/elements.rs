@@ -87,6 +87,32 @@ pub fn checkbox(id: impl Into<ElementId>, checked: bool, text: SharedString) -> 
         .child(div().min_w_0().truncate().child(text))
 }
 
+pub fn switch(id: impl Into<ElementId>, is_on: bool, text: SharedString) -> Stateful<Div> {
+    let color = highlight_color();
+    let knob = div().rounded_full().bg(white());
+    let track = if is_on { rgb(color) } else { rgb(tone(0x4a494e)) };
+    div()
+        .id(id)
+        .role(Role::Switch)
+        .aria_label(text)
+        .aria_toggled(if is_on { Toggled::True } else { Toggled::False })
+        .tab_index(0)
+        .flex()
+        .flex_shrink_0()
+        .items_center()
+        .when(is_on, |track| track.justify_end().shadow(glow(color, 0x38, 8.)))
+        .w(px(35.))
+        .h(px(19.))
+        .px(px(2.))
+        .rounded_full()
+        .border_1()
+        .border_color(transparent_black())
+        .bg(track)
+        .cursor_pointer()
+        .focus_visible(|style| style.border_color(rgb(text_color())))
+        .child(div().size(px(14.)).child(glide_alone(usize::from(is_on), knob)))
+}
+
 pub fn list_row(first: bool) -> Div {
     div()
         .flex()

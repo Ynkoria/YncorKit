@@ -15,20 +15,12 @@ pub enum Group {
     Large,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum Risk {
-    Low,
-    Medium,
-}
-
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Category {
     pub name: String,
     pub place: Place,
     pub group: Group,
-    pub risk: Option<Risk>,
     #[serde(default)]
     selected: bool,
     #[serde(default)]
@@ -100,6 +92,7 @@ mod tests {
         assert_eq!(Plan::parse(&category("documents", "")), None);
         assert_eq!(Plan::parse(&category("user_temp", "path = \"C:/\"")), None);
         assert_eq!(Plan::parse(&category("user_temp", "").repeat(2)), None);
+        assert_eq!(Plan::parse(&category("user_temp", "risk = \"low\"")), None);
         assert_eq!(Plan::parse(""), None);
     }
 }

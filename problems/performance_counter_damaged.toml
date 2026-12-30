@@ -1,0 +1,58 @@
+[rule]
+channel = "Application"
+sources = ["Microsoft-Windows-Perflib", "Perflib"]
+event_ids = [1008, 1023]
+days = 7
+min_count = 1
+status = "manual"
+priority = 9
+
+[text.en]
+title = "Performance measurements could not be read"
+description = "Programs that show how busy the computer is may report wrong or missing values. The list of counters in Windows may be damaged."
+steps = "1. Open Command Prompt as administrator and run these commands in order: cd /d %windir%\\System32, lodctr /R, cd /d %windir%\\SysWOW64, lodctr /R and winmgmt /resyncperf\n2. Restart the computer."
+
+[text.tr]
+title = "Performans ölçümleri alınamadı"
+description = "Bilgisayarın ne kadar meşgul olduğunu gösteren programlar yanlış veya eksik değerler verebilir. Windows'taki sayaç listesi bozulmuş olabilir."
+steps = "1. Komut İstemi'ni yönetici olarak açıp şu komutları sırayla çalıştırın: cd /d %windir%\\System32, lodctr /R, cd /d %windir%\\SysWOW64, lodctr /R ve winmgmt /resyncperf\n2. Bilgisayarı yeniden başlatın."
+
+[text.de]
+title = "Leistungsmesswerte konnten nicht gelesen werden"
+description = "Programme, die die Auslastung anzeigen, können falsche oder fehlende Werte liefern. Die Liste der Leistungsindikatoren in Windows ist vielleicht beschädigt."
+steps = "1. Öffnen Sie die Eingabeaufforderung als Administrator und führen Sie diese Befehle nacheinander aus: cd /d %windir%\\System32, lodctr /R, cd /d %windir%\\SysWOW64, lodctr /R und winmgmt /resyncperf\n2. Starten Sie den Computer neu."
+
+[text.es]
+title = "No se pudieron leer las mediciones de rendimiento"
+description = "Los programas que muestran la carga del equipo pueden dar valores erróneos o vacíos. Puede que la lista de contadores de Windows esté dañada."
+steps = "1. Abre Símbolo del sistema como administrador y ejecuta estos comandos en orden: cd /d %windir%\\System32, lodctr /R, cd /d %windir%\\SysWOW64, lodctr /R y winmgmt /resyncperf\n2. Reinicia el equipo."
+
+[text.fr]
+title = "Les mesures de performances n'ont pas pu être lues"
+description = "Les programmes qui affichent la charge de l'ordinateur peuvent donner des valeurs fausses ou absentes. La liste des compteurs de Windows est peut-être endommagée."
+steps = "1. Ouvrez l'Invite de commandes en tant qu'administrateur et exécutez ces commandes dans l'ordre : cd /d %windir%\\System32, lodctr /R, cd /d %windir%\\SysWOW64, lodctr /R et winmgmt /resyncperf\n2. Redémarrez l'ordinateur."
+
+[text.ja]
+title = "パフォーマンスの測定値を取得できませんでした"
+description = "パソコンの負荷を表示するプログラムで、値が間違っていたり表示されなかったりすることがあります。Windows のカウンターの一覧が壊れている可能性があります。"
+steps = "1. コマンド プロンプトを管理者として開き、次のコマンドを順に実行してください: cd /d %windir%\\System32、lodctr /R、cd /d %windir%\\SysWOW64、lodctr /R、winmgmt /resyncperf\n2. パソコンを再起動してください。"
+
+[text.ko]
+title = "성능 측정값을 가져오지 못했습니다"
+description = "컴퓨터의 부하를 보여 주는 프로그램이 잘못된 값이나 빈 값을 표시할 수 있습니다. Windows의 카운터 목록이 손상되었을 수 있습니다."
+steps = "1. 명령 프롬프트를 관리자 권한으로 열고 다음 명령을 순서대로 실행하세요: cd /d %windir%\\System32, lodctr /R, cd /d %windir%\\SysWOW64, lodctr /R, winmgmt /resyncperf\n2. 컴퓨터를 다시 시작하세요."
+
+[text.pt]
+title = "Não foi possível ler as medições de desempenho"
+description = "Programas que mostram a carga do computador podem exibir valores errados ou ausentes. A lista de contadores do Windows pode estar danificada."
+steps = "1. Abra o Prompt de Comando como administrador e execute estes comandos em ordem: cd /d %windir%\\System32, lodctr /R, cd /d %windir%\\SysWOW64, lodctr /R e winmgmt /resyncperf\n2. Reinicie o computador."
+
+[text.ru]
+title = "Не удалось получить показатели производительности"
+description = "Программы, показывающие загрузку компьютера, могут выдавать неверные или пустые значения. Возможно, список счётчиков Windows повреждён."
+steps = "1. Откройте командную строку от имени администратора и выполните по порядку: cd /d %windir%\\System32, lodctr /R, cd /d %windir%\\SysWOW64, lodctr /R и winmgmt /resyncperf\n2. Перезагрузите компьютер."
+
+[text.zh]
+title = "无法获取性能测量数据"
+description = "显示电脑负载的程序可能给出错误或缺失的数值。Windows 中的计数器列表可能已损坏。"
+steps = "1. 以管理员身份打开命令提示符，依次运行以下命令：cd /d %windir%\\System32、lodctr /R、cd /d %windir%\\SysWOW64、lodctr /R 和 winmgmt /resyncperf\n2. 请重启电脑。"

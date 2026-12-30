@@ -11,14 +11,13 @@ use gpui::*;
 use yncorkit_scan::{Finding, Status};
 
 impl MainWindow {
-    pub fn warnings_page(&self, area: Stateful<Div>, cx: &mut Context<Self>) -> Stateful<Div> {
+    pub fn all_warnings(&self, area: Stateful<Div>, cx: &mut Context<Self>) -> Stateful<Div> {
         let problems = self.search_in(self.scan.problems(), cx);
         let unrecognized = self.search_in(self.scan.with_status(Status::Unknown), cx);
         let hidden = self.search_in(self.scan.with_status(Status::Hidden), cx);
         let past = self.search_in(self.scan.with_status(Status::Past), cx);
         let empty = problems.is_empty() && unrecognized.is_empty() && past.is_empty();
-        area.child(div().flex().child(self.period_picker(cx)))
-            .when(empty, |area| area.child(self.no_results()))
+        area.when(empty, |area| area.child(self.no_results()))
             .when(!problems.is_empty(), |area| {
                 area.child(self.warning_list(&problems, cx))
             })
@@ -48,7 +47,10 @@ impl MainWindow {
     }
 
     pub fn finding_matches_search(&self, finding: &Finding, cx: &App) -> bool {
-        let texts = ["title", "description"].map(|area| self.finding_text(finding, area));
+        let texts = [
+            self.finding_text(finding, |text| &text.title),
+            self.finding_text(finding, |text| &text.description),
+        ];
         self.matches_search(&texts, cx)
     }
 

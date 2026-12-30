@@ -3,7 +3,7 @@ use crate::main_window::{Cleanup, Found, MainWindow};
 use crate::style::*;
 use gpui::prelude::*;
 use gpui::*;
-use yncorkit_plugins::cleanup::{Category, Risk};
+use yncorkit_plugins::cleanup::{Category, Group};
 
 impl MainWindow {
     pub fn category_row(
@@ -21,6 +21,8 @@ impl MainWindow {
         let available = !administrator && found.amount.files > 0;
         let expanded = cleanup.expanded == Some(index);
         let selected = found.selected && available;
+        let level = self.category_risk(category).level;
+        let shows_risk = !administrator && category.group != Group::Safe;
         let mark = checkbox(("category", index), selected, text("title"))
             .flex_1()
             .min_w_0()
@@ -51,7 +53,7 @@ impl MainWindow {
                     .items_center()
                     .gap(px(8.))
                     .child(mark)
-                    .children(category.risk.map(|risk| self.risk_badge(risk)))
+                    .children(shows_risk.then(|| self.risk_badge(level)))
                     .child(muted(12.5).flex_shrink_0().child(self.size_text(found)))
                     .child(self.expand_button(index, found, expanded, cx)),
             )
@@ -65,14 +67,6 @@ impl MainWindow {
             Some(_) if found.amount.files == 0 => self.text("cleanup.empty"),
             Some(_) => format_size(&self.translation, found.amount.bytes).into(),
         }
-    }
-
-    fn risk_badge(&self, risk: Risk) -> Div {
-        let (name, color) = match risk {
-            Risk::Low => ("cleanup.low_risk", good_color()),
-            Risk::Medium => ("cleanup.medium_risk", alert_color()),
-        };
-        badge(color, None, self.text(name)).h(px(20.)).px(px(7.)).text_size(font_size(11.))
     }
 
     fn expand_button(

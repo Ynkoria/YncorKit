@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-Kernel-Processor-Power"]
+event_ids = [1, 2, 3, 5, 6, 27, 31, 33, 34, 35, 36, 54]
+days = 30
+min_count = 1
+status = "manual"
+priority = 7
+
+[text.en]
+title = "Power saving of the processor is turned off by a firmware fault"
+description = "The computer may run hotter and use more battery than it should."
+steps = "1. Before you change anything in the BIOS, save your BitLocker recovery key.\n2. Look for a BIOS update on the website of the computer or motherboard manufacturer and follow its instructions."
+
+[text.tr]
+title = "İşlemcinin güç tasarrufu donanım yazılımı hatası yüzünden kapalı"
+description = "Bilgisayar gereğinden fazla ısınabilir ve daha çok pil harcayabilir."
+steps = "1. BIOS'ta bir şey değiştirmeden önce BitLocker kurtarma anahtarınızı kaydedin.\n2. Bilgisayar veya anakart üreticisinin sitesinde BIOS güncellemesi arayın ve oradaki yönergeleri izleyin."
+
+[text.de]
+title = "Energiesparfunktionen des Prozessors sind durch einen Firmwarefehler aus"
+description = "Der Computer kann wärmer werden und mehr Akku verbrauchen als nötig."
+steps = "1. Sichern Sie Ihren BitLocker-Wiederherstellungsschlüssel, bevor Sie etwas im BIOS ändern.\n2. Suchen Sie auf der Website des Computer- oder Mainboardherstellers nach einem BIOS-Update und folgen Sie der Anleitung."
+
+[text.es]
+title = "El ahorro de energía del procesador está desactivado por un fallo del firmware"
+description = "El equipo puede calentarse más y gastar más batería de lo debido."
+steps = "1. Antes de cambiar algo en la BIOS, guarda tu clave de recuperación de BitLocker.\n2. Busca una actualización de BIOS en el sitio web del fabricante del equipo o de la placa base y sigue sus instrucciones."
+
+[text.fr]
+title = "L'économie d'énergie du processeur est désactivée par un défaut du micrologiciel"
+description = "L'ordinateur peut chauffer et consommer plus que prévu."
+steps = "1. Avant de modifier quoi que ce soit dans le BIOS, enregistrez votre clé de récupération BitLocker.\n2. Cherchez une mise à jour du BIOS sur le site du fabricant de l'ordinateur ou de la carte mère et suivez ses instructions."
+
+[text.ja]
+title = "ファームウェアの問題でプロセッサの省電力機能が無効です"
+description = "パソコンが必要以上に熱くなり、バッテリーの消費が増えることがあります。"
+steps = "1. BIOS の設定を変更する前に、BitLocker の回復キーを保存してください。\n2. パソコンまたはマザーボードのメーカーのサイトで BIOS の更新を探し、その手順に従ってください。"
+
+[text.ko]
+title = "펌웨어 문제로 프로세서 절전 기능이 꺼짐"
+description = "컴퓨터가 필요 이상으로 뜨거워지고 배터리를 더 많이 쓸 수 있습니다."
+steps = "1. BIOS에서 무언가를 변경하기 전에 BitLocker 복구 키를 저장하세요.\n2. 컴퓨터 또는 메인보드 제조업체 웹사이트에서 BIOS 업데이트를 찾아 안내에 따르세요."
+
+[text.pt]
+title = "A economia de energia do processador está desligada por falha do firmware"
+description = "O computador pode esquentar mais e gastar mais bateria do que deveria."
+steps = "1. Antes de mudar algo na BIOS, guarde a chave de recuperação do BitLocker.\n2. Procure uma atualização de BIOS no site do fabricante do computador ou da placa-mãe e siga as instruções."
+
+[text.ru]
+title = "Энергосбережение процессора отключено из-за ошибки прошивки"
+description = "Компьютер может сильнее греться и быстрее расходовать заряд."
+steps = "1. Прежде чем что-либо менять в BIOS, сохраните ключ восстановления BitLocker.\n2. Найдите обновление BIOS на сайте производителя компьютера или материнской платы и следуйте его инструкции."
+
+[text.zh]
+title = "由于固件问题，处理器节能功能已关闭"
+description = "电脑可能比正常情况更热、更耗电。"
+steps = "1. 在更改 BIOS 设置之前，请保存 BitLocker 恢复密钥。\n2. 请在电脑或主板制造商的网站查找 BIOS 更新，并按照说明操作。"

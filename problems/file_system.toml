@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Ntfs", "Microsoft-Windows-Ntfs", "exFat", "Fastfat"]
+event_ids = [55, 98]
+days = 30
+min_count = 1
+status = "manual"
+priority = 1
+
+[text.en]
+title = "The disk's file system is damaged"
+description = "Windows found damage in how files are organized on the disk."
+steps = "1. Back up your important files first.\n2. In File Explorer, right-click the disk and choose Properties > Tools > Check."
+
+[text.tr]
+title = "Diskin dosya sistemi bozulmuş"
+description = "Windows, diskteki dosya düzeninde bozulma buldu."
+steps = "1. Önce önemli dosyalarınızı yedekleyin.\n2. Dosya Gezgini'nde diske sağ tıklayıp Özellikler > Araçlar > Denetle yolunu izleyin."
+
+[text.de]
+title = "Das Dateisystem des Datenträgers ist beschädigt"
+description = "Windows hat Schäden in der Ordnung der Dateien auf dem Datenträger gefunden."
+steps = "1. Sichern Sie zuerst wichtige Dateien.\n2. Klicken Sie im Explorer mit rechts auf den Datenträger und wählen Sie Eigenschaften > Tools > Prüfen."
+
+[text.es]
+title = "El sistema de archivos del disco está dañado"
+description = "Windows encontró daños en la organización de los archivos del disco."
+steps = "1. Haz primero una copia de tus archivos importantes.\n2. En el Explorador de archivos, haz clic derecho en el disco y elige Propiedades > Herramientas > Comprobar."
+
+[text.fr]
+title = "Le système de fichiers du disque est endommagé"
+description = "Windows a trouvé des dommages dans l'organisation des fichiers du disque."
+steps = "1. Sauvegardez d'abord vos fichiers importants.\n2. Dans l'Explorateur de fichiers, faites un clic droit sur le disque puis Propriétés > Outils > Vérifier."
+
+[text.ja]
+title = "ディスクのファイルシステムが破損しています"
+description = "ディスク上のファイルの管理情報に破損が見つかりました。"
+steps = "1. 先に大切なファイルをバックアップしてください。\n2. エクスプローラーでディスクを右クリックし、プロパティ > ツール > チェック を選んでください。"
+
+[text.ko]
+title = "디스크의 파일 시스템이 손상됨"
+description = "Windows가 디스크의 파일 구성에서 손상을 발견했습니다."
+steps = "1. 먼저 중요한 파일을 백업하세요.\n2. 파일 탐색기에서 디스크를 마우스 오른쪽 단추로 클릭하고 속성 > 도구 > 검사를 선택하세요."
+
+[text.pt]
+title = "O sistema de arquivos do disco está danificado"
+description = "O Windows encontrou danos na organização dos arquivos do disco."
+steps = "1. Primeiro, faça uma cópia dos seus arquivos importantes.\n2. No Explorador de Arquivos, clique com o botão direito no disco e escolha Propriedades > Ferramentas > Verificar."
+
+[text.ru]
+title = "Файловая система диска повреждена"
+description = "Windows нашла повреждения в структуре файлов на диске."
+steps = "1. Сначала сделайте копию важных файлов.\n2. В Проводнике щёлкните диск правой кнопкой и выберите Свойства > Сервис > Проверить."
+
+[text.zh]
+title = "磁盘的文件系统已损坏"
+description = "Windows 发现磁盘上的文件组织结构有损坏。"
+steps = "1. 请先备份重要文件。\n2. 在文件资源管理器中右键单击该磁盘，选择 属性 > 工具 > 检查。"

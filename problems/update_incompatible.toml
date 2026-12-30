@@ -1,0 +1,74 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-WindowsUpdateClient"]
+event_ids = [20]
+days = 7
+min_count = 1
+status = "manual"
+priority = 5
+contains_any = ["0xc1900101", "0xc1900208"]
+group_by = 1
+
+[rule.resolved_by]
+event_id = 19
+index = 0
+
+[text.en]
+title = "A driver or program does not fit the new Windows version"
+description = "{subject}\nWindows went back to the previous version. Before you try again, also unplug devices you do not need."
+steps = "1. Install the latest driver from the website of the computer or device manufacturer.\n2. Unplug devices you do not need until the update is finished.\n3. If you use another antivirus program, update it. If the error stays, uninstall it for a while and try again. Windows then uses its own protection.\n4. Try the update again in Settings > Windows Update."
+private = "An update"
+
+[text.tr]
+title = "Bir sürücü veya program yeni Windows sürümüne uymuyor"
+description = "{subject}\nWindows önceki sürüme döndü. Yeniden denemeden önce gerekmeyen aygıtları da çıkarın."
+steps = "1. Bilgisayarın veya aygıtın üreticisinin sitesinden en yeni sürücüyü yükleyin.\n2. Güncelleme bitene kadar gerekmeyen aygıtları çıkarın.\n3. Başka bir virüsten koruma programı kullanıyorsanız güncelleyin. Hata sürerse bir süreliğine kaldırıp yeniden deneyin, bu sırada Windows kendi korumasını kullanır.\n4. Güncellemeyi Ayarlar > Windows Update üzerinden yeniden deneyin."
+private = "Bir güncelleme"
+
+[text.de]
+title = "Ein Treiber oder Programm passt nicht zur neuen Windows-Version"
+description = "{subject}\nWindows ist zur vorherigen Version zurückgekehrt. Trennen Sie vor dem nächsten Versuch auch nicht benötigte Geräte."
+steps = "1. Installieren Sie den neuesten Treiber von der Website des Computer- oder Geräteherstellers.\n2. Trennen Sie nicht benötigte Geräte, bis das Update abgeschlossen ist.\n3. Verwenden Sie ein anderes Antivirenprogramm, aktualisieren Sie es. Bleibt der Fehler, deinstallieren Sie es vorübergehend und versuchen Sie es erneut. Windows nutzt dann den eigenen Schutz.\n4. Versuchen Sie das Update unter Einstellungen > Windows Update erneut."
+private = "Ein Update"
+
+[text.es]
+title = "Un controlador o programa no es compatible con la nueva versión de Windows"
+description = "{subject}\nWindows volvió a la versión anterior. Antes de reintentarlo, desconecta también los dispositivos que no necesites."
+steps = "1. Instala el controlador más reciente desde el sitio web del fabricante del equipo o del dispositivo.\n2. Desconecta los dispositivos que no necesites hasta que termine la actualización.\n3. Si usas otro antivirus, actualízalo. Si el error sigue, desinstálalo por un tiempo y vuelve a intentarlo. Windows usará entonces su propia protección.\n4. Vuelve a intentar la actualización en Configuración > Windows Update."
+private = "Una actualización"
+
+[text.fr]
+title = "Un pilote ou un programme n'est pas compatible avec la nouvelle version de Windows"
+description = "{subject}\nWindows est revenu à la version précédente. Avant de réessayer, débranchez aussi les appareils inutiles."
+steps = "1. Installez le dernier pilote depuis le site du fabricant de l'ordinateur ou du périphérique.\n2. Débranchez les appareils inutiles jusqu'à la fin de la mise à jour.\n3. Si vous utilisez un autre antivirus, mettez-le à jour. Si l'erreur persiste, désinstallez-le un moment et réessayez. Windows utilise alors sa propre protection.\n4. Réessayez la mise à jour dans Paramètres > Windows Update."
+private = "Une mise à jour"
+
+[text.ja]
+title = "新しいバージョンの Windows に合わないドライバーまたはプログラムがあります"
+description = "{subject}\nWindows は以前のバージョンに戻りました。もう一度試す前に、不要な機器も取り外してください。"
+steps = "1. パソコンまたは機器のメーカーのサイトから最新のドライバーをインストールしてください。\n2. 更新が終わるまで、不要なデバイスを取り外してください。\n3. 別のウイルス対策ソフトを使っている場合は更新してください。直らない場合は一時的にアンインストールしてもう一度試してください。その間は Windows 自身の保護が働きます。\n4. 設定 > Windows Update で更新をもう一度試してください。"
+private = "更新プログラム"
+
+[text.ko]
+title = "새 Windows 버전과 맞지 않는 드라이버 또는 프로그램"
+description = "{subject}\nWindows가 이전 버전으로 돌아갔습니다. 다시 시도하기 전에 필요 없는 장치도 분리하세요."
+steps = "1. 컴퓨터 또는 장치 제조업체 웹사이트에서 최신 드라이버를 설치하세요.\n2. 업데이트가 끝날 때까지 필요 없는 장치를 분리하세요.\n3. 다른 백신 프로그램을 사용 중이면 업데이트하세요. 오류가 계속되면 잠시 제거하고 다시 시도하세요. 그동안 Windows 자체 보호 기능이 작동합니다.\n4. 설정 > Windows 업데이트에서 업데이트를 다시 시도하세요."
+private = "업데이트"
+
+[text.pt]
+title = "Um driver ou programa não é compatível com a nova versão do Windows"
+description = "{subject}\nO Windows voltou à versão anterior. Antes de tentar de novo, desconecte também os dispositivos desnecessários."
+steps = "1. Instale o driver mais recente do site do fabricante do computador ou do dispositivo.\n2. Desconecte os dispositivos desnecessários até a atualização terminar.\n3. Se usa outro antivírus, atualize-o. Se o erro continuar, desinstale-o por um tempo e tente de novo. O Windows usará a própria proteção.\n4. Tente a atualização de novo em Configurações > Windows Update."
+private = "Uma atualização"
+
+[text.ru]
+title = "Драйвер или программа не подходит к новой версии Windows"
+description = "{subject}\nWindows вернулась к прежней версии. Перед новой попыткой отключите и ненужные устройства."
+steps = "1. Установите новейший драйвер с сайта производителя компьютера или устройства.\n2. Отключите ненужные устройства до окончания обновления.\n3. Если вы используете другой антивирус, обновите его. Если ошибка останется, временно удалите его и повторите попытку. Windows включит собственную защиту.\n4. Повторите обновление: Параметры > Центр обновления Windows."
+private = "Обновление"
+
+[text.zh]
+title = "某个驱动程序或程序与新的 Windows 版本不兼容"
+description = "{subject}\nWindows 已恢复到以前的版本。重试之前，请同时拔下不需要的设备。"
+steps = "1. 请从电脑或设备制造商的网站安装最新的驱动程序。\n2. 在更新完成之前，拔下不需要的设备。\n3. 如果使用了其他杀毒软件，请更新它。如果错误仍然存在，请暂时卸载后重试，期间 Windows 会使用自带的防护。\n4. 请在 设置 > Windows 更新 中重试更新。"
+private = "某个更新"

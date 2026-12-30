@@ -1,10 +1,11 @@
 use crate::style::corner_scale;
 use gpui::*;
+use super::opening::Part;
 use std::f32::consts::{FRAC_PI_2, PI, TAU};
 
-const INNER: f32 = 0.405;
 const CENTER: f32 = 0.325;
-const LABEL: f32 = 0.718;
+const SPACE: f32 = 0.08;
+const ICON: f32 = 0.54;
 const GAP: f32 = 0.034;
 const CORNER: f32 = 0.075;
 
@@ -12,11 +13,16 @@ const CORNER: f32 = 0.075;
 pub struct Shape {
     pub count: usize,
     pub radius: f32,
+    pub center: f32,
 }
 
 impl Shape {
     pub fn center_radius(self) -> f32 {
-        self.radius * CENTER
+        self.radius * CENTER * self.center
+    }
+
+    pub fn inner_radius(self) -> f32 {
+        self.center_radius() + self.radius * SPACE
     }
 
     pub fn is_center(self, x: f32, y: f32) -> bool {
@@ -28,7 +34,7 @@ impl Shape {
     }
 
     pub fn slice_at(self, x: f32, y: f32) -> Option<usize> {
-        if x.hypot(y) < self.radius * INNER {
+        if x.hypot(y) < self.inner_radius() {
             return None;
         }
         let turn = (y.atan2(x) + FRAC_PI_2).rem_euclid(TAU) / TAU;
@@ -36,8 +42,13 @@ impl Shape {
     }
 
     pub fn label_position(self, slice: usize) -> (f32, f32) {
-        let angle = self.direction(slice);
-        let distance = self.radius * LABEL;
+        self.icon_position(slice, self.radius, Part::OPEN)
+    }
+
+    pub fn icon_position(self, slice: usize, edge: f32, part: Part) -> (f32, f32) {
+        let angle = self.direction(slice) + part.turn;
+        let inner = self.inner_radius();
+        let distance = inner + (edge - inner) * ICON * part.reach;
         (distance * angle.cos(), distance * angle.sin())
     }
 
@@ -46,19 +57,28 @@ impl Shape {
         (self.radius * angle.cos(), self.radius * angle.sin())
     }
 
-    fn direction(self, slice: usize) -> f32 {
+    pub fn half_angle(self, distance: f32) -> f32 {
+        PI / self.count as f32 - (self.radius * GAP / distance).asin()
+    }
+
+    pub fn direction(self, slice: usize) -> f32 {
         slice as f32 * TAU / self.count as f32 - FRAC_PI_2
     }
 
     pub fn slice_path(
         self,
         slice: usize,
+        part: Part,
         center: Point<Pixels>,
         mut path: PathBuilder,
     ) -> Option<Path> {
-        let (outer, inner) = (self.radius, self.radius * INNER);
-        let (gap, corner) = (self.radius * GAP, self.radius * CORNER * corner_scale().min(2.2));
-        let half = PI / self.count as f32;
+        let inner = self.inner_radius();
+        let outer = inner + (self.radius - inner) * part.reach;
+        let corner = self.radius * CORNER * corner_scale().min(2.2);
+        let corner = corner.min((outer - inner) * 0.45);
+        if outer - inner < 1. {
+            return None;
+        }
         let at = |radius: f32, angle: f32| {
             center + point(px(radius * angle.cos()), px(radius * angle.sin()))
         };
@@ -67,9 +87,9 @@ impl Shape {
             let way = to - from;
             from + way * (corner / (outer - inner))
         };
-        let direction = self.direction(slice);
-        let outer_half = half - (gap / outer).asin();
-        let inner_half = half - (gap / inner).asin();
+        let direction = self.direction(slice) + part.turn;
+        let outer_half = self.half_angle(outer);
+        let inner_half = self.half_angle(inner);
         let (outer_cut, inner_cut) = (corner / outer, corner / inner);
         let outer_ends = [-1., 1.].map(|side| at(outer, direction + side * outer_half));
         let inner_ends = [-1., 1.].map(|side| at(inner, direction + side * inner_half));
@@ -103,13 +123,14 @@ impl Shape {
 #[cfg(test)]
 mod tests {
     use gpui::{PathBuilder, point, px};
-    use super::Shape;
+    use super::{Part, Shape};
 
     #[test]
     fn slices_are_found_by_direction() {
         let shape = Shape {
             count: 6,
             radius: 100.,
+            center: 1.,
         };
         assert_eq!(shape.slice_at(0., -80.), Some(0));
         assert_eq!(shape.slice_at(70., -40.), Some(1));
@@ -121,12 +142,12 @@ mod tests {
 
     #[test]
     fn every_label_lies_in_its_own_slice() {
-        for count in [4, 6, 8] {
-            let shape = Shape { count, radius: 190. };
+        for (count, center) in [4, 6, 8].into_iter().flat_map(|count| [0.7, 1., 1.3].map(|center| (count, center))) {
+            let shape = Shape { count, radius: 190., center };
             for slice in 0..count {
                 let (x, y) = shape.label_position(slice);
                 assert_eq!(shape.slice_at(x, y), Some(slice));
-                assert!(shape.slice_path(slice, point(px(0.), px(0.)), PathBuilder::fill()).is_some());
+                assert!(shape.slice_path(slice, Part::OPEN, point(px(0.), px(0.)), PathBuilder::fill()).is_some());
             }
         }
     }

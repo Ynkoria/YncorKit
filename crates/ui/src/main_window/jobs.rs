@@ -1,7 +1,9 @@
+use crate::sounds::play_result;
 use gpui::*;
 use std::time::SystemTime;
-use super::{Dialog, MainWindow, Notice};
+use super::{Dialog, MainWindow, Notice, Page, Topic};
 use yncorkit_actions::{ALL_ACTIONS, Action, Outcome};
+use yncorkit_risk::Level;
 
 #[derive(Clone, Copy, PartialEq)]
 pub enum JobState {
@@ -62,7 +64,14 @@ fn undoable() -> Vec<Action> {
 
 impl MainWindow {
     pub fn choose_action(&mut self, action: Action, window: &mut Window, cx: &mut Context<Self>) {
-        if !action.needs_approval() {
+        if !self.allows(action) {
+            self.go_to(Page::Tools, cx);
+            return;
+        }
+        if self.refuses_in_safe_mode(cx) {
+            return;
+        }
+        if !action.needs_approval() && self.action_risk(action).level == Level::Low {
             self.run_action(action, false, cx);
             return;
         }
@@ -79,7 +88,9 @@ impl MainWindow {
     }
 
     pub fn run_action(&mut self, action: Action, undo: bool, cx: &mut Context<Self>) {
-        if self.jobs.is_running(action) {
+        let allowed =
+            undo || (!self.is_safe() && self.allows(action) && self.action_risk(action).allows(self.consent));
+        if !allowed || self.jobs.is_running(action) {
             return;
         }
         let index = self.jobs.list.len();
@@ -94,6 +105,12 @@ impl MainWindow {
                 if let Some(job) = this.jobs.list.get_mut(index) {
                     job.state = result.map_or(JobState::Failed, JobState::Finished);
                     job.time = SystemTime::now();
+                }
+                if let Some(job) = this.jobs.list.get(index) {
+                    let name = this.text(&format!("tool.{}.title", action.name()));
+                    let result = this.job_text(job);
+                    play_result(!job.is_done());
+                    this.notifications.add(Topic::Tool, name, Some(result));
                 }
                 if action.is_repair() {
                     this.finish_repair(action, cx);

@@ -1,0 +1,26 @@
+[package]
+name = "gpui-fast-scheduler"
+version = "0.1.24"
+edition = "2024"
+build = false
+publish = false
+autobins = false
+autotests = false
+autobenches = false
+autoexamples = false
+description = "gpui_scheduler: GPUI with gpui-fast rendering and layout optimizations"
+license = "Apache-2.0"
+repository = "https://github.com/longbridge/gpui-fast"
+
+[lib]
+name = "gpui_scheduler"
+path = "src/gpui_scheduler.rs"
+doctest = false
+
+[dependencies]
+async-task = "4.8"
+yncorkit-base = { path = "../../crates/base" }
+
+[lints.rust.unexpected_cfgs]
+level = "allow"
+priority = 0

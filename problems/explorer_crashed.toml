@@ -1,0 +1,59 @@
+[rule]
+channel = "Application"
+sources = ["Application Error"]
+event_ids = [1000]
+days = 7
+min_count = 2
+status = "manual"
+priority = 4
+contains_any = ["explorer.exe"]
+
+[text.en]
+title = "File Explorer crashed"
+description = "The program that shows the taskbar and folders closed more than once."
+steps = "Restarting the computer is often enough."
+
+[text.tr]
+title = "Dosya Gezgini çöktü"
+description = "Görev çubuğunu ve klasörleri gösteren program birden çok kez kapandı."
+steps = "Bilgisayarı yeniden başlatmak çoğu zaman yeterli olur."
+
+[text.de]
+title = "Der Datei-Explorer ist abgestürzt"
+description = "Das Programm, das Taskleiste und Ordner anzeigt, wurde mehr als einmal beendet."
+steps = "Oft reicht ein Neustart des Computers."
+
+[text.es]
+title = "El Explorador de archivos se cerró por un error"
+description = "El programa que muestra la barra de tareas y las carpetas se cerró más de una vez."
+steps = "A menudo basta con reiniciar el equipo."
+
+[text.fr]
+title = "L'Explorateur de fichiers a planté"
+description = "Le programme qui affiche la barre des tâches et les dossiers s'est fermé plus d'une fois."
+steps = "Redémarrer l'ordinateur suffit souvent."
+
+[text.ja]
+title = "エクスプローラーがクラッシュしました"
+description = "タスクバーとフォルダーを表示するプログラムが 2 回以上終了しました。"
+steps = "多くの場合、パソコンの再起動で解決します。"
+
+[text.ko]
+title = "파일 탐색기가 비정상 종료됨"
+description = "작업 표시줄과 폴더를 표시하는 프로그램이 두 번 이상 종료되었습니다."
+steps = "컴퓨터를 다시 시작하면 해결되는 경우가 많습니다."
+
+[text.pt]
+title = "O Explorador de Arquivos falhou"
+description = "O programa que mostra a barra de tarefas e as pastas fechou mais de uma vez."
+steps = "Reiniciar o computador costuma bastar."
+
+[text.ru]
+title = "Проводник аварийно закрылся"
+description = "Программа, которая показывает панель задач и папки, закрывалась больше одного раза."
+steps = "Часто достаточно перезагрузить компьютер."
+
+[text.zh]
+title = "文件资源管理器崩溃"
+description = "显示任务栏和文件夹的程序多次关闭。"
+steps = "通常重启电脑即可解决。"

@@ -1,10 +1,13 @@
 mod date;
 mod number;
+mod problem;
 
 pub use date::{format_date, format_time};
-pub use number::{format_count, format_size};
+pub use number::{format_count, format_number, format_size};
 
 use gpui::SharedString;
+use problem::ProblemTexts;
+pub use problem::ProblemText;
 use std::collections::HashMap;
 use std::sync::Arc;
 use yncorkit_plugins::Plugin;
@@ -23,6 +26,7 @@ pub struct Translation {
     fallback: BuiltIn,
     plugin_texts: Texts,
     plugin_fallback: Texts,
+    problems: ProblemTexts,
 }
 
 impl Translation {
@@ -38,6 +42,7 @@ impl Translation {
             fallback: built_in(FALLBACK),
             plugin_texts: Texts::new(),
             plugin_fallback: Texts::new(),
+            problems: ProblemTexts::default(),
         }
     }
 

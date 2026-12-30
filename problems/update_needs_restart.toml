@@ -1,0 +1,74 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-WindowsUpdateClient"]
+event_ids = [20]
+days = 7
+min_count = 1
+status = "manual"
+priority = 5
+contains_any = ["0x80240016", "0x80242014", "0x80242015", "0x80070bc9", "0x8024d00c", "0x8024d00e"]
+group_by = 1
+
+[rule.resolved_by]
+event_id = 19
+index = 0
+
+[text.en]
+title = "An update is waiting for a restart"
+description = "{subject}\nAn earlier installation has not finished, so this update could not start."
+steps = "1. Restart the computer.\n2. Try the update again in Settings > Windows Update."
+private = "An update"
+
+[text.tr]
+title = "Bir güncelleme yeniden başlatma bekliyor"
+description = "{subject}\nÖnceki bir kurulum tamamlanmadığı için bu güncelleme başlayamadı."
+steps = "1. Bilgisayarı yeniden başlatın.\n2. Güncellemeyi Ayarlar > Windows Update üzerinden yeniden deneyin."
+private = "Bir güncelleme"
+
+[text.de]
+title = "Ein Update wartet auf einen Neustart"
+description = "{subject}\nEine frühere Installation ist noch nicht abgeschlossen, daher konnte dieses Update nicht beginnen."
+steps = "1. Starten Sie den Computer neu.\n2. Versuchen Sie das Update unter Einstellungen > Windows Update erneut."
+private = "Ein Update"
+
+[text.es]
+title = "Una actualización espera un reinicio"
+description = "{subject}\nUna instalación anterior no ha terminado y esta actualización no pudo empezar."
+steps = "1. Reinicia el equipo.\n2. Vuelve a intentar la actualización en Configuración > Windows Update."
+private = "Una actualización"
+
+[text.fr]
+title = "Une mise à jour attend un redémarrage"
+description = "{subject}\nUne installation précédente n'est pas terminée, cette mise à jour n'a donc pas pu commencer."
+steps = "1. Redémarrez l'ordinateur.\n2. Réessayez la mise à jour dans Paramètres > Windows Update."
+private = "Une mise à jour"
+
+[text.ja]
+title = "更新が再起動を待っています"
+description = "{subject}\n前のインストールが完了していないため、この更新を開始できませんでした。"
+steps = "1. パソコンを再起動してください。\n2. 設定 > Windows Update で更新をもう一度試してください。"
+private = "更新プログラム"
+
+[text.ko]
+title = "업데이트가 다시 시작을 기다리는 중"
+description = "{subject}\n이전 설치가 끝나지 않아 이 업데이트를 시작하지 못했습니다."
+steps = "1. 컴퓨터를 다시 시작하세요.\n2. 설정 > Windows 업데이트에서 업데이트를 다시 시도하세요."
+private = "업데이트"
+
+[text.pt]
+title = "Uma atualização aguarda reinicialização"
+description = "{subject}\nUma instalação anterior não terminou, por isso esta atualização não pôde começar."
+steps = "1. Reinicie o computador.\n2. Tente a atualização de novo em Configurações > Windows Update."
+private = "Uma atualização"
+
+[text.ru]
+title = "Обновление ожидает перезагрузки"
+description = "{subject}\nПредыдущая установка не завершена, поэтому это обновление не началось."
+steps = "1. Перезагрузите компьютер.\n2. Повторите обновление: Параметры > Центр обновления Windows."
+private = "Обновление"
+
+[text.zh]
+title = "有更新正在等待重启"
+description = "{subject}\n之前的安装尚未完成，因此此更新无法开始。"
+steps = "1. 请重启电脑。\n2. 请在 设置 > Windows 更新 中重试更新。"
+private = "某个更新"

@@ -1,0 +1,58 @@
+[rule]
+channel = "Application"
+sources = ["Microsoft-Windows-Backup", "Windows Backup"]
+event_ids = [517, 521, 546, 561, 4100, 4103, 4104]
+days = 30
+min_count = 1
+status = "manual"
+priority = 4
+
+[text.en]
+title = "A backup failed"
+description = "Your newest files may not be in the backup."
+steps = "1. Unplug the device and connect it to another port or with another cable.\n2. Make room on the backup disk, then start the backup again.\n3. Restart the computer."
+
+[text.tr]
+title = "Bir yedekleme başarısız oldu"
+description = "En yeni dosyalarınız yedekte olmayabilir."
+steps = "1. Aygıtı çıkarıp başka bir girişe veya başka bir kabloyla bağlayın.\n2. Yedekleme diskinde yer açın, sonra yedeklemeyi yeniden başlatın.\n3. Bilgisayarı yeniden başlatın."
+
+[text.de]
+title = "Eine Sicherung ist fehlgeschlagen"
+description = "Ihre neuesten Dateien fehlen möglicherweise in der Sicherung."
+steps = "1. Trennen Sie das Gerät und schließen Sie es an einen anderen Anschluss oder mit einem anderen Kabel an.\n2. Schaffen Sie Platz auf dem Sicherungslaufwerk und starten Sie die Sicherung erneut.\n3. Starten Sie den Computer neu."
+
+[text.es]
+title = "Falló una copia de seguridad"
+description = "Es posible que tus archivos más recientes no estén en la copia."
+steps = "1. Desconecta el dispositivo y conéctalo a otro puerto o con otro cable.\n2. Libera espacio en el disco de copia de seguridad y vuelve a iniciar la copia.\n3. Reinicia el equipo."
+
+[text.fr]
+title = "Une sauvegarde a échoué"
+description = "Vos fichiers récents ne sont peut-être pas sauvegardés."
+steps = "1. Débranchez l'appareil et branchez-le sur un autre port ou avec un autre câble.\n2. Libérez de l'espace sur le disque de sauvegarde, puis relancez la sauvegarde.\n3. Redémarrez l'ordinateur."
+
+[text.ja]
+title = "バックアップに失敗しました"
+description = "最新のファイルがバックアップされていない可能性があります。"
+steps = "1. 機器を取り外し、別のポートまたは別のケーブルで接続してください。\n2. バックアップ用ディスクの空き容量を増やし、もう一度バックアップを開始してください。\n3. パソコンを再起動してください。"
+
+[text.ko]
+title = "백업 실패"
+description = "최신 파일이 백업에 없을 수 있습니다."
+steps = "1. 장치를 분리하고 다른 포트나 다른 케이블로 연결하세요.\n2. 백업 디스크의 공간을 확보한 후 백업을 다시 시작하세요.\n3. 컴퓨터를 다시 시작하세요."
+
+[text.pt]
+title = "Um backup falhou"
+description = "Seus arquivos mais novos podem não estar no backup."
+steps = "1. Desconecte o dispositivo e ligue-o em outra porta ou com outro cabo.\n2. Libere espaço no disco de backup e inicie o backup novamente.\n3. Reinicie o computador."
+
+[text.ru]
+title = "Резервное копирование не удалось"
+description = "Новейших файлов может не быть в копии."
+steps = "1. Отключите устройство и подключите его к другому порту или другим кабелем.\n2. Освободите место на диске для резервных копий и запустите копирование снова.\n3. Перезагрузите компьютер."
+
+[text.zh]
+title = "备份失败"
+description = "您最新的文件可能未备份。"
+steps = "1. 请拔下设备，换一个接口或换一条线连接。\n2. 在备份磁盘上腾出空间，然后重新开始备份。\n3. 请重启电脑。"

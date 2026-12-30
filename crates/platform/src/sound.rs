@@ -1,5 +1,6 @@
 use crate::Result;
 use crate::com::ComSession;
+use crate::startup::description;
 use std::path::Path;
 use windows::Win32::Foundation::{CloseHandle, S_OK};
 use windows::Win32::Media::Audio::Endpoints::IAudioEndpointVolume;
@@ -126,7 +127,11 @@ fn program_name(process: u32) -> Option<String> {
         read.ok()?;
     }
     let path = String::from_utf16_lossy(&path[..length as usize]);
-    let name = Path::new(&path).file_stem()?.to_string_lossy().into_owned();
+    let path = Path::new(&path);
+    if let Some(name) = description(path) {
+        return Some(name);
+    }
+    let name = path.file_stem()?.to_string_lossy().into_owned();
     let mut letters = name.chars();
     let first = letters.next()?;
     Some(first.to_uppercase().chain(letters).collect())

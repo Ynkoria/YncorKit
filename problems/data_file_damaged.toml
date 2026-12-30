@@ -1,0 +1,69 @@
+[rule]
+channel = "Application"
+sources = ["ESENT"]
+event_ids = [447, 454, 467, 474]
+days = 30
+min_count = 1
+status = "manual"
+priority = 4
+group_by = 0
+
+[text.en]
+title = "The data file of a program is damaged"
+description = "{subject}\nWindows found wrong data in the database of this program. A power cut or a failing disk can cause this."
+steps = "1. Copy your important files to another disk first.\n2. In File Explorer, right-click the drive and choose Properties > Tools > Check.\n3. Open Terminal as administrator and run these two commands in order: DISM /Online /Cleanup-Image /RestoreHealth and sfc /scannow\n4. Update or reinstall the program it belongs to. If you no longer need it, uninstall it in Settings > Apps."
+private = "A program"
+
+[text.tr]
+title = "Bir programın veri dosyası bozulmuş"
+description = "{subject}\nWindows bu programın veritabanında hatalı veri buldu. Buna elektrik kesintisi veya bozulan bir disk yol açabilir."
+steps = "1. Önce önemli dosyalarınızı başka bir diske kopyalayın.\n2. Dosya Gezgini'nde sürücüye sağ tıklayıp Özellikler > Araçlar > Denetle'yi seçin.\n3. Terminal'i yönetici olarak açıp şu iki komutu sırayla çalıştırın: DISM /Online /Cleanup-Image /RestoreHealth ve sfc /scannow\n4. Ait olduğu programı güncelleyin veya yeniden kurun. Artık gerekmiyorsa Ayarlar > Uygulamalar bölümünden kaldırın."
+private = "Bir program"
+
+[text.de]
+title = "Die Datendatei eines Programms ist beschädigt"
+description = "{subject}\nWindows fand falsche Daten in der Datenbank dieses Programms. Ein Stromausfall oder defekter Datenträger kann die Ursache sein."
+steps = "1. Kopieren Sie zuerst Ihre wichtigen Dateien auf einen anderen Datenträger.\n2. Klicken Sie im Explorer mit der rechten Maustaste auf das Laufwerk und wählen Sie Eigenschaften > Tools > Prüfen.\n3. Öffnen Sie das Terminal als Administrator und führen Sie nacheinander diese zwei Befehle aus: DISM /Online /Cleanup-Image /RestoreHealth und sfc /scannow\n4. Aktualisieren oder installieren Sie das zugehörige Programm neu. Brauchen Sie es nicht mehr, deinstallieren Sie es unter Einstellungen > Apps."
+private = "Ein Programm"
+
+[text.es]
+title = "El archivo de datos de un programa está dañado"
+description = "{subject}\nWindows halló datos incorrectos en la base de datos de este programa. Puede deberse a un corte de luz o a un disco que falla."
+steps = "1. Primero copia tus archivos importantes a otro disco.\n2. En el Explorador de archivos, haz clic derecho en la unidad y elige Propiedades > Herramientas > Comprobar.\n3. Abre Terminal como administrador y ejecuta estos dos comandos en orden: DISM /Online /Cleanup-Image /RestoreHealth y sfc /scannow\n4. Actualiza o reinstala el programa al que pertenece. Si ya no lo necesitas, desinstálalo en Configuración > Aplicaciones."
+private = "Un programa"
+
+[text.fr]
+title = "Le fichier de données d'un programme est endommagé"
+description = "{subject}\nWindows a trouvé des données erronées dans la base de ce programme. Une coupure de courant ou un disque défaillant peut en être la cause."
+steps = "1. Copiez d'abord vos fichiers importants sur un autre disque.\n2. Dans l'Explorateur, faites un clic droit sur le lecteur et choisissez Propriétés > Outils > Vérifier.\n3. Ouvrez le Terminal en tant qu'administrateur et exécutez ces deux commandes dans l'ordre : DISM /Online /Cleanup-Image /RestoreHealth et sfc /scannow\n4. Mettez à jour ou réinstallez le programme concerné. Si vous n'en avez plus besoin, désinstallez-le dans Paramètres > Applications."
+private = "Un programme"
+
+[text.ja]
+title = "プログラムのデータ ファイルが壊れています"
+description = "{subject}\nこのプログラムのデータベースに誤ったデータが見つかりました。停電やディスクの故障が原因になります。"
+steps = "1. まず大切なファイルを別のディスクにコピーしてください。\n2. エクスプローラーでドライブを右クリックし、プロパティ > ツール > チェック を選んでください。\n3. ターミナルを管理者として開き、次の 2 つのコマンドを順に実行してください: DISM /Online /Cleanup-Image /RestoreHealth と sfc /scannow\n4. 該当するプログラムを更新するか、再インストールしてください。不要な場合は、設定 > アプリ でアンインストールしてください。"
+private = "プログラム"
+
+[text.ko]
+title = "프로그램의 데이터 파일이 손상됨"
+description = "{subject}\n이 프로그램의 데이터베이스에서 잘못된 데이터를 발견했습니다. 정전이나 디스크 고장이 원인일 수 있습니다."
+steps = "1. 먼저 중요한 파일을 다른 디스크에 복사하세요.\n2. 파일 탐색기에서 드라이브를 마우스 오른쪽 단추로 클릭하고 속성 > 도구 > 검사를 선택하세요.\n3. 터미널을 관리자 권한으로 열고 다음 두 명령을 순서대로 실행하세요: DISM /Online /Cleanup-Image /RestoreHealth 및 sfc /scannow\n4. 해당 프로그램을 업데이트하거나 다시 설치하세요. 더 이상 필요 없으면 설정 > 앱에서 제거하세요."
+private = "프로그램"
+
+[text.pt]
+title = "O arquivo de dados de um programa está danificado"
+description = "{subject}\nO Windows achou dados incorretos no banco deste programa. Queda de energia ou disco com falha podem causar isso."
+steps = "1. Primeiro copie seus arquivos importantes para outro disco.\n2. No Explorador de Arquivos, clique com o botão direito na unidade e escolha Propriedades > Ferramentas > Verificar.\n3. Abra o Terminal como administrador e execute estes dois comandos em ordem: DISM /Online /Cleanup-Image /RestoreHealth e sfc /scannow\n4. Atualize ou reinstale o programa correspondente. Se não precisar mais dele, desinstale em Configurações > Aplicativos."
+private = "Um programa"
+
+[text.ru]
+title = "Файл данных программы повреждён"
+description = "{subject}\nWindows нашла неверные данные в базе этой программы. Причиной могут быть отключение питания или неисправный диск."
+steps = "1. Сначала скопируйте важные файлы на другой диск.\n2. В Проводнике щёлкните диск правой кнопкой и выберите Свойства > Сервис > Проверить.\n3. Откройте Терминал от имени администратора и выполните по очереди две команды: DISM /Online /Cleanup-Image /RestoreHealth и sfc /scannow\n4. Обновите или переустановите соответствующую программу. Если она больше не нужна, удалите её: Параметры > Приложения."
+private = "Программа"
+
+[text.zh]
+title = "某个程序的数据文件已损坏"
+description = "{subject}\nWindows 在该程序的数据库中发现错误数据。断电或磁盘故障可能导致此问题。"
+steps = "1. 请先将重要文件复制到其他磁盘。\n2. 在文件资源管理器中右键单击该驱动器，选择 属性 > 工具 > 检查。\n3. 请以管理员身份打开终端，依次运行以下两条命令：DISM /Online /Cleanup-Image /RestoreHealth 和 sfc /scannow\n4. 请更新或重新安装所属的程序。如果不再需要，请在 设置 > 应用 中卸载。"
+private = "某个程序"

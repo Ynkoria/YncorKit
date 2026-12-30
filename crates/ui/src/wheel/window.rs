@@ -1,21 +1,22 @@
 use crate::main_window::{MainWindow, NextControl, PreviousControl};
+use crate::sounds::{Cue, play};
 use crate::style::*;
 use gpui::prelude::*;
 use gpui::*;
 use std::time::{Duration, Instant};
 use super::control::{Choice, choose};
 use super::panel::{EXTRA_WIDTH, HEIGHT, Panel};
-use super::{Face, MARGIN, Shape, Tool, WheelSettings};
+use super::{Face, Moment, Shape, Tool, WheelSettings, margin};
 use yncorkit_platform::overlay::Side;
 
-const OPENING: Duration = Duration::from_millis(240);
-const FRAME: Duration = Duration::from_millis(15);
+const PANEL_OPENING: Duration = Duration::from_millis(240);
 
 pub struct WheelWindow {
     settings: WheelSettings,
     radius: f32,
     labels: Vec<SharedString>,
-    opened_at: Option<Instant>,
+    opened: bool,
+    shown_at: Option<Instant>,
     pub panel: Option<Panel>,
     highlighted: Option<usize>,
     focus: FocusHandle,
@@ -27,7 +28,7 @@ impl WheelWindow {
         let mut was_active = false;
         let _subscription = cx.observe_window_activation(window, move |this, window, cx| {
             let active = window.is_window_active();
-            if was_active && !active && this.opened_at.is_some() {
+            if was_active && !active && this.opened {
                 choose(Choice::Nothing, cx);
             }
             was_active = active;
@@ -40,7 +41,8 @@ impl WheelWindow {
             settings: WheelSettings::default(),
             radius: WheelSettings::default().radius(),
             labels: Vec::new(),
-            opened_at: None,
+            opened: false,
+            shown_at: None,
             panel: None,
             highlighted: None,
             focus: cx.focus_handle(),
@@ -55,15 +57,16 @@ impl WheelWindow {
 
     pub fn open(&mut self, radius: f32, window: &mut Window, cx: &mut Context<Self>) {
         self.radius = radius;
-        self.opened_at = Some(Instant::now());
+        (self.opened, self.shown_at) = (true, None);
         self.highlighted = None;
         window.focus(&self.focus, cx);
         cx.notify();
     }
 
     pub fn clear(&mut self, cx: &mut Context<Self>) {
-        self.opened_at = None;
-        self.panel = None;
+        self.keep_note(cx);
+        self.opened = false;
+        self.leave_panel(cx);
         self.highlighted = None;
         cx.notify();
     }
@@ -96,6 +99,7 @@ impl WheelWindow {
         Shape {
             count: self.settings.slices.len(),
             radius: self.radius,
+            center: self.settings.center_scale(),
         }
     }
 
@@ -105,7 +109,7 @@ impl WheelWindow {
     }
 
     fn center(&self) -> (f32, f32) {
-        let middle = self.radius + MARGIN;
+        let middle = self.radius + margin(self.radius);
         let is_left = self.panel.as_ref().is_some_and(|panel| panel.side == Side::Left);
         let shift = if is_left { EXTRA_WIDTH } else { 0. };
         (middle + shift, middle.max(HEIGHT / 2.))
@@ -119,7 +123,7 @@ impl WheelWindow {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
-        if self.opened_at.is_none() {
+        if !self.opened {
             return;
         }
         let side = side.or(self.panel.as_ref().map(|panel| panel.side));
@@ -127,6 +131,7 @@ impl WheelWindow {
         self.highlighted = slice;
         window.focus(&self.focus, cx);
         let side = side.unwrap_or(Side::Right);
+        self.leave_panel(cx);
         self.panel = Some(Panel::new(tool, slice, side, main, window, cx));
         cx.notify();
     }
@@ -145,6 +150,9 @@ impl WheelWindow {
         let slice = slice.or(self.panel.as_ref().and_then(|panel| panel.slice));
         if slice != self.highlighted {
             self.highlighted = slice;
+            if slice.is_some() {
+                play(Cue::Move);
+            }
             cx.notify();
         }
     }
@@ -175,6 +183,7 @@ impl WheelWindow {
         if !self.focus.is_focused(window) {
             return;
         }
+        let earlier = self.highlighted;
         let chosen = match key {
             "enter" => self.highlighted,
             "right" | "down" => {
@@ -190,44 +199,45 @@ impl WheelWindow {
             }
             _ => key.parse::<usize>().ok().and_then(|number| number.checked_sub(1)),
         };
+        if self.highlighted != earlier {
+            play(Cue::Move);
+        }
         if let Some(tool) = chosen.and_then(|slice| self.settings.slices.get(slice)) {
             choose(Choice::Tool(*tool), cx);
         }
         cx.notify();
     }
 
-    pub fn progress(&self, opened_at: Instant, cx: &mut Context<Self>) -> f32 {
-        let total = motion_time(OPENING).as_secs_f32();
+    pub fn progress(&self, opened_at: Instant, window: &Window) -> f32 {
+        let total = self.settings.motion().time(PANEL_OPENING).as_secs_f32();
         let passed = opened_at.elapsed().as_secs_f32();
         if passed >= total {
             return 1.;
         }
-        cx.spawn(async |this, cx| {
-            cx.background_executor().timer(FRAME).await;
-            let _ = this.update(cx, |_, cx| cx.notify());
-        })
-        .detach();
+        window.request_animation_frame();
         1. - (1. - passed / total).powi(3)
     }
 }
 
 impl Render for WheelWindow {
-    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let area = div().size_full().font(app_font());
-        let Some(opened_at) = self.opened_at else {
+        if !self.opened {
             return area;
-        };
+        }
+        let shown_at = *self.shown_at.get_or_insert_with(Instant::now);
+        let motion = self.settings.motion();
         let face = Face {
             settings: &self.settings,
             labels: &self.labels,
             highlighted: self.highlighted,
             radius: self.radius,
-            progress: self.progress(opened_at, cx),
+            moment: Moment::of(self.settings.opening, motion, shown_at, window),
         };
         let (x, y) = self.center();
-        let side = self.radius + MARGIN;
+        let side = self.radius + margin(self.radius);
         let face = face.view().absolute().left(px(x - side)).top(px(y - side));
-        let panel = self.panel_layer(self.shape(), (x, y), cx);
+        let panel = self.panel_layer(self.shape(), (x, y), window, cx);
         area.track_focus(&self.focus)
             .on_mouse_move(cx.listener(|this, event, _, cx| this.point_at(event, cx)))
             .on_mouse_down(

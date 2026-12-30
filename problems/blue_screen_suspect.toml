@@ -1,0 +1,69 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-WER-SystemErrorReporting"]
+event_ids = [1019]
+days = 30
+min_count = 1
+status = "manual"
+priority = 1
+group_by = 0
+
+[text.en]
+title = "Windows found the driver that probably caused a blue screen"
+description = "{subject}\nUpdating the device or program this driver belongs to usually solves it."
+steps = "1. Install the latest driver from the website of the computer or device manufacturer.\n2. If it began after a driver update, open Device Manager, right-click the device and choose Properties > Driver > Roll Back Driver.\n3. Install all updates in Settings > Windows Update."
+private = "A driver"
+
+[text.tr]
+title = "Windows, mavi ekrana büyük olasılıkla yol açan sürücüyü buldu"
+description = "{subject}\nBu sürücünün ait olduğu aygıtı veya programı güncellemek genellikle sorunu çözer."
+steps = "1. Bilgisayarın veya aygıtın üreticisinin sitesinden en yeni sürücüyü yükleyin.\n2. Sorun bir sürücü güncellemesinden sonra başladıysa Aygıt Yöneticisi'ni açın, aygıta sağ tıklayıp Özellikler > Sürücü > Sürücüyü Geri Al seçeneğini kullanın.\n3. Ayarlar > Windows Update bölümündeki tüm güncellemeleri yükleyin."
+private = "Bir sürücü"
+
+[text.de]
+title = "Windows hat den wahrscheinlichen Treiber hinter einem Bluescreen gefunden"
+description = "{subject}\nMeist hilft es, das zugehörige Gerät oder Programm zu aktualisieren."
+steps = "1. Installieren Sie den neuesten Treiber von der Website des Computer- oder Geräteherstellers.\n2. Begann es nach einem Treiberupdate, öffnen Sie den Geräte-Manager, klicken Sie mit der rechten Maustaste auf das Gerät und wählen Sie Eigenschaften > Treiber > Vorheriger Treiber.\n3. Installieren Sie alle Updates unter Einstellungen > Windows Update."
+private = "Ein Treiber"
+
+[text.es]
+title = "Windows encontró el controlador que probablemente causó una pantalla azul"
+description = "{subject}\nSuele resolverse actualizando el dispositivo o programa al que pertenece."
+steps = "1. Instala el controlador más reciente desde el sitio web del fabricante del equipo o del dispositivo.\n2. Si empezó tras actualizar un controlador, abre el Administrador de dispositivos, haz clic derecho en el dispositivo y elige Propiedades > Controlador > Revertir al controlador anterior.\n3. Instala todas las actualizaciones en Configuración > Windows Update."
+private = "Un controlador"
+
+[text.fr]
+title = "Windows a trouvé le pilote probablement responsable d'un écran bleu"
+description = "{subject}\nMettre à jour le périphérique ou programme concerné suffit généralement."
+steps = "1. Installez le dernier pilote depuis le site du fabricant de l'ordinateur ou du périphérique.\n2. Si cela a commencé après une mise à jour de pilote, ouvrez le Gestionnaire de périphériques, faites un clic droit sur le périphérique et choisissez Propriétés > Pilote > Restaurer le pilote.\n3. Installez toutes les mises à jour dans Paramètres > Windows Update."
+private = "Un pilote"
+
+[text.ja]
+title = "ブルースクリーンの原因と思われるドライバーが見つかりました"
+description = "{subject}\nこのドライバーが属する機器やプログラムを更新すると、たいてい解決します。"
+steps = "1. パソコンまたは機器のメーカーのサイトから最新のドライバーをインストールしてください。\n2. ドライバーの更新後に始まった場合は、デバイス マネージャーで機器を右クリックし、プロパティ > ドライバー > ドライバーを元に戻す を選んでください。\n3. 設定 > Windows Update ですべての更新プログラムをインストールしてください。"
+private = "ドライバー"
+
+[text.ko]
+title = "블루 스크린의 원인으로 보이는 드라이버를 찾음"
+description = "{subject}\n이 드라이버가 속한 장치나 프로그램을 업데이트하면 대개 해결됩니다."
+steps = "1. 컴퓨터 또는 장치 제조업체 웹사이트에서 최신 드라이버를 설치하세요.\n2. 드라이버 업데이트 후에 시작되었다면 장치 관리자에서 장치를 마우스 오른쪽 단추로 클릭하고 속성 > 드라이버 > 드라이버 롤백을 선택하세요.\n3. 설정 > Windows 업데이트에서 모든 업데이트를 설치하세요."
+private = "드라이버"
+
+[text.pt]
+title = "O Windows encontrou o driver que provavelmente causou uma tela azul"
+description = "{subject}\nAtualizar o dispositivo ou programa a que ele pertence costuma resolver."
+steps = "1. Instale o driver mais recente do site do fabricante do computador ou do dispositivo.\n2. Se começou após a atualização de um driver, abra o Gerenciador de Dispositivos, clique com o botão direito no dispositivo e escolha Propriedades > Driver > Reverter Driver.\n3. Instale todas as atualizações em Configurações > Windows Update."
+private = "Um driver"
+
+[text.ru]
+title = "Windows нашла драйвер, который вероятно вызвал синий экран"
+description = "{subject}\nОбычно помогает обновление устройства или программы, которой принадлежит драйвер."
+steps = "1. Установите новейший драйвер с сайта производителя компьютера или устройства.\n2. Если это началось после обновления драйвера, откройте Диспетчер устройств, щёлкните устройство правой кнопкой и выберите Свойства > Драйвер > Откатить.\n3. Установите все обновления: Параметры > Центр обновления Windows."
+private = "Драйвер"
+
+[text.zh]
+title = "Windows 找到了可能导致蓝屏的驱动程序"
+description = "{subject}\n更新该驱动程序所属的设备或程序通常可以解决。"
+steps = "1. 请从电脑或设备制造商的网站安装最新的驱动程序。\n2. 如果问题在更新驱动程序后出现，请打开设备管理器，右键单击该设备，选择 属性 > 驱动程序 > 回退驱动程序。\n3. 请在 设置 > Windows 更新 中安装所有更新。"
+private = "某个驱动程序"

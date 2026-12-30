@@ -4,6 +4,7 @@ use std::thread;
 use std::time::{Duration, Instant};
 use yncorkit_platform::{service, shell};
 
+pub const CAN_START_SERVICES: bool = cfg!(not(feature = "store"));
 const PROMPT_LIMIT: Duration = Duration::from_secs(90);
 const START_LIMIT: Duration = Duration::from_secs(15);
 
@@ -34,6 +35,9 @@ impl Services {
     }
 
     pub fn start(self) -> io::Result<Outcome> {
+        if !CAN_START_SERVICES {
+            return Ok(Outcome::NothingToDo);
+        }
         let stopped = self.stopped();
         if stopped.is_empty() {
             return Ok(Outcome::NothingToDo);

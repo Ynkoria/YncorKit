@@ -13,6 +13,8 @@ use gpui::prelude::*;
 use gpui::*;
 use reading::Reading;
 use serde::{Deserialize, Serialize};
+use std::cell::Cell;
+use std::rc::Rc;
 use super::cover::open_popup;
 use super::slide::{Slide, away};
 use yncorkit_calculator::{CATEGORIES, Category, Rules, calculate, format_result};
@@ -23,6 +25,7 @@ use yncorkit_platform::shortcut::ScreenPoint;
 const WIDTH: f32 = 420.;
 const TOP: f32 = 44.;
 const EDGE: f32 = 18.;
+const START_HEIGHT: f32 = 700.;
 const MAX_HISTORY: usize = 12;
 const CATCH_CLICKS: u32 = 0x00000001;
 
@@ -58,15 +61,29 @@ pub struct Calculator {
     copied: bool,
     at: ScreenPoint,
     reading: Reading,
-    height: f32,
+    height: Rc<Cell<f32>>,
     slide: Slide,
     _subscriptions: [Subscription; 4],
 }
 
-pub fn open(sum: String, at: ScreenPoint, main: &Entity<MainWindow>, cx: &mut App) {
+pub fn open(
+    sum: String,
+    converter: Option<String>,
+    at: ScreenPoint,
+    main: &Entity<MainWindow>,
+    cx: &mut App,
+) {
     let main = main.clone();
-    let place = move |native| overlay::dock(native, at, dock(None));
-    open_popup(cx, place, move |window, cx| Calculator::new(&sum, at, main, window, cx));
+    let height = Rc::new(Cell::new(START_HEIGHT));
+    let measured = height.clone();
+    let place = move |native| overlay::dock(native, at, dock(Some(measured.get())));
+    open_popup(cx, place, move |window, cx| {
+        let mut calculator = Calculator::new(&sum, at, height, main, window, cx);
+        if let Some(category) = converter {
+            calculator.start_units(&category);
+        }
+        calculator
+    });
 }
 
 fn dock(panel_height: Option<f32>) -> Dock {
@@ -82,6 +99,7 @@ impl Calculator {
     fn new(
         sum: &str,
         at: ScreenPoint,
+        height: Rc<Cell<f32>>,
         main: Entity<MainWindow>,
         window: &mut Window,
         cx: &mut Context<Self>,
@@ -119,11 +137,10 @@ impl Calculator {
             copied: false,
             at,
             reading: Reading::default(),
-            height: 0.,
+            height,
             slide: Slide::new(),
             _subscriptions,
         };
-        calculator.learn_letters(cx);
         if calculator.mode == Mode::Currency {
             calculator.load_rates(cx);
         }
@@ -246,9 +263,9 @@ impl Calculator {
 
     fn measure(&mut self, height: f32, window: &Window, cx: &mut Context<Self>) {
         let height = (height + 2. * EDGE + 2.).ceil();
-        if height != self.height {
-            self.height = height;
-            if self.reading.is_paused {
+        if height != self.height.get() {
+            self.height.set(height);
+            if !self.reading.is_on {
                 self.move_window(window, cx);
             }
         }
@@ -268,7 +285,7 @@ impl Calculator {
             },
             |_, (), _, _| (),
         );
-        let top = if self.reading.is_paused { px(0.) } else { px(TOP) };
+        let top = if self.reading.is_on { px(TOP) } else { px(0.) };
         let sum = panel()
             .flex()
             .flex_col()
@@ -321,7 +338,7 @@ impl Render for Calculator {
             .relative()
             .overflow_hidden()
             .bg(rgba(CATCH_CLICKS))
-            .cursor(CursorStyle::Crosshair)
+            .when(self.reading.is_on, |area| area.cursor(CursorStyle::Crosshair))
             .font(app_font())
             .text_size(font_size(14.))
             .text_color(rgb(text_color()))

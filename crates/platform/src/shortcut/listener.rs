@@ -8,12 +8,15 @@ use std::thread;
 use super::hook::{WHEEL_IS_OPEN, self};
 use super::{Shortcut, Signal, TrayTexts, Trigger, Watched, tray};
 use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
+use windows::Win32::System::DataExchange::{
+    AddClipboardFormatListener, RemoveClipboardFormatListener,
+};
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::UI::Input::KeyboardAndMouse::{RegisterHotKey, UnregisterHotKey};
 use windows::Win32::UI::WindowsAndMessaging::{
     AllowSetForegroundWindow, CreateWindowExW, DefWindowProcW, DispatchMessageW, FindWindowW,
     GetMessageW, GetWindowThreadProcessId, MSG, PostMessageW, RegisterClassW,
-    RegisterWindowMessageW, WINDOW_EX_STYLE, WM_APP, WM_HOTKEY, WM_LBUTTONUP, WM_RBUTTONUP,
+    RegisterWindowMessageW, WINDOW_EX_STYLE, WM_APP, WM_CLIPBOARDUPDATE, WM_HOTKEY, WM_LBUTTONUP, WM_RBUTTONUP,
     WNDCLASSW, WS_POPUP,
 };
 use windows::core::{PCWSTR, w};
@@ -22,7 +25,9 @@ const CLASS: PCWSTR = w!("YncorKitListener");
 const WATCH: u32 = WM_APP + 1;
 const TRAY: u32 = WM_APP + 2;
 const SHOW: u32 = WM_APP + 3;
+const NOTIFY: u32 = WM_APP + 4;
 
+type Messages = Arc<Mutex<Vec<[String; 2]>>>;
 type Send = Arc<dyn Fn(Signal) + std::marker::Send + Sync>;
 
 thread_local! {
@@ -33,23 +38,29 @@ struct State {
     send: Send,
     shared: Arc<Mutex<Watched>>,
     tray: RefCell<Option<TrayTexts>>,
-    hot_keys: Cell<usize>,
+    hot_keys: RefCell<Vec<(Shortcut, bool)>>,
+    messages: Messages,
+    clipboard: Cell<bool>,
     taskbar_created: u32,
 }
 
 pub struct Listener {
     window: isize,
     shared: Arc<Mutex<Watched>>,
+    messages: Messages,
 }
 
 impl Listener {
     pub fn start(send: impl Fn(Signal) + std::marker::Send + Sync + 'static) -> Option<Self> {
         let shared = Arc::new(Mutex::new(Watched::default()));
+        let messages = Messages::default();
         let state = State {
             send: Arc::new(send),
             shared: shared.clone(),
             tray: RefCell::new(None),
-            hot_keys: Cell::new(0),
+            hot_keys: RefCell::new(Vec::new()),
+            messages: messages.clone(),
+            clipboard: Cell::new(false),
             taskbar_created: 0,
         };
         let (ready, started) = mpsc::channel();
@@ -58,7 +69,7 @@ impl Listener {
             .spawn(move || listen(state, &ready))
             .ok()?;
         let window = started.recv().ok()?;
-        Some(Self { window, shared })
+        Some(Self { window, shared, messages })
     }
 
     pub fn watch(&self, watched: Watched) {
@@ -66,6 +77,13 @@ impl Listener {
             *shared = watched;
         }
         let _ = post(HWND(self.window as _), WATCH);
+    }
+
+    pub fn notify(&self, heading: &str, text: &str) {
+        if let Ok(mut messages) = self.messages.lock() {
+            messages.push([heading.to_owned(), text.to_owned()]);
+        }
+        let _ = post(HWND(self.window as _), NOTIFY);
     }
 
     pub fn set_wheel_open(&self, open: bool) {
@@ -144,8 +162,17 @@ extern "system" fn on_message(
             }
         }
         WM_HOTKEY if !hook::protected_game_is_active() => {
-            send(Signal::KeyPressed(pointer()));
+            send(match state().and_then(|state| state.other_key(first.0)) {
+                Some(shortcut) => Signal::OtherKeyPressed(shortcut),
+                None => Signal::KeyPressed(pointer()),
+            });
         }
+        NOTIFY => {
+            if let Some(state) = state() {
+                state.show_messages(window);
+            }
+        }
+        WM_CLIPBOARDUPDATE => send(Signal::Copied),
         SHOW => send(Signal::Show),
         TRAY if second.0 as u32 == WM_LBUTTONUP => send(Signal::Show),
         TRAY if second.0 as u32 == WM_RBUTTONUP => {
@@ -188,7 +215,16 @@ impl State {
         let Ok(wanted) = self.shared.lock().map(|shared| shared.clone()) else {
             return;
         };
-        self.register_keys(window, &wanted.shortcuts);
+        self.register_keys(window, &wanted);
+        if self.clipboard.replace(wanted.clipboard) != wanted.clipboard {
+            let _ = unsafe {
+                if wanted.clipboard {
+                    AddClipboardFormatListener(window)
+                } else {
+                    RemoveClipboardFormatListener(window)
+                }
+            };
+        }
         let send = self.send.clone();
         hook::watch(&wanted, Box::new(move |signal| send(signal)));
         let shown = self.tray.replace(wanted.tray.clone());
@@ -200,12 +236,29 @@ impl State {
         }
     }
 
-    fn register_keys(&self, window: HWND, shortcuts: &[Shortcut]) {
-        for id in 0..self.hot_keys.get() {
+    fn other_key(&self, id: usize) -> Option<Shortcut> {
+        let keys = self.hot_keys.borrow();
+        keys.get(id).filter(|(_, is_other)| *is_other).map(|(shortcut, _)| *shortcut)
+    }
+
+    fn show_messages(&self, window: HWND) {
+        let messages = self.messages.lock().map(|mut messages| std::mem::take(&mut *messages));
+        if self.tray.borrow().is_some() {
+            for [heading, text] in messages.unwrap_or_default() {
+                tray::notify(window, &heading, &text);
+            }
+        }
+    }
+
+    fn register_keys(&self, window: HWND, wanted: &Watched) {
+        let wheel = wanted.shortcuts.iter().map(|shortcut| (*shortcut, false));
+        let others = wanted.mod_keys.iter().chain(&wanted.video_keys).map(|shortcut| (*shortcut, true));
+        let keys: Vec<_> = wheel.chain(others).collect();
+        let earlier = self.hot_keys.replace(keys.clone());
+        for id in 0..earlier.len() {
             let _ = unsafe { UnregisterHotKey(Some(window), id as i32) };
         }
-        self.hot_keys.set(shortcuts.len());
-        for (id, shortcut) in shortcuts.iter().enumerate() {
+        for (id, (shortcut, _)) in keys.iter().enumerate() {
             let Trigger::Key(key) = shortcut.trigger else {
                 continue;
             };

@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["disk"]
+event_ids = [7]
+days = 30
+min_count = 1
+status = "manual"
+priority = 1
+
+[text.en]
+title = "Bad sector found on a disk"
+description = "Windows could not read part of the disk. Software cannot fix this."
+steps = "1. Back up your important files to another disk.\n2. Check the disk with its manufacturer's tool."
+
+[text.tr]
+title = "Diskte bozuk bölüm bulundu"
+description = "Windows, diskin bir bölümünü okuyamadı. Yazılım bunu düzeltemez."
+steps = "1. Önemli dosyalarınızı başka bir diske yedekleyin.\n2. Diski üreticisinin kontrol aracıyla denetleyin."
+
+[text.de]
+title = "Fehlerhafter Sektor auf einem Datenträger gefunden"
+description = "Windows konnte einen Teil des Datenträgers nicht lesen. Software kann das nicht beheben."
+steps = "1. Sichern Sie wichtige Dateien auf einem anderen Datenträger.\n2. Prüfen Sie den Datenträger mit dem Werkzeug des Herstellers."
+
+[text.es]
+title = "Sector defectuoso encontrado en un disco"
+description = "Windows no pudo leer una parte del disco. El software no puede arreglarlo."
+steps = "1. Copia tus archivos importantes en otro disco.\n2. Comprueba el disco con la herramienta de su fabricante."
+
+[text.fr]
+title = "Secteur défectueux trouvé sur un disque"
+description = "Windows n'a pas pu lire une partie du disque. Un logiciel ne peut pas corriger cela."
+steps = "1. Copiez vos fichiers importants sur un autre disque.\n2. Vérifiez le disque avec l'outil de son fabricant."
+
+[text.ja]
+title = "ディスクに不良セクターが見つかりました"
+description = "Windows がディスクの一部を読み取れませんでした。ソフトウェアでは直せません。"
+steps = "1. 大切なファイルを別のディスクにバックアップしてください。\n2. メーカーのツールでディスクを検査してください。"
+
+[text.ko]
+title = "디스크에서 불량 섹터가 발견됨"
+description = "Windows가 디스크의 일부를 읽지 못했습니다. 소프트웨어로는 고칠 수 없습니다."
+steps = "1. 중요한 파일을 다른 디스크에 백업하세요.\n2. 제조사의 도구로 디스크를 검사하세요."
+
+[text.pt]
+title = "Setor defeituoso encontrado em um disco"
+description = "O Windows não conseguiu ler uma parte do disco. Nenhum programa pode consertar isso."
+steps = "1. Copie seus arquivos importantes para outro disco.\n2. Verifique o disco com a ferramenta do fabricante."
+
+[text.ru]
+title = "На диске найден повреждённый сектор"
+description = "Windows не смогла прочитать часть диска. Программно это не исправить."
+steps = "1. Скопируйте важные файлы на другой диск.\n2. Проверьте диск программой его производителя."
+
+[text.zh]
+title = "在磁盘上发现坏扇区"
+description = "Windows 无法读取磁盘的一部分。软件无法修复此问题。"
+steps = "1. 请将重要文件备份到其他磁盘。\n2. 请使用厂商的工具检查磁盘。"

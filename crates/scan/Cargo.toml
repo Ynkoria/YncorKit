@@ -10,9 +10,8 @@ workspace = true
 
 [dependencies]
 serde.workspace = true
+yncorkit-database.workspace = true
 yncorkit-platform.workspace = true
 
 [build-dependencies]
-serde.workspace = true
-toml.workspace = true
 yncorkit-embed.workspace = true

@@ -103,7 +103,7 @@ impl MainWindow {
         div()
             .flex_1()
             .min_w_0()
-            .child(title(14.5, self.finding_text(finding, "title")).truncate())
+            .child(title(14.5, self.finding_text(finding, |text| &text.title)).truncate())
             .child(muted(12.5).truncate().child(self.when_seen(finding)))
     }
 

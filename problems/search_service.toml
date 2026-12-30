@@ -1,0 +1,60 @@
+[rule]
+channel = "System"
+sources = ["Service Control Manager"]
+event_ids = [7000, 7009, 7023, 7031, 7034]
+days = 7
+min_count = 1
+status = "manual"
+priority = 6
+contains_any = ["WSearch"]
+check_service = true
+
+[text.en]
+title = "The search service is not running"
+description = "Searching for files and mail can be slow or incomplete. The name of the service is Windows Search."
+steps = "1. Restart the computer.\n2. If it is still not running, search for Services in the Start menu, right-click the service and choose Start.\n3. Search for Indexing Options in the Start menu and choose Advanced > Rebuild. Search may be incomplete until it finishes."
+
+[text.tr]
+title = "Arama servisi çalışmıyor"
+description = "Dosya ve posta aramaları yavaş veya eksik olabilir. Servisin adı Windows Search'tür."
+steps = "1. Bilgisayarı yeniden başlatın.\n2. Hâlâ çalışmıyorsa Başlat menüsünde Hizmetler'i aratın, servise sağ tıklayıp Başlat'ı seçin.\n3. Başlat menüsünde Dizin Oluşturma Seçenekleri'ni aratıp Gelişmiş > Yeniden Oluştur'u seçin. Bitene kadar arama sonuçları eksik olabilir."
+
+[text.de]
+title = "Der Suchdienst läuft nicht"
+description = "Die Suche nach Dateien und Mails kann langsam oder unvollständig sein. Der Dienst heißt Windows Search."
+steps = "1. Starten Sie den Computer neu.\n2. Läuft der Dienst weiterhin nicht, suchen Sie im Startmenü nach Dienste, klicken Sie mit der rechten Maustaste darauf und wählen Sie Starten.\n3. Suchen Sie im Startmenü nach Indizierungsoptionen und wählen Sie Erweitert > Neu erstellen. Bis dahin können Suchergebnisse fehlen."
+
+[text.es]
+title = "El servicio de búsqueda no está en ejecución"
+description = "La búsqueda de archivos y correo puede ser lenta o incompleta. El servicio se llama Windows Search."
+steps = "1. Reinicia el equipo.\n2. Si sigue sin funcionar, busca Servicios en el menú Inicio, haz clic derecho en el servicio y elige Iniciar.\n3. Busca Opciones de indización en el menú Inicio y elige Opciones avanzadas > Reconstruir. Hasta que termine, la búsqueda puede estar incompleta."
+
+[text.fr]
+title = "Le service de recherche ne fonctionne pas"
+description = "La recherche de fichiers et de courriers peut être lente ou incomplète. Le service s'appelle Windows Search."
+steps = "1. Redémarrez l'ordinateur.\n2. S'il ne fonctionne toujours pas, cherchez Services dans le menu Démarrer, faites un clic droit sur le service et choisissez Démarrer.\n3. Cherchez Options d'indexation dans le menu Démarrer et choisissez Avancé > Reconstruire. La recherche peut être incomplète en attendant."
+
+[text.ja]
+title = "検索サービスが動いていません"
+description = "ファイルやメールの検索が遅くなったり、不完全になったりします。サービス名は Windows Search です。"
+steps = "1. パソコンを再起動してください。\n2. まだ動いていない場合は、スタート メニューで「サービス」を検索し、該当するサービスを右クリックして「開始」を選んでください。\n3. スタート メニューで「インデックスのオプション」を検索し、詳細設定 > 再構築 を選んでください。完了するまで検索結果が不完全な場合があります。"
+
+[text.ko]
+title = "검색 서비스가 실행되지 않음"
+description = "파일과 메일 검색이 느리거나 불완전할 수 있습니다. 서비스 이름은 Windows Search입니다."
+steps = "1. 컴퓨터를 다시 시작하세요.\n2. 여전히 실행되지 않으면 시작 메뉴에서 서비스를 검색하고 해당 서비스를 마우스 오른쪽 단추로 클릭하여 시작을 선택하세요.\n3. 시작 메뉴에서 색인 옵션을 검색하고 고급 > 다시 색인을 선택하세요. 끝날 때까지 검색 결과가 완전하지 않을 수 있습니다."
+
+[text.pt]
+title = "O serviço de pesquisa não está em execução"
+description = "A pesquisa de arquivos e e-mails pode ficar lenta ou incompleta. O serviço se chama Windows Search."
+steps = "1. Reinicie o computador.\n2. Se ainda não estiver em execução, procure Serviços no menu Iniciar, clique com o botão direito no serviço e escolha Iniciar.\n3. Procure Opções de Indexação no menu Iniciar e escolha Avançado > Recriar. Até terminar, a pesquisa pode ficar incompleta."
+
+[text.ru]
+title = "Служба поиска не работает"
+description = "Поиск файлов и почты может быть медленным или неполным. Служба называется Windows Search."
+steps = "1. Перезагрузите компьютер.\n2. Если служба всё ещё не работает, найдите в меню «Пуск» «Службы», щёлкните службу правой кнопкой и выберите «Запустить».\n3. Найдите в меню «Пуск» «Параметры индексирования» и выберите Дополнительно > Перестроить. До завершения поиск может быть неполным."
+
+[text.zh]
+title = "搜索服务未运行"
+description = "文件和邮件搜索可能变慢或不完整。服务名称是 Windows Search。"
+steps = "1. 请重启电脑。\n2. 如果仍未运行，请在“开始”菜单中搜索“服务”，右键单击该服务并选择“启动”。\n3. 在“开始”菜单中搜索“索引选项”，选择 高级 > 重建。完成之前搜索结果可能不完整。"

@@ -9,6 +9,7 @@ use super::{Calculator, chosen};
 use yncorkit_actions::app_data;
 use yncorkit_calculator::{Rates, format_result};
 use yncorkit_platform::download::download;
+use yncorkit_platform::journal;
 
 const ADDRESS: &str = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml";
 const FILE_NAME: &str = "rates.xml";
@@ -160,14 +161,14 @@ fn rates() -> (Option<Rates>, bool) {
         return (saved, false);
     }
     let page = download(ADDRESS)
-        .inspect_err(|error| eprintln!("Could not download the exchange rates: {error}"))
+        .inspect_err(|error| journal::note(format_args!("Could not download the exchange rates: {error}")))
         .ok()
         .and_then(|page| String::from_utf8(page).ok());
     let Some((page, rates)) = page.and_then(|page| Rates::read(&page).map(|rates| (page, rates))) else {
         return (saved, true);
     };
     if let Some(Err(error)) = path.map(|path| fs::write(path, page)) {
-        eprintln!("Could not keep the exchange rates: {error}");
+        journal::note(format_args!("Could not keep the exchange rates: {error}"));
     }
     (Some(rates), false)
 }

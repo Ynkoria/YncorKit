@@ -1,0 +1,63 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-Kernel-Power"]
+event_ids = [41]
+days = 30
+min_count = 1
+status = "manual"
+priority = 1
+
+[rule.data]
+index = 0
+values = ["46", "127", "142"]
+equals = true
+
+[text.en]
+title = "Blue screen: hardware or driver error"
+description = "The processor met an error that Windows could not handle. Faulty memory, a newly added part or an unsuitable driver is often the cause."
+steps = "1. If it began after you added a device or a program, try removing it.\n2. Save your work, search for Windows Memory Diagnostic in the Start menu and run the test.\n3. If you have overclocked the processor, memory or graphics card, go back to the default settings.\n4. Install all updates in Settings > Windows Update.\n5. Install the latest driver from the website of the computer or device manufacturer.\n6. If it continues, contact the manufacturer or a repair service."
+
+[text.tr]
+title = "Mavi ekran: donanım veya sürücü hatası"
+description = "İşlemci, Windows'un başa çıkamadığı bir hatayla karşılaştı. Nedeni çoğunlukla arızalı bellek, yeni takılan bir parça veya uygun olmayan bir sürücüdür."
+steps = "1. Yeni bir donanım veya program ekledikten sonra başladıysa onu kaldırıp deneyin.\n2. İşlerinizi kaydedin, Başlat menüsünde Windows Bellek Tanılama'yı aratıp testi çalıştırın.\n3. İşlemciye, belleğe veya ekran kartına hız aşırtma yaptıysanız varsayılan ayarlara dönün.\n4. Ayarlar > Windows Update bölümündeki tüm güncellemeleri yükleyin.\n5. Bilgisayarın veya aygıtın üreticisinin sitesinden en yeni sürücüyü yükleyin.\n6. Devam ederse üreticiye veya bir servise başvurun."
+
+[text.de]
+title = "Bluescreen: Hardware- oder Treiberfehler"
+description = "Der Prozessor stieß auf einen Fehler, den Windows nicht behandeln konnte. Oft liegt es an defektem Speicher, einem neuen Bauteil oder einem unpassenden Treiber."
+steps = "1. Begann es, nachdem Sie ein Gerät oder Programm hinzugefügt haben, entfernen Sie es versuchsweise.\n2. Speichern Sie Ihre Arbeit, suchen Sie im Startmenü nach Windows-Speicherdiagnose und führen Sie den Test aus.\n3. Haben Sie Prozessor, Speicher oder Grafikkarte übertaktet, stellen Sie die Standardwerte wieder her.\n4. Installieren Sie alle Updates unter Einstellungen > Windows Update.\n5. Installieren Sie den neuesten Treiber von der Website des Computer- oder Geräteherstellers.\n6. Bleibt das Problem bestehen, wenden Sie sich an den Hersteller oder eine Werkstatt."
+
+[text.es]
+title = "Pantalla azul: error de hardware o de un controlador"
+description = "El procesador encontró un error que Windows no pudo manejar. Suele deberse a memoria defectuosa, a una pieza nueva o a un controlador inadecuado."
+steps = "1. Si empezó después de añadir un dispositivo o un programa, prueba a quitarlo.\n2. Guarda tu trabajo, busca Diagnóstico de memoria de Windows en el menú Inicio y ejecuta la prueba.\n3. Si has aumentado la velocidad del procesador, la memoria o la tarjeta gráfica, vuelve a los valores predeterminados.\n4. Instala todas las actualizaciones en Configuración > Windows Update.\n5. Instala el controlador más reciente desde el sitio web del fabricante del equipo o del dispositivo.\n6. Si continúa, contacta con el fabricante o un servicio técnico."
+
+[text.fr]
+title = "Écran bleu : erreur de matériel ou de pilote"
+description = "Le processeur a rencontré une erreur que Windows n'a pas pu gérer. La cause est souvent une mémoire défectueuse, une pièce ajoutée récemment ou un pilote inadapté."
+steps = "1. Si cela a commencé après l'ajout d'un appareil ou d'un programme, essayez de le retirer.\n2. Enregistrez votre travail, cherchez Diagnostic de mémoire Windows dans le menu Démarrer et lancez le test.\n3. Si vous avez surcadencé le processeur, la mémoire ou la carte graphique, revenez aux réglages par défaut.\n4. Installez toutes les mises à jour dans Paramètres > Windows Update.\n5. Installez le dernier pilote depuis le site du fabricant de l'ordinateur ou du périphérique.\n6. Si cela continue, contactez le fabricant ou un réparateur."
+
+[text.ja]
+title = "ブルー スクリーン: ハードウェアまたはドライバーのエラー"
+description = "Windows が処理できないエラーがプロセッサで発生しました。メモリの故障、新しく追加した部品、合わないドライバーが主な原因です。"
+steps = "1. 機器やプログラムを追加した後に始まった場合は、それを取り外すか削除してみてください。\n2. 作業を保存し、スタート メニューで「Windows メモリ診断」を検索してテストを実行してください。\n3. プロセッサ、メモリ、グラフィックスカードをオーバークロックしている場合は、既定の設定に戻してください。\n4. 設定 > Windows Update ですべての更新プログラムをインストールしてください。\n5. パソコンまたは機器のメーカーのサイトから最新のドライバーをインストールしてください。\n6. 続く場合は、メーカーまたは修理業者に相談してください。"
+
+[text.ko]
+title = "블루 스크린: 하드웨어 또는 드라이버 오류"
+description = "프로세서에서 Windows가 처리할 수 없는 오류가 발생했습니다. 결함 있는 메모리, 새로 추가한 부품 또는 맞지 않는 드라이버가 흔한 원인입니다."
+steps = "1. 장치나 프로그램을 추가한 후에 시작되었다면 제거해 보세요.\n2. 작업을 저장하고 시작 메뉴에서 Windows 메모리 진단을 검색하여 검사를 실행하세요.\n3. 프로세서, 메모리 또는 그래픽 카드를 오버클럭했다면 기본 설정으로 되돌리세요.\n4. 설정 > Windows 업데이트에서 모든 업데이트를 설치하세요.\n5. 컴퓨터 또는 장치 제조업체 웹사이트에서 최신 드라이버를 설치하세요.\n6. 계속되면 제조업체나 수리점에 문의하세요."
+
+[text.pt]
+title = "Tela azul: erro de hardware ou de driver"
+description = "O processador encontrou um erro que o Windows não conseguiu tratar. A causa costuma ser memória com defeito, uma peça nova ou um driver inadequado."
+steps = "1. Se começou depois de adicionar um dispositivo ou programa, tente removê-lo.\n2. Salve seu trabalho, procure Diagnóstico de Memória do Windows no menu Iniciar e execute o teste.\n3. Se você fez overclock do processador, da memória ou da placa de vídeo, volte às configurações padrão.\n4. Instale todas as atualizações em Configurações > Windows Update.\n5. Instale o driver mais recente do site do fabricante do computador ou do dispositivo.\n6. Se continuar, procure o fabricante ou uma assistência técnica."
+
+[text.ru]
+title = "Синий экран: ошибка оборудования или драйвера"
+description = "Процессор столкнулся с ошибкой, которую Windows не смогла обработать. Частые причины: неисправная память, новая деталь или неподходящий драйвер."
+steps = "1. Если это началось после добавления устройства или программы, попробуйте их убрать.\n2. Сохраните работу, найдите в меню «Пуск» средство проверки памяти Windows и запустите проверку.\n3. Если процессор, память или видеокарта разогнаны, верните стандартные настройки.\n4. Установите все обновления: Параметры > Центр обновления Windows.\n5. Установите новейший драйвер с сайта производителя компьютера или устройства.\n6. Если проблема сохраняется, обратитесь к производителю или в сервис."
+
+[text.zh]
+title = "蓝屏：硬件或驱动程序错误"
+description = "处理器遇到 Windows 无法处理的错误。常见原因是内存故障、新添加的部件或不合适的驱动程序。"
+steps = "1. 如果是在添加设备或程序后出现的，请尝试将其移除。\n2. 请保存工作，在“开始”菜单中搜索“Windows 内存诊断”并运行测试。\n3. 如果对处理器、内存或显卡进行了超频，请恢复默认设置。\n4. 请在 设置 > Windows 更新 中安装所有更新。\n5. 请从电脑或设备制造商的网站安装最新的驱动程序。\n6. 如果问题持续，请联系制造商或维修服务。"

@@ -3,6 +3,7 @@ use crate::main_window::MainWindow;
 use crate::style::*;
 use gpui::*;
 use yncorkit_plugins::cleanup::Report;
+use yncorkit_risk::Assessment;
 
 impl MainWindow {
     pub fn cleanup_effects(&self) -> SharedString {
@@ -30,13 +31,9 @@ impl MainWindow {
         lines.join("\n").into()
     }
 
-    pub fn cleanup_button(&self, cx: &mut Context<Self>) -> Stateful<Div> {
-        button("confirm_cleanup", ButtonKind::Accent, None, self.text("cleanup.confirm")).on_click(
-            cx.listener(|this, _, _, cx| {
-                this.close_dialog(cx);
-                this.start_cleaning(cx);
-            }),
-        )
+    pub fn cleanup_button(&self, risk: &Assessment, cx: &mut Context<Self>) -> Stateful<Div> {
+        let text = self.text("cleanup.confirm");
+        self.risky_button("confirm_cleanup", text, risk, cx, |this, cx| this.start_cleaning(cx))
     }
 
     pub fn cleanup_result(&self, report: &Report) -> Div {

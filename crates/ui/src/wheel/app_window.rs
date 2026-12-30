@@ -1,7 +1,9 @@
 use crate::main_window::MainWindow;
 use gpui::*;
 use super::control::{Control, native_window};
+use super::media_pin::show_pin;
 use yncorkit_platform::{memory, overlay};
+use yncorkit_platform::journal;
 
 const WINDOW_SIZE: Size<Pixels> = size(px(1344.), px(756.));
 const MIN_WINDOW_SIZE: Size<Pixels> = size(px(1120.), px(660.));
@@ -38,13 +40,18 @@ pub fn show_main(then: Option<Then>, cx: &mut App) {
     .detach();
 }
 
+pub fn main_is_seen(cx: &App) -> bool {
+    cx.global::<Control>().main.is_some_and(|main| overlay::is_seen(main.native))
+}
+
 pub fn hide_main(cx: &mut App) -> bool {
     let control = cx.global::<Control>();
     let Some(main) = control.main.filter(|_| control.has_tray()) else {
         return false;
     };
-    cx.spawn(async move |_| {
+    cx.spawn(async move |cx| {
         overlay::hide(main.native);
+        cx.update(|cx| update_main(cx, MainWindow::pause_film));
         memory::release_unused();
     })
     .detach();
@@ -83,9 +90,12 @@ pub fn open_main_window(cx: &mut App) {
                 let native = window.update(cx, |_, window, _| native_window(window));
                 let native = native.ok().flatten().unwrap_or_default();
                 cx.global_mut::<Control>().main = Some(AppWindow { window, native });
+                if let Ok(main) = window.entity(cx) {
+                    show_pin(&main, cx);
+                }
             }
             Err(error) => {
-                eprintln!("Could not open the window: {error}");
+                journal::note(format_args!("Could not open the window: {error}"));
                 cx.quit();
             }
         });

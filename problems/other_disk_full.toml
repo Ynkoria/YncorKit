@@ -1,0 +1,59 @@
+[text.en]
+title = "Another drive is almost full"
+description = "{subject}\nPrograms and games on this drive may not be able to save or update."
+steps = "Free up space in Settings > System > Storage."
+private = "A drive"
+
+[text.tr]
+title = "Başka bir sürücü neredeyse dolu"
+description = "{subject}\nBu sürücüdeki programlar ve oyunlar kayıt yapamayabilir veya güncellenemeyebilir."
+steps = "Ayarlar > Sistem > Depolama bölümünden yer açın."
+private = "Bir sürücü birimi"
+
+[text.de]
+title = "Ein weiteres Laufwerk ist fast voll"
+description = "{subject}\nProgramme und Spiele auf diesem Laufwerk können eventuell nicht speichern oder aktualisiert werden."
+steps = "Geben Sie unter Einstellungen > System > Speicher Platz frei."
+private = "Ein Laufwerk"
+
+[text.es]
+title = "Otra unidad está casi llena"
+description = "{subject}\nPuede que los programas y juegos de esta unidad no puedan guardar ni actualizarse."
+steps = "Libera espacio en Configuración > Sistema > Almacenamiento."
+private = "Una unidad"
+
+[text.fr]
+title = "Un autre lecteur est presque plein"
+description = "{subject}\nLes programmes et jeux de ce lecteur risquent de ne plus pouvoir enregistrer ou se mettre à jour."
+steps = "Libérez de l'espace dans Paramètres > Système > Stockage."
+private = "Un lecteur"
+
+[text.ja]
+title = "別のドライブの空き容量がほとんどありません"
+description = "{subject}\nこのドライブのプログラムやゲームが保存や更新をできなくなる可能性があります。"
+steps = "設定 > システム > ストレージ で空き容量を増やしてください。"
+private = "ドライブ"
+
+[text.ko]
+title = "다른 드라이브가 거의 가득 참"
+description = "{subject}\n이 드라이브의 프로그램과 게임이 저장하거나 업데이트하지 못할 수 있습니다."
+steps = "설정 > 시스템 > 저장소에서 공간을 확보하세요."
+private = "드라이브"
+
+[text.pt]
+title = "Outra unidade está quase cheia"
+description = "{subject}\nProgramas e jogos desta unidade podem não conseguir salvar ou atualizar."
+steps = "Libere espaço em Configurações > Sistema > Armazenamento."
+private = "Uma unidade"
+
+[text.ru]
+title = "Другой диск почти заполнен"
+description = "{subject}\nПрограммы и игры на этом диске могут не сохранять данные и не обновляться."
+steps = "Освободите место: Параметры > Система > Память."
+private = "Диск"
+
+[text.zh]
+title = "另一个驱动器几乎已满"
+description = "{subject}\n此驱动器上的程序和游戏可能无法保存或更新。"
+steps = "请在 设置 > 系统 > 存储 中释放空间。"
+private = "某个驱动器"

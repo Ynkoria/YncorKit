@@ -1,0 +1,59 @@
+[text.en]
+title = "A Windows service is turned off: {subject}"
+description = "This service is disabled. Printing, sound, internet or updates may not work."
+steps = "If you turned it off on purpose, you don't need to do anything.\nIf not, turn it back on from the Services app."
+private = "hidden"
+
+[text.tr]
+title = "Bir Windows servisi kapatılmış: {subject}"
+description = "Bu servis devre dışı bırakılmış. Yazdırma, ses, internet veya güncellemeler çalışmayabilir."
+steps = "Bilerek kapattıysanız bir şey yapmanız gerekmez.\nKapatmadıysanız Hizmetler uygulamasından yeniden açın."
+private = "gizli"
+
+[text.de]
+title = "Ein Windows-Dienst ist ausgeschaltet: {subject}"
+description = "Dieser Dienst ist deaktiviert. Drucken, Ton, Internet oder Updates funktionieren möglicherweise nicht."
+steps = "Haben Sie ihn absichtlich ausgeschaltet, müssen Sie nichts tun.\nFalls nicht, schalten Sie ihn in der App Dienste wieder ein."
+private = "verborgen"
+
+[text.es]
+title = "Un servicio de Windows está desactivado: {subject}"
+description = "Este servicio está deshabilitado. Puede que no funcionen la impresión, el sonido, internet o las actualizaciones."
+steps = "Si lo desactivaste a propósito, no tienes que hacer nada.\nSi no, vuelve a activarlo en la aplicación Servicios."
+private = "oculto"
+
+[text.fr]
+title = "Un service Windows est désactivé : {subject}"
+description = "Ce service est désactivé. L'impression, le son, internet ou les mises à jour peuvent ne pas fonctionner."
+steps = "Si vous l'avez désactivé volontairement, vous n'avez rien à faire.\nSinon, réactivez-le dans l'application Services."
+private = "masqué"
+
+[text.ja]
+title = "Windows サービスがオフになっています: {subject}"
+description = "このサービスは無効です。印刷、音声、インターネット、更新が動作しないことがあります。"
+steps = "意図してオフにした場合、対応は不要です。\nそうでない場合は、「サービス」アプリで有効に戻してください。"
+private = "非公開"
+
+[text.ko]
+title = "Windows 서비스가 꺼져 있음: {subject}"
+description = "이 서비스는 사용 안 함 상태입니다. 인쇄, 소리, 인터넷, 업데이트가 작동하지 않을 수 있습니다."
+steps = "일부러 껐다면 아무것도 하지 않아도 됩니다.\n그렇지 않다면 서비스 앱에서 다시 켜세요."
+private = "숨김"
+
+[text.pt]
+title = "Um serviço do Windows está desligado: {subject}"
+description = "Este serviço está desativado. Impressão, som, internet ou atualizações podem não funcionar."
+steps = "Se você o desligou de propósito, não precisa fazer nada.\nSe não, ligue-o de novo no aplicativo Serviços."
+private = "oculto"
+
+[text.ru]
+title = "Служба Windows выключена: {subject}"
+description = "Эта служба отключена. Печать, звук, интернет или обновления могут не работать."
+steps = "Если вы выключили её намеренно, ничего делать не нужно.\nЕсли нет, включите её снова в приложении «Службы»."
+private = "скрыто"
+
+[text.zh]
+title = "有 Windows 服务已关闭: {subject}"
+description = "此服务已禁用。打印、声音、互联网或更新可能无法使用。"
+steps = "如果是您有意关闭的，则无需处理。\n如果不是，请在“服务”应用中重新启用。"
+private = "已隐藏"

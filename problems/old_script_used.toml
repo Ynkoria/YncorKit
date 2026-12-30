@@ -1,0 +1,58 @@
+[rule]
+channel = "Application"
+sources = ["VBScriptDeprecationAlert"]
+event_ids = [4096]
+days = 7
+min_count = 1
+status = "manual"
+priority = 9
+
+[text.en]
+title = "A program uses the old VBScript technology"
+description = "It keeps working for now, but Windows will remove VBScript in the future and the program may then stop working."
+steps = "Update or reinstall the program it belongs to. If you no longer need it, uninstall it in Settings > Apps."
+
+[text.tr]
+title = "Bir program eski VBScript teknolojisini kullanıyor"
+description = "Şimdilik çalışmaya devam eder, ancak Windows ileride VBScript'i kaldıracak ve program o zaman çalışmayabilir."
+steps = "Ait olduğu programı güncelleyin veya yeniden kurun. Artık gerekmiyorsa Ayarlar > Uygulamalar bölümünden kaldırın."
+
+[text.de]
+title = "Ein Programm verwendet die alte VBScript-Technik"
+description = "Vorerst funktioniert es weiter, aber Windows wird VBScript künftig entfernen, dann läuft das Programm vielleicht nicht mehr."
+steps = "Aktualisieren oder installieren Sie das zugehörige Programm neu. Brauchen Sie es nicht mehr, deinstallieren Sie es unter Einstellungen > Apps."
+
+[text.es]
+title = "Un programa usa la antigua tecnología VBScript"
+description = "Por ahora sigue funcionando, pero Windows eliminará VBScript en el futuro y el programa podría dejar de funcionar."
+steps = "Actualiza o reinstala el programa al que pertenece. Si ya no lo necesitas, desinstálalo en Configuración > Aplicaciones."
+
+[text.fr]
+title = "Un programme utilise l'ancienne technologie VBScript"
+description = "Cela fonctionne encore, mais Windows supprimera VBScript à l'avenir et le programme pourrait alors ne plus marcher."
+steps = "Mettez à jour ou réinstallez le programme concerné. Si vous n'en avez plus besoin, désinstallez-le dans Paramètres > Applications."
+
+[text.ja]
+title = "古い VBScript 技術を使うプログラムがあります"
+description = "今は動作しますが、VBScript は将来 Windows から削除され、プログラムが動かなくなる可能性があります。"
+steps = "該当するプログラムを更新するか、再インストールしてください。不要な場合は、設定 > アプリ でアンインストールしてください。"
+
+[text.ko]
+title = "프로그램이 오래된 VBScript 기술을 사용함"
+description = "지금은 작동하지만 Windows가 앞으로 VBScript를 제거하면 프로그램이 작동하지 않을 수 있습니다."
+steps = "해당 프로그램을 업데이트하거나 다시 설치하세요. 더 이상 필요 없으면 설정 > 앱에서 제거하세요."
+
+[text.pt]
+title = "Um programa usa a antiga tecnologia VBScript"
+description = "Por enquanto funciona, mas o Windows removerá o VBScript no futuro e o programa pode parar de funcionar."
+steps = "Atualize ou reinstale o programa correspondente. Se não precisar mais dele, desinstale em Configurações > Aplicativos."
+
+[text.ru]
+title = "Программа использует устаревшую технологию VBScript"
+description = "Пока всё работает, но в будущем Windows удалит VBScript, и программа может перестать работать."
+steps = "Обновите или переустановите соответствующую программу. Если она больше не нужна, удалите её: Параметры > Приложения."
+
+[text.zh]
+title = "某个程序使用了旧的 VBScript 技术"
+description = "目前仍可使用，但 Windows 将来会移除 VBScript，届时该程序可能无法运行。"
+steps = "请更新或重新安装所属的程序。如果不再需要，请在 设置 > 应用 中卸载。"

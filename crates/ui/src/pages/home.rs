@@ -1,5 +1,5 @@
 use crate::language::format_time;
-use crate::main_window::{MainWindow, Page};
+use crate::main_window::MainWindow;
 use crate::style::*;
 use gpui::prelude::*;
 use gpui::*;
@@ -10,19 +10,18 @@ const HOME_PRIORITY_LIMIT: u8 = 8;
 
 impl MainWindow {
     pub fn home(&self, area: Stateful<Div>, cx: &mut Context<Self>) -> Stateful<Div> {
-        let warnings = self.highlights(cx);
         let tools = self.shortcuts(cx);
-        let empty = warnings.is_empty() && tools.is_none();
-        area.child(self.summary(cx))
-            .child(self.warnings_header(cx))
-            .when(!warnings.is_empty(), |area| {
-                area.child(self.warning_list(&warnings, cx))
-            })
+        let is_searching = !self.search_text(cx).is_empty();
+        let area = area.child(self.summary(cx)).child(self.warnings_header(cx));
+        if self.shows_all_warnings || is_searching {
+            return self.all_warnings(area, cx).children(tools);
+        }
+        let warnings = self.highlights();
+        area.when(!warnings.is_empty(), |area| area.child(self.warning_list(&warnings, cx)))
             .children(tools)
-            .when(empty, |area| area.child(self.no_results()))
     }
 
-    fn highlights(&self, cx: &App) -> Vec<Finding> {
+    fn highlights(&self) -> Vec<Finding> {
         let unrecognized = self
             .scan
             .with_status(Status::Unknown)
@@ -30,13 +29,13 @@ impl MainWindow {
         self.scan
             .problems()
             .chain(unrecognized)
-            .filter(|finding| self.finding_matches_search(finding, cx))
             .take(MAX_WARNINGS)
             .cloned()
             .collect()
     }
 
     fn warnings_header(&self, cx: &mut Context<Self>) -> Div {
+        let more = if self.shows_all_warnings { "home.see_less" } else { "home.see_all" };
         div()
             .flex()
             .flex_shrink_0()
@@ -45,12 +44,14 @@ impl MainWindow {
             .child(title(17., self.text("home.warnings")))
             .child(self.period_picker(cx))
             .child(
-                link("see_all", self.text("home.see_all"))
-                    .on_click(cx.listener(|this, _, _, cx| this.go_to(Page::Warnings, cx))),
+                link("see_all", self.text(more)).on_click(cx.listener(|this, _, _, cx| {
+                    this.shows_all_warnings = !this.shows_all_warnings;
+                    cx.notify();
+                })),
             )
     }
 
-    fn summary(&self, cx: &mut Context<Self>) -> Div {
+    pub fn summary(&self, cx: &mut Context<Self>) -> Div {
         panel()
             .flex()
             .flex_shrink_0()
@@ -68,7 +69,7 @@ impl MainWindow {
             .child(self.scan_button(cx))
     }
 
-    fn summary_title(&self) -> SharedString {
+    pub fn summary_title(&self) -> SharedString {
         match self.scan.problems().count() {
             0 if self.scan.is_running() => self.text("home.scanning"),
             0 => self.text("home.no_problems"),

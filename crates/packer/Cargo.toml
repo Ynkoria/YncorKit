@@ -10,5 +10,6 @@ workspace = true
 
 [dependencies]
 minisign.workspace = true
+yncorkit-database.workspace = true
 yncorkit-plugins.workspace = true
 yncorkit-embed.workspace = true

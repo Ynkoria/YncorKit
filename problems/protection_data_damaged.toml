@@ -1,0 +1,58 @@
+[rule]
+channel = "Microsoft-Windows-Windows Defender/Operational"
+sources = ["Microsoft-Windows-Windows Defender"]
+event_ids = [2004]
+days = 7
+min_count = 1
+status = "manual"
+priority = 4
+
+[text.en]
+title = "Virus protection could not read its new threat list"
+description = "Microsoft Defender went back to the previous list, so the newest threats may not be recognized."
+steps = "1. Restart the computer.\n2. Open Windows Security > Virus & threat protection > Protection updates and choose Check for updates.\n3. Open Windows Security > Virus & threat protection and run a full scan."
+
+[text.tr]
+title = "Virüs koruması yeni tehdit listesini okuyamadı"
+description = "Microsoft Defender önceki listeye döndü, bu yüzden en yeni tehditler tanınmayabilir."
+steps = "1. Bilgisayarı yeniden başlatın.\n2. Windows Güvenliği > Virüs ve tehdit koruması > Koruma güncelleştirmeleri bölümünü açıp Güncelleştirmeleri denetle'yi seçin.\n3. Windows Güvenliği > Virüs ve tehdit koruması bölümünü açıp tam tarama yapın."
+
+[text.de]
+title = "Der Virenschutz konnte seine neue Bedrohungsliste nicht lesen"
+description = "Microsoft Defender verwendet wieder die vorherige Liste. Die neuesten Bedrohungen werden deshalb vielleicht nicht erkannt."
+steps = "1. Starten Sie den Computer neu.\n2. Öffnen Sie Windows-Sicherheit > Viren- & Bedrohungsschutz > Schutzupdates und wählen Sie Nach Updates suchen.\n3. Öffnen Sie Windows-Sicherheit > Viren- & Bedrohungsschutz und führen Sie eine vollständige Überprüfung aus."
+
+[text.es]
+title = "La protección antivirus no pudo leer su nueva lista de amenazas"
+description = "Microsoft Defender volvió a la lista anterior, por lo que quizá no reconozca las amenazas más recientes."
+steps = "1. Reinicia el equipo.\n2. Abre Seguridad de Windows > Protección antivirus y contra amenazas > Actualizaciones de protección y elige Buscar actualizaciones.\n3. Abre Seguridad de Windows > Protección contra virus y amenazas y haz un examen completo."
+
+[text.fr]
+title = "La protection antivirus n'a pas pu lire sa nouvelle liste de menaces"
+description = "Microsoft Defender est revenu à la liste précédente ; les menaces les plus récentes peuvent donc ne pas être reconnues."
+steps = "1. Redémarrez l'ordinateur.\n2. Ouvrez Sécurité Windows > Protection contre les virus et menaces > Mises à jour de la protection et choisissez Rechercher les mises à jour.\n3. Ouvrez Sécurité Windows > Protection contre les virus et menaces et lancez une analyse complète."
+
+[text.ja]
+title = "ウイルス対策が新しい脅威リストを読み込めませんでした"
+description = "Microsoft Defender は前のリストに戻ったため、最新の脅威を検出できない可能性があります。"
+steps = "1. パソコンを再起動してください。\n2. [Windows セキュリティ] > [ウイルスと脅威の防止] > [保護の更新] を開き、[更新プログラムのチェック] を選んでください。\n3. Windows セキュリティ > ウイルスと脅威の防止 を開き、フル スキャンを実行してください。"
+
+[text.ko]
+title = "바이러스 방지가 새 위협 목록을 읽지 못했습니다"
+description = "Microsoft Defender가 이전 목록으로 돌아가 최신 위협을 인식하지 못할 수 있습니다."
+steps = "1. 컴퓨터를 다시 시작하세요.\n2. Windows 보안 > 바이러스 및 위협 방지 > 보호 업데이트를 열고 업데이트 확인을 선택하세요.\n3. Windows 보안 > 바이러스 및 위협 방지를 열고 전체 검사를 실행하세요."
+
+[text.pt]
+title = "A proteção contra vírus não conseguiu ler sua nova lista de ameaças"
+description = "O Microsoft Defender voltou à lista anterior, por isso as ameaças mais novas podem não ser reconhecidas."
+steps = "1. Reinicie o computador.\n2. Abra Segurança do Windows > Proteção contra vírus e ameaças > Atualizações de proteção e escolha Verificar se há atualizações.\n3. Abra Segurança do Windows > Proteção contra vírus e ameaças e faça uma verificação completa."
+
+[text.ru]
+title = "Защита от вирусов не смогла прочитать новый список угроз"
+description = "Microsoft Defender вернулся к предыдущему списку, поэтому новейшие угрозы могут не распознаваться."
+steps = "1. Перезагрузите компьютер.\n2. Откройте Безопасность Windows > Защита от вирусов и угроз > Обновления защиты и выберите Проверить наличие обновлений.\n3. Откройте Безопасность Windows > Защита от вирусов и угроз и запустите полную проверку."
+
+[text.zh]
+title = "病毒防护无法读取新的威胁列表"
+description = "Microsoft Defender 已恢复使用旧列表，因此可能无法识别最新威胁。"
+steps = "1. 请重启电脑。\n2. 打开“Windows 安全中心”>“病毒和威胁防护”>“保护更新”，选择“检查更新”。\n3. 请打开 Windows 安全中心 > 病毒和威胁防护，运行完全扫描。"

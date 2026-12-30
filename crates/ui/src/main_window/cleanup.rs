@@ -1,15 +1,17 @@
+use crate::sounds::{Cue, play};
 use gpui::*;
 use std::collections::{BTreeSet, HashSet};
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
 use std::time::{Duration, SystemTime};
-use super::{Dialog, MainWindow, Page};
+use super::{Dialog, MainWindow, Page, Topic};
 use yncorkit_plugins::Plugin;
 use yncorkit_plugins::cleanup::{
     Amount, Category, Choice, Contents, Group, Item, Progress, Report, clean,
 };
 
 const REFRESH_INTERVAL: Duration = Duration::from_millis(100);
+const FORGET_AFTER: Duration = Duration::from_secs(2);
 
 #[derive(Default)]
 pub struct Found {
@@ -81,6 +83,19 @@ impl Cleanup {
 
     pub fn is_scanning(&self) -> bool {
         self.found.iter().any(|found| found.contents.is_none())
+    }
+
+    pub fn chosen(&self) -> impl Iterator<Item = &Category> {
+        let categories = self.plugin.cleanup.category.iter().zip(&self.found);
+        categories
+            .filter(|(category, found)| {
+                if category.group == Group::Large {
+                    !found.picked.is_empty()
+                } else {
+                    found.selected && found.amount.files > 0
+                }
+            })
+            .map(|(category, _)| category)
     }
 
     fn choices(&self) -> Vec<Choice> {
@@ -156,6 +171,27 @@ impl MainWindow {
         }
     }
 
+    pub fn look_at_cleanup(&mut self, cx: &mut Context<Self>) {
+        self.forgetting_cleanup = None;
+        if self.cleanup.is_none()
+            && let Some(plugin) = self.plugins.first().cloned()
+        {
+            self.scan_disk(plugin, cx);
+        }
+    }
+
+    pub fn forget_cleanup_soon(&mut self, cx: &mut Context<Self>) {
+        self.forgetting_cleanup = Some(cx.spawn(async move |this, cx| {
+            cx.background_executor().timer(FORGET_AFTER).await;
+            let _ = this.update(cx, |this, cx| {
+                if this.page != Page::Cleanup {
+                    this.leave_cleanup();
+                    cx.notify();
+                }
+            });
+        }));
+    }
+
     pub fn leave_cleanup(&mut self) {
         if self.cleanup.as_ref().is_some_and(|cleanup| cleanup.cleaning.is_none()) {
             self.cleanup = None;
@@ -221,7 +257,9 @@ impl MainWindow {
     }
 
     pub fn ask_to_clean(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        self.open_dialog(Dialog::Cleanup, window, cx);
+        if !self.refuses_in_safe_mode(cx) {
+            self.open_dialog(Dialog::Cleanup, window, cx);
+        }
     }
 
     pub fn stop_cleaning(&mut self) {
@@ -231,6 +269,9 @@ impl MainWindow {
     }
 
     pub fn start_cleaning(&mut self, cx: &mut Context<Self>) {
+        if self.is_safe() || !self.cleanup_risk().allows(self.consent) {
+            return;
+        }
         let Some(cleanup) = &mut self.cleanup else {
             return;
         };
@@ -272,6 +313,10 @@ impl MainWindow {
             return;
         };
         let plugin = cleanup.plugin.clone();
+        let name = self.plugin_text(&plugin, "title");
+        let result = self.report_lines(&report).into_iter().next();
+        self.notifications.add(Topic::Cleanup, name, result);
+        play(Cue::Done);
         self.cleanings.push(Cleaning {
             plugin: plugin.clone(),
             report: report.clone(),

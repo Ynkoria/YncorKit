@@ -1,0 +1,63 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-Kernel-Power"]
+event_ids = [41]
+days = 7
+min_count = 1
+status = "manual"
+priority = 5
+
+[rule.data]
+index = 0
+values = ["0"]
+equals = true
+
+[text.en]
+title = "The computer restarted without shutting down properly"
+description = "A power cut, holding the power button or a freeze can cause this."
+steps = "If the power went out, you don't need to do anything.\nIf it keeps happening, check the power cable and whether the computer overheats."
+
+[text.tr]
+title = "Bilgisayar düzgün kapanmadan yeniden başladı"
+description = "Elektrik kesilmesi, güç düğmesine basılı tutma veya donma buna yol açabilir."
+steps = "Elektrik kesildiyse bir şey yapmanız gerekmez.\nTekrarlıyorsa güç kablosunu ve bilgisayarın ısınıp ısınmadığını kontrol edin."
+
+[text.de]
+title = "Der Computer wurde ohne ordentliches Herunterfahren neu gestartet"
+description = "Ein Stromausfall, langes Drücken der Ein/Aus-Taste oder ein Einfrieren kann die Ursache sein."
+steps = "Bei einem Stromausfall müssen Sie nichts tun.\nTritt es öfter auf, prüfen Sie das Netzkabel und ob der Computer zu heiß wird."
+
+[text.es]
+title = "El equipo se reinició sin apagarse correctamente"
+description = "Puede deberse a un corte de luz, a mantener pulsado el botón de encendido o a un bloqueo."
+steps = "Si hubo un corte de luz, no tienes que hacer nada.\nSi se repite, comprueba el cable de corriente y si el equipo se calienta demasiado."
+
+[text.fr]
+title = "L'ordinateur a redémarré sans s'éteindre correctement"
+description = "Une coupure de courant, un appui long sur le bouton d'alimentation ou un blocage peut en être la cause."
+steps = "En cas de coupure de courant, vous n'avez rien à faire.\nSi cela se répète, vérifiez le câble d'alimentation et une éventuelle surchauffe."
+
+[text.ja]
+title = "パソコンが正しくシャットダウンされずに再起動しました"
+description = "停電、電源ボタンの長押し、フリーズなどが原因で起こります。"
+steps = "停電が原因なら対応は不要です。\n繰り返す場合は、電源ケーブルとパソコンの過熱を確認してください。"
+
+[text.ko]
+title = "컴퓨터가 정상적으로 종료되지 않고 다시 시작됨"
+description = "정전, 전원 단추 길게 누르기, 멈춤 현상이 원인일 수 있습니다."
+steps = "정전 때문이라면 아무것도 하지 않아도 됩니다.\n계속 발생하면 전원 케이블과 컴퓨터 과열 여부를 확인하세요."
+
+[text.pt]
+title = "O computador reiniciou sem desligar corretamente"
+description = "Queda de energia, botão de ligar pressionado por muito tempo ou travamento podem causar isso."
+steps = "Se faltou energia, você não precisa fazer nada.\nSe continuar acontecendo, verifique o cabo de energia e se o computador esquenta demais."
+
+[text.ru]
+title = "Компьютер перезапустился без правильного выключения"
+description = "Причиной может быть отключение электричества, долгое нажатие кнопки питания или зависание."
+steps = "Если отключалось электричество, ничего делать не нужно.\nЕсли это повторяется, проверьте кабель питания и не перегревается ли компьютер."
+
+[text.zh]
+title = "电脑未正常关机就重新启动了"
+description = "断电、长按电源键或死机都可能导致这种情况。"
+steps = "如果是停电，您无需执行任何操作。\n如果反复发生，请检查电源线以及电脑是否过热。"

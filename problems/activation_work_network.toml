@@ -1,0 +1,59 @@
+[rule]
+channel = "Application"
+sources = ["Microsoft-Windows-Security-SPP"]
+event_ids = [8198]
+days = 7
+min_count = 1
+status = "manual"
+priority = 6
+contains_any = ["hr=0x8007232b", "0x8007232b", "hr=0x8007007b", "0x8007007b", "hr=0xc004f074", "0xc004f074", "hr=0xc004f038", "0xc004f038", "hr=0xc0020017", "0xc0020017", "hr=0x8007139f", "0x8007139f"]
+
+[text.en]
+title = "Windows is waiting for the activation server of a workplace or school"
+description = "This Windows is set up with a key for organizations, which only works on their network. A computer of your own needs its own key."
+steps = "1. Connect the computer to the network of your workplace or school, directly or with its VPN.\n2. In Settings > System > Activation, choose Change product key and enter the key that belongs to this Windows edition.\n3. If it continues, tell the person who manages the computers there."
+
+[text.tr]
+title = "Windows bir iş yerinin veya okulun etkinleştirme sunucusunu bekliyor"
+description = "Bu Windows, kurumlara özel bir anahtarla kurulmuş. Bu anahtar yalnızca kurumun ağında çalışır. Kişisel bir bilgisayarın kendi anahtarı olmalıdır."
+steps = "1. Bilgisayarı doğrudan veya kurumun VPN'iyle iş yerinizin ya da okulunuzun ağına bağlayın.\n2. Ayarlar > Sistem > Etkinleştirme bölümünde Ürün anahtarını değiştir'i seçip bu Windows sürümüne ait anahtarı girin.\n3. Devam ederse oradaki bilgisayarları yöneten kişiye haber verin."
+
+[text.de]
+title = "Windows wartet auf den Aktivierungsserver einer Firma oder Schule"
+description = "Dieses Windows nutzt einen Schlüssel für Organisationen, der nur in deren Netzwerk funktioniert. Ein privater Computer braucht einen eigenen Schlüssel."
+steps = "1. Verbinden Sie den Computer direkt oder über das VPN mit dem Netzwerk Ihrer Firma oder Schule.\n2. Wählen Sie unter Einstellungen > System > Aktivierung die Option Product Key ändern und geben Sie den Schlüssel für diese Windows-Edition ein.\n3. Besteht das Problem weiter, informieren Sie die dortige IT-Betreuung."
+
+[text.es]
+title = "Windows espera al servidor de activación de una empresa o un centro educativo"
+description = "Este Windows usa una clave para organizaciones que solo funciona en su red. Un equipo personal necesita su propia clave."
+steps = "1. Conecta el equipo a la red de tu empresa o centro educativo, directamente o con su VPN.\n2. En Configuración > Sistema > Activación, elige Cambiar la clave de producto y escribe la clave que corresponde a esta edición de Windows.\n3. Si continúa, avisa a la persona que administra los equipos allí."
+
+[text.fr]
+title = "Windows attend le serveur d'activation d'une entreprise ou d'une école"
+description = "Ce Windows utilise une clé réservée aux organisations, qui ne fonctionne que sur leur réseau. Un ordinateur personnel a besoin de sa propre clé."
+steps = "1. Connectez l'ordinateur au réseau de votre entreprise ou école, directement ou par son VPN.\n2. Dans Paramètres > Système > Activation, choisissez Changer la clé de produit (Product Key) et saisissez la clé correspondant à cette édition de Windows.\n3. Si cela continue, prévenez la personne qui y gère les ordinateurs."
+
+[text.ja]
+title = "Windows が会社や学校の認証サーバーを待っています"
+description = "この Windows は組織向けのキーで設定されており、その組織のネットワークでしか認証できません。個人のパソコンには専用のキーが必要です。"
+steps = "1. パソコンを会社や学校のネットワークに、直接または VPN で接続してください。\n2. [設定] > [システム] > [ライセンス認証] で [プロダクト キーを変更する] を選び、この Windows のエディションに合うキーを入力してください。\n3. 解決しない場合は、そこのコンピューター管理者に伝えてください。"
+
+[text.ko]
+title = "Windows가 회사나 학교의 정품 인증 서버를 기다리고 있습니다"
+description = "이 Windows는 조직용 키로 설정되어 있으며 그 조직의 네트워크에서만 인증됩니다. 개인 컴퓨터에는 별도의 키가 필요합니다."
+steps = "1. 컴퓨터를 직접 또는 VPN으로 회사나 학교 네트워크에 연결하세요.\n2. 설정 > 시스템 > 정품 인증에서 제품 키 변경을 선택하고 이 Windows 버전에 맞는 키를 입력하세요.\n3. 계속되면 그곳의 컴퓨터 관리자에게 알리세요."
+
+[text.pt]
+title = "O Windows aguarda o servidor de ativação de uma empresa ou escola"
+description = "Este Windows usa uma chave para organizações, que só funciona na rede delas. Um computador pessoal precisa de uma chave própria."
+steps = "1. Conecte o computador à rede da empresa ou escola, diretamente ou pela VPN dela.\n2. Em Configurações > Sistema > Ativação, escolha Alterar a chave do produto e digite a chave desta edição do Windows.\n3. Se continuar, avise a pessoa que administra os computadores de lá."
+
+[text.ru]
+title = "Windows ожидает сервер активации организации или учебного заведения"
+description = "Эта Windows настроена с ключом для организаций, который работает только в их сети. Личному компьютеру нужен собственный ключ."
+steps = "1. Подключите компьютер к сети вашей организации или учебного заведения напрямую или через её VPN.\n2. В разделе Параметры > Система > Активация выберите Изменить ключ продукта и введите ключ для этого выпуска Windows.\n3. Если проблема остаётся, сообщите администратору компьютеров этой организации."
+
+[text.zh]
+title = "Windows 正在等待单位或学校的激活服务器"
+description = "此 Windows 使用面向组织的密钥，只能在该组织的网络中激活。个人电脑需要自己的密钥。"
+steps = "1. 将电脑直接或通过 VPN 连接到单位或学校的网络。\n2. 在“设置”>“系统”>“激活”中选择“更改产品密钥”，输入与此 Windows 版本相符的密钥。\n3. 如果问题仍然存在，请告知那里的电脑管理员。"

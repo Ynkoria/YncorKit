@@ -1,0 +1,74 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-WindowsUpdateClient"]
+event_ids = [20]
+days = 7
+min_count = 1
+status = "manual"
+priority = 5
+contains_any = ["0x800705b4", "0x8024000b", "0x8024001e", "0x8024a10a", "0x80240020"]
+group_by = 1
+
+[rule.resolved_by]
+event_id = 19
+index = 0
+
+[text.en]
+title = "A Windows update was interrupted"
+description = "{subject}\nThe installation took too long, was cancelled or was cut off by a shutdown."
+steps = "1. Keep the computer on and connected to the internet until the installation is finished.\n2. Restart the computer.\n3. Try the update again in Settings > Windows Update."
+private = "An update"
+
+[text.tr]
+title = "Bir Windows güncellemesi yarıda kesildi"
+description = "{subject}\nKurulum çok uzun sürdü, iptal edildi veya kapanma yüzünden kesildi."
+steps = "1. Kurulum bitene kadar bilgisayarı açık ve internete bağlı tutun.\n2. Bilgisayarı yeniden başlatın.\n3. Güncellemeyi Ayarlar > Windows Update üzerinden yeniden deneyin."
+private = "Bir güncelleme"
+
+[text.de]
+title = "Ein Windows-Update wurde unterbrochen"
+description = "{subject}\nDie Installation dauerte zu lange, wurde abgebrochen oder durch ein Herunterfahren beendet."
+steps = "1. Lassen Sie den Computer eingeschaltet und online, bis die Installation abgeschlossen ist.\n2. Starten Sie den Computer neu.\n3. Versuchen Sie das Update unter Einstellungen > Windows Update erneut."
+private = "Ein Update"
+
+[text.es]
+title = "Se interrumpió una actualización de Windows"
+description = "{subject}\nLa instalación tardó demasiado, se canceló o se cortó al apagar el equipo."
+steps = "1. Mantén el equipo encendido y conectado a internet hasta que termine la instalación.\n2. Reinicia el equipo.\n3. Vuelve a intentar la actualización en Configuración > Windows Update."
+private = "Una actualización"
+
+[text.fr]
+title = "Une mise à jour Windows a été interrompue"
+description = "{subject}\nL'installation a été trop longue, annulée ou coupée par un arrêt."
+steps = "1. Laissez l'ordinateur allumé et connecté à Internet jusqu'à la fin de l'installation.\n2. Redémarrez l'ordinateur.\n3. Réessayez la mise à jour dans Paramètres > Windows Update."
+private = "Une mise à jour"
+
+[text.ja]
+title = "Windows の更新が中断されました"
+description = "{subject}\nインストールに時間がかかりすぎたか、取り消されたか、シャットダウンで中断されました。"
+steps = "1. インストールが終わるまで、パソコンの電源を入れたままインターネットに接続しておいてください。\n2. パソコンを再起動してください。\n3. 設定 > Windows Update で更新をもう一度試してください。"
+private = "更新プログラム"
+
+[text.ko]
+title = "Windows 업데이트가 중단됨"
+description = "{subject}\n설치가 너무 오래 걸렸거나 취소되었거나 종료로 중단되었습니다."
+steps = "1. 설치가 끝날 때까지 컴퓨터를 켜 두고 인터넷 연결을 유지하세요.\n2. 컴퓨터를 다시 시작하세요.\n3. 설정 > Windows 업데이트에서 업데이트를 다시 시도하세요."
+private = "업데이트"
+
+[text.pt]
+title = "Uma atualização do Windows foi interrompida"
+description = "{subject}\nA instalação demorou demais, foi cancelada ou interrompida por um desligamento."
+steps = "1. Mantenha o computador ligado e conectado à internet até a instalação terminar.\n2. Reinicie o computador.\n3. Tente a atualização de novo em Configurações > Windows Update."
+private = "Uma atualização"
+
+[text.ru]
+title = "Обновление Windows было прервано"
+description = "{subject}\nУстановка шла слишком долго, была отменена или прервана выключением."
+steps = "1. Не выключайте компьютер и не отключайте интернет до конца установки.\n2. Перезагрузите компьютер.\n3. Повторите обновление: Параметры > Центр обновления Windows."
+private = "Обновление"
+
+[text.zh]
+title = "Windows 更新被中断"
+description = "{subject}\n安装时间过长、被取消或因关机而中断。"
+steps = "1. 在安装完成之前，请保持电脑开机并连接网络。\n2. 请重启电脑。\n3. 请在 设置 > Windows 更新 中重试更新。"
+private = "某个更新"

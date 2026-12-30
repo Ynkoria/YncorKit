@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["nvlddmkm"]
+event_ids = [13, 14, 153]
+days = 7
+min_count = 3
+status = "manual"
+priority = 4
+
+[text.en]
+title = "The NVIDIA graphics driver reports errors"
+description = "Games may close, or the screen may freeze or go black for a moment."
+steps = "1. Install the latest graphics driver from the website of the graphics card manufacturer.\n2. If it began after a driver update, open Device Manager, right-click the device and choose Properties > Driver > Roll Back Driver.\n3. If you have overclocked the processor, memory or graphics card, go back to the default settings.\n4. Clean the dust from the fans and vents and make sure that every fan turns."
+
+[text.tr]
+title = "NVIDIA ekran kartı sürücüsü hata bildiriyor"
+description = "Oyunlar kapanabilir, ekran bir an donabilir veya kararabilir."
+steps = "1. Ekran kartı üreticisinin sitesinden en yeni ekran kartı sürücüsünü yükleyin.\n2. Sorun bir sürücü güncellemesinden sonra başladıysa Aygıt Yöneticisi'ni açın, aygıta sağ tıklayıp Özellikler > Sürücü > Sürücüyü Geri Al seçeneğini kullanın.\n3. İşlemciye, belleğe veya ekran kartına hız aşırtma yaptıysanız varsayılan ayarlara dönün.\n4. Fanlardaki ve havalandırma deliklerindeki tozu temizleyin, bütün fanların döndüğünden emin olun."
+
+[text.de]
+title = "Der NVIDIA-Grafiktreiber meldet Fehler"
+description = "Spiele können sich schließen, der Bildschirm kann kurz einfrieren oder schwarz werden."
+steps = "1. Installieren Sie den neuesten Grafiktreiber von der Website des Grafikkartenherstellers.\n2. Begann es nach einem Treiberupdate, öffnen Sie den Geräte-Manager, klicken Sie mit der rechten Maustaste auf das Gerät und wählen Sie Eigenschaften > Treiber > Vorheriger Treiber.\n3. Haben Sie Prozessor, Speicher oder Grafikkarte übertaktet, stellen Sie die Standardwerte wieder her.\n4. Entfernen Sie Staub von Lüftern und Lüftungsschlitzen und prüfen Sie, ob sich alle Lüfter drehen."
+
+[text.es]
+title = "El controlador gráfico de NVIDIA informa de errores"
+description = "Los juegos pueden cerrarse y la pantalla puede congelarse o quedar en negro un momento."
+steps = "1. Instala el controlador gráfico más reciente desde el sitio web del fabricante de la tarjeta.\n2. Si empezó tras actualizar un controlador, abre el Administrador de dispositivos, haz clic derecho en el dispositivo y elige Propiedades > Controlador > Revertir al controlador anterior.\n3. Si has aumentado la velocidad del procesador, la memoria o la tarjeta gráfica, vuelve a los valores predeterminados.\n4. Limpia el polvo de los ventiladores y las rejillas y comprueba que todos los ventiladores giren."
+
+[text.fr]
+title = "Le pilote graphique NVIDIA signale des erreurs"
+description = "Des jeux peuvent se fermer et l'écran se figer ou devenir noir un instant."
+steps = "1. Installez le dernier pilote graphique depuis le site du fabricant de la carte.\n2. Si cela a commencé après une mise à jour de pilote, ouvrez le Gestionnaire de périphériques, faites un clic droit sur le périphérique et choisissez Propriétés > Pilote > Restaurer le pilote.\n3. Si vous avez surcadencé le processeur, la mémoire ou la carte graphique, revenez aux réglages par défaut.\n4. Dépoussiérez les ventilateurs et les aérations et vérifiez que tous les ventilateurs tournent."
+
+[text.ja]
+title = "NVIDIA グラフィックス ドライバーがエラーを報告しています"
+description = "ゲームが終了したり、画面が一瞬固まったり黒くなったりすることがあります。"
+steps = "1. グラフィックスカードのメーカーのサイトから最新のドライバーをインストールしてください。\n2. ドライバーの更新後に始まった場合は、デバイス マネージャーで機器を右クリックし、プロパティ > ドライバー > ドライバーを元に戻す を選んでください。\n3. プロセッサ、メモリ、グラフィックスカードをオーバークロックしている場合は、既定の設定に戻してください。\n4. ファンと通気口のほこりを取り除き、すべてのファンが回っているか確認してください。"
+
+[text.ko]
+title = "NVIDIA 그래픽 드라이버가 오류를 보고함"
+description = "게임이 종료되거나 화면이 잠시 멈추거나 검게 변할 수 있습니다."
+steps = "1. 그래픽 카드 제조업체 웹사이트에서 최신 그래픽 드라이버를 설치하세요.\n2. 드라이버 업데이트 후에 시작되었다면 장치 관리자에서 장치를 마우스 오른쪽 단추로 클릭하고 속성 > 드라이버 > 드라이버 롤백을 선택하세요.\n3. 프로세서, 메모리 또는 그래픽 카드를 오버클럭했다면 기본 설정으로 되돌리세요.\n4. 팬과 통풍구의 먼지를 청소하고 모든 팬이 돌아가는지 확인하세요."
+
+[text.pt]
+title = "O driver de vídeo da NVIDIA relata erros"
+description = "Jogos podem fechar, e a tela pode congelar ou escurecer por instantes."
+steps = "1. Instale o driver de vídeo mais recente do site do fabricante da placa.\n2. Se começou após a atualização de um driver, abra o Gerenciador de Dispositivos, clique com o botão direito no dispositivo e escolha Propriedades > Driver > Reverter Driver.\n3. Se você fez overclock do processador, da memória ou da placa de vídeo, volte às configurações padrão.\n4. Limpe a poeira das ventoinhas e das saídas de ar e verifique se todas giram."
+
+[text.ru]
+title = "Графический драйвер NVIDIA сообщает об ошибках"
+description = "Игры могут закрываться, а экран ненадолго зависать или гаснуть."
+steps = "1. Установите новейший графический драйвер с сайта производителя видеокарты.\n2. Если это началось после обновления драйвера, откройте Диспетчер устройств, щёлкните устройство правой кнопкой и выберите Свойства > Драйвер > Откатить.\n3. Если процессор, память или видеокарта разогнаны, верните стандартные настройки.\n4. Очистите вентиляторы и решётки от пыли и убедитесь, что все вентиляторы вращаются."
+
+[text.zh]
+title = "NVIDIA 显卡驱动程序报告错误"
+description = "游戏可能会关闭，屏幕可能短暂卡住或变黑。"
+steps = "1. 请从显卡制造商的网站安装最新的显卡驱动程序。\n2. 如果问题在更新驱动程序后出现，请打开设备管理器，右键单击该设备，选择 属性 > 驱动程序 > 回退驱动程序。\n3. 如果对处理器、内存或显卡进行了超频，请恢复默认设置。\n4. 请清理风扇和通风口的灰尘，并确认所有风扇都在转动。"

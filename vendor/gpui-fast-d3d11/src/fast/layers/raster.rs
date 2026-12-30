@@ -1,4 +1,5 @@
 // Modified by Longbridge for gpui-fast.
+// Modified by YNCOR for YncorKit.
 //! Rasterizing scroll layer tiles before the frame draws them: each tile is
 //! the layer's content over the tile, translated into the tile's space,
 //! drawn into the tile's texture cleared to the layer's baked background,
@@ -17,7 +18,7 @@
 
 use std::slice;
 
-use anyhow::{Context as _, Result};
+use yncorkit_base::error::{Context as _, Result};
 use gpui::{Rgba, Scene};
 use windows::Win32::Graphics::Direct3D11::D3D11_VIEWPORT;
 
@@ -59,7 +60,7 @@ pub(crate) fn rasterize(
     crate::fast::rounded_clip::begin_frame(&mut frame.rounded_masks);
     let planned = frame
         .layers
-        .begin_frame(&scene.layers, composite::composited_tiles(scene));
+        .begin_frame(&scene.layers, composite::composited_tiles(scene).into_iter());
     if planned.is_empty() {
         return Ok(());
     }

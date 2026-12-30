@@ -1,0 +1,140 @@
+// Modified by YNCOR for YncorKit.
+use std::fmt;
+use std::str::FromStr;
+use std::sync::Arc;
+
+/// An OpenType feature tag: four ASCII letters or digits, such as `calt`.
+#[derive(Clone, Copy, Eq, PartialEq, Hash, Ord, PartialOrd)]
+pub struct FontFeatureTag([u8; 4]);
+
+impl FontFeatureTag {
+    /// Contextual alternates, which many programming fonts draw ligatures with.
+    pub const CALT: Self = Self::expect_valid(*b"calt");
+
+    /// Parses `tag`, returning `None` unless it is four ASCII letters or digits.
+    pub const fn new(tag: [u8; 4]) -> Option<Self> {
+        let [a, b, c, d] = tag;
+        if a.is_ascii_alphanumeric()
+            && b.is_ascii_alphanumeric()
+            && c.is_ascii_alphanumeric()
+            && d.is_ascii_alphanumeric()
+        {
+            Some(Self(tag))
+        } else {
+            None
+        }
+    }
+
+    /// Parses a tag known at compile time, failing to compile if it is invalid.
+    pub const fn expect_valid(tag: [u8; 4]) -> Self {
+        match Self::new(tag) {
+            Some(tag) => tag,
+            None => panic!("an OpenType feature tag is four ASCII letters or digits"),
+        }
+    }
+
+    /// The tag's four bytes, in the order they are written.
+    pub const fn to_bytes(self) -> [u8; 4] {
+        self.0
+    }
+}
+
+impl AsRef<str> for FontFeatureTag {
+    fn as_ref(&self) -> &str {
+        // SAFETY: every constructor checks that the tag is ASCII.
+        unsafe { str::from_utf8_unchecked(&self.0) }
+    }
+}
+
+impl fmt::Display for FontFeatureTag {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.as_ref())
+    }
+}
+
+impl fmt::Debug for FontFeatureTag {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        fmt::Debug::fmt(self.as_ref(), f)
+    }
+}
+
+/// The error returned when a string is not an OpenType feature tag.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct InvalidFontFeatureTag(String);
+
+impl fmt::Display for InvalidFontFeatureTag {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(
+            f,
+            "{:?} is not an OpenType feature tag of four ASCII letters or digits",
+            self.0
+        )
+    }
+}
+
+impl std::error::Error for InvalidFontFeatureTag {}
+
+impl FromStr for FontFeatureTag {
+    type Err = InvalidFontFeatureTag;
+
+    fn from_str(tag: &str) -> Result<Self, Self::Err> {
+        tag.as_bytes()
+            .try_into()
+            .ok()
+            .and_then(Self::new)
+            .ok_or_else(|| InvalidFontFeatureTag(tag.to_owned()))
+    }
+}
+
+/// The OpenType features that can be configured for a given font.
+#[derive(Clone, Eq, PartialEq, Hash)]
+pub struct FontFeatures(Arc<[(FontFeatureTag, u32)]>);
+
+impl Default for FontFeatures {
+    /// Shares one empty list, since a default `TextStyle` is built many times per frame.
+    fn default() -> Self {
+        static EMPTY: std::sync::LazyLock<Arc<[(FontFeatureTag, u32)]>> =
+            std::sync::LazyLock::new(|| Arc::new([]));
+        Self(EMPTY.clone())
+    }
+}
+
+impl FontFeatures {
+    /// Sets each feature to its value, such as 0 to disable it and 1 to enable it.
+    pub fn new(features: impl IntoIterator<Item = (FontFeatureTag, u32)>) -> Self {
+        Self(features.into_iter().collect())
+    }
+
+    /// Disables `calt`.
+    pub fn disable_ligatures() -> Self {
+        Self::new([(FontFeatureTag::CALT, 0)])
+    }
+
+    /// Get the tag name list of the font OpenType features
+    /// only enabled or disabled features are returned
+    pub fn tag_value_list(&self) -> &[(FontFeatureTag, u32)] {
+        &self.0
+    }
+
+    /// Returns whether the `calt` feature is enabled.
+    ///
+    /// Returns `None` if the feature is not present.
+    pub fn is_calt_enabled(&self) -> Option<bool> {
+        self.0
+            .iter()
+            .find(|(feature, _)| *feature == FontFeatureTag::CALT)
+            .map(|(_, value)| *value == 1)
+    }
+}
+
+impl fmt::Debug for FontFeatures {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let mut debug = f.debug_struct("FontFeatures");
+        for (tag, value) in self.tag_value_list() {
+            debug.field(tag.as_ref(), value);
+        }
+
+        debug.finish()
+    }
+}
+

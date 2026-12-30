@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Server", "NetBT"]
+event_ids = [2505, 4319, 4321]
+days = 7
+min_count = 2
+status = "manual"
+priority = 5
+
+[text.en]
+title = "Another computer on the network has the same name"
+description = "Shared files and printers may not be reachable."
+steps = "1. In Settings > System > About, choose Rename this PC and enter a different name.\n2. Restart the computer."
+
+[text.tr]
+title = "Ağdaki başka bir bilgisayar aynı adı taşıyor"
+description = "Paylaşılan dosya ve yazıcılara ulaşılamayabilir."
+steps = "1. Ayarlar > Sistem > Hakkında bölümünde Bu bilgisayarı yeniden adlandır'ı seçip farklı bir ad yazın.\n2. Bilgisayarı yeniden başlatın."
+
+[text.de]
+title = "Ein anderer Computer im Netzwerk hat denselben Namen"
+description = "Freigegebene Dateien und Drucker sind eventuell nicht erreichbar."
+steps = "1. Wählen Sie unter Einstellungen > System > Info die Option Diesen PC umbenennen und geben Sie einen anderen Namen ein.\n2. Starten Sie den Computer neu."
+
+[text.es]
+title = "Otro equipo de la red tiene el mismo nombre"
+description = "Puede que no se acceda a archivos e impresoras compartidos."
+steps = "1. En Configuración > Sistema > Acerca de, elige Cambiar el nombre de este equipo y escribe otro nombre.\n2. Reinicia el equipo."
+
+[text.fr]
+title = "Un autre ordinateur du réseau porte le même nom"
+description = "Fichiers et imprimantes partagés peuvent être inaccessibles."
+steps = "1. Dans Paramètres > Système > Informations système, choisissez Renommer ce PC et saisissez un autre nom.\n2. Redémarrez l'ordinateur."
+
+[text.ja]
+title = "ネットワーク上に同じ名前のパソコンがあります"
+description = "共有ファイルやプリンターに接続できないことがあります。"
+steps = "1. [設定] > [システム] > [バージョン情報] で [この PC の名前を変更] を選び、別の名前を入力してください。\n2. パソコンを再起動してください。"
+
+[text.ko]
+title = "네트워크의 다른 컴퓨터가 같은 이름을 사용함"
+description = "공유 파일과 프린터에 접근하지 못할 수 있습니다."
+steps = "1. 설정 > 시스템 > 정보에서 이 PC의 이름 바꾸기를 선택하고 다른 이름을 입력하세요.\n2. 컴퓨터를 다시 시작하세요."
+
+[text.pt]
+title = "Outro computador da rede tem o mesmo nome"
+description = "Arquivos e impressoras compartilhados podem ficar inacessíveis."
+steps = "1. Em Configurações > Sistema > Sobre, escolha Renomear este PC e digite outro nome.\n2. Reinicie o computador."
+
+[text.ru]
+title = "Другой компьютер в сети имеет то же имя"
+description = "Общие файлы и принтеры могут быть недоступны."
+steps = "1. В разделе Параметры > Система > О системе выберите Переименовать этот ПК и введите другое имя.\n2. Перезагрузите компьютер."
+
+[text.zh]
+title = "网络中有另一台电脑使用相同的名称"
+description = "可能无法访问共享文件和打印机。"
+steps = "1. 在“设置”>“系统”>“系统信息”中选择“重命名这台电脑”，输入其他名称。\n2. 请重启电脑。"

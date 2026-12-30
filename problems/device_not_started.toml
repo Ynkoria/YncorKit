@@ -1,0 +1,59 @@
+[text.en]
+title = "A device could not start"
+description = "{subject}\nIts driver is missing, damaged or not suitable for this Windows. The number is the Device Manager code."
+steps = "1. Restart the computer.\n2. Install the latest driver from the website of the computer or device manufacturer.\n3. If it began after a driver update, open Device Manager, right-click the device and choose Properties > Driver > Roll Back Driver.\n4. In Device Manager, right-click the device, choose Uninstall device and restart the computer. Windows sets it up again."
+private = "A device"
+
+[text.tr]
+title = "Bir aygıt başlatılamadı"
+description = "{subject}\nSürücüsü eksik, bozuk veya bu Windows'a uygun değil. Sayı, Aygıt Yöneticisi kodudur."
+steps = "1. Bilgisayarı yeniden başlatın.\n2. Bilgisayarın veya aygıtın üreticisinin sitesinden en yeni sürücüyü yükleyin.\n3. Sorun bir sürücü güncellemesinden sonra başladıysa Aygıt Yöneticisi'ni açın, aygıta sağ tıklayıp Özellikler > Sürücü > Sürücüyü Geri Al seçeneğini kullanın.\n4. Aygıt Yöneticisi'nde aygıta sağ tıklayıp Cihazı kaldır'ı seçin ve bilgisayarı yeniden başlatın. Windows aygıtı yeniden kurar."
+private = "Bir aygıt"
+
+[text.de]
+title = "Ein Gerät konnte nicht gestartet werden"
+description = "{subject}\nDer Treiber fehlt, ist beschädigt oder passt nicht zu diesem Windows. Die Zahl ist der Code im Geräte-Manager."
+steps = "1. Starten Sie den Computer neu.\n2. Installieren Sie den neuesten Treiber von der Website des Computer- oder Geräteherstellers.\n3. Begann es nach einem Treiberupdate, öffnen Sie den Geräte-Manager, klicken Sie mit der rechten Maustaste auf das Gerät und wählen Sie Eigenschaften > Treiber > Vorheriger Treiber.\n4. Klicken Sie im Geräte-Manager mit der rechten Maustaste auf das Gerät, wählen Sie Gerät deinstallieren und starten Sie neu. Windows richtet es wieder ein."
+private = "Ein Gerät"
+
+[text.es]
+title = "No se pudo iniciar un dispositivo"
+description = "{subject}\nSu controlador falta, está dañado o no es adecuado para este Windows. El número es el código del Administrador de dispositivos."
+steps = "1. Reinicia el equipo.\n2. Instala el controlador más reciente desde el sitio web del fabricante del equipo o del dispositivo.\n3. Si empezó tras actualizar un controlador, abre el Administrador de dispositivos, haz clic derecho en el dispositivo y elige Propiedades > Controlador > Revertir al controlador anterior.\n4. En el Administrador de dispositivos, haz clic derecho en el dispositivo, elige Desinstalar el dispositivo y reinicia. Windows lo configurará de nuevo."
+private = "Un dispositivo"
+
+[text.fr]
+title = "Un périphérique n'a pas pu démarrer"
+description = "{subject}\nSon pilote est absent, endommagé ou inadapté à ce Windows. Le nombre est le code du Gestionnaire de périphériques."
+steps = "1. Redémarrez l'ordinateur.\n2. Installez le dernier pilote depuis le site du fabricant de l'ordinateur ou du périphérique.\n3. Si cela a commencé après une mise à jour de pilote, ouvrez le Gestionnaire de périphériques, faites un clic droit sur le périphérique et choisissez Propriétés > Pilote > Restaurer le pilote.\n4. Dans le Gestionnaire de périphériques, faites un clic droit sur le périphérique, choisissez Désinstaller l'appareil et redémarrez. Windows le réinstallera."
+private = "Un appareil"
+
+[text.ja]
+title = "機器を開始できませんでした"
+description = "{subject}\nドライバーがないか、壊れているか、この Windows に合っていません。数字はデバイス マネージャーのコードです。"
+steps = "1. パソコンを再起動してください。\n2. パソコンまたは機器のメーカーのサイトから最新のドライバーをインストールしてください。\n3. ドライバーの更新後に始まった場合は、デバイス マネージャーで機器を右クリックし、プロパティ > ドライバー > ドライバーを元に戻す を選んでください。\n4. デバイス マネージャーで機器を右クリックして「デバイスのアンインストール」を選び、パソコンを再起動してください。Windows が再設定します。"
+private = "機器"
+
+[text.ko]
+title = "장치를 시작하지 못함"
+description = "{subject}\n드라이버가 없거나 손상되었거나 이 Windows에 맞지 않습니다. 숫자는 장치 관리자 코드입니다."
+steps = "1. 컴퓨터를 다시 시작하세요.\n2. 컴퓨터 또는 장치 제조업체 웹사이트에서 최신 드라이버를 설치하세요.\n3. 드라이버 업데이트 후에 시작되었다면 장치 관리자에서 장치를 마우스 오른쪽 단추로 클릭하고 속성 > 드라이버 > 드라이버 롤백을 선택하세요.\n4. 장치 관리자에서 장치를 마우스 오른쪽 단추로 클릭하고 디바이스 제거를 선택한 뒤 다시 시작하세요. Windows가 다시 설정합니다."
+private = "장치"
+
+[text.pt]
+title = "Um dispositivo não pôde ser iniciado"
+description = "{subject}\nO driver está ausente, danificado ou não serve para este Windows. O número é o código do Gerenciador de Dispositivos."
+steps = "1. Reinicie o computador.\n2. Instale o driver mais recente do site do fabricante do computador ou do dispositivo.\n3. Se começou após a atualização de um driver, abra o Gerenciador de Dispositivos, clique com o botão direito no dispositivo e escolha Propriedades > Driver > Reverter Driver.\n4. No Gerenciador de Dispositivos, clique com o botão direito no dispositivo, escolha Desinstalar dispositivo e reinicie. O Windows o configura de novo."
+private = "Um dispositivo"
+
+[text.ru]
+title = "Не удалось запустить устройство"
+description = "{subject}\nДрайвер отсутствует, повреждён или не подходит этой Windows. Число означает код Диспетчера устройств."
+steps = "1. Перезагрузите компьютер.\n2. Установите новейший драйвер с сайта производителя компьютера или устройства.\n3. Если это началось после обновления драйвера, откройте Диспетчер устройств, щёлкните устройство правой кнопкой и выберите Свойства > Драйвер > Откатить.\n4. В Диспетчере устройств щёлкните устройство правой кнопкой, выберите «Удалить устройство» и перезагрузите компьютер. Windows настроит его заново."
+private = "Устройство"
+
+[text.zh]
+title = "某个设备无法启动"
+description = "{subject}\n其驱动程序缺失、损坏或不适用于此 Windows。数字是设备管理器代码。"
+steps = "1. 请重启电脑。\n2. 请从电脑或设备制造商的网站安装最新的驱动程序。\n3. 如果问题在更新驱动程序后出现，请打开设备管理器，右键单击该设备，选择 属性 > 驱动程序 > 回退驱动程序。\n4. 在设备管理器中右键单击该设备，选择“卸载设备”，然后重启电脑。Windows 会重新设置它。"
+private = "某个设备"

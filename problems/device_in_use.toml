@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-Kernel-PnP"]
+event_ids = [225]
+days = 7
+min_count = 1
+status = "manual"
+priority = 9
+
+[text.en]
+title = "A program delayed the removal of a device"
+description = "A program was still using the device when Windows tried to remove it."
+steps = "Close the program that uses the device, then remove the device again."
+
+[text.tr]
+title = "Bir program bir aygıtın çıkarılmasını geciktirdi"
+description = "Windows aygıtı çıkarmaya çalıştığında bir program aygıtı hâlâ kullanıyordu."
+steps = "Aygıtı kullanan programı kapatın, sonra aygıtı yeniden çıkarmayı deneyin."
+
+[text.de]
+title = "Ein Programm verzögerte das Entfernen eines Geräts"
+description = "Ein Programm verwendete das Gerät noch, als Windows es entfernen wollte."
+steps = "Schließen Sie das Programm, das das Gerät verwendet, und entfernen Sie das Gerät erneut."
+
+[text.es]
+title = "Un programa retrasó la extracción de un dispositivo"
+description = "Un programa seguía usando el dispositivo cuando Windows intentó quitarlo."
+steps = "Cierra el programa que usa el dispositivo y vuelve a quitarlo."
+
+[text.fr]
+title = "Un programme a retardé le retrait d'un appareil"
+description = "Un programme utilisait encore l'appareil quand Windows a voulu le retirer."
+steps = "Fermez le programme qui utilise l'appareil, puis retirez-le de nouveau."
+
+[text.ja]
+title = "プログラムが機器の取り外しを遅らせました"
+description = "Windows がデバイスを取り外そうとしたとき、プログラムがまだ使用していました。"
+steps = "デバイスを使用しているプログラムを終了してから、もう一度取り外してください。"
+
+[text.ko]
+title = "프로그램이 장치 제거를 지연시킴"
+description = "Windows가 장치를 제거하려고 할 때 프로그램이 아직 장치를 사용하고 있었습니다."
+steps = "장치를 사용하는 프로그램을 닫은 다음 장치를 다시 제거하세요."
+
+[text.pt]
+title = "Um programa atrasou a remoção de um dispositivo"
+description = "Um programa ainda usava o dispositivo quando o Windows tentou removê-lo."
+steps = "Feche o programa que usa o dispositivo e remova-o novamente."
+
+[text.ru]
+title = "Программа задержала извлечение устройства"
+description = "Программа ещё использовала устройство, когда Windows пыталась его извлечь."
+steps = "Закройте программу, которая использует устройство, и извлеките его снова."
+
+[text.zh]
+title = "某个程序延迟了设备的移除"
+description = "Windows 尝试移除设备时，某个程序仍在使用它。"
+steps = "关闭正在使用该设备的程序，然后重新移除设备。"

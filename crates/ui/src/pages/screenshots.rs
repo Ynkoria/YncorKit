@@ -15,7 +15,9 @@ impl MainWindow {
             return area.child(muted(13.).child(self.text("privacy.hidden_while_streaming")));
         }
         let area = area.children(self.gallery.message.map(|text| self.message_bar(text)));
-        let all = &self.gallery.screenshots;
+        let Some(all) = &self.gallery.screenshots else {
+            return area;
+        };
         if all.is_empty() {
             let name = if self.gallery.is_unreadable { "gallery.unreadable" } else { "notes.no_screenshots" };
             return area.child(muted(13.).child(self.text(name)));

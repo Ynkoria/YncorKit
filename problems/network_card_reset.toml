@@ -1,0 +1,69 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-NDIS"]
+event_ids = [10400]
+days = 7
+min_count = 3
+status = "manual"
+priority = 4
+group_by = 3
+
+[text.en]
+title = "The network adapter keeps restarting"
+description = "{subject}\nWindows restarts the adapter when its driver or hardware stops responding. The connection drops for a moment each time."
+steps = "1. Install the latest driver from the website of the computer or device manufacturer.\n2. Unplug the device and connect it to another port or with another cable.\n3. Before you change anything in the BIOS, save your BitLocker recovery key.\n4. Look for a BIOS update on the website of the computer or motherboard manufacturer and follow its instructions.\n5. If it continues, contact the manufacturer or a repair service."
+private = "A device"
+
+[text.tr]
+title = "Ağ bağdaştırıcısı sürekli yeniden başlıyor"
+description = "{subject}\nWindows, sürücüsü veya donanımı yanıt vermeyen bağdaştırıcıyı yeniden başlatır. Her seferinde bağlantı kısa süre kopar."
+steps = "1. Bilgisayarın veya aygıtın üreticisinin sitesinden en yeni sürücüyü yükleyin.\n2. Aygıtı çıkarıp başka bir girişe veya başka bir kabloyla bağlayın.\n3. BIOS'ta bir şey değiştirmeden önce BitLocker kurtarma anahtarınızı kaydedin.\n4. Bilgisayar veya anakart üreticisinin sitesinde BIOS güncellemesi arayın ve oradaki yönergeleri izleyin.\n5. Devam ederse üreticiye veya bir servise başvurun."
+private = "Bir aygıt"
+
+[text.de]
+title = "Der Netzwerkadapter startet immer wieder neu"
+description = "{subject}\nWindows startet den Adapter neu, wenn Treiber oder Hardware nicht mehr reagieren. Die Verbindung bricht jedes Mal kurz ab."
+steps = "1. Installieren Sie den neuesten Treiber von der Website des Computer- oder Geräteherstellers.\n2. Trennen Sie das Gerät und schließen Sie es an einen anderen Anschluss oder mit einem anderen Kabel an.\n3. Sichern Sie Ihren BitLocker-Wiederherstellungsschlüssel, bevor Sie etwas im BIOS ändern.\n4. Suchen Sie auf der Website des Computer- oder Mainboardherstellers nach einem BIOS-Update und folgen Sie der Anleitung.\n5. Bleibt das Problem bestehen, wenden Sie sich an den Hersteller oder eine Werkstatt."
+private = "Ein Gerät"
+
+[text.es]
+title = "El adaptador de red se reinicia continuamente"
+description = "{subject}\nWindows reinicia el adaptador cuando su controlador o hardware deja de responder. La conexión se corta un momento cada vez."
+steps = "1. Instala el controlador más reciente desde el sitio web del fabricante del equipo o del dispositivo.\n2. Desconecta el dispositivo y conéctalo a otro puerto o con otro cable.\n3. Antes de cambiar algo en la BIOS, guarda tu clave de recuperación de BitLocker.\n4. Busca una actualización de BIOS en el sitio web del fabricante del equipo o de la placa base y sigue sus instrucciones.\n5. Si continúa, contacta con el fabricante o un servicio técnico."
+private = "Un dispositivo"
+
+[text.fr]
+title = "La carte réseau redémarre sans cesse"
+description = "{subject}\nWindows redémarre la carte quand son pilote ou son matériel ne répond plus. La connexion se coupe brièvement à chaque fois."
+steps = "1. Installez le dernier pilote depuis le site du fabricant de l'ordinateur ou du périphérique.\n2. Débranchez l'appareil et branchez-le sur un autre port ou avec un autre câble.\n3. Avant de modifier quoi que ce soit dans le BIOS, enregistrez votre clé de récupération BitLocker.\n4. Cherchez une mise à jour du BIOS sur le site du fabricant de l'ordinateur ou de la carte mère et suivez ses instructions.\n5. Si cela continue, contactez le fabricant ou un réparateur."
+private = "Un appareil"
+
+[text.ja]
+title = "ネットワーク アダプターが何度も再起動しています"
+description = "{subject}\nドライバーまたはハードウェアが応答しなくなると、Windows はアダプターを再起動します。そのたびに接続が一瞬切れます。"
+steps = "1. パソコンまたは機器のメーカーのサイトから最新のドライバーをインストールしてください。\n2. 機器を取り外し、別のポートまたは別のケーブルで接続してください。\n3. BIOS の設定を変更する前に、BitLocker の回復キーを保存してください。\n4. パソコンまたはマザーボードのメーカーのサイトで BIOS の更新を探し、その手順に従ってください。\n5. 続く場合は、メーカーまたは修理業者に相談してください。"
+private = "機器"
+
+[text.ko]
+title = "네트워크 어댑터가 계속 다시 시작됨"
+description = "{subject}\n드라이버나 하드웨어가 응답하지 않으면 Windows가 어댑터를 다시 시작합니다. 그때마다 연결이 잠시 끊깁니다."
+steps = "1. 컴퓨터 또는 장치 제조업체 웹사이트에서 최신 드라이버를 설치하세요.\n2. 장치를 분리하고 다른 포트나 다른 케이블로 연결하세요.\n3. BIOS에서 무언가를 변경하기 전에 BitLocker 복구 키를 저장하세요.\n4. 컴퓨터 또는 메인보드 제조업체 웹사이트에서 BIOS 업데이트를 찾아 안내에 따르세요.\n5. 계속되면 제조업체나 수리점에 문의하세요."
+private = "장치"
+
+[text.pt]
+title = "O adaptador de rede reinicia repetidamente"
+description = "{subject}\nO Windows reinicia o adaptador quando o driver ou o hardware para de responder. A conexão cai por instantes a cada vez."
+steps = "1. Instale o driver mais recente do site do fabricante do computador ou do dispositivo.\n2. Desconecte o dispositivo e ligue-o em outra porta ou com outro cabo.\n3. Antes de mudar algo na BIOS, guarde a chave de recuperação do BitLocker.\n4. Procure uma atualização de BIOS no site do fabricante do computador ou da placa-mãe e siga as instruções.\n5. Se continuar, procure o fabricante ou uma assistência técnica."
+private = "Um dispositivo"
+
+[text.ru]
+title = "Сетевой адаптер постоянно перезапускается"
+description = "{subject}\nWindows перезапускает адаптер, когда его драйвер или оборудование не отвечает. Каждый раз связь ненадолго пропадает."
+steps = "1. Установите новейший драйвер с сайта производителя компьютера или устройства.\n2. Отключите устройство и подключите его к другому порту или другим кабелем.\n3. Прежде чем что-либо менять в BIOS, сохраните ключ восстановления BitLocker.\n4. Найдите обновление BIOS на сайте производителя компьютера или материнской платы и следуйте его инструкции.\n5. Если проблема сохраняется, обратитесь к производителю или в сервис."
+private = "Устройство"
+
+[text.zh]
+title = "网络适配器不断重启"
+description = "{subject}\n当驱动程序或硬件停止响应时，Windows 会重启适配器。每次都会短暂断网。"
+steps = "1. 请从电脑或设备制造商的网站安装最新的驱动程序。\n2. 请拔下设备，换一个接口或换一条线连接。\n3. 在更改 BIOS 设置之前，请保存 BitLocker 恢复密钥。\n4. 请在电脑或主板制造商的网站查找 BIOS 更新，并按照说明操作。\n5. 如果问题持续，请联系制造商或维修服务。"
+private = "某个设备"

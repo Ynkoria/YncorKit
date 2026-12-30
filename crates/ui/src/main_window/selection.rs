@@ -1,5 +1,5 @@
 use gpui::*;
-use super::{MainWindow, Page};
+use super::MainWindow;
 use yncorkit_scan::{Finding, Private, RecordAddress, record_description};
 
 pub type RecordKey = (String, Private);
@@ -30,7 +30,7 @@ impl MainWindow {
     }
 
     pub fn show_finding(&mut self, finding: &Finding, cx: &mut Context<Self>) {
-        self.go_to(Page::Warnings, cx);
+        self.show_warnings(cx);
         self.expanded = None;
         self.toggle_details(finding, cx);
     }

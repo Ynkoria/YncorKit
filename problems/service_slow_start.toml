@@ -1,0 +1,69 @@
+[rule]
+channel = "System"
+sources = ["Service Control Manager"]
+event_ids = [7009]
+days = 7
+min_count = 1
+status = "unknown"
+priority = 9
+group_by = 1
+
+[text.en]
+title = "The {subject} service was slow to start"
+description = "It did not start in the expected time. No reliable source confirms that this record is harmless, and no certain solution is known."
+steps = "If you don't notice a problem, you don't need to do anything."
+private = "hidden"
+
+[text.tr]
+title = "{subject} servisi geç başladı"
+description = "Beklenen sürede başlamadı. Güvenilir bir kaynak bu kaydın zararsız olduğunu doğrulamıyor, kesin bir çözümü de bilinmiyor."
+steps = "Bilgisayarınızda bir sorun fark etmiyorsanız bir şey yapmanız gerekmez."
+private = "Bir programın"
+
+[text.de]
+title = "Dienst startete langsam: {subject}"
+description = "Er wurde nicht in der erwarteten Zeit gestartet. Keine verlässliche Quelle bestätigt, dass dieser Eintrag harmlos ist, und eine sichere Lösung ist nicht bekannt."
+steps = "Wenn Sie kein Problem bemerken, müssen Sie nichts tun."
+private = "verborgen"
+
+[text.es]
+title = "Un servicio tardó en iniciarse: {subject}"
+description = "No se inició en el tiempo previsto. Ninguna fuente fiable confirma que este registro sea inofensivo y no se conoce una solución segura."
+steps = "Si no notas ningún problema, no tienes que hacer nada."
+private = "oculto"
+
+[text.fr]
+title = "Un service a démarré lentement : {subject}"
+description = "Il n'a pas démarré dans le délai prévu. Aucune source fiable ne confirme que cette entrée est sans danger, et aucune solution sûre n'est connue."
+steps = "Si vous ne remarquez aucun problème, vous n'avez rien à faire."
+private = "masqué"
+
+[text.ja]
+title = "サービスの開始に時間がかかりました: {subject}"
+description = "予定の時間内に開始しませんでした。この記録が無害だと確認できる信頼できる情報源はなく、確実な解決方法もわかっていません。"
+steps = "困っていることがなければ、対応は不要です。"
+private = "非公開"
+
+[text.ko]
+title = "서비스가 느리게 시작됨: {subject}"
+description = "예상 시간 안에 시작되지 않았습니다. 이 기록이 해롭지 않다고 확인해 주는 믿을 만한 출처가 없고 확실한 해결 방법도 알려져 있지 않습니다."
+steps = "문제가 느껴지지 않으면 아무것도 하지 않아도 됩니다."
+private = "숨김"
+
+[text.pt]
+title = "Um serviço demorou a iniciar: {subject}"
+description = "Ele não iniciou no tempo esperado. Nenhuma fonte confiável confirma que este registro é inofensivo, e não se conhece uma solução certa."
+steps = "Se você não notar nenhum problema, não precisa fazer nada."
+private = "oculto"
+
+[text.ru]
+title = "Служба запускалась медленно: {subject}"
+description = "Она не запустилась за ожидаемое время. Ни один надёжный источник не подтверждает, что эта запись безвредна, и точное решение неизвестно."
+steps = "Если вы не замечаете проблем, ничего делать не нужно."
+private = "скрыто"
+
+[text.zh]
+title = "服务启动缓慢: {subject}"
+description = "它未在预期时间内启动。没有可靠来源确认此记录无害，也没有已知的确定解决方法。"
+steps = "如果您没有遇到问题，则无需处理。"
+private = "已隐藏"

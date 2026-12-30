@@ -1,0 +1,74 @@
+[rule]
+channel = "Microsoft-Windows-AppXDeploymentServer/Operational"
+sources = ["Microsoft-Windows-AppXDeployment-Server"]
+event_ids = [401, 404]
+days = 7
+min_count = 1
+status = "manual"
+priority = 7
+contains_any = ["0x80073d02"]
+group_by = 1
+
+[rule.resolved_by]
+event_id = 400
+index = 1
+
+[text.en]
+title = "An app could not be updated because it was open"
+description = "{subject}\nFiles the installation needs are in use by the app or another program."
+steps = "1. Close the app, including its icon next to the clock.\n2. Restart the computer.\n3. Install or update the app again from where you got it, for example Microsoft Store or the website of its maker."
+private = "An app"
+
+[text.tr]
+title = "Bir uygulama açık olduğu için güncellenemedi"
+description = "{subject}\nKurulumun ihtiyaç duyduğu dosyaları uygulamanın kendisi veya başka bir program kullanıyor."
+steps = "1. Uygulamayı kapatın, saatin yanında simgesi varsa oradan da kapatın.\n2. Bilgisayarı yeniden başlatın.\n3. Uygulamayı aldığınız yerden, örneğin Microsoft Store'dan veya üreticisinin sitesinden yeniden kurun ya da güncelleyin."
+private = "Bir uygulama"
+
+[text.de]
+title = "Eine App konnte nicht aktualisiert werden, weil sie geöffnet war"
+description = "{subject}\nDateien, die für die Installation nötig sind, werden von der App oder einem anderen Programm verwendet."
+steps = "1. Schließen Sie die App, auch über ihr Symbol neben der Uhr.\n2. Starten Sie den Computer neu.\n3. Installieren oder aktualisieren Sie die App erneut dort, woher Sie sie haben, zum Beispiel über den Microsoft Store oder die Website des Herstellers."
+private = "Eine App"
+
+[text.es]
+title = "No se pudo actualizar una aplicación porque estaba abierta"
+description = "{subject}\nLa aplicación u otro programa está usando archivos que la instalación necesita."
+steps = "1. Cierra la aplicación, también desde su icono junto al reloj.\n2. Reinicia el equipo.\n3. Vuelve a instalar o actualizar la aplicación desde donde la obtuviste, por ejemplo Microsoft Store o el sitio de su fabricante."
+private = "Una aplicación"
+
+[text.fr]
+title = "Une application n'a pas pu être mise à jour, car elle était ouverte"
+description = "{subject}\nDes fichiers nécessaires à l'installation sont utilisés par l'application ou un autre programme."
+steps = "1. Fermez l'application, y compris depuis son icône près de l'horloge.\n2. Redémarrez l'ordinateur.\n3. Réinstallez ou mettez à jour l'application depuis sa source, par exemple le Microsoft Store ou le site de son éditeur."
+private = "Une application"
+
+[text.ja]
+title = "アプリが開いていたため更新できませんでした"
+description = "{subject}\nインストールに必要なファイルを、アプリ自身かほかのプログラムが使用しています。"
+steps = "1. アプリを閉じてください。時計の横にアイコンがあれば、そこからも終了してください。\n2. パソコンを再起動してください。\n3. Microsoft Store や開発元のサイトなど、アプリの入手元からもう一度インストールまたは更新してください。"
+private = "アプリ"
+
+[text.ko]
+title = "앱이 열려 있어 업데이트하지 못했습니다"
+description = "{subject}\n설치에 필요한 파일을 앱이나 다른 프로그램이 사용하고 있습니다."
+steps = "1. 앱을 닫으세요. 시계 옆에 아이콘이 있으면 그곳에서도 종료하세요.\n2. 컴퓨터를 다시 시작하세요.\n3. Microsoft Store나 제작사 웹사이트 등 앱을 받은 곳에서 앱을 다시 설치하거나 업데이트하세요."
+private = "앱"
+
+[text.pt]
+title = "Um aplicativo não pôde ser atualizado porque estava aberto"
+description = "{subject}\nArquivos necessários à instalação estão em uso pelo aplicativo ou por outro programa."
+steps = "1. Feche o aplicativo, inclusive pelo ícone ao lado do relógio.\n2. Reinicie o computador.\n3. Instale ou atualize o aplicativo novamente de onde você o obteve, por exemplo a Microsoft Store ou o site do fabricante."
+private = "Um aplicativo"
+
+[text.ru]
+title = "Приложение не удалось обновить, потому что оно было открыто"
+description = "{subject}\nНужные для установки файлы заняты самим приложением или другой программой."
+steps = "1. Закройте приложение, в том числе через значок рядом с часами.\n2. Перезагрузите компьютер.\n3. Снова установите или обновите приложение оттуда, где вы его взяли, например из Microsoft Store или с сайта разработчика."
+private = "Приложение"
+
+[text.zh]
+title = "某个应用正在运行，因此无法更新"
+description = "{subject}\n安装所需的文件正被该应用或其他程序使用。"
+steps = "1. 关闭该应用，包括时钟旁边的图标。\n2. 请重启电脑。\n3. 从获取该应用的地方重新安装或更新，例如 Microsoft Store 或开发商网站。"
+private = "某个应用"

@@ -1,0 +1,74 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-WindowsUpdateClient"]
+event_ids = [20]
+days = 7
+min_count = 1
+status = "manual"
+priority = 5
+contains_any = ["0x800f081f", "0x80073701", "0x8007371b", "0x800f0831", "0x80070570", "0x80073712", "0x800f0825"]
+group_by = 1
+
+[rule.resolved_by]
+event_id = 19
+index = 0
+
+[text.en]
+title = "An update failed because of a missing file"
+description = "{subject}\nWindows could not find a file the update needs."
+steps = "Windows 11: Use \"Reinstall now\" under Settings > System > Recovery. Your files and programs stay.\nWindows 10: Try the update again."
+private = "An update"
+
+[text.tr]
+title = "Güncelleme eksik dosya yüzünden yüklenemedi"
+description = "{subject}\nWindows, güncelleme için gereken bir dosyayı bulamadı."
+steps = "Windows 11: Ayarlar > Sistem > Kurtarma altındaki \"Şimdi yeniden yükle\" seçeneğini kullanın. Dosyalarınız ve programlarınız kalır.\nWindows 10: Güncellemeyi yeniden deneyin."
+private = "Bir güncelleme"
+
+[text.de]
+title = "Ein Update ist wegen einer fehlenden Datei fehlgeschlagen"
+description = "{subject}\nWindows konnte eine Datei nicht finden, die das Update braucht."
+steps = "Windows 11: Verwenden Sie „Jetzt neu installieren“ unter Einstellungen > System > Wiederherstellung. Ihre Dateien und Programme bleiben erhalten.\nWindows 10: Versuchen Sie das Update erneut."
+private = "Ein Update"
+
+[text.es]
+title = "Una actualización falló porque falta un archivo"
+description = "{subject}\nWindows no encontró un archivo que la actualización necesita."
+steps = "Windows 11: usa «Reinstalar ahora» en Configuración > Sistema > Recuperación. Tus archivos y programas se conservan.\nWindows 10: vuelve a intentar la actualización."
+private = "Una actualización"
+
+[text.fr]
+title = "Une mise à jour a échoué à cause d'un fichier manquant"
+description = "{subject}\nWindows n'a pas trouvé un fichier nécessaire à la mise à jour."
+steps = "Windows 11 : utilisez « Réinstaller maintenant » dans Paramètres > Système > Récupération. Vos fichiers et programmes sont conservés.\nWindows 10 : relancez la mise à jour."
+private = "Une mise à jour"
+
+[text.ja]
+title = "ファイルが足りないため更新に失敗しました"
+description = "{subject}\n更新に必要なファイルが見つかりませんでした。"
+steps = "Windows 11: 設定 > システム > 回復 の「今すぐ再インストール」を使ってください。ファイルとプログラムは残ります。\nWindows 10: もう一度更新してください。"
+private = "更新プログラム"
+
+[text.ko]
+title = "파일이 없어 업데이트 실패"
+description = "{subject}\nWindows가 업데이트에 필요한 파일을 찾지 못했습니다."
+steps = "Windows 11: 설정 > 시스템 > 복구에서 \"지금 다시 설치\"를 사용하세요. 파일과 프로그램은 유지됩니다.\nWindows 10: 업데이트를 다시 시도하세요."
+private = "업데이트"
+
+[text.pt]
+title = "Uma atualização falhou porque falta um arquivo"
+description = "{subject}\nO Windows não encontrou um arquivo de que a atualização precisa."
+steps = "Windows 11: use \"Reinstalar agora\" em Configurações > Sistema > Recuperação. Seus arquivos e programas são mantidos.\nWindows 10: tente a atualização de novo."
+private = "Uma atualização"
+
+[text.ru]
+title = "Обновление не удалось из-за отсутствующего файла"
+description = "{subject}\nWindows не нашла файл, нужный для обновления."
+steps = "Windows 11: используйте «Переустановить сейчас» в разделе Параметры > Система > Восстановление. Ваши файлы и программы останутся.\nWindows 10: повторите обновление."
+private = "Обновление"
+
+[text.zh]
+title = "由于缺少文件，更新失败"
+description = "{subject}\nWindows 找不到更新所需的文件。"
+steps = "Windows 11: 使用 设置 > 系统 > 恢复 中的“立即重新安装”。您的文件和程序会保留。\nWindows 10: 请重试更新。"
+private = "某个更新"

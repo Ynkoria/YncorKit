@@ -56,7 +56,10 @@ impl Contents {
         };
         let roots = category.place.roots();
         let mut items: Vec<_> = roots.into_iter().flat_map(|root| walk.find(root)).collect();
-        items.sort_by_key(|item| std::cmp::Reverse(item.file.size));
+        items.sort_unstable_by(|first, second| {
+            let by_size = second.file.size.cmp(&first.file.size);
+            by_size.then_with(|| first.file.path.cmp(&second.file.path))
+        });
         Self::Files(items)
     }
 

@@ -1,0 +1,59 @@
+[text.en]
+title = "A device has no driver"
+description = "{subject}\nThe device does not work until a driver is installed. Windows Update > Advanced options > Optional updates may have one."
+steps = "1. Install all updates in Settings > Windows Update.\n2. Install the latest driver from the website of the computer or device manufacturer."
+private = "A device"
+
+[text.tr]
+title = "Bir aygıtın sürücüsü yok"
+description = "{subject}\nSürücü yüklenene kadar aygıt çalışmaz. Windows Update > Gelişmiş seçenekler > İsteğe bağlı güncellemeler bölümünde sürücüsü olabilir."
+steps = "1. Ayarlar > Windows Update bölümündeki tüm güncellemeleri yükleyin.\n2. Bilgisayarın veya aygıtın üreticisinin sitesinden en yeni sürücüyü yükleyin."
+private = "Bir aygıt"
+
+[text.de]
+title = "Für ein Gerät fehlt der Treiber"
+description = "{subject}\nDas Gerät funktioniert erst mit Treiber. Eventuell gibt es einen unter Windows Update > Erweiterte Optionen > Optionale Updates."
+steps = "1. Installieren Sie alle Updates unter Einstellungen > Windows Update.\n2. Installieren Sie den neuesten Treiber von der Website des Computer- oder Geräteherstellers."
+private = "Ein Gerät"
+
+[text.es]
+title = "Un dispositivo no tiene controlador"
+description = "{subject}\nNo funcionará hasta instalar un controlador. Puede haber uno en Windows Update > Opciones avanzadas > Actualizaciones opcionales."
+steps = "1. Instala todas las actualizaciones en Configuración > Windows Update.\n2. Instala el controlador más reciente desde el sitio web del fabricante del equipo o del dispositivo."
+private = "Un dispositivo"
+
+[text.fr]
+title = "Un périphérique n'a pas de pilote"
+description = "{subject}\nIl ne fonctionnera pas sans pilote. Il y en a peut-être un dans Windows Update > Options avancées > Mises à jour facultatives."
+steps = "1. Installez toutes les mises à jour dans Paramètres > Windows Update.\n2. Installez le dernier pilote depuis le site du fabricant de l'ordinateur ou du périphérique."
+private = "Un appareil"
+
+[text.ja]
+title = "ドライバーのない機器があります"
+description = "{subject}\nドライバーを入れるまで動作しません。Windows Update > 詳細オプション > オプションの更新プログラム にある場合があります。"
+steps = "1. 設定 > Windows Update ですべての更新プログラムをインストールしてください。\n2. パソコンまたは機器のメーカーのサイトから最新のドライバーをインストールしてください。"
+private = "機器"
+
+[text.ko]
+title = "드라이버가 없는 장치가 있음"
+description = "{subject}\n드라이버를 설치할 때까지 작동하지 않습니다. Windows 업데이트 > 고급 옵션 > 선택적 업데이트에 있을 수 있습니다."
+steps = "1. 설정 > Windows 업데이트에서 모든 업데이트를 설치하세요.\n2. 컴퓨터 또는 장치 제조업체 웹사이트에서 최신 드라이버를 설치하세요."
+private = "장치"
+
+[text.pt]
+title = "Um dispositivo está sem driver"
+description = "{subject}\nNão funciona até instalar um driver. Pode haver um em Windows Update > Opções avançadas > Atualizações opcionais."
+steps = "1. Instale todas as atualizações em Configurações > Windows Update.\n2. Instale o driver mais recente do site do fabricante do computador ou do dispositivo."
+private = "Um dispositivo"
+
+[text.ru]
+title = "Для устройства нет драйвера"
+description = "{subject}\nУстройство не работает без драйвера. Он может быть в разделе Центр обновления Windows > Дополнительные параметры > Необязательные обновления."
+steps = "1. Установите все обновления: Параметры > Центр обновления Windows.\n2. Установите новейший драйвер с сайта производителя компьютера или устройства."
+private = "Устройство"
+
+[text.zh]
+title = "某个设备没有驱动程序"
+description = "{subject}\n安装驱动程序之前设备无法工作。可在 Windows 更新 > 高级选项 > 可选更新 中查找。"
+steps = "1. 请在 设置 > Windows 更新 中安装所有更新。\n2. 请从电脑或设备制造商的网站安装最新的驱动程序。"
+private = "某个设备"

@@ -1,4 +1,9 @@
+use crate::feature::Feature;
+use crate::module::Module;
+use crate::safety::Paused;
+use crate::sounds::SoundSettings;
 use crate::style::Theme;
+use crate::taskbar::settings::BarSettings;
 use crate::wheel::{ToolOptions, WheelSettings};
 use serde::{Deserialize, Serialize};
 use std::path::Path;
@@ -16,9 +21,18 @@ pub struct Settings {
     pub language: Option<String>,
     pub period: Period,
     pub streaming_mode: bool,
+    pub developer: bool,
+    pub closed_groups: Vec<String>,
+    pub closed_features: Vec<Feature>,
+    pub closed_tools: Vec<Module>,
+    pub saved_as_list: bool,
+    pub sounds: SoundSettings,
     pub wheel: WheelSettings,
     pub theme: Theme,
     pub tools: ToolOptions,
+    pub taskbar: BarSettings,
+    #[serde(skip_serializing_if = "Paused::is_empty")]
+    pub paused: Paused,
 }
 
 pub struct Loaded {
@@ -35,14 +49,32 @@ impl Settings {
         }
     }
 
-    pub fn save(&self) -> io::Result<()> {
-        self.save_to(&app_data()?)
+    fn repaired(mut self) -> Self {
+        self.wheel = self.wheel.repaired();
+        self.theme = self.theme.repaired();
+        self.taskbar = self.taskbar.repaired();
+        self
     }
 
-    fn save_to(&self, folder: &Path) -> io::Result<()> {
-        let content = toml::to_string(self).map_err(io::Error::other)?;
-        safe_file::write(&folder.join(FILE_NAME), &content)
+    pub fn written(&self) -> Option<String> {
+        toml::to_string(self).ok()
     }
+}
+
+pub fn content() -> Option<String> {
+    fs::read_to_string(app_data().ok()?.join(FILE_NAME)).ok()
+}
+
+pub fn whole(content: &str) -> Option<Settings> {
+    toml::from_str::<Settings>(content).ok().map(Settings::repaired)
+}
+
+pub fn write(content: &str) -> io::Result<()> {
+    write_to(&app_data()?, content)
+}
+
+fn write_to(folder: &Path, content: &str) -> io::Result<()> {
+    safe_file::write(&folder.join(FILE_NAME), content)
 }
 
 fn load_from(folder: &Path) -> Loaded {
@@ -53,8 +85,7 @@ fn load_from(folder: &Path) -> Loaded {
         Err(_) => return unreadable(),
     };
     let (mut settings, is_whole) = read(&content);
-    settings.wheel = settings.wheel.repaired();
-    settings.theme = settings.theme.repaired();
+    settings = settings.repaired();
     let can_save = is_whole || fs::copy(&path, folder.join(DAMAGED_NAME)).is_ok();
     let problem = match (is_whole, can_save) {
         (true, _) => None,

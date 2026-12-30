@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-DNS-Client"]
+event_ids = [1014]
+days = 7
+min_count = 1
+status = "unknown"
+priority = 9
+
+[text.en]
+title = "An internet address was slow to respond"
+description = "An internet address could not be found at that moment. Your connection is checked separately. No reliable source confirms that this record is harmless, and no certain solution is known."
+steps = "If you don't notice a problem, you don't need to do anything."
+
+[text.tr]
+title = "İnternet adresi geç yanıt verdi"
+description = "Bir internet adresi o an bulunamadı. Bağlantınız şu an ayrıca denetlenir. Güvenilir bir kaynak bu kaydın zararsız olduğunu doğrulamıyor, kesin bir çözümü de bilinmiyor."
+steps = "Bilgisayarınızda bir sorun fark etmiyorsanız bir şey yapmanız gerekmez."
+
+[text.de]
+title = "Eine Internetadresse antwortete langsam"
+description = "Eine Internetadresse wurde in diesem Moment nicht gefunden. Ihre Verbindung wird separat geprüft. Keine verlässliche Quelle bestätigt, dass dieser Eintrag harmlos ist, und eine sichere Lösung ist nicht bekannt."
+steps = "Wenn Sie kein Problem bemerken, müssen Sie nichts tun."
+
+[text.es]
+title = "Una dirección de internet respondió despacio"
+description = "En ese momento no se encontró una dirección de internet. Tu conexión se comprueba aparte. Ninguna fuente fiable confirma que este registro sea inofensivo y no se conoce una solución segura."
+steps = "Si no notas ningún problema, no tienes que hacer nada."
+
+[text.fr]
+title = "Une adresse internet a répondu lentement"
+description = "Une adresse internet était introuvable à ce moment. Votre connexion est vérifiée séparément. Aucune source fiable ne confirme que cette entrée est sans danger, et aucune solution sûre n'est connue."
+steps = "Si vous ne remarquez aucun problème, vous n'avez rien à faire."
+
+[text.ja]
+title = "インターネットのアドレスの応答が遅れました"
+description = "その時点でアドレスが見つかりませんでした。接続は別に確認しています。この記録が無害だと確認できる信頼できる情報源はなく、確実な解決方法もわかっていません。"
+steps = "困っていることがなければ、対応は不要です。"
+
+[text.ko]
+title = "인터넷 주소의 응답이 느림"
+description = "그 시점에 인터넷 주소를 찾지 못했습니다. 연결은 따로 확인합니다. 이 기록이 해롭지 않다고 확인해 주는 믿을 만한 출처가 없고 확실한 해결 방법도 알려져 있지 않습니다."
+steps = "문제가 느껴지지 않으면 아무것도 하지 않아도 됩니다."
+
+[text.pt]
+title = "Um endereço da internet demorou a responder"
+description = "Um endereço da internet não foi encontrado naquele momento. Sua conexão é verificada separadamente. Nenhuma fonte confiável confirma que este registro é inofensivo, e não se conhece uma solução certa."
+steps = "Se você não notar nenhum problema, não precisa fazer nada."
+
+[text.ru]
+title = "Адрес в интернете ответил медленно"
+description = "В тот момент адрес не был найден. Подключение проверяется отдельно. Ни один надёжный источник не подтверждает, что эта запись безвредна, и точное решение неизвестно."
+steps = "Если вы не замечаете проблем, ничего делать не нужно."
+
+[text.zh]
+title = "某个互联网地址响应缓慢"
+description = "当时找不到某个互联网地址。您的连接会单独检查。没有可靠来源确认此记录无害，也没有已知的确定解决方法。"
+steps = "如果您没有遇到问题，则无需处理。"

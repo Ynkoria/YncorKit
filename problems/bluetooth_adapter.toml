@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["BTHUSB"]
+event_ids = [3, 5, 17]
+days = 7
+min_count = 2
+status = "manual"
+priority = 5
+
+[text.en]
+title = "The Bluetooth adapter failed"
+description = "Bluetooth devices may disconnect, or the Bluetooth switch may disappear from Settings."
+steps = "1. Hold Shift while you choose Shut down, so that Windows closes completely, then turn the computer on again.\n2. Install the latest driver from the website of the computer or device manufacturer.\n3. In Device Manager, right-click the device, choose Uninstall device and restart the computer. Windows sets it up again."
+
+[text.tr]
+title = "Bluetooth bağdaştırıcısı hata verdi"
+description = "Bluetooth aygıtlarının bağlantısı kopabilir veya Ayarlar'daki Bluetooth anahtarı kaybolabilir."
+steps = "1. Kapat'ı seçerken Shift tuşunu basılı tutun, böylece Windows tamamen kapanır. Sonra bilgisayarı yeniden açın.\n2. Bilgisayarın veya aygıtın üreticisinin sitesinden en yeni sürücüyü yükleyin.\n3. Aygıt Yöneticisi'nde aygıta sağ tıklayıp Cihazı kaldır'ı seçin ve bilgisayarı yeniden başlatın. Windows aygıtı yeniden kurar."
+
+[text.de]
+title = "Der Bluetooth-Adapter ist ausgefallen"
+description = "Bluetooth-Geräte können die Verbindung verlieren oder der Bluetooth-Schalter verschwindet aus den Einstellungen."
+steps = "1. Halten Sie die Umschalttaste gedrückt, während Sie Herunterfahren wählen, damit Windows vollständig beendet wird, und schalten Sie den Computer wieder ein.\n2. Installieren Sie den neuesten Treiber von der Website des Computer- oder Geräteherstellers.\n3. Klicken Sie im Geräte-Manager mit der rechten Maustaste auf das Gerät, wählen Sie Gerät deinstallieren und starten Sie neu. Windows richtet es wieder ein."
+
+[text.es]
+title = "Falló el adaptador Bluetooth"
+description = "Los dispositivos Bluetooth pueden desconectarse o puede desaparecer el interruptor en Configuración."
+steps = "1. Mantén pulsada la tecla Mayús al elegir Apagar para que Windows se cierre por completo y vuelve a encender el equipo.\n2. Instala el controlador más reciente desde el sitio web del fabricante del equipo o del dispositivo.\n3. En el Administrador de dispositivos, haz clic derecho en el dispositivo, elige Desinstalar el dispositivo y reinicia. Windows lo configurará de nuevo."
+
+[text.fr]
+title = "L'adaptateur Bluetooth a échoué"
+description = "Les appareils Bluetooth peuvent se déconnecter ou le bouton Bluetooth disparaître des Paramètres."
+steps = "1. Maintenez la touche Maj enfoncée en choisissant Arrêter pour fermer complètement Windows, puis rallumez l'ordinateur.\n2. Installez le dernier pilote depuis le site du fabricant de l'ordinateur ou du périphérique.\n3. Dans le Gestionnaire de périphériques, faites un clic droit sur le périphérique, choisissez Désinstaller l'appareil et redémarrez. Windows le réinstallera."
+
+[text.ja]
+title = "Bluetooth アダプターでエラーが起きました"
+description = "Bluetooth 機器が切断されたり、設定から Bluetooth のスイッチが消えたりすることがあります。"
+steps = "1. Shift キーを押しながら「シャットダウン」を選んで Windows を完全に終了し、もう一度電源を入れてください。\n2. パソコンまたは機器のメーカーのサイトから最新のドライバーをインストールしてください。\n3. デバイス マネージャーで機器を右クリックして「デバイスのアンインストール」を選び、パソコンを再起動してください。Windows が再設定します。"
+
+[text.ko]
+title = "Bluetooth 어댑터 오류"
+description = "Bluetooth 장치 연결이 끊기거나 설정에서 Bluetooth 스위치가 사라질 수 있습니다."
+steps = "1. Shift 키를 누른 채 시스템 종료를 선택하여 Windows를 완전히 종료한 다음 다시 켜세요.\n2. 컴퓨터 또는 장치 제조업체 웹사이트에서 최신 드라이버를 설치하세요.\n3. 장치 관리자에서 장치를 마우스 오른쪽 단추로 클릭하고 디바이스 제거를 선택한 뒤 다시 시작하세요. Windows가 다시 설정합니다."
+
+[text.pt]
+title = "O adaptador Bluetooth falhou"
+description = "Dispositivos Bluetooth podem se desconectar, ou o botão do Bluetooth pode sumir das Configurações."
+steps = "1. Segure Shift ao escolher Desligar para que o Windows feche por completo e ligue o computador de novo.\n2. Instale o driver mais recente do site do fabricante do computador ou do dispositivo.\n3. No Gerenciador de Dispositivos, clique com o botão direito no dispositivo, escolha Desinstalar dispositivo e reinicie. O Windows o configura de novo."
+
+[text.ru]
+title = "Сбой адаптера Bluetooth"
+description = "Устройства Bluetooth могут отключаться, а переключатель Bluetooth исчезать из Параметров."
+steps = "1. Удерживая Shift, выберите «Завершение работы», чтобы Windows выключилась полностью, затем включите компьютер снова.\n2. Установите новейший драйвер с сайта производителя компьютера или устройства.\n3. В Диспетчере устройств щёлкните устройство правой кнопкой, выберите «Удалить устройство» и перезагрузите компьютер. Windows настроит его заново."
+
+[text.zh]
+title = "蓝牙适配器出现故障"
+description = "蓝牙设备可能断开，或“设置”中的蓝牙开关可能消失。"
+steps = "1. 按住 Shift 键再选择“关机”，让 Windows 完全关闭，然后重新开机。\n2. 请从电脑或设备制造商的网站安装最新的驱动程序。\n3. 在设备管理器中右键单击该设备，选择“卸载设备”，然后重启电脑。Windows 会重新设置它。"

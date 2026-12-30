@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-Kernel-Power"]
+event_ids = [86, 88]
+days = 30
+min_count = 1
+status = "manual"
+priority = 1
+
+[text.en]
+title = "The computer turned off because it was too hot"
+description = "Windows shut down or hibernated to protect the parts. Do not block the air vents and do not use a laptop on a soft surface."
+steps = "1. Clean the dust from the fans and vents and make sure that every fan turns.\n2. If it continues, contact the manufacturer or a repair service."
+
+[text.tr]
+title = "Bilgisayar aşırı ısındığı için kapandı"
+description = "Windows parçaları korumak için kapandı veya hazırda beklemeye geçti. Hava deliklerini kapatmayın, dizüstü bilgisayarı yumuşak yüzeyde kullanmayın."
+steps = "1. Fanlardaki ve havalandırma deliklerindeki tozu temizleyin, bütün fanların döndüğünden emin olun.\n2. Devam ederse üreticiye veya bir servise başvurun."
+
+[text.de]
+title = "Der Computer hat sich wegen Überhitzung ausgeschaltet"
+description = "Windows hat sich zum Schutz der Bauteile beendet oder in den Ruhezustand versetzt. Verdecken Sie keine Lüftungsschlitze und stellen Sie Laptops nicht auf weiche Flächen."
+steps = "1. Entfernen Sie Staub von Lüftern und Lüftungsschlitzen und prüfen Sie, ob sich alle Lüfter drehen.\n2. Bleibt das Problem bestehen, wenden Sie sich an den Hersteller oder eine Werkstatt."
+
+[text.es]
+title = "El equipo se apagó por exceso de calor"
+description = "Windows se apagó o hibernó para proteger las piezas. No tapes las rejillas ni uses el portátil sobre superficies blandas."
+steps = "1. Limpia el polvo de los ventiladores y las rejillas y comprueba que todos los ventiladores giren.\n2. Si continúa, contacta con el fabricante o un servicio técnico."
+
+[text.fr]
+title = "L'ordinateur s'est éteint car il était trop chaud"
+description = "Windows s'est arrêté ou mis en veille prolongée pour protéger les composants. N'obstruez pas les aérations et ne posez pas un portable sur une surface molle."
+steps = "1. Dépoussiérez les ventilateurs et les aérations et vérifiez que tous les ventilateurs tournent.\n2. Si cela continue, contactez le fabricant ou un réparateur."
+
+[text.ja]
+title = "熱くなりすぎたためパソコンの電源が切れました"
+description = "部品を守るため、Windows がシャットダウンまたは休止状態になりました。通気口をふさがず、ノート パソコンを柔らかい場所で使わないでください。"
+steps = "1. ファンと通気口のほこりを取り除き、すべてのファンが回っているか確認してください。\n2. 続く場合は、メーカーまたは修理業者に相談してください。"
+
+[text.ko]
+title = "너무 뜨거워져서 컴퓨터가 꺼짐"
+description = "부품을 보호하기 위해 Windows가 종료되거나 최대 절전 모드로 들어갔습니다. 통풍구를 막지 말고 노트북을 푹신한 곳에서 사용하지 마세요."
+steps = "1. 팬과 통풍구의 먼지를 청소하고 모든 팬이 돌아가는지 확인하세요.\n2. 계속되면 제조업체나 수리점에 문의하세요."
+
+[text.pt]
+title = "O computador desligou porque estava quente demais"
+description = "O Windows desligou ou hibernou para proteger as peças. Não bloqueie as saídas de ar nem use o notebook em superfícies macias."
+steps = "1. Limpe a poeira das ventoinhas e das saídas de ar e verifique se todas giram.\n2. Se continuar, procure o fabricante ou uma assistência técnica."
+
+[text.ru]
+title = "Компьютер выключился из-за перегрева"
+description = "Windows выключилась или перешла в гибернацию, чтобы защитить детали. Не закрывайте решётки и не ставьте ноутбук на мягкую поверхность."
+steps = "1. Очистите вентиляторы и решётки от пыли и убедитесь, что все вентиляторы вращаются.\n2. Если проблема сохраняется, обратитесь к производителю или в сервис."
+
+[text.zh]
+title = "电脑因过热而关闭"
+description = "为保护部件，Windows 已关机或休眠。请勿遮挡通风口，也不要在柔软的表面上使用笔记本电脑。"
+steps = "1. 请清理风扇和通风口的灰尘，并确认所有风扇都在转动。\n2. 如果问题持续，请联系制造商或维修服务。"

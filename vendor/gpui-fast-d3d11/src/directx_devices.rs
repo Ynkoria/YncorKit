@@ -1,7 +1,7 @@
+// Modified by YNCOR for YncorKit.
 // Modified by YNCOR for YncorKit: adapter selection order. See CHANGES.md.
-use anyhow::{Context, Result};
+use yncorkit_base::error::{Context, Result};
 use gpui_util::ResultExt;
-use itertools::Itertools;
 use windows::Win32::{
     Foundation::HMODULE,
     Graphics::{
@@ -15,25 +15,23 @@ use windows::Win32::{
             D3D11_SDK_VERSION, D3D11CreateDevice, ID3D11Device, ID3D11DeviceContext,
         },
         Dxgi::{
-            CreateDXGIFactory2, DXGI_CREATE_FACTORY_DEBUG, DXGI_CREATE_FACTORY_FLAGS,
+            CreateDXGIFactory2, DXGI_ADAPTER_FLAG_SOFTWARE, DXGI_CREATE_FACTORY_DEBUG, DXGI_CREATE_FACTORY_FLAGS,
             IDXGIAdapter1, IDXGIFactory6,
         },
     },
 };
-use windows::core::Interface;
 
 pub(crate) fn try_to_recover_from_device_lost<T>(mut f: impl FnMut() -> Result<T>) -> Result<T> {
-    (0..5)
-        .map(|i| {
-            if i > 0 {
-                // Add a small delay before retrying
-                std::thread::sleep(std::time::Duration::from_millis(100 + i * 10));
-            }
-            f()
-        })
-        .find_or_last(Result::is_ok)
-        .unwrap()
-        .context("Failed to recover from lost DirectX device after multiple attempts")
+    let mut result = f();
+    for i in 1..5 {
+        if result.is_ok() {
+            break;
+        }
+        // Add a small delay before retrying
+        std::thread::sleep(std::time::Duration::from_millis(100 + i * 10));
+        result = f();
+    }
+    result.context("Failed to recover from lost DirectX device after multiple attempts")
 }
 
 #[derive(Clone)]
@@ -46,20 +44,28 @@ pub(crate) struct DirectXDevices {
 
 impl DirectXDevices {
     pub(crate) fn new() -> Result<Self> {
+        Self::with(get_adapter)
+    }
+
+    pub(crate) fn hardware() -> Result<Self> {
+        Self::with(get_hardware_adapter)
+    }
+
+    fn with(find: impl Fn(&IDXGIFactory6, bool) -> Result<Found>) -> Result<Self> {
         let debug_layer_available = check_debug_layer_available();
         let dxgi_factory =
             get_dxgi_factory(debug_layer_available).context("Creating DXGI factory")?;
         let (adapter, device, device_context, feature_level) =
-            get_adapter(&dxgi_factory, debug_layer_available).context("Getting DXGI adapter")?;
+            find(&dxgi_factory, debug_layer_available).context("Getting DXGI adapter")?;
         match feature_level {
             D3D_FEATURE_LEVEL_11_1 => {
-                log::info!("Created device with Direct3D 11.1 feature level.")
+                yncorkit_base::log::info!("Created device with Direct3D 11.1 feature level.")
             }
             D3D_FEATURE_LEVEL_11_0 => {
-                log::info!("Created device with Direct3D 11.0 feature level.")
+                yncorkit_base::log::info!("Created device with Direct3D 11.0 feature level.")
             }
             D3D_FEATURE_LEVEL_10_1 => {
-                log::info!("Created device with Direct3D 10.1 feature level.")
+                yncorkit_base::log::info!("Created device with Direct3D 10.1 feature level.")
             }
             _ => unreachable!(),
         }
@@ -95,7 +101,7 @@ fn get_dxgi_factory(debug_layer_available: bool) -> Result<IDXGIFactory6> {
         DXGI_CREATE_FACTORY_DEBUG
     } else {
         #[cfg(debug_assertions)]
-        log::warn!(
+        yncorkit_base::log::warn!(
             "Failed to get DXGI debug interface. DirectX debugging features will be disabled."
         );
         DXGI_CREATE_FACTORY_FLAGS::default()
@@ -103,28 +109,45 @@ fn get_dxgi_factory(debug_layer_available: bool) -> Result<IDXGIFactory6> {
     unsafe { Ok(CreateDXGIFactory2(factory_flag)?) }
 }
 
-#[inline]
-fn get_adapter(
-    dxgi_factory: &IDXGIFactory6,
-    debug_layer_available: bool,
-) -> Result<(
+type Found = (
     IDXGIAdapter1,
     ID3D11Device,
     ID3D11DeviceContext,
     D3D_FEATURE_LEVEL,
-)> {
+);
+
+fn get_adapter(dxgi_factory: &IDXGIFactory6, debug_layer_available: bool) -> Result<Found> {
     let software = unsafe { dxgi_factory.EnumWarpAdapter::<IDXGIAdapter1>() }.ok();
-    let hardware = (0..).map_while(|index| {
-        unsafe { dxgi_factory.EnumAdapters(index) }
-            .and_then(|adapter| adapter.cast())
-            .ok()
-    });
-    for adapter in software.into_iter().chain(hardware) {
+    let hardware = hardware_adapters(dxgi_factory);
+    first_working(software.into_iter().chain(hardware), debug_layer_available)
+}
+
+fn get_hardware_adapter(
+    dxgi_factory: &IDXGIFactory6,
+    debug_layer_available: bool,
+) -> Result<Found> {
+    first_working(hardware_adapters(dxgi_factory), debug_layer_available)
+}
+
+fn hardware_adapters(dxgi_factory: &IDXGIFactory6) -> impl Iterator<Item = IDXGIAdapter1> {
+    (0..)
+        .map_while(|index| unsafe { dxgi_factory.EnumAdapters1(index) }.ok())
+        .filter(|adapter| {
+            let details = unsafe { adapter.GetDesc1() };
+            details.is_ok_and(|details| details.Flags & DXGI_ADAPTER_FLAG_SOFTWARE.0 as u32 == 0)
+        })
+}
+
+fn first_working(
+    adapters: impl Iterator<Item = IDXGIAdapter1>,
+    debug_layer_available: bool,
+) -> Result<Found> {
+    for adapter in adapters {
         if let Ok(desc) = unsafe { adapter.GetDesc1() } {
             let gpu_name = String::from_utf16_lossy(&desc.Description)
                 .trim_matches(char::from(0))
                 .to_string();
-            log::info!("Using GPU: {}", gpu_name);
+            yncorkit_base::log::info!("Using GPU: {}", gpu_name);
         }
         // Check to see whether the adapter supports Direct3D 11 and create
         // the device if it does.
@@ -142,7 +165,7 @@ fn get_adapter(
         }
     }
 
-    anyhow::bail!("No Direct3D 11 adapter is available")
+    yncorkit_base::error::bail!("No Direct3D 11 adapter is available")
 }
 
 #[inline]
@@ -193,7 +216,7 @@ fn get_device(
     {
         Ok(device)
     } else {
-        Err(anyhow::anyhow!(
+        Err(yncorkit_base::error::fault!(
             "Required feature StructuredBuffer is not supported by GPU/driver"
         ))
     }

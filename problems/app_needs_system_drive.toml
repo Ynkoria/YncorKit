@@ -1,0 +1,74 @@
+[rule]
+channel = "Microsoft-Windows-AppXDeploymentServer/Operational"
+sources = ["Microsoft-Windows-AppXDeployment-Server"]
+event_ids = [401, 404]
+days = 7
+min_count = 1
+status = "manual"
+priority = 5
+contains_any = ["0x80073d21", "0x80073d22"]
+group_by = 1
+
+[rule.resolved_by]
+event_id = 400
+index = 1
+
+[text.en]
+title = "An app can only be installed on the Windows drive"
+description = "{subject}\nNew apps are set to another drive. Change this in Settings > System > Storage > Advanced storage settings > Where new content is saved."
+steps = "Install or update the app again from where you got it, for example Microsoft Store or the website of its maker."
+private = "An app"
+
+[text.tr]
+title = "Bir uygulama yalnızca Windows sürücüsüne kurulabilir"
+description = "{subject}\nYeni uygulamalar başka bir sürücüye ayarlı. Bunu Ayarlar > Sistem > Depolama > Gelişmiş depolama ayarları > Yeni içeriğin kaydedildiği yer bölümünden değiştirin."
+steps = "Uygulamayı aldığınız yerden, örneğin Microsoft Store'dan veya üreticisinin sitesinden yeniden kurun ya da güncelleyin."
+private = "Bir uygulama"
+
+[text.de]
+title = "Eine App kann nur auf dem Windows-Laufwerk installiert werden"
+description = "{subject}\nNeue Apps werden auf einem anderen Laufwerk gespeichert. Ändern Sie dies unter Einstellungen > System > Speicher > Erweiterte Speichereinstellungen."
+steps = "Installieren oder aktualisieren Sie die App erneut dort, woher Sie sie haben, zum Beispiel über den Microsoft Store oder die Website des Herstellers."
+private = "Eine App"
+
+[text.es]
+title = "Una aplicación solo se puede instalar en la unidad de Windows"
+description = "{subject}\nLas aplicaciones nuevas se guardan en otra unidad. Cámbialo en Configuración > Sistema > Almacenamiento > Configuración avanzada de almacenamiento."
+steps = "Vuelve a instalar o actualizar la aplicación desde donde la obtuviste, por ejemplo Microsoft Store o el sitio de su fabricante."
+private = "Una aplicación"
+
+[text.fr]
+title = "Une application ne peut être installée que sur le lecteur Windows"
+description = "{subject}\nLes nouvelles applications vont sur un autre lecteur. Modifiez cela dans Paramètres > Système > Stockage > Paramètres de stockage avancés."
+steps = "Réinstallez ou mettez à jour l'application depuis sa source, par exemple le Microsoft Store ou le site de son éditeur."
+private = "Une application"
+
+[text.ja]
+title = "Windows のドライブにしかインストールできないアプリです"
+description = "{subject}\n新しいアプリの保存先が別のドライブになっています。設定 > システム > ストレージ > ストレージの詳細設定 で変更してください。"
+steps = "Microsoft Store や開発元のサイトなど、アプリの入手元からもう一度インストールまたは更新してください。"
+private = "アプリ"
+
+[text.ko]
+title = "앱을 Windows 드라이브에만 설치할 수 있음"
+description = "{subject}\n새 앱이 다른 드라이브에 저장되도록 설정되어 있습니다. 설정 > 시스템 > 저장소 > 고급 저장소 설정에서 바꾸세요."
+steps = "Microsoft Store나 제작사 웹사이트 등 앱을 받은 곳에서 앱을 다시 설치하거나 업데이트하세요."
+private = "앱"
+
+[text.pt]
+title = "Um aplicativo só pode ser instalado na unidade do Windows"
+description = "{subject}\nNovos aplicativos vão para outra unidade. Mude em Configurações > Sistema > Armazenamento > Configurações avançadas de armazenamento."
+steps = "Instale ou atualize o aplicativo novamente de onde você o obteve, por exemplo a Microsoft Store ou o site do fabricante."
+private = "Um aplicativo"
+
+[text.ru]
+title = "Приложение можно установить только на диск с Windows"
+description = "{subject}\nНовые приложения сохраняются на другой диск. Измените это: Параметры > Система > Память > Дополнительные параметры хранилища."
+steps = "Снова установите или обновите приложение оттуда, где вы его взяли, например из Microsoft Store или с сайта разработчика."
+private = "Приложение"
+
+[text.zh]
+title = "某个应用只能安装在 Windows 驱动器上"
+description = "{subject}\n新应用被设置为保存到其他驱动器。请在 设置 > 系统 > 存储 > 高级存储设置 中更改。"
+steps = "从获取该应用的地方重新安装或更新，例如 Microsoft Store 或开发商网站。"
+private = "某个应用"

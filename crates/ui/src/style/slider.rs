@@ -14,18 +14,12 @@ pub fn slider(
     let on_change = Rc::new(on_change);
     let change_by_key = on_change.clone();
     let place = |step: usize| relative((step as f32 + 0.5) / steps as f32);
-    let zones = (0..steps).map(|step| {
-        let (press, drag) = (on_change.clone(), on_change.clone());
-        div()
-            .id(step)
-            .flex_1()
-            .h_full()
-            .on_mouse_down(MouseButton::Left, move |_, window, cx| press(&step, window, cx))
-            .on_mouse_move(move |event, window, cx| {
-                if event.pressed_button == Some(MouseButton::Left) && step != value {
-                    drag(&step, window, cx);
-                }
-            })
+    let id = id.into();
+    let grip = held(id.clone(), move |at, window, cx| {
+        let step = step_at(at.x, steps);
+        if step != value {
+            on_change(&step, window, cx);
+        }
     });
     let used = linear_gradient(
         90.,
@@ -66,9 +60,24 @@ pub fn slider(
                 .bg(rgb(color))
                 .shadow(glow(color, 0x60, 8.)),
         )
-        .children(zones)
+        .child(grip)
+}
+
+fn step_at(place: f32, steps: usize) -> usize {
+    ((place * steps as f32) as usize).min(steps.saturating_sub(1))
 }
 
 fn line() -> Div {
     div().absolute().left_0().top(px(6.5)).h(px(5.)).rounded_full()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::step_at;
+
+    #[test]
+    fn the_whole_line_leads_to_every_step() {
+        assert_eq!([0., 0.24, 0.26, 0.99, 1.].map(|place| step_at(place, 4)), [0, 0, 1, 3, 3]);
+        assert_eq!(step_at(1., 1), 0);
+    }
 }

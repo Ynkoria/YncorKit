@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-BitLocker-Driver"]
+event_ids = [24588, 24593, 24594, 24595]
+days = 30
+min_count = 1
+status = "manual"
+priority = 1
+
+[text.en]
+title = "BitLocker found damaged areas on a drive"
+description = "Data in those areas may be unreadable. Also make sure that you have your recovery key."
+steps = "1. Copy your important files to another disk first.\n2. In File Explorer, right-click the drive and choose Properties > Tools > Check.\n3. If it happens again, have the disk replaced."
+
+[text.tr]
+title = "BitLocker bir sürücüde bozuk alanlar buldu"
+description = "O alanlardaki veriler okunamayabilir. Kurtarma anahtarınızın elinizde olduğundan da emin olun."
+steps = "1. Önce önemli dosyalarınızı başka bir diske kopyalayın.\n2. Dosya Gezgini'nde sürücüye sağ tıklayıp Özellikler > Araçlar > Denetle'yi seçin.\n3. Tekrarlarsa diski değiştirin."
+
+[text.de]
+title = "BitLocker hat beschädigte Bereiche auf einem Laufwerk gefunden"
+description = "Daten in diesen Bereichen sind eventuell nicht lesbar. Stellen Sie auch sicher, dass Sie Ihren Wiederherstellungsschlüssel haben."
+steps = "1. Kopieren Sie zuerst Ihre wichtigen Dateien auf einen anderen Datenträger.\n2. Klicken Sie im Explorer mit der rechten Maustaste auf das Laufwerk und wählen Sie Eigenschaften > Tools > Prüfen.\n3. Tritt es erneut auf, lassen Sie den Datenträger austauschen."
+
+[text.es]
+title = "BitLocker encontró zonas dañadas en una unidad"
+description = "Los datos de esas zonas pueden ser ilegibles. Asegúrate también de tener tu clave de recuperación."
+steps = "1. Primero copia tus archivos importantes a otro disco.\n2. En el Explorador de archivos, haz clic derecho en la unidad y elige Propiedades > Herramientas > Comprobar.\n3. Si vuelve a ocurrir, cambia el disco."
+
+[text.fr]
+title = "BitLocker a trouvé des zones endommagées sur un lecteur"
+description = "Les données de ces zones peuvent être illisibles. Vérifiez aussi que vous avez votre clé de récupération."
+steps = "1. Copiez d'abord vos fichiers importants sur un autre disque.\n2. Dans l'Explorateur, faites un clic droit sur le lecteur et choisissez Propriétés > Outils > Vérifier.\n3. Si cela se reproduit, faites remplacer le disque."
+
+[text.ja]
+title = "BitLocker がドライブの破損箇所を見つけました"
+description = "その部分のデータは読み取れない可能性があります。回復キーがあることも確認してください。"
+steps = "1. まず大切なファイルを別のディスクにコピーしてください。\n2. エクスプローラーでドライブを右クリックし、プロパティ > ツール > チェック を選んでください。\n3. 再発する場合は、ディスクを交換してください。"
+
+[text.ko]
+title = "BitLocker가 드라이브에서 손상된 영역을 발견함"
+description = "해당 영역의 데이터를 읽지 못할 수 있습니다. 복구 키가 있는지도 확인하세요."
+steps = "1. 먼저 중요한 파일을 다른 디스크에 복사하세요.\n2. 파일 탐색기에서 드라이브를 마우스 오른쪽 단추로 클릭하고 속성 > 도구 > 검사를 선택하세요.\n3. 다시 발생하면 디스크를 교체하세요."
+
+[text.pt]
+title = "O BitLocker encontrou áreas danificadas em uma unidade"
+description = "Os dados dessas áreas podem estar ilegíveis. Confira também se você tem a chave de recuperação."
+steps = "1. Primeiro copie seus arquivos importantes para outro disco.\n2. No Explorador de Arquivos, clique com o botão direito na unidade e escolha Propriedades > Ferramentas > Verificar.\n3. Se acontecer de novo, troque o disco."
+
+[text.ru]
+title = "BitLocker обнаружил повреждённые области на диске"
+description = "Данные в этих областях могут не читаться. Убедитесь также, что у вас есть ключ восстановления."
+steps = "1. Сначала скопируйте важные файлы на другой диск.\n2. В Проводнике щёлкните диск правой кнопкой и выберите Свойства > Сервис > Проверить.\n3. Если это повторится, замените диск."
+
+[text.zh]
+title = "BitLocker 在驱动器上发现损坏区域"
+description = "这些区域的数据可能无法读取。同时请确认您保存了恢复密钥。"
+steps = "1. 请先将重要文件复制到其他磁盘。\n2. 在文件资源管理器中右键单击该驱动器，选择 属性 > 工具 > 检查。\n3. 如果再次出现，请更换磁盘。"

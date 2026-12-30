@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["disk", "storahci", "stornvme", "iaStorA", "iaStorAC", "iaStorVD"]
+event_ids = [129, 153]
+days = 30
+min_count = 5
+status = "manual"
+priority = 2
+
+[text.en]
+title = "A disk often responds slowly"
+description = "The disk did not respond in time on several occasions."
+steps = "1. Back up your important files.\n2. On a desktop computer, check that the disk cable is firmly connected."
+
+[text.tr]
+title = "Disk sık sık geç yanıt veriyor"
+description = "Disk birkaç kez zamanında yanıt vermedi."
+steps = "1. Önemli dosyalarınızı yedekleyin.\n2. Masaüstü bilgisayarda disk kablosunun tam oturduğunu kontrol edin."
+
+[text.de]
+title = "Ein Datenträger antwortet oft langsam"
+description = "Der Datenträger hat mehrmals nicht rechtzeitig geantwortet."
+steps = "1. Sichern Sie wichtige Dateien.\n2. Prüfen Sie bei einem Desktop-PC, ob das Datenträgerkabel fest sitzt."
+
+[text.es]
+title = "Un disco responde despacio a menudo"
+description = "El disco no respondió a tiempo en varias ocasiones."
+steps = "1. Haz una copia de tus archivos importantes.\n2. En un equipo de sobremesa, comprueba que el cable del disco esté bien conectado."
+
+[text.fr]
+title = "Un disque répond souvent lentement"
+description = "Le disque n'a pas répondu à temps à plusieurs reprises."
+steps = "1. Sauvegardez vos fichiers importants.\n2. Sur un ordinateur de bureau, vérifiez que le câble du disque est bien branché."
+
+[text.ja]
+title = "ディスクの応答がたびたび遅れています"
+description = "ディスクが時間内に応答しないことが何度かありました。"
+steps = "1. 大切なファイルをバックアップしてください。\n2. デスクトップパソコンでは、ディスクのケーブルがしっかり接続されているか確認してください。"
+
+[text.ko]
+title = "디스크가 자주 느리게 응답함"
+description = "디스크가 여러 번 제때 응답하지 않았습니다."
+steps = "1. 중요한 파일을 백업하세요.\n2. 데스크톱 컴퓨터라면 디스크 케이블이 단단히 연결되어 있는지 확인하세요."
+
+[text.pt]
+title = "Um disco costuma responder devagar"
+description = "O disco não respondeu a tempo em várias ocasiões."
+steps = "1. Faça uma cópia dos seus arquivos importantes.\n2. Em um computador de mesa, verifique se o cabo do disco está bem encaixado."
+
+[text.ru]
+title = "Диск часто отвечает медленно"
+description = "Диск несколько раз не ответил вовремя."
+steps = "1. Сделайте копию важных файлов.\n2. На настольном компьютере проверьте, плотно ли подключён кабель диска."
+
+[text.zh]
+title = "有磁盘经常响应缓慢"
+description = "磁盘多次未能及时响应。"
+steps = "1. 请备份重要文件。\n2. 如果是台式机，请检查磁盘数据线是否插紧。"

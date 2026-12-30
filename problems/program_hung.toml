@@ -1,0 +1,69 @@
+[rule]
+channel = "Application"
+sources = ["Application Hang"]
+event_ids = [1002]
+days = 7
+min_count = 3
+status = "manual"
+priority = 7
+group_by = 0
+
+[text.en]
+title = "{subject} keeps freezing"
+description = "This program stopped responding several times."
+steps = "Update the program. If it continues, uninstall and reinstall it."
+private = "A program"
+
+[text.tr]
+title = "{subject} sık sık donuyor"
+description = "Bu program birkaç kez yanıt vermeyi bıraktı."
+steps = "Programı güncelleyin. Sürerse kaldırıp yeniden kurun."
+private = "Bir program"
+
+[text.de]
+title = "{subject} friert immer wieder ein"
+description = "Dieses Programm hat mehrmals nicht mehr reagiert."
+steps = "Aktualisieren Sie das Programm. Bleibt der Fehler, deinstallieren Sie es und installieren Sie es neu."
+private = "Ein Programm"
+
+[text.es]
+title = "{subject} se bloquea a menudo"
+description = "Este programa dejó de responder varias veces."
+steps = "Actualiza el programa. Si continúa, desinstálalo y vuelve a instalarlo."
+private = "Un programa"
+
+[text.fr]
+title = "{subject} se bloque sans cesse"
+description = "Ce programme a cessé de répondre plusieurs fois."
+steps = "Mettez le programme à jour. Si cela continue, désinstallez-le puis réinstallez-le."
+private = "Un programme"
+
+[text.ja]
+title = "{subject} がたびたびフリーズしています"
+description = "このプログラムが何度か応答しなくなりました。"
+steps = "プログラムを更新してください。続く場合は、アンインストールして入れ直してください。"
+private = "プログラム"
+
+[text.ko]
+title = "계속 멈춤: {subject}"
+description = "이 프로그램이 여러 번 응답하지 않았습니다."
+steps = "프로그램을 업데이트하세요. 계속되면 제거한 후 다시 설치하세요."
+private = "프로그램"
+
+[text.pt]
+title = "{subject} trava com frequência"
+description = "Este programa parou de responder várias vezes."
+steps = "Atualize o programa. Se continuar, desinstale-o e instale de novo."
+private = "Um programa"
+
+[text.ru]
+title = "Часто зависает: {subject}"
+description = "Эта программа несколько раз перестала отвечать."
+steps = "Обновите программу. Если это продолжается, удалите её и установите заново."
+private = "Программа"
+
+[text.zh]
+title = "{subject} 反复卡死"
+description = "此程序多次停止响应。"
+steps = "请更新该程序。如果问题仍然存在，请卸载后重新安装。"
+private = "某个程序"

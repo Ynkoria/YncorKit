@@ -1,0 +1,69 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-CorruptedFileRecovery-Server"]
+event_ids = [6, 8, 10, 11, 12]
+days = 30
+min_count = 1
+status = "manual"
+priority = 2
+group_by = 0
+
+[text.en]
+title = "A system file is damaged"
+description = "{subject}\nA program stopped because of this file, and Windows may not have repaired it."
+steps = "1. Open Terminal as administrator and run these two commands in order: DISM /Online /Cleanup-Image /RestoreHealth and sfc /scannow\n2. In File Explorer, right-click the drive and choose Properties > Tools > Check."
+private = "A file"
+
+[text.tr]
+title = "Bir sistem dosyası bozulmuş"
+description = "{subject}\nBir program bu dosya yüzünden durdu ve Windows dosyayı onaramamış olabilir."
+steps = "1. Terminal'i yönetici olarak açıp şu iki komutu sırayla çalıştırın: DISM /Online /Cleanup-Image /RestoreHealth ve sfc /scannow\n2. Dosya Gezgini'nde sürücüye sağ tıklayıp Özellikler > Araçlar > Denetle'yi seçin."
+private = "Bir dosya"
+
+[text.de]
+title = "Eine Systemdatei ist beschädigt"
+description = "{subject}\nEin Programm wurde wegen dieser Datei beendet, und Windows konnte sie vielleicht nicht reparieren."
+steps = "1. Öffnen Sie das Terminal als Administrator und führen Sie nacheinander diese zwei Befehle aus: DISM /Online /Cleanup-Image /RestoreHealth und sfc /scannow\n2. Klicken Sie im Explorer mit der rechten Maustaste auf das Laufwerk und wählen Sie Eigenschaften > Tools > Prüfen."
+private = "Eine Datei"
+
+[text.es]
+title = "Un archivo del sistema está dañado"
+description = "{subject}\nUn programa se detuvo por este archivo y puede que Windows no lo haya reparado."
+steps = "1. Abre Terminal como administrador y ejecuta estos dos comandos en orden: DISM /Online /Cleanup-Image /RestoreHealth y sfc /scannow\n2. En el Explorador de archivos, haz clic derecho en la unidad y elige Propiedades > Herramientas > Comprobar."
+private = "Un archivo"
+
+[text.fr]
+title = "Un fichier système est endommagé"
+description = "{subject}\nUn programme s'est arrêté à cause de ce fichier, et Windows ne l'a peut-être pas réparé."
+steps = "1. Ouvrez le Terminal en tant qu'administrateur et exécutez ces deux commandes dans l'ordre : DISM /Online /Cleanup-Image /RestoreHealth et sfc /scannow\n2. Dans l'Explorateur, faites un clic droit sur le lecteur et choisissez Propriétés > Outils > Vérifier."
+private = "Un fichier"
+
+[text.ja]
+title = "システム ファイルが壊れています"
+description = "{subject}\nこのファイルのためプログラムが停止しました。Windows が修復できていない可能性があります。"
+steps = "1. ターミナルを管理者として開き、次の 2 つのコマンドを順に実行してください: DISM /Online /Cleanup-Image /RestoreHealth と sfc /scannow\n2. エクスプローラーでドライブを右クリックし、プロパティ > ツール > チェック を選んでください。"
+private = "ファイル"
+
+[text.ko]
+title = "시스템 파일이 손상됨"
+description = "{subject}\n이 파일 때문에 프로그램이 중지되었고 Windows가 복구하지 못했을 수 있습니다."
+steps = "1. 터미널을 관리자 권한으로 열고 다음 두 명령을 순서대로 실행하세요: DISM /Online /Cleanup-Image /RestoreHealth 및 sfc /scannow\n2. 파일 탐색기에서 드라이브를 마우스 오른쪽 단추로 클릭하고 속성 > 도구 > 검사를 선택하세요."
+private = "파일"
+
+[text.pt]
+title = "Um arquivo do sistema está danificado"
+description = "{subject}\nUm programa parou por causa deste arquivo, e o Windows talvez não o tenha reparado."
+steps = "1. Abra o Terminal como administrador e execute estes dois comandos em ordem: DISM /Online /Cleanup-Image /RestoreHealth e sfc /scannow\n2. No Explorador de Arquivos, clique com o botão direito na unidade e escolha Propriedades > Ferramentas > Verificar."
+private = "Um arquivo"
+
+[text.ru]
+title = "Системный файл повреждён"
+description = "{subject}\nИз-за этого файла остановилась программа, и Windows, возможно, не исправила его."
+steps = "1. Откройте Терминал от имени администратора и выполните по очереди две команды: DISM /Online /Cleanup-Image /RestoreHealth и sfc /scannow\n2. В Проводнике щёлкните диск правой кнопкой и выберите Свойства > Сервис > Проверить."
+private = "Файл"
+
+[text.zh]
+title = "某个系统文件已损坏"
+description = "{subject}\n某个程序因该文件而停止，Windows 可能未能修复它。"
+steps = "1. 请以管理员身份打开终端，依次运行以下两条命令：DISM /Online /Cleanup-Image /RestoreHealth 和 sfc /scannow\n2. 在文件资源管理器中右键单击该驱动器，选择 属性 > 工具 > 检查。"
+private = "某个文件"

@@ -1,0 +1,58 @@
+[rule]
+channel = "Application"
+sources = ["Microsoft-Windows-CAPI2"]
+event_ids = [4107]
+days = 7
+min_count = 1
+status = "manual"
+priority = 8
+
+[text.en]
+title = "Windows could not update its list of trusted certificates"
+description = "The downloaded copy of the list is out of date or damaged. Clearing the downloaded copies may solve it."
+steps = "1. Open a Command Prompt and run certutil -urlcache * delete.\n2. Restart the computer.\n3. Check the internet connection. If you use a VPN or proxy, disconnect it and try again."
+
+[text.tr]
+title = "Windows güvenilen sertifikalar listesini güncelleyemedi"
+description = "Listenin indirilen kopyası eski veya bozuk. İndirilen kopyaları temizlemek sorunu çözebilir."
+steps = "1. Komut İstemi'ni açın ve certutil -urlcache * delete komutunu çalıştırın.\n2. Bilgisayarı yeniden başlatın.\n3. İnternet bağlantısını kontrol edin. VPN veya vekil sunucu kullanıyorsanız bağlantısını kesip yeniden deneyin."
+
+[text.de]
+title = "Windows konnte die Liste vertrauenswürdiger Zertifikate nicht aktualisieren"
+description = "Die heruntergeladene Kopie der Liste ist veraltet oder beschädigt. Das Löschen der heruntergeladenen Kopien kann helfen."
+steps = "1. Öffnen Sie die Eingabeaufforderung und führen Sie certutil -urlcache * delete aus.\n2. Starten Sie den Computer neu.\n3. Prüfen Sie die Internetverbindung. Trennen Sie ein verwendetes VPN oder einen Proxy und versuchen Sie es erneut."
+
+[text.es]
+title = "Windows no pudo actualizar su lista de certificados de confianza"
+description = "La copia descargada de la lista está caducada o dañada. Borrar las copias descargadas puede resolverlo."
+steps = "1. Abre el símbolo del sistema y ejecuta certutil -urlcache * delete.\n2. Reinicia el equipo.\n3. Comprueba la conexión a internet. Si usas una VPN o un proxy, desconéctalo y vuelve a intentarlo."
+
+[text.fr]
+title = "Windows n'a pas pu mettre à jour sa liste de certificats approuvés"
+description = "La copie téléchargée de la liste est périmée ou endommagée. Effacer les copies téléchargées peut résoudre le problème."
+steps = "1. Ouvrez l'invite de commandes et exécutez certutil -urlcache * delete.\n2. Redémarrez l'ordinateur.\n3. Vérifiez la connexion Internet. Si vous utilisez un VPN ou un proxy, déconnectez-le et réessayez."
+
+[text.ja]
+title = "Windows が信頼された証明書の一覧を更新できませんでした"
+description = "ダウンロードされた一覧が古いか壊れています。ダウンロード済みのコピーを消去すると直る場合があります。"
+steps = "1. コマンド プロンプトを開き、certutil -urlcache * delete を実行します。\n2. パソコンを再起動してください。\n3. インターネット接続を確認してください。VPN やプロキシを使っている場合は、切断してからもう一度試してください。"
+
+[text.ko]
+title = "Windows가 신뢰할 수 있는 인증서 목록을 업데이트하지 못함"
+description = "다운로드된 목록이 오래되었거나 손상되었습니다. 다운로드된 복사본을 지우면 해결될 수 있습니다."
+steps = "1. 명령 프롬프트를 열고 certutil -urlcache * delete를 실행하세요.\n2. 컴퓨터를 다시 시작하세요.\n3. 인터넷 연결을 확인하세요. VPN이나 프록시를 사용 중이면 연결을 끊고 다시 시도하세요."
+
+[text.pt]
+title = "O Windows não conseguiu atualizar a lista de certificados confiáveis"
+description = "A cópia baixada da lista está desatualizada ou danificada. Limpar as cópias baixadas pode resolver."
+steps = "1. Abra o Prompt de Comando e execute certutil -urlcache * delete.\n2. Reinicie o computador.\n3. Verifique a conexão com a internet. Se usa VPN ou proxy, desconecte e tente de novo."
+
+[text.ru]
+title = "Windows не удалось обновить список доверенных сертификатов"
+description = "Загруженная копия списка устарела или повреждена. Может помочь очистка загруженных копий."
+steps = "1. Откройте командную строку и выполните certutil -urlcache * delete.\n2. Перезагрузите компьютер.\n3. Проверьте подключение к интернету. Если используете VPN или прокси, отключите их и повторите попытку."
+
+[text.zh]
+title = "Windows 无法更新受信任证书列表"
+description = "下载的列表副本已过期或损坏。清除已下载的副本可能会解决问题。"
+steps = "1. 打开命令提示符并运行 certutil -urlcache * delete。\n2. 请重启电脑。\n3. 请检查网络连接。如果使用了 VPN 或代理，请断开后重试。"

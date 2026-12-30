@@ -1,0 +1,58 @@
+[rule]
+channel = "Application"
+sources = ["System Restore"]
+event_ids = [8193, 8210, 8211]
+days = 30
+min_count = 2
+status = "manual"
+priority = 6
+
+[text.en]
+title = "Windows could not create a restore point"
+description = "If something goes wrong later, Windows may not be able to go back to an earlier state."
+steps = "1. Free up space in Settings > System > Storage.\n2. Search for Create a restore point in the Start menu, choose Configure for the drive and raise the maximum usage.\n3. Restart the computer.\n4. Open Terminal as administrator and run these two commands in order: DISM /Online /Cleanup-Image /RestoreHealth and sfc /scannow"
+
+[text.tr]
+title = "Windows geri yükleme noktası oluşturamadı"
+description = "İleride bir sorun çıkarsa Windows önceki bir duruma dönemeyebilir."
+steps = "1. Ayarlar > Sistem > Depolama bölümünden yer açın.\n2. Başlat menüsünde Geri yükleme noktası oluştur'u aratın, sürücü için Yapılandır'ı seçip en fazla kullanımı artırın.\n3. Bilgisayarı yeniden başlatın.\n4. Terminal'i yönetici olarak açıp şu iki komutu sırayla çalıştırın: DISM /Online /Cleanup-Image /RestoreHealth ve sfc /scannow"
+
+[text.de]
+title = "Windows konnte keinen Wiederherstellungspunkt erstellen"
+description = "Bei einem späteren Problem kann Windows möglicherweise nicht zu einem früheren Zustand zurückkehren."
+steps = "1. Geben Sie unter Einstellungen > System > Speicher Platz frei.\n2. Suchen Sie im Startmenü nach Wiederherstellungspunkt erstellen, wählen Sie für das Laufwerk Konfigurieren und erhöhen Sie die maximale Belegung.\n3. Starten Sie den Computer neu.\n4. Öffnen Sie das Terminal als Administrator und führen Sie nacheinander diese zwei Befehle aus: DISM /Online /Cleanup-Image /RestoreHealth und sfc /scannow"
+
+[text.es]
+title = "Windows no pudo crear un punto de restauración"
+description = "Si algo falla más adelante, es posible que Windows no pueda volver a un estado anterior."
+steps = "1. Libera espacio en Configuración > Sistema > Almacenamiento.\n2. Busca Crear un punto de restauración en el menú Inicio, elige Configurar para la unidad y aumenta el uso máximo.\n3. Reinicia el equipo.\n4. Abre Terminal como administrador y ejecuta estos dos comandos en orden: DISM /Online /Cleanup-Image /RestoreHealth y sfc /scannow"
+
+[text.fr]
+title = "Windows n'a pas pu créer de point de restauration"
+description = "En cas de problème ultérieur, Windows ne pourra peut-être pas revenir à un état antérieur."
+steps = "1. Libérez de l'espace dans Paramètres > Système > Stockage.\n2. Cherchez Créer un point de restauration dans le menu Démarrer, choisissez Configurer pour le lecteur et augmentez l'utilisation maximale.\n3. Redémarrez l'ordinateur.\n4. Ouvrez le Terminal en tant qu'administrateur et exécutez ces deux commandes dans l'ordre : DISM /Online /Cleanup-Image /RestoreHealth et sfc /scannow"
+
+[text.ja]
+title = "復元ポイントを作成できませんでした"
+description = "後で問題が起きたときに、以前の状態に戻せない可能性があります。"
+steps = "1. 設定 > システム > ストレージ で空き容量を増やしてください。\n2. スタート メニューで「復元ポイントの作成」を検索し、ドライブの「構成」を選んで最大使用量を増やしてください。\n3. パソコンを再起動してください。\n4. ターミナルを管理者として開き、次の 2 つのコマンドを順に実行してください: DISM /Online /Cleanup-Image /RestoreHealth と sfc /scannow"
+
+[text.ko]
+title = "복원 지점을 만들지 못함"
+description = "나중에 문제가 생기면 Windows가 이전 상태로 돌아가지 못할 수 있습니다."
+steps = "1. 설정 > 시스템 > 저장소에서 공간을 확보하세요.\n2. 시작 메뉴에서 복원 지점 만들기를 검색하고 드라이브의 구성을 선택하여 최대 사용량을 늘리세요.\n3. 컴퓨터를 다시 시작하세요.\n4. 터미널을 관리자 권한으로 열고 다음 두 명령을 순서대로 실행하세요: DISM /Online /Cleanup-Image /RestoreHealth 및 sfc /scannow"
+
+[text.pt]
+title = "O Windows não conseguiu criar um ponto de restauração"
+description = "Se algo der errado depois, o Windows talvez não consiga voltar a um estado anterior."
+steps = "1. Libere espaço em Configurações > Sistema > Armazenamento.\n2. Procure Criar um ponto de restauração no menu Iniciar, escolha Configurar para a unidade e aumente o uso máximo.\n3. Reinicie o computador.\n4. Abra o Terminal como administrador e execute estes dois comandos em ordem: DISM /Online /Cleanup-Image /RestoreHealth e sfc /scannow"
+
+[text.ru]
+title = "Windows не смогла создать точку восстановления"
+description = "Если позже возникнет сбой, Windows может не вернуться к прежнему состоянию."
+steps = "1. Освободите место: Параметры > Система > Память.\n2. Найдите в меню «Пуск» «Создание точки восстановления», выберите «Настроить» для диска и увеличьте максимальный объём.\n3. Перезагрузите компьютер.\n4. Откройте Терминал от имени администратора и выполните по очереди две команды: DISM /Online /Cleanup-Image /RestoreHealth и sfc /scannow"
+
+[text.zh]
+title = "Windows 无法创建还原点"
+description = "如果以后出现问题，Windows 可能无法恢复到以前的状态。"
+steps = "1. 请在 设置 > 系统 > 存储 中释放空间。\n2. 在“开始”菜单中搜索“创建还原点”，为该驱动器选择“配置”并提高最大使用量。\n3. 请重启电脑。\n4. 请以管理员身份打开终端，依次运行以下两条命令：DISM /Online /Cleanup-Image /RestoreHealth 和 sfc /scannow"

@@ -1,0 +1,59 @@
+[text.en]
+title = "A device did not get what it needs from the computer"
+description = "{subject}\nIt may be turned off in the BIOS settings, or it conflicts with another device."
+steps = "1. Before you change anything in the BIOS, save your BitLocker recovery key.\n2. Open the BIOS settings and check that the device is turned on there.\n3. Look for a BIOS update on the website of the computer or motherboard manufacturer and follow its instructions.\n4. Unplug the device and connect it to another port or with another cable."
+private = "A device"
+
+[text.tr]
+title = "Bir aygıt bilgisayardan gereken kaynağı alamadı"
+description = "{subject}\nBIOS ayarlarında kapalı olabilir veya başka bir aygıtla çakışıyor olabilir."
+steps = "1. BIOS'ta bir şey değiştirmeden önce BitLocker kurtarma anahtarınızı kaydedin.\n2. BIOS ayarlarını açıp aygıtın orada etkin olduğunu kontrol edin.\n3. Bilgisayar veya anakart üreticisinin sitesinde BIOS güncellemesi arayın ve oradaki yönergeleri izleyin.\n4. Aygıtı çıkarıp başka bir girişe veya başka bir kabloyla bağlayın."
+private = "Bir aygıt"
+
+[text.de]
+title = "Ein Gerät erhielt vom Computer nicht die nötigen Ressourcen"
+description = "{subject}\nEs ist im BIOS ausgeschaltet oder steht im Konflikt mit einem anderen Gerät."
+steps = "1. Sichern Sie Ihren BitLocker-Wiederherstellungsschlüssel, bevor Sie etwas im BIOS ändern.\n2. Öffnen Sie die BIOS-Einstellungen und prüfen Sie, ob das Gerät dort eingeschaltet ist.\n3. Suchen Sie auf der Website des Computer- oder Mainboardherstellers nach einem BIOS-Update und folgen Sie der Anleitung.\n4. Trennen Sie das Gerät und schließen Sie es an einen anderen Anschluss oder mit einem anderen Kabel an."
+private = "Ein Gerät"
+
+[text.es]
+title = "Un dispositivo no recibió los recursos que necesita"
+description = "{subject}\nPuede estar desactivado en la BIOS o tener conflicto con otro dispositivo."
+steps = "1. Antes de cambiar algo en la BIOS, guarda tu clave de recuperación de BitLocker.\n2. Abre la configuración de la BIOS y comprueba que el dispositivo esté activado.\n3. Busca una actualización de BIOS en el sitio web del fabricante del equipo o de la placa base y sigue sus instrucciones.\n4. Desconecta el dispositivo y conéctalo a otro puerto o con otro cable."
+private = "Un dispositivo"
+
+[text.fr]
+title = "Un périphérique n'a pas reçu les ressources nécessaires"
+description = "{subject}\nIl est peut-être désactivé dans le BIOS ou en conflit avec un autre."
+steps = "1. Avant de modifier quoi que ce soit dans le BIOS, enregistrez votre clé de récupération BitLocker.\n2. Ouvrez les réglages du BIOS et vérifiez que le périphérique y est activé.\n3. Cherchez une mise à jour du BIOS sur le site du fabricant de l'ordinateur ou de la carte mère et suivez ses instructions.\n4. Débranchez l'appareil et branchez-le sur un autre port ou avec un autre câble."
+private = "Un appareil"
+
+[text.ja]
+title = "機器に必要なリソースが割り当てられませんでした"
+description = "{subject}\nBIOS で無効になっているか、別の機器と競合している可能性があります。"
+steps = "1. BIOS の設定を変更する前に、BitLocker の回復キーを保存してください。\n2. BIOS 設定を開き、そのデバイスが有効になっているか確認してください。\n3. パソコンまたはマザーボードのメーカーのサイトで BIOS の更新を探し、その手順に従ってください。\n4. 機器を取り外し、別のポートまたは別のケーブルで接続してください。"
+private = "機器"
+
+[text.ko]
+title = "장치가 필요한 리소스를 받지 못함"
+description = "{subject}\nBIOS에서 꺼져 있거나 다른 장치와 충돌할 수 있습니다."
+steps = "1. BIOS에서 무언가를 변경하기 전에 BitLocker 복구 키를 저장하세요.\n2. BIOS 설정을 열고 해당 장치가 켜져 있는지 확인하세요.\n3. 컴퓨터 또는 메인보드 제조업체 웹사이트에서 BIOS 업데이트를 찾아 안내에 따르세요.\n4. 장치를 분리하고 다른 포트나 다른 케이블로 연결하세요."
+private = "장치"
+
+[text.pt]
+title = "Um dispositivo não recebeu os recursos necessários"
+description = "{subject}\nPode estar desligado na BIOS ou em conflito com outro dispositivo."
+steps = "1. Antes de mudar algo na BIOS, guarde a chave de recuperação do BitLocker.\n2. Abra as configurações da BIOS e verifique se o dispositivo está ativado.\n3. Procure uma atualização de BIOS no site do fabricante do computador ou da placa-mãe e siga as instruções.\n4. Desconecte o dispositivo e ligue-o em outra porta ou com outro cabo."
+private = "Um dispositivo"
+
+[text.ru]
+title = "Устройство не получило нужных ресурсов"
+description = "{subject}\nВозможно, оно отключено в BIOS или конфликтует с другим устройством."
+steps = "1. Прежде чем что-либо менять в BIOS, сохраните ключ восстановления BitLocker.\n2. Откройте настройки BIOS и проверьте, что устройство там включено.\n3. Найдите обновление BIOS на сайте производителя компьютера или материнской платы и следуйте его инструкции.\n4. Отключите устройство и подключите его к другому порту или другим кабелем."
+private = "Устройство"
+
+[text.zh]
+title = "某个设备未获得所需的资源"
+description = "{subject}\n它可能在 BIOS 中被关闭，或与其他设备冲突。"
+steps = "1. 在更改 BIOS 设置之前，请保存 BitLocker 恢复密钥。\n2. 打开 BIOS 设置，检查该设备是否已启用。\n3. 请在电脑或主板制造商的网站查找 BIOS 更新，并按照说明操作。\n4. 请拔下设备，换一个接口或换一条线连接。"
+private = "某个设备"

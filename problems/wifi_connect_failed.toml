@@ -1,0 +1,69 @@
+[rule]
+channel = "Microsoft-Windows-WLAN-AutoConfig/Operational"
+sources = ["Microsoft-Windows-WLAN-AutoConfig"]
+event_ids = [8002]
+days = 7
+min_count = 3
+status = "manual"
+priority = 4
+group_by = 3
+
+[text.en]
+title = "The computer often cannot connect to a Wi-Fi network"
+description = "{subject}\nA weak signal, a changed password or the wireless driver is the usual cause."
+steps = "1. Turn the modem and router off, wait 30 seconds and turn them on again.\n2. In Settings > Network & internet > Wi-Fi > Manage known networks, forget the network and connect again with its password.\n3. Install the latest driver from the website of the computer or device manufacturer."
+private = "A network"
+
+[text.tr]
+title = "Bilgisayar bir Wi-Fi ağına sık sık bağlanamıyor"
+description = "{subject}\nNeden genellikle zayıf sinyal, değişen parola veya kablosuz sürücüdür."
+steps = "1. Modemi ve yönlendiriciyi kapatın, 30 saniye bekleyip yeniden açın.\n2. Ayarlar > Ağ ve internet > Wi-Fi > Bilinen ağları yönet bölümünde ağı unutun ve parolasıyla yeniden bağlanın.\n3. Bilgisayarın veya aygıtın üreticisinin sitesinden en yeni sürücüyü yükleyin."
+private = "Bir ağ"
+
+[text.de]
+title = "Der Computer kann sich oft nicht mit einem WLAN verbinden"
+description = "{subject}\nMeist liegt es an schwachem Signal, geändertem Kennwort oder dem WLAN-Treiber."
+steps = "1. Schalten Sie Modem und Router aus, warten Sie 30 Sekunden und schalten Sie sie wieder ein.\n2. Entfernen Sie das Netzwerk unter Einstellungen > Netzwerk und Internet > WLAN > Bekannte Netzwerke verwalten und verbinden Sie sich mit dem Kennwort neu.\n3. Installieren Sie den neuesten Treiber von der Website des Computer- oder Geräteherstellers."
+private = "Ein Netzwerk"
+
+[text.es]
+title = "El equipo a menudo no puede conectarse a una red Wi-Fi"
+description = "{subject}\nSuele deberse a poca señal, una contraseña cambiada o el controlador inalámbrico."
+steps = "1. Apaga el módem y el router, espera 30 segundos y vuelve a encenderlos.\n2. En Configuración > Red e Internet > Wi-Fi > Administrar redes conocidas, olvida la red y conéctate de nuevo con su contraseña.\n3. Instala el controlador más reciente desde el sitio web del fabricante del equipo o del dispositivo."
+private = "Una red"
+
+[text.fr]
+title = "L'ordinateur n'arrive souvent pas à se connecter à un réseau Wi-Fi"
+description = "{subject}\nUn signal faible, un mot de passe modifié ou le pilote sans fil en est souvent la cause."
+steps = "1. Éteignez le modem et le routeur, attendez 30 secondes et rallumez-les.\n2. Dans Paramètres > Réseau et Internet > Wi-Fi > Gérer les réseaux connus, oubliez le réseau et reconnectez-vous avec son mot de passe.\n3. Installez le dernier pilote depuis le site du fabricant de l'ordinateur ou du périphérique."
+private = "Un réseau"
+
+[text.ja]
+title = "Wi-Fi ネットワークへの接続が頻繁に失敗します"
+description = "{subject}\n多くは電波の弱さ、パスワードの変更、ワイヤレス ドライバーが原因です。"
+steps = "1. モデムとルーターの電源を切り、30 秒待ってから入れ直してください。\n2. 設定 > ネットワークとインターネット > Wi-Fi > 既知のネットワークの管理 でネットワークを削除し、パスワードを入れて接続し直してください。\n3. パソコンまたは機器のメーカーのサイトから最新のドライバーをインストールしてください。"
+private = "ネットワーク"
+
+[text.ko]
+title = "Wi-Fi 네트워크에 자주 연결하지 못함"
+description = "{subject}\n대개 약한 신호, 바뀐 암호 또는 무선 드라이버가 원인입니다."
+steps = "1. 모뎀과 공유기를 끄고 30초 기다린 후 다시 켜세요.\n2. 설정 > 네트워크 및 인터넷 > Wi-Fi > 알려진 네트워크 관리에서 네트워크를 저장 안 함으로 바꾸고 암호로 다시 연결하세요.\n3. 컴퓨터 또는 장치 제조업체 웹사이트에서 최신 드라이버를 설치하세요."
+private = "네트워크"
+
+[text.pt]
+title = "O computador muitas vezes não consegue se conectar a uma rede Wi-Fi"
+description = "{subject}\nEm geral é sinal fraco, senha alterada ou o driver sem fio."
+steps = "1. Desligue o modem e o roteador, espere 30 segundos e ligue de novo.\n2. Em Configurações > Rede e Internet > Wi-Fi > Gerenciar redes conhecidas, esqueça a rede e conecte de novo com a senha.\n3. Instale o driver mais recente do site do fabricante do computador ou do dispositivo."
+private = "Uma rede"
+
+[text.ru]
+title = "Компьютер часто не может подключиться к сети Wi-Fi"
+description = "{subject}\nОбычно причина в слабом сигнале, изменённом пароле или драйвере."
+steps = "1. Выключите модем и роутер, подождите 30 секунд и включите снова.\n2. В разделе Параметры > Сеть и Интернет > Wi-Fi > Управление известными сетями забудьте сеть и подключитесь снова с паролем.\n3. Установите новейший драйвер с сайта производителя компьютера или устройства."
+private = "Сеть"
+
+[text.zh]
+title = "电脑经常无法连接到某个 WLAN 网络"
+description = "{subject}\n原因通常是信号弱、密码已更改或无线驱动程序问题。"
+steps = "1. 请关闭调制解调器和路由器，等待 30 秒后重新打开。\n2. 在 设置 > 网络和 Internet > WLAN > 管理已知网络 中忘记该网络，然后用密码重新连接。\n3. 请从电脑或设备制造商的网站安装最新的驱动程序。"
+private = "某个网络"

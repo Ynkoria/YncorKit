@@ -1,68 +1,83 @@
-use std::fs::File;
-use std::io::{BufReader, self};
+use std::io;
 use std::path::Path;
-use super::encode;
+use yncorkit_picture::Rows;
 use yncorkit_platform::screen::Capture;
 
+const COLORS: usize = 3;
 const MAX_SIDE: u32 = 16_384;
 
-pub fn thumbnail(path: &Path, width: u32, height: u32) -> io::Result<Vec<u8>> {
-    encode(&shrink(&decode(path)?, width, height))
+pub fn thumbnail(path: &Path, width: u32, height: u32) -> io::Result<Capture> {
+    let rows = Rows::open(path).map_err(io::Error::other)?;
+    if rows.width.max(rows.height) > MAX_SIDE {
+        return Err(io::ErrorKind::FileTooLarge.into());
+    }
+    let mut small = Small::new((rows.width, rows.height), (width, height));
+    rows.each(|row| small.add(row)).map_err(io::Error::other)?;
+    Ok(small.finish())
 }
 
-fn decode(path: &Path) -> io::Result<Capture> {
-    let mut decoder = png::Decoder::new(BufReader::new(File::open(path)?));
-    decoder.set_transformations(png::Transformations::normalize_to_color8());
-    let mut reader = decoder.read_info().map_err(io::Error::other)?;
-    let (width, height) = reader.info().size();
-    let length = reader.output_buffer_size().filter(|_| width.max(height) <= MAX_SIDE);
-    let mut colors = vec![0; length.ok_or(io::ErrorKind::FileTooLarge)?];
-    let frame = reader.next_frame(&mut colors).map_err(io::Error::other)?;
-    let count = frame.color_type.samples();
-    let pixels = colors[..frame.buffer_size()]
-        .chunks_exact(count)
-        .flat_map(|color| match color {
-            [red, green, blue, ..] => [*blue, *green, *red, 255],
-            [gray, ..] => [*gray, *gray, *gray, 255],
-            [] => [0; 4],
-        })
-        .collect();
-    Ok(Capture { width, height, pixels })
+struct Small {
+    step: usize,
+    size: (usize, usize),
+    rows: usize,
+    sums: Vec<[u32; 3]>,
+    pixels: Vec<u8>,
 }
 
-fn shrink(capture: &Capture, width: u32, height: u32) -> Capture {
-    let step = (capture.width.div_ceil(width)).max(capture.height.div_ceil(height)).max(1);
-    let (small_width, small_height) =
-        ((capture.width / step).max(1), (capture.height / step).max(1));
-    let mut pixels = Vec::with_capacity((small_width * small_height * 4) as usize);
-    for y in 0..small_height {
-        for x in 0..small_width {
-            pixels.extend(average(capture, x * step, y * step, step));
+impl Small {
+    fn new((width, height): (u32, u32), room: (u32, u32)) -> Self {
+        let step = width.div_ceil(room.0).max(height.div_ceil(room.1)).max(1);
+        let size = ((width / step).max(1) as usize, (height / step).max(1) as usize);
+        Self {
+            step: step as usize,
+            size,
+            rows: 0,
+            sums: vec![[0; 3]; size.0],
+            pixels: Vec::with_capacity(size.0 * size.1 * 4),
         }
     }
-    Capture { width: small_width, height: small_height, pixels }
-}
 
-fn average(capture: &Capture, left: u32, top: u32, side: u32) -> [u8; 4] {
-    let mut total = [0u32; 4];
-    let mut count = 0;
-    for y in top..(top + side).min(capture.height) {
-        for x in left..(left + side).min(capture.width) {
-            let start = (y as usize * capture.width as usize + x as usize) * 4;
-            if let Some(pixel) = capture.pixels.get(start..start + 4) {
-                for (sum, value) in total.iter_mut().zip(pixel) {
-                    *sum += u32::from(*value);
+    fn add(&mut self, row: &[u8]) {
+        if self.pixels.len() == self.size.0 * self.size.1 * 4 {
+            return;
+        }
+        for (sum, block) in self.sums.iter_mut().zip(row.chunks(self.step * COLORS)) {
+            for color in block.chunks_exact(COLORS) {
+                for (sum, part) in sum.iter_mut().zip(color) {
+                    *sum += u32::from(*part);
                 }
-                count += 1;
             }
         }
+        self.rows += 1;
+        if self.rows == self.step {
+            self.write();
+        }
     }
-    total.map(|sum| (sum / count.max(1)) as u8)
+
+    fn write(&mut self) {
+        let area = (self.rows * self.step) as u32;
+        for sum in &mut self.sums {
+            let [blue, green, red] = sum.map(|sum| (sum / area) as u8);
+            self.pixels.extend([blue, green, red, 255]);
+            *sum = [0; 3];
+        }
+        self.rows = 0;
+    }
+
+    fn finish(mut self) -> Capture {
+        if self.rows > 0 && self.pixels.is_empty() {
+            self.write();
+        }
+        let (width, height) = self.size;
+        self.pixels.resize(width * height * 4, 0);
+        Capture { width: width as u32, height: height as u32, pixels: self.pixels }
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::encode;
 
     #[test]
     fn a_saved_picture_becomes_small() {
@@ -71,8 +86,7 @@ mod tests {
         let path = std::env::temp_dir().join(format!("yncorkit-{}.png", std::process::id()));
         let saved = encode(&picture).and_then(|png| std::fs::write(&path, png));
         assert!(saved.is_ok());
-        let small = decode(&path).map(|picture| shrink(&picture, 200, 200));
-        assert!(thumbnail(&path, 200, 200).is_ok_and(|png| png.len() < 5000));
+        let small = thumbnail(&path, 200, 200);
         let _ = std::fs::remove_file(&path);
         let small = small.map(|small| (small.width, small.height, small.pixels[..4].to_vec()));
         assert_eq!(small.ok(), Some((200, 75, vec![10, 20, 30, 255])));

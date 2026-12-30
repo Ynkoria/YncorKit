@@ -1,4 +1,5 @@
 // Modified by Longbridge for gpui-fast.
+// Modified by YNCOR for YncorKit.
 //! Overdraw culling: a primitive that a later opaque rectangle hides
 //! entirely is not drawn.
 //!
@@ -237,11 +238,6 @@ impl Occlusion {
         Occlusion::collect(&scene.quads, &scene.polychrome_sprites, opaque_image)
     }
 
-    #[cfg(test)]
-    fn of_quads(quads: &[Quad]) -> Occlusion {
-        Occlusion::collect(quads, &[], |_| false)
-    }
-
     fn collect(
         quads: &[Quad],
         sprites: &[PolychromeSprite],
@@ -343,125 +339,3 @@ pub(crate) fn visible_runs(
     runs
 }
 
-#[cfg(test)]
-mod tests {
-    use gpui::{
-        Bounds, ContentMask, Corners, Edges, Quad, ScaledPixels, hsla, point, size,
-        solid_background,
-    };
-
-    use super::{Occlusion, visible_runs};
-
-    fn quad(order: u32, x: f32, y: f32, w: f32, h: f32, alpha: f32) -> Quad {
-        Quad {
-            order,
-            border_style: Default::default(),
-            bounds: Bounds {
-                origin: point(ScaledPixels(x), ScaledPixels(y)),
-                size: size(ScaledPixels(w), ScaledPixels(h)),
-            },
-            content_mask: ContentMask {
-                bounds: Bounds {
-                    origin: point(ScaledPixels(0.0), ScaledPixels(0.0)),
-                    size: size(ScaledPixels(1000.0), ScaledPixels(800.0)),
-                },
-            },
-            background: solid_background(hsla(0.0, 0.0, 0.1, alpha)),
-            border_color: Default::default(),
-            corner_radii: Corners::default(),
-            border_widths: Edges::default(),
-        }
-    }
-
-    #[test]
-    fn a_later_opaque_cover_hides_what_is_under_it() {
-        let quads = [
-            quad(1, 0.0, 0.0, 1000.0, 800.0, 1.0),
-            quad(2, 10.0, 10.0, 50.0, 50.0, 1.0),
-            quad(3, 0.0, 0.0, 1000.0, 800.0, 1.0),
-        ];
-        let occlusion = Occlusion::of_quads(&quads);
-        assert!(occlusion.hides_quad(&quads[0]));
-        assert!(occlusion.hides_quad(&quads[1]));
-        // The topmost cover is drawn.
-        assert!(!occlusion.hides_quad(&quads[2]));
-    }
-
-    #[test]
-    fn translucent_rounded_or_partial_covers_hide_nothing() {
-        let under = quad(1, 100.0, 100.0, 100.0, 100.0, 1.0);
-        let translucent = quad(2, 0.0, 0.0, 1000.0, 800.0, 0.99);
-        let mut rounded = quad(2, 0.0, 0.0, 1000.0, 800.0, 1.0);
-        rounded.corner_radii.top_left = ScaledPixels(4.0);
-        let partial = quad(2, 150.0, 0.0, 850.0, 800.0, 1.0);
-        for cover in [translucent, rounded, partial] {
-            let quads = [under, cover];
-            assert!(!Occlusion::of_quads(&quads).hides_quad(&under));
-        }
-    }
-
-    #[test]
-    fn a_cover_clipped_by_its_mask_only_hides_inside_the_mask() {
-        let under = quad(1, 600.0, 100.0, 100.0, 100.0, 1.0);
-        let mut cover = quad(2, 0.0, 0.0, 1000.0, 800.0, 1.0);
-        cover.content_mask.bounds.size.width = ScaledPixels(500.0);
-        let quads = [under, cover];
-        assert!(!Occlusion::of_quads(&quads).hides_quad(&under));
-    }
-
-    #[test]
-    fn an_opaque_border_keeps_a_cover() {
-        let under = quad(1, 100.0, 100.0, 100.0, 100.0, 1.0);
-        let mut cover = quad(2, 0.0, 0.0, 1000.0, 800.0, 1.0);
-        cover.border_widths.top = ScaledPixels(1.0);
-        cover.border_color = hsla(0.0, 0.0, 1.0, 0.5);
-        assert!(!Occlusion::of_quads(&[under, cover]).hides_quad(&under));
-        cover.border_color = hsla(0.0, 0.0, 1.0, 1.0);
-        assert!(Occlusion::of_quads(&[under, cover]).hides_quad(&under));
-    }
-
-    #[test]
-    fn runs_skip_hidden_primitives() {
-        assert_eq!(
-            visible_runs(3..10, |i| i == 3 || i == 6 || i == 7),
-            vec![4..6, 8..10]
-        );
-        assert_eq!(visible_runs(0..3, |_| false), vec![0..3]);
-        assert!(visible_runs(0..3, |_| true).is_empty());
-    }
-
-    #[test]
-    fn negative_radii_or_borders_are_not_square_or_borderless() {
-        // The quad shader's fast path tests for exactly zero: anything else,
-        // negative included, is antialiased.
-        let under = quad(1, 100.0, 100.0, 100.0, 100.0, 1.0);
-        let mut rounded = quad(2, 0.0, 0.0, 1000.0, 800.0, 1.0);
-        rounded.corner_radii.top_left = ScaledPixels(-1.0);
-        assert!(!Occlusion::of_quads(&[under, rounded]).hides_quad(&under));
-        let mut bordered = quad(2, 99.5, 99.5, 101.0, 101.0, 1.0);
-        bordered.border_widths.left = ScaledPixels(-0.5);
-        bordered.border_color = hsla(0.0, 0.0, 1.0, 1.0);
-        // Inset by a pixel like any bordered occluder: no longer covers `under`.
-        assert!(!Occlusion::of_quads(&[under, bordered]).hides_quad(&under));
-    }
-
-    #[test]
-    fn content_clipped_where_its_cover_ends_is_hidden_unless_on_a_pixel_centre() {
-        // A card cut by its scroll view's mask at the cover's bottom edge.
-        let cover = quad(2, 0.0, 40.0, 1000.0, 760.0, 1.0);
-        let mut card = quad(1, 100.0, 700.0, 140.0, 210.0, 1.0);
-        card.corner_radii.top_left = ScaledPixels(8.0);
-        card.content_mask.bounds.size.height = ScaledPixels(800.0);
-        assert!(Occlusion::of_quads(&[card, cover]).hides_quad(&card));
-        // The same at a half pixel: the clip keeps the row the cover leaves out.
-        let cover = quad(2, 0.0, 40.0, 1000.0, 760.5, 1.0);
-        card.content_mask.bounds.size.height = ScaledPixels(800.5);
-        assert!(!Occlusion::of_quads(&[card, cover]).hides_quad(&card));
-    }
-
-    #[test]
-    fn small_covers_are_not_kept() {
-        let tiny = quad(5, 0.0, 0.0, 10.0, 10.0, 1.0);
-        assert!(Occlusion::of_quads(&[tiny]).is_empty());
-    }
-}

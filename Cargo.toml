@@ -4,19 +4,17 @@ members = ["crates/*"]
 exclude = ["vendor"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 authors = ["YNCOR"]
 publish = false
 
 [workspace.dependencies]
 gpui = { package = "gpui-fast", version = "0.1.24", default-features = false }
+gpui-fast-d3d11 = { version = "0.1.24", default-features = false }
 gpui-platform = { package = "gpui-fast-platform", version = "0.1.24", default-features = false }
 serde = { version = "1", features = ["derive"] }
-toml = "0.9"
-async-channel = "2"
-png = "0.18"
-raw-window-handle = "0.6"
+toml = { package = "yncorkit-toml", path = "crates/toml" }
 embed-resource = "3"
 minisign = "0.11"
 minisign-verify = "0.3"
@@ -24,15 +22,25 @@ windows = "0.62"
 windows-core = "0.62"
 yncorkit-actions = { path = "crates/actions" }
 yncorkit-cleanup = { path = "crates/cleanup" }
+yncorkit-audio = { path = "crates/audio" }
 yncorkit-calculator = { path = "crates/calculator" }
 yncorkit-colors = { path = "crates/colors" }
 yncorkit-connection = { path = "crates/connection" }
+yncorkit-database = { path = "crates/database" }
+yncorkit-editor = { path = "crates/editor" }
 yncorkit-embed = { path = "crates/embed" }
+yncorkit-mods = { path = "crates/mods" }
 yncorkit-notebook = { path = "crates/notebook" }
+yncorkit-performance = { path = "crates/performance" }
 yncorkit-platform = { path = "crates/platform" }
+yncorkit-picture = { path = "crates/picture" }
 yncorkit-plugins = { path = "crates/plugins" }
+yncorkit-recorder = { path = "crates/recorder" }
+yncorkit-risk = { path = "crates/risk" }
 yncorkit-scan = { path = "crates/scan" }
+yncorkit-startup = { path = "crates/startup" }
 yncorkit-ui = { path = "crates/ui" }
+yncorkit-video = { path = "crates/video" }
 
 [workspace.lints.rust]
 unused = "deny"
@@ -53,4 +61,14 @@ panic = "abort"
 strip = true
 
 [patch.crates-io]
+gpui-fast = { path = "vendor/gpui-fast" }
 gpui-fast-d3d11 = { path = "vendor/gpui-fast-d3d11" }
+gpui-fast-macros = { path = "vendor/gpui-fast-macros" }
+gpui-fast-platform = { path = "vendor/gpui-fast-platform" }
+gpui-fast-scheduler = { path = "vendor/gpui-fast-scheduler" }
+gpui-fast-windows = { path = "vendor/gpui-fast-windows" }
+gpui_derive_refineable = { path = "vendor/gpui_derive_refineable" }
+gpui_refineable = { path = "vendor/gpui_refineable" }
+gpui_shared_string = { path = "vendor/gpui_shared_string" }
+gpui_sum_tree = { path = "vendor/gpui_sum_tree" }
+gpui_util = { path = "vendor/gpui_util" }

@@ -1,0 +1,58 @@
+[rule]
+channel = "Application"
+sources = ["VSS"]
+event_ids = [22, 12289, 12292, 12293, 12298, 12310]
+days = 7
+min_count = 2
+status = "manual"
+priority = 6
+
+[text.en]
+title = "Windows could not take a snapshot for a backup"
+description = "Backups and restore points can fail because of this. A backup or disk program often interferes."
+steps = "1. Restart the computer.\n2. Free up space in Settings > System > Storage.\n3. Update or reinstall the program it belongs to. If you no longer need it, uninstall it in Settings > Apps.\n4. Open Terminal as administrator and run these two commands in order: DISM /Online /Cleanup-Image /RestoreHealth and sfc /scannow"
+
+[text.tr]
+title = "Windows yedekleme için anlık kopya alamadı"
+description = "Yedeklemeler ve geri yükleme noktaları bu yüzden başarısız olabilir. Çoğu zaman bir yedekleme veya disk programı araya girer."
+steps = "1. Bilgisayarı yeniden başlatın.\n2. Ayarlar > Sistem > Depolama bölümünden yer açın.\n3. Ait olduğu programı güncelleyin veya yeniden kurun. Artık gerekmiyorsa Ayarlar > Uygulamalar bölümünden kaldırın.\n4. Terminal'i yönetici olarak açıp şu iki komutu sırayla çalıştırın: DISM /Online /Cleanup-Image /RestoreHealth ve sfc /scannow"
+
+[text.de]
+title = "Windows konnte keine Momentaufnahme für eine Sicherung erstellen"
+description = "Sicherungen und Wiederherstellungspunkte können dadurch fehlschlagen. Oft stört ein Sicherungs- oder Datenträgerprogramm."
+steps = "1. Starten Sie den Computer neu.\n2. Geben Sie unter Einstellungen > System > Speicher Platz frei.\n3. Aktualisieren oder installieren Sie das zugehörige Programm neu. Brauchen Sie es nicht mehr, deinstallieren Sie es unter Einstellungen > Apps.\n4. Öffnen Sie das Terminal als Administrator und führen Sie nacheinander diese zwei Befehle aus: DISM /Online /Cleanup-Image /RestoreHealth und sfc /scannow"
+
+[text.es]
+title = "Windows no pudo crear una instantánea para una copia de seguridad"
+description = "Las copias y los puntos de restauración pueden fallar por esto. A menudo interfiere un programa de copias o de discos."
+steps = "1. Reinicia el equipo.\n2. Libera espacio en Configuración > Sistema > Almacenamiento.\n3. Actualiza o reinstala el programa al que pertenece. Si ya no lo necesitas, desinstálalo en Configuración > Aplicaciones.\n4. Abre Terminal como administrador y ejecuta estos dos comandos en orden: DISM /Online /Cleanup-Image /RestoreHealth y sfc /scannow"
+
+[text.fr]
+title = "Windows n'a pas pu créer d'instantané pour une sauvegarde"
+description = "Les sauvegardes et points de restauration peuvent échouer. Un logiciel de sauvegarde ou de disque interfère souvent."
+steps = "1. Redémarrez l'ordinateur.\n2. Libérez de l'espace dans Paramètres > Système > Stockage.\n3. Mettez à jour ou réinstallez le programme concerné. Si vous n'en avez plus besoin, désinstallez-le dans Paramètres > Applications.\n4. Ouvrez le Terminal en tant qu'administrateur et exécutez ces deux commandes dans l'ordre : DISM /Online /Cleanup-Image /RestoreHealth et sfc /scannow"
+
+[text.ja]
+title = "バックアップ用のスナップショットを作成できませんでした"
+description = "バックアップや復元ポイントが失敗する原因になります。多くはバックアップ ソフトやディスク ソフトの干渉です。"
+steps = "1. パソコンを再起動してください。\n2. 設定 > システム > ストレージ で空き容量を増やしてください。\n3. 該当するプログラムを更新するか、再インストールしてください。不要な場合は、設定 > アプリ でアンインストールしてください。\n4. ターミナルを管理者として開き、次の 2 つのコマンドを順に実行してください: DISM /Online /Cleanup-Image /RestoreHealth と sfc /scannow"
+
+[text.ko]
+title = "백업용 스냅숏을 만들지 못함"
+description = "이로 인해 백업과 복원 지점이 실패할 수 있습니다. 백업이나 디스크 프로그램이 방해하는 경우가 많습니다."
+steps = "1. 컴퓨터를 다시 시작하세요.\n2. 설정 > 시스템 > 저장소에서 공간을 확보하세요.\n3. 해당 프로그램을 업데이트하거나 다시 설치하세요. 더 이상 필요 없으면 설정 > 앱에서 제거하세요.\n4. 터미널을 관리자 권한으로 열고 다음 두 명령을 순서대로 실행하세요: DISM /Online /Cleanup-Image /RestoreHealth 및 sfc /scannow"
+
+[text.pt]
+title = "O Windows não conseguiu criar uma cópia instantânea para o backup"
+description = "Backups e pontos de restauração podem falhar por isso. Muitas vezes um programa de backup ou de disco interfere."
+steps = "1. Reinicie o computador.\n2. Libere espaço em Configurações > Sistema > Armazenamento.\n3. Atualize ou reinstale o programa correspondente. Se não precisar mais dele, desinstale em Configurações > Aplicativos.\n4. Abra o Terminal como administrador e execute estes dois comandos em ordem: DISM /Online /Cleanup-Image /RestoreHealth e sfc /scannow"
+
+[text.ru]
+title = "Windows не смогла сделать снимок для резервной копии"
+description = "Из-за этого могут не создаваться резервные копии и точки восстановления. Часто мешает программа для копирования или дисков."
+steps = "1. Перезагрузите компьютер.\n2. Освободите место: Параметры > Система > Память.\n3. Обновите или переустановите соответствующую программу. Если она больше не нужна, удалите её: Параметры > Приложения.\n4. Откройте Терминал от имени администратора и выполните по очереди две команды: DISM /Online /Cleanup-Image /RestoreHealth и sfc /scannow"
+
+[text.zh]
+title = "Windows 无法为备份创建快照"
+description = "备份和还原点可能因此失败。通常是备份或磁盘软件造成干扰。"
+steps = "1. 请重启电脑。\n2. 请在 设置 > 系统 > 存储 中释放空间。\n3. 请更新或重新安装所属的程序。如果不再需要，请在 设置 > 应用 中卸载。\n4. 请以管理员身份打开终端，依次运行以下两条命令：DISM /Online /Cleanup-Image /RestoreHealth 和 sfc /scannow"

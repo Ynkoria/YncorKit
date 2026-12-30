@@ -1,0 +1,69 @@
+[rule]
+channel = "System"
+sources = ["Service Control Manager"]
+event_ids = [7026]
+days = 7
+min_count = 3
+status = "manual"
+priority = 8
+group_by = 0
+
+[text.en]
+title = "A driver was not loaded at startup"
+description = "{subject}\nIf all your devices work, this is harmless. It is often left over from a removed program."
+steps = "1. Update or reinstall the program it belongs to. If you no longer need it, uninstall it in Settings > Apps.\n2. Install the latest driver from the website of the computer or device manufacturer."
+private = "A driver"
+
+[text.tr]
+title = "Açılışta bir sürücü yüklenmedi"
+description = "{subject}\nBütün aygıtlarınız çalışıyorsa bunun zararı yoktur. Genellikle kaldırılmış bir programdan kalır."
+steps = "1. Ait olduğu programı güncelleyin veya yeniden kurun. Artık gerekmiyorsa Ayarlar > Uygulamalar bölümünden kaldırın.\n2. Bilgisayarın veya aygıtın üreticisinin sitesinden en yeni sürücüyü yükleyin."
+private = "Bir sürücü"
+
+[text.de]
+title = "Ein Treiber wurde beim Start nicht geladen"
+description = "{subject}\nWenn alle Geräte funktionieren, ist das harmlos. Oft ist es der Rest eines entfernten Programms."
+steps = "1. Aktualisieren oder installieren Sie das zugehörige Programm neu. Brauchen Sie es nicht mehr, deinstallieren Sie es unter Einstellungen > Apps.\n2. Installieren Sie den neuesten Treiber von der Website des Computer- oder Geräteherstellers."
+private = "Ein Treiber"
+
+[text.es]
+title = "No se cargó un controlador al iniciar"
+description = "{subject}\nSi todos tus dispositivos funcionan, no es grave. Suele ser un resto de un programa eliminado."
+steps = "1. Actualiza o reinstala el programa al que pertenece. Si ya no lo necesitas, desinstálalo en Configuración > Aplicaciones.\n2. Instala el controlador más reciente desde el sitio web del fabricante del equipo o del dispositivo."
+private = "Un controlador"
+
+[text.fr]
+title = "Un pilote n'a pas été chargé au démarrage"
+description = "{subject}\nSi tous vos appareils fonctionnent, c'est sans gravité. C'est souvent le reste d'un programme supprimé."
+steps = "1. Mettez à jour ou réinstallez le programme concerné. Si vous n'en avez plus besoin, désinstallez-le dans Paramètres > Applications.\n2. Installez le dernier pilote depuis le site du fabricant de l'ordinateur ou du périphérique."
+private = "Un pilote"
+
+[text.ja]
+title = "起動時に読み込まれなかったドライバーがあります"
+description = "{subject}\nすべての機器が動いていれば問題ありません。多くは削除されたプログラムの残りです。"
+steps = "1. 該当するプログラムを更新するか、再インストールしてください。不要な場合は、設定 > アプリ でアンインストールしてください。\n2. パソコンまたは機器のメーカーのサイトから最新のドライバーをインストールしてください。"
+private = "ドライバー"
+
+[text.ko]
+title = "시작할 때 로드되지 않은 드라이버가 있음"
+description = "{subject}\n모든 장치가 작동하면 문제없습니다. 대개 제거된 프로그램의 흔적입니다."
+steps = "1. 해당 프로그램을 업데이트하거나 다시 설치하세요. 더 이상 필요 없으면 설정 > 앱에서 제거하세요.\n2. 컴퓨터 또는 장치 제조업체 웹사이트에서 최신 드라이버를 설치하세요."
+private = "드라이버"
+
+[text.pt]
+title = "Um driver não foi carregado na inicialização"
+description = "{subject}\nSe todos os dispositivos funcionam, isso é inofensivo. Costuma ser resto de um programa removido."
+steps = "1. Atualize ou reinstale o programa correspondente. Se não precisar mais dele, desinstale em Configurações > Aplicativos.\n2. Instale o driver mais recente do site do fabricante do computador ou do dispositivo."
+private = "Um driver"
+
+[text.ru]
+title = "Драйвер не загрузился при запуске"
+description = "{subject}\nЕсли все устройства работают, это безвредно. Часто это остаток удалённой программы."
+steps = "1. Обновите или переустановите соответствующую программу. Если она больше не нужна, удалите её: Параметры > Приложения.\n2. Установите новейший драйвер с сайта производителя компьютера или устройства."
+private = "Драйвер"
+
+[text.zh]
+title = "启动时有驱动程序未加载"
+description = "{subject}\n如果所有设备都正常，则无需担心。这通常是已卸载程序的残留。"
+steps = "1. 请更新或重新安装所属的程序。如果不再需要，请在 设置 > 应用 中卸载。\n2. 请从电脑或设备制造商的网站安装最新的驱动程序。"
+private = "某个驱动程序"

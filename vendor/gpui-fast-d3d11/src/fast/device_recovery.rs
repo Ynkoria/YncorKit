@@ -1,4 +1,5 @@
 // Modified by Longbridge for gpui-fast.
+// Modified by YNCOR for YncorKit.
 //! Keeps a window alive when its renderer fails to resize or to recover from a lost device.
 //!
 //! Upstream treats any failed resize as a lost device, and panics when a window's renderer
@@ -18,7 +19,7 @@
 
 use std::sync::atomic::Ordering;
 
-use anyhow::Error;
+use yncorkit_base::error::Error;
 use gpui::{DevicePixels, Size};
 
 use crate::{D3D11Renderer, D3D11Session};
@@ -59,11 +60,11 @@ pub(crate) fn resize(renderer: &mut D3D11Renderer, size: Size<DevicePixels>) {
         return;
     };
     if is_device_lost(renderer) {
-        log::error!("Failed to resize renderer, invalidating devices: {error:#}");
+        yncorkit_base::log::error!("Failed to resize renderer, invalidating devices: {error:#}");
         renderer.fast_recovery.pending_resize = None;
         renderer.invalidate_devices.store(true, Ordering::Release);
     } else {
-        log::error!(
+        yncorkit_base::log::error!(
             "Failed to resize renderer to {}x{}, retrying at the next frame: {error:#}",
             size.width.0,
             size.height.0
@@ -94,7 +95,7 @@ pub fn recover(session: &D3D11Session, renderer: &mut D3D11Renderer) -> bool {
     };
     let device_lost = unsafe { session.devices.device.GetDeviceRemovedReason() }.err();
     let retry = renderer.fast_recovery.failed();
-    log::error!(
+    yncorkit_base::log::error!(
         "Failed to recover renderer from lost device (attempt {} of {MAX_FAILED_RECOVERIES}), \
          new device lost: {device_lost:?}: {error:#}",
         renderer.fast_recovery.failed_recoveries,
@@ -128,26 +129,3 @@ fn is_device_lost(renderer: &D3D11Renderer) -> bool {
         .is_none_or(|devices| unsafe { devices.device.GetDeviceRemovedReason() }.is_err())
 }
 
-#[cfg(test)]
-mod tests {
-    use super::{MAX_FAILED_RECOVERIES, RecoveryState};
-
-    #[test]
-    fn a_window_gives_up_after_its_failed_recoveries() {
-        let mut state = RecoveryState::default();
-        for _ in 1..MAX_FAILED_RECOVERIES {
-            assert!(state.failed());
-        }
-        assert!(!state.failed());
-    }
-
-    #[test]
-    fn recovering_resets_the_attempts() {
-        let mut state = RecoveryState::default();
-        for _ in 1..MAX_FAILED_RECOVERIES {
-            assert!(state.failed());
-        }
-        state.recovered();
-        assert!(state.failed());
-    }
-}

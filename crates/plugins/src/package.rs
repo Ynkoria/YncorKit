@@ -51,6 +51,14 @@ pub fn read(data: &[u8], keys: &[&str]) -> Result<Files, Error> {
     read_content(reader.0)
 }
 
+pub fn read_unsigned(data: &[u8]) -> Result<Files, Error> {
+    if data.len() > MAX_SIZE {
+        return Err(Error::NotAPackage);
+    }
+    let content = data.strip_prefix(MAGIC).and_then(|data| data.strip_prefix(&[0, 0]));
+    read_content(content.ok_or(Error::NotAPackage)?)
+}
+
 fn read_content(data: &[u8]) -> Result<Files, Error> {
     let mut reader = Reader(data);
     match reader.number::<1>() {

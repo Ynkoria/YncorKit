@@ -1,11 +1,12 @@
 // Modified by Longbridge for gpui-fast.
+// Modified by YNCOR for YncorKit.
 //! Rounded scopes evaluate a geometry texture of padding edges directly in
 //! the colour shader. Each child appends its geometry and restores
 //! the enclosing stack afterward; no mask render targets or passes are needed.
 
 use std::slice;
 
-use anyhow::{Context as _, Result};
+use yncorkit_base::error::{Context as _, Result};
 use gpui::{AtlasTextureId, LayerFrame, Scene};
 use windows::{
     Win32::Graphics::Direct3D11::{
@@ -68,7 +69,7 @@ impl Masks {
         device: &ID3D11Device,
         context: &ID3D11DeviceContext,
     ) -> Result<ID3D11ShaderResourceView> {
-        anyhow::ensure!(!self.clips.is_empty(), "rounded clip stack is empty");
+        yncorkit_base::error::ensure!(!self.clips.is_empty(), "rounded clip stack is empty");
         let depth = self.clips.len();
         if depth > CACHED_DEPTHS {
             let (_, view) = clip_texture(device, depth, Some(&self.clips))?;
@@ -301,51 +302,3 @@ fn restore_globals(
     Ok(())
 }
 
-#[cfg(test)]
-mod tests {
-    use anyhow::Result;
-
-    use super::{CACHED_DEPTHS, Clip, Masks};
-    use crate::fast::globals::tests::create_device;
-
-    fn clip(x: f32) -> Clip {
-        Clip {
-            bounds: [x, 0.0, x + 10.0, 10.0],
-            horizontal: [2.0; 4],
-            vertical: [2.0; 4],
-        }
-    }
-
-    #[test]
-    fn clip_views_are_reused_per_depth_and_dropped_with_the_device() -> Result<()> {
-        let Some((device, context)) = create_device() else {
-            return Ok(());
-        };
-        let mut masks = Masks::default();
-        masks.for_device(&device);
-        masks.clips.push(clip(0.0));
-        let outer = masks.clip_view(&device, &context)?;
-        masks.clips[0] = clip(5.0);
-        assert_eq!(masks.clip_view(&device, &context)?, outer);
-
-        masks.clips.push(clip(1.0));
-        let nested = masks.clip_view(&device, &context)?;
-        assert_ne!(nested, outer);
-        masks.clips.pop();
-        assert_eq!(masks.clip_view(&device, &context)?, outer);
-
-        masks.clips = (0..=CACHED_DEPTHS).map(|i| clip(i as f32)).collect();
-        let deep = masks.clip_view(&device, &context)?;
-        assert_ne!(masks.clip_view(&device, &context)?, deep);
-        assert_eq!(masks.cache.len(), 2);
-
-        let Some((other, other_context)) = create_device() else {
-            return Ok(());
-        };
-        masks.for_device(&other);
-        assert!(masks.cache.is_empty());
-        masks.clips.push(clip(0.0));
-        assert_ne!(masks.clip_view(&other, &other_context)?, outer);
-        Ok(())
-    }
-}

@@ -1,0 +1,60 @@
+[rule]
+channel = "System"
+sources = ["Service Control Manager"]
+event_ids = [7000, 7009, 7023, 7031, 7034]
+days = 7
+min_count = 1
+status = "manual"
+priority = 1
+contains_any = ["mpssvc", "BFE", "WinDefend", "wscsvc"]
+check_service = true
+
+[text.en]
+title = "A Windows security service is not running"
+description = "The firewall or virus protection may be off. Malware sometimes stops these services on purpose."
+steps = "1. Restart the computer.\n2. Open Windows Security and follow the suggestion it shows.\n3. Open Windows Security > Virus & threat protection and run a full scan.\n4. Open Terminal as administrator and run these two commands in order: DISM /Online /Cleanup-Image /RestoreHealth and sfc /scannow"
+
+[text.tr]
+title = "Bir Windows güvenlik servisi çalışmıyor"
+description = "Güvenlik duvarı veya virüs koruması kapalı olabilir. Zararlı yazılımlar bu servisleri bazen bilerek durdurur."
+steps = "1. Bilgisayarı yeniden başlatın.\n2. Windows Güvenliği'ni açıp gösterdiği öneriyi uygulayın.\n3. Windows Güvenliği > Virüs ve tehdit koruması bölümünü açıp tam tarama yapın.\n4. Terminal'i yönetici olarak açıp şu iki komutu sırayla çalıştırın: DISM /Online /Cleanup-Image /RestoreHealth ve sfc /scannow"
+
+[text.de]
+title = "Ein Windows-Sicherheitsdienst läuft nicht"
+description = "Firewall oder Virenschutz sind möglicherweise aus. Schadsoftware beendet diese Dienste manchmal absichtlich."
+steps = "1. Starten Sie den Computer neu.\n2. Öffnen Sie Windows-Sicherheit und folgen Sie der angezeigten Empfehlung.\n3. Öffnen Sie Windows-Sicherheit > Viren- & Bedrohungsschutz und führen Sie eine vollständige Überprüfung aus.\n4. Öffnen Sie das Terminal als Administrator und führen Sie nacheinander diese zwei Befehle aus: DISM /Online /Cleanup-Image /RestoreHealth und sfc /scannow"
+
+[text.es]
+title = "Un servicio de seguridad de Windows no está en ejecución"
+description = "El firewall o la protección antivirus pueden estar desactivados. A veces el malware detiene estos servicios a propósito."
+steps = "1. Reinicia el equipo.\n2. Abre Seguridad de Windows y sigue la recomendación que muestra.\n3. Abre Seguridad de Windows > Protección contra virus y amenazas y haz un examen completo.\n4. Abre Terminal como administrador y ejecuta estos dos comandos en orden: DISM /Online /Cleanup-Image /RestoreHealth y sfc /scannow"
+
+[text.fr]
+title = "Un service de sécurité de Windows ne fonctionne pas"
+description = "Le pare-feu ou la protection antivirus est peut-être désactivé. Des logiciels malveillants arrêtent parfois ces services."
+steps = "1. Redémarrez l'ordinateur.\n2. Ouvrez Sécurité Windows et suivez la recommandation affichée.\n3. Ouvrez Sécurité Windows > Protection contre les virus et menaces et lancez une analyse complète.\n4. Ouvrez le Terminal en tant qu'administrateur et exécutez ces deux commandes dans l'ordre : DISM /Online /Cleanup-Image /RestoreHealth et sfc /scannow"
+
+[text.ja]
+title = "Windows のセキュリティ サービスが動いていません"
+description = "ファイアウォールまたはウイルス対策が無効になっている可能性があります。マルウェアが意図的に停止させることもあります。"
+steps = "1. パソコンを再起動してください。\n2. Windows セキュリティを開き、表示される提案に従ってください。\n3. Windows セキュリティ > ウイルスと脅威の防止 を開き、フル スキャンを実行してください。\n4. ターミナルを管理者として開き、次の 2 つのコマンドを順に実行してください: DISM /Online /Cleanup-Image /RestoreHealth と sfc /scannow"
+
+[text.ko]
+title = "Windows 보안 서비스가 실행되지 않음"
+description = "방화벽이나 바이러스 방지가 꺼져 있을 수 있습니다. 악성 코드가 이 서비스를 일부러 중지하기도 합니다."
+steps = "1. 컴퓨터를 다시 시작하세요.\n2. Windows 보안을 열고 표시되는 권장 사항을 따르세요.\n3. Windows 보안 > 바이러스 및 위협 방지를 열고 전체 검사를 실행하세요.\n4. 터미널을 관리자 권한으로 열고 다음 두 명령을 순서대로 실행하세요: DISM /Online /Cleanup-Image /RestoreHealth 및 sfc /scannow"
+
+[text.pt]
+title = "Um serviço de segurança do Windows não está em execução"
+description = "O firewall ou a proteção contra vírus pode estar desligado. Às vezes, malwares param esses serviços de propósito."
+steps = "1. Reinicie o computador.\n2. Abra a Segurança do Windows e siga a recomendação exibida.\n3. Abra Segurança do Windows > Proteção contra vírus e ameaças e faça uma verificação completa.\n4. Abra o Terminal como administrador e execute estes dois comandos em ordem: DISM /Online /Cleanup-Image /RestoreHealth e sfc /scannow"
+
+[text.ru]
+title = "Служба безопасности Windows не работает"
+description = "Брандмауэр или защита от вирусов могут быть отключены. Иногда вредоносные программы останавливают их намеренно."
+steps = "1. Перезагрузите компьютер.\n2. Откройте Безопасность Windows и выполните предложенную рекомендацию.\n3. Откройте Безопасность Windows > Защита от вирусов и угроз и запустите полную проверку.\n4. Откройте Терминал от имени администратора и выполните по очереди две команды: DISM /Online /Cleanup-Image /RestoreHealth и sfc /scannow"
+
+[text.zh]
+title = "某个 Windows 安全服务未运行"
+description = "防火墙或病毒防护可能已关闭。恶意软件有时会故意停止这些服务。"
+steps = "1. 请重启电脑。\n2. 请打开 Windows 安全中心，按照显示的建议操作。\n3. 请打开 Windows 安全中心 > 病毒和威胁防护，运行完全扫描。\n4. 请以管理员身份打开终端，依次运行以下两条命令：DISM /Online /Cleanup-Image /RestoreHealth 和 sfc /scannow"

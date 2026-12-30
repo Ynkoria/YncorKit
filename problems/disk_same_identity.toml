@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["disk", "partmgr"]
+event_ids = [158]
+days = 30
+min_count = 1
+status = "hidden"
+priority = 9
+
+[text.en]
+title = "Two disks have the same identity"
+description = "This is normal after a disk has been copied or a virtual disk has been opened."
+steps = "You do not need to do anything."
+
+[text.tr]
+title = "İki disk aynı kimliği taşıyor"
+description = "Bu, bir disk kopyalandıktan veya sanal disk açıldıktan sonra normaldir."
+steps = "Bir şey yapmanız gerekmez."
+
+[text.de]
+title = "Zwei Datenträger haben dieselbe Kennung"
+description = "Das ist normal, wenn ein Datenträger kopiert oder ein virtueller geöffnet wurde."
+steps = "Sie müssen nichts tun."
+
+[text.es]
+title = "Dos discos tienen la misma identidad"
+description = "Es normal tras copiar un disco o abrir un disco virtual."
+steps = "No tienes que hacer nada."
+
+[text.fr]
+title = "Deux disques ont la même identité"
+description = "C'est normal après la copie d'un disque ou l'ouverture d'un disque virtuel."
+steps = "Vous n'avez rien à faire."
+
+[text.ja]
+title = "2 台のディスクの識別子が同じです"
+description = "ディスクを複製した後や仮想ディスクを開いた後では正常です。"
+steps = "何もする必要はありません。"
+
+[text.ko]
+title = "두 디스크의 식별자가 같음"
+description = "디스크를 복제했거나 가상 디스크를 연 후에는 정상입니다."
+steps = "아무것도 하지 않아도 됩니다."
+
+[text.pt]
+title = "Dois discos têm a mesma identidade"
+description = "Isso é normal depois de copiar um disco ou abrir um disco virtual."
+steps = "Você não precisa fazer nada."
+
+[text.ru]
+title = "У двух дисков одинаковый идентификатор"
+description = "Это нормально после копирования диска или открытия виртуального диска."
+steps = "Ничего делать не нужно."
+
+[text.zh]
+title = "两个磁盘的标识相同"
+description = "复制磁盘或打开虚拟磁盘后出现此情况是正常的。"
+steps = "无需任何操作。"

@@ -1,7 +1,8 @@
 use gpui::*;
 use std::cell::{Cell, RefCell};
 use std::time::Duration;
-use super::theme::{Base, FONTS, Motion, NORMAL_CORNER, NORMAL_GLASS, NORMAL_GLOW, Theme};
+use super::logo::{Shades, shades};
+use super::theme::{Base, FONTS, Motion, NORMAL_CORNER, NORMAL_GLASS, NORMAL_GLOW, PageMotion, Theme};
 use yncorkit_colors::{Color, contrast};
 
 const DARKEST: f32 = 22.;
@@ -23,12 +24,14 @@ pub struct Colors {
     pub on_accent: u32,
     pub on_highlight: u32,
     signals: [u32; 3],
+    logo: Shades,
     glass: f32,
     clearness: f32,
     corner: f32,
     glow_strength: f32,
     text_scale: f32,
     motion: Motion,
+    page_motion: PageMotion,
 }
 
 thread_local! {
@@ -61,12 +64,14 @@ impl Colors {
             on_accent: ink(&[theme.accent, half]),
             on_highlight: ink(&[highlight]),
             signals: [0x86c7a0, 0xe6bf6a, 0xeb9673].map(|color| readable(color, surface)),
+            logo: shades(highlight, is_design),
             glass: theme.glass as f32 / NORMAL_GLASS as f32,
             clearness: theme.clearness as f32 / 100.,
             corner: theme.corner as f32 / NORMAL_CORNER as f32,
             glow_strength: theme.glow_strength as f32 / NORMAL_GLOW as f32,
             text_scale: theme.text_size.scale(),
             motion: theme.motion,
+            page_motion: theme.page_motion,
         }
     }
 
@@ -147,6 +152,10 @@ pub fn accent_fill() -> u32 {
     mix(accent_color(), 0x000000, 0.09)
 }
 
+pub fn logo_shades() -> Shades {
+    COLORS.get().logo
+}
+
 pub fn good_color() -> u32 {
     COLORS.get().signals[0]
 }
@@ -211,6 +220,18 @@ pub fn app_font() -> Font {
     let mut font = font(FONT.with_borrow(Clone::clone));
     font.fallbacks = SCRIPT_FONT.get().map(|name| FontFallbacks::from_fonts(vec![name.to_owned()]));
     font
+}
+
+pub fn script_font() -> SharedString {
+    SCRIPT_FONT.get().map_or_else(|| FONT.with_borrow(Clone::clone), SharedString::new_static)
+}
+
+pub fn used_motion() -> Motion {
+    COLORS.get().motion
+}
+
+pub fn page_motion() -> PageMotion {
+    COLORS.get().page_motion
 }
 
 pub fn motion_time(smooth: Duration) -> Duration {

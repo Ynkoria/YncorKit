@@ -8,7 +8,7 @@ mod store;
 pub use error::Error;
 pub use manifest::{Manifest, Version};
 pub use plugin::Plugin;
-pub use store::{EXTENSION, install, load_all, remove};
+pub use store::{EXTENSION, built_in, install, load_all, remove};
 pub use yncorkit_cleanup as cleanup;
 
 use keys::keys;

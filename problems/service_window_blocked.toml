@@ -1,0 +1,69 @@
+[rule]
+channel = "System"
+sources = ["Service Control Manager"]
+event_ids = [7030]
+days = 7
+min_count = 1
+status = "manual"
+priority = 9
+group_by = 0
+
+[text.en]
+title = "A service wants to show windows, which Windows does not allow"
+description = "{subject}\nThe service may not work properly. If the program it belongs to works well, you do not need to do anything."
+steps = "Update or reinstall the program it belongs to. If you no longer need it, uninstall it in Settings > Apps."
+private = "A service"
+
+[text.tr]
+title = "Bir servis pencere göstermek istiyor, Windows buna izin vermiyor"
+description = "{subject}\nServis düzgün çalışmayabilir. Ait olduğu program sorunsuz çalışıyorsa bir şey yapmanız gerekmez."
+steps = "Ait olduğu programı güncelleyin veya yeniden kurun. Artık gerekmiyorsa Ayarlar > Uygulamalar bölümünden kaldırın."
+private = "Bir servis"
+
+[text.de]
+title = "Ein Dienst möchte Fenster anzeigen, Windows erlaubt das nicht"
+description = "{subject}\nDer Dienst arbeitet vielleicht nicht richtig. Läuft das zugehörige Programm gut, müssen Sie nichts tun."
+steps = "Aktualisieren oder installieren Sie das zugehörige Programm neu. Brauchen Sie es nicht mehr, deinstallieren Sie es unter Einstellungen > Apps."
+private = "Ein Dienst"
+
+[text.es]
+title = "Un servicio quiere mostrar ventanas y Windows no lo permite"
+description = "{subject}\nEs posible que el servicio no funcione bien. Si su programa va bien, no tienes que hacer nada."
+steps = "Actualiza o reinstala el programa al que pertenece. Si ya no lo necesitas, desinstálalo en Configuración > Aplicaciones."
+private = "Un servicio"
+
+[text.fr]
+title = "Un service veut afficher des fenêtres, Windows ne l'autorise pas"
+description = "{subject}\nLe service peut mal fonctionner. Si le programme concerné marche bien, vous n'avez rien à faire."
+steps = "Mettez à jour ou réinstallez le programme concerné. Si vous n'en avez plus besoin, désinstallez-le dans Paramètres > Applications."
+private = "Un service"
+
+[text.ja]
+title = "サービスがウィンドウを表示しようとしましたが、Windows では許可されていません"
+description = "{subject}\nサービスが正しく動作しない可能性があります。関連するプログラムに問題がなければ、何もする必要はありません。"
+steps = "該当するプログラムを更新するか、再インストールしてください。不要な場合は、設定 > アプリ でアンインストールしてください。"
+private = "サービス"
+
+[text.ko]
+title = "서비스가 창을 표시하려 하지만 Windows가 허용하지 않음"
+description = "{subject}\n서비스가 제대로 작동하지 않을 수 있습니다. 해당 프로그램이 잘 작동하면 아무것도 할 필요가 없습니다."
+steps = "해당 프로그램을 업데이트하거나 다시 설치하세요. 더 이상 필요 없으면 설정 > 앱에서 제거하세요."
+private = "서비스"
+
+[text.pt]
+title = "Um serviço quer mostrar janelas, e o Windows não permite"
+description = "{subject}\nO serviço pode não funcionar direito. Se o programa dele funciona bem, você não precisa fazer nada."
+steps = "Atualize ou reinstale o programa correspondente. Se não precisar mais dele, desinstale em Configurações > Aplicativos."
+private = "Um serviço"
+
+[text.ru]
+title = "Служба пытается показать окна, но Windows этого не разрешает"
+description = "{subject}\nСлужба может работать неправильно. Если связанная с ней программа работает хорошо, ничего делать не нужно."
+steps = "Обновите или переустановите соответствующую программу. Если она больше не нужна, удалите её: Параметры > Приложения."
+private = "Служба"
+
+[text.zh]
+title = "某个服务想显示窗口，但 Windows 不允许"
+description = "{subject}\n该服务可能无法正常工作。如果相关程序运行正常，则无需任何操作。"
+steps = "请更新或重新安装所属的程序。如果不再需要，请在 设置 > 应用 中卸载。"
+private = "某个服务"

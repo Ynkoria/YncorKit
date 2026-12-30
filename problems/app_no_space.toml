@@ -1,0 +1,74 @@
+[rule]
+channel = "Microsoft-Windows-AppXDeploymentServer/Operational"
+sources = ["Microsoft-Windows-AppXDeployment-Server"]
+event_ids = [401, 404]
+days = 7
+min_count = 1
+status = "manual"
+priority = 4
+contains_any = ["0x80073cf4", "0x80070070"]
+group_by = 1
+
+[rule.resolved_by]
+event_id = 400
+index = 1
+
+[text.en]
+title = "Not enough space to install or update an app"
+description = "{subject}\nThe drive that holds the apps is full. Microsoft Store tries again when there is space."
+steps = "1. Free up space in Settings > System > Storage.\n2. Install or update the app again from where you got it, for example Microsoft Store or the website of its maker."
+private = "An app"
+
+[text.tr]
+title = "Bir uygulamayı kurmak veya güncellemek için yer yetersiz"
+description = "{subject}\nUygulamaların bulunduğu sürücü dolu. Yer açılınca Microsoft Store yeniden dener."
+steps = "1. Ayarlar > Sistem > Depolama bölümünden yer açın.\n2. Uygulamayı aldığınız yerden, örneğin Microsoft Store'dan veya üreticisinin sitesinden yeniden kurun ya da güncelleyin."
+private = "Bir uygulama"
+
+[text.de]
+title = "Nicht genug Platz, um eine App zu installieren oder zu aktualisieren"
+description = "{subject}\nDas Laufwerk mit den Apps ist voll. Der Microsoft Store versucht es erneut, sobald Platz ist."
+steps = "1. Geben Sie unter Einstellungen > System > Speicher Platz frei.\n2. Installieren oder aktualisieren Sie die App erneut dort, woher Sie sie haben, zum Beispiel über den Microsoft Store oder die Website des Herstellers."
+private = "Eine App"
+
+[text.es]
+title = "No hay espacio para instalar o actualizar una aplicación"
+description = "{subject}\nLa unidad de las aplicaciones está llena. Microsoft Store lo reintentará cuando haya espacio."
+steps = "1. Libera espacio en Configuración > Sistema > Almacenamiento.\n2. Vuelve a instalar o actualizar la aplicación desde donde la obtuviste, por ejemplo Microsoft Store o el sitio de su fabricante."
+private = "Una aplicación"
+
+[text.fr]
+title = "Espace insuffisant pour installer ou mettre à jour une application"
+description = "{subject}\nLe lecteur des applications est plein. Le Microsoft Store réessaiera quand il y aura de la place."
+steps = "1. Libérez de l'espace dans Paramètres > Système > Stockage.\n2. Réinstallez ou mettez à jour l'application depuis sa source, par exemple le Microsoft Store ou le site de son éditeur."
+private = "Une application"
+
+[text.ja]
+title = "アプリのインストールまたは更新に必要な空き容量がありません"
+description = "{subject}\nアプリを保存するドライブがいっぱいです。空き容量ができると Microsoft Store が再試行します。"
+steps = "1. 設定 > システム > ストレージ で空き容量を増やしてください。\n2. Microsoft Store や開発元のサイトなど、アプリの入手元からもう一度インストールまたは更新してください。"
+private = "アプリ"
+
+[text.ko]
+title = "앱을 설치하거나 업데이트할 공간 부족"
+description = "{subject}\n앱이 있는 드라이브가 가득 찼습니다. 공간이 생기면 Microsoft Store가 다시 시도합니다."
+steps = "1. 설정 > 시스템 > 저장소에서 공간을 확보하세요.\n2. Microsoft Store나 제작사 웹사이트 등 앱을 받은 곳에서 앱을 다시 설치하거나 업데이트하세요."
+private = "앱"
+
+[text.pt]
+title = "Espaço insuficiente para instalar ou atualizar um aplicativo"
+description = "{subject}\nA unidade dos aplicativos está cheia. A Microsoft Store tenta de novo quando houver espaço."
+steps = "1. Libere espaço em Configurações > Sistema > Armazenamento.\n2. Instale ou atualize o aplicativo novamente de onde você o obteve, por exemplo a Microsoft Store ou o site do fabricante."
+private = "Um aplicativo"
+
+[text.ru]
+title = "Недостаточно места для установки или обновления приложения"
+description = "{subject}\nДиск с приложениями заполнен. Microsoft Store повторит попытку, когда появится место."
+steps = "1. Освободите место: Параметры > Система > Память.\n2. Снова установите или обновите приложение оттуда, где вы его взяли, например из Microsoft Store или с сайта разработчика."
+private = "Приложение"
+
+[text.zh]
+title = "空间不足，无法安装或更新应用"
+description = "{subject}\n存放应用的驱动器已满。有空间后 Microsoft Store 会重试。"
+steps = "1. 请在 设置 > 系统 > 存储 中释放空间。\n2. 从获取该应用的地方重新安装或更新，例如 Microsoft Store 或开发商网站。"
+private = "某个应用"

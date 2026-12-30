@@ -26,6 +26,7 @@ struct Row {
 
 pub struct TextBox {
     is_search: bool,
+    is_compact: bool,
     edit: TextEdit,
     hint: SharedString,
     pub focus: FocusHandle,
@@ -53,9 +54,15 @@ impl TextBox {
         self
     }
 
+    pub fn compact(mut self) -> Self {
+        self.is_compact = true;
+        self
+    }
+
     fn new(is_search: bool, hint: SharedString, cx: &mut Context<Self>) -> Self {
         Self {
             is_search,
+            is_compact: false,
             edit: TextEdit::default(),
             hint,
             focus: cx.focus_handle().tab_stop(true).tab_index(0),
@@ -160,6 +167,8 @@ impl Render for TextBox {
         let filled = !self.edit.text.is_empty();
         let (role, height) = if self.is_search {
             (Role::SearchInput, 32.)
+        } else if self.is_compact {
+            (Role::TextInput, 24.)
         } else {
             (Role::TextInput, 20. + self.visible_height())
         };
@@ -172,7 +181,7 @@ impl Render for TextBox {
             .items_center()
             .gap(px(8.))
             .h(px(height))
-            .py(px(if self.is_search { 5. } else { 9. }))
+            .py(px(if self.is_compact { 1. } else if self.is_search { 5. } else { 9. }))
             .px(px(10.))
             .rounded(corner_size(6.))
             .border_1()

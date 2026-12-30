@@ -1,6 +1,7 @@
 use std::fs::{OpenOptions, self};
 use std::io::{ErrorKind, Write, self};
 use std::path::PathBuf;
+use std::time::{SystemTime, UNIX_EPOCH};
 use yncorkit_platform::file::FoundFile;
 use yncorkit_platform::screen::Capture;
 use yncorkit_platform::time::now;
@@ -13,6 +14,7 @@ pub struct Screenshot {
     pub path: PathBuf,
     pub name: String,
     pub size: u64,
+    pub modified: SystemTime,
 }
 
 pub fn screenshots_folder() -> io::Result<PathBuf> {
@@ -45,8 +47,10 @@ pub fn screenshots() -> io::Result<Vec<Screenshot>> {
         let path = entry.path();
         if path.extension().is_some_and(|extension| extension == "png") {
             let name = path.file_stem().unwrap_or_default().to_string_lossy().into_owned();
-            let size = entry.metadata().map_or(0, |details| details.len());
-            found.push(Screenshot { path, name, size });
+            let details = entry.metadata();
+            let size = details.as_ref().map_or(0, |details| details.len());
+            let modified = details.and_then(|details| details.modified()).unwrap_or(UNIX_EPOCH);
+            found.push(Screenshot { path, name, size, modified });
         }
     }
     found.sort_by(|first, second| second.name.cmp(&first.name));
@@ -67,18 +71,10 @@ pub fn remove_screenshot(shot: &Screenshot) -> io::Result<()> {
 }
 
 pub fn encode(capture: &Capture) -> io::Result<Vec<u8>> {
-    let mut content = Vec::new();
-    let mut encoder = png::Encoder::new(&mut content, capture.width, capture.height);
-    encoder.set_color(png::ColorType::Rgb);
-    encoder.set_depth(png::BitDepth::Eight);
-    encoder.set_compression(png::Compression::Fast);
     let colors: Vec<u8> = capture
         .pixels
         .chunks_exact(4)
-        .flat_map(|pixel| [pixel[2], pixel[1], pixel[0]])
+        .flat_map(|pixel| [pixel[0], pixel[1], pixel[2]])
         .collect();
-    let mut writer = encoder.write_header().map_err(io::Error::other)?;
-    writer.write_image_data(&colors).map_err(io::Error::other)?;
-    writer.finish().map_err(io::Error::other)?;
-    Ok(content)
+    yncorkit_picture::encode(capture.width, capture.height, &colors).map_err(io::Error::other)
 }

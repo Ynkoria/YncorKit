@@ -1,7 +1,8 @@
 use crate::Result;
 use crate::com::ComSession;
-use crate::file::{FoundFile, Skipped, open_unchanged};
+use crate::file::{FoundFile, Skipped, is_real_folder, open_unchanged};
 use std::cell::Cell;
+use std::fs;
 use std::path::Path;
 use std::rc::Rc;
 use super::capacity::has_room;
@@ -24,11 +25,26 @@ pub enum Sent {
 
 pub fn send(found: &FoundFile, root: &Path) -> std::result::Result<Sent, Skipped> {
     drop(open_unchanged(found, root)?);
-    if !has_room(&found.path, found.size) {
+    move_to_bin(&found.path, found.size)
+}
+
+pub fn send_folder(folder: &Path, size: u64, root: &Path) -> std::result::Result<Sent, Skipped> {
+    let details = fs::symlink_metadata(folder).map_err(|_| Skipped::Missing)?;
+    let (Ok(place), Ok(root)) = (fs::canonicalize(folder), fs::canonicalize(root)) else {
+        return Err(Skipped::Denied);
+    };
+    if !is_real_folder(&details) || place.parent() != Some(&root) {
+        return Err(Skipped::Changed);
+    }
+    move_to_bin(folder, size)
+}
+
+fn move_to_bin(path: &Path, size: u64) -> std::result::Result<Sent, Skipped> {
+    if !has_room(path, size) {
         return Err(Skipped::NoRoomInBin);
     }
-    match recycle(&found.path) {
-        Ok(_) if found.path.exists() => Err(Skipped::Denied),
+    match recycle(path) {
+        Ok(_) if path.exists() => Err(Skipped::Denied),
         Ok(in_bin) => Ok(if in_bin { Sent::ToBin } else { Sent::Deleted }),
         Err(error) if error.code() == E_ABORT => Err(Skipped::NoRoomInBin),
         Err(_) => Err(Skipped::Denied),

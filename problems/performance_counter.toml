@@ -1,0 +1,58 @@
+[rule]
+channel = "Application"
+sources = ["Microsoft-Windows-Perflib", "Perflib"]
+event_ids = [1005, 1017, 1018, 2001, 2002, 2003]
+days = 7
+min_count = 1
+status = "unknown"
+priority = 9
+
+[text.en]
+title = "A performance counter could not be read"
+description = "No reliable source confirms that this record is harmless, and no certain solution is known."
+steps = "If you don't notice a problem, you don't need to do anything."
+
+[text.tr]
+title = "Bir performans sayacı okunamadı"
+description = "Güvenilir bir kaynak bu kaydın zararsız olduğunu doğrulamıyor, kesin bir çözümü de bilinmiyor."
+steps = "Bilgisayarınızda bir sorun fark etmiyorsanız bir şey yapmanız gerekmez."
+
+[text.de]
+title = "Ein Leistungsindikator konnte nicht gelesen werden"
+description = "Keine verlässliche Quelle bestätigt, dass dieser Eintrag harmlos ist, und eine sichere Lösung ist nicht bekannt."
+steps = "Wenn Sie kein Problem bemerken, müssen Sie nichts tun."
+
+[text.es]
+title = "No se pudo leer un contador de rendimiento"
+description = "Ninguna fuente fiable confirma que este registro sea inofensivo y no se conoce una solución segura."
+steps = "Si no notas ningún problema, no tienes que hacer nada."
+
+[text.fr]
+title = "Un compteur de performances n'a pas pu être lu"
+description = "Aucune source fiable ne confirme que cette entrée est sans danger, et aucune solution sûre n'est connue."
+steps = "Si vous ne remarquez aucun problème, vous n'avez rien à faire."
+
+[text.ja]
+title = "パフォーマンス カウンターを読み取れませんでした"
+description = "この記録が無害だと確認できる信頼できる情報源はなく、確実な解決方法もわかっていません。"
+steps = "困っていることがなければ、対応は不要です。"
+
+[text.ko]
+title = "성능 카운터를 읽지 못함"
+description = "이 기록이 해롭지 않다고 확인해 주는 믿을 만한 출처가 없고 확실한 해결 방법도 알려져 있지 않습니다."
+steps = "문제가 느껴지지 않으면 아무것도 하지 않아도 됩니다."
+
+[text.pt]
+title = "Não foi possível ler um contador de desempenho"
+description = "Nenhuma fonte confiável confirma que este registro é inofensivo, e não se conhece uma solução certa."
+steps = "Se você não notar nenhum problema, não precisa fazer nada."
+
+[text.ru]
+title = "Не удалось прочитать счётчик производительности"
+description = "Ни один надёжный источник не подтверждает, что эта запись безвредна, и точное решение неизвестно."
+steps = "Если вы не замечаете проблем, ничего делать не нужно."
+
+[text.zh]
+title = "无法读取某个性能计数器"
+description = "没有可靠来源确认此记录无害，也没有已知的确定解决方法。"
+steps = "如果您没有遇到问题，则无需处理。"

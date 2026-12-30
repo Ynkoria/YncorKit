@@ -1,0 +1,69 @@
+[rule]
+channel = "Application"
+sources = ["Application Error"]
+event_ids = [1000]
+days = 7
+min_count = 3
+status = "manual"
+priority = 6
+group_by = 0
+
+[text.en]
+title = "{subject} keeps crashing"
+description = "This program closed unexpectedly several times."
+steps = "1. Update the program.\n2. If it continues, uninstall and reinstall it."
+private = "A program"
+
+[text.tr]
+title = "{subject} sık sık çöküyor"
+description = "Bu program birkaç kez beklenmedik şekilde kapandı."
+steps = "1. Programı güncelleyin.\n2. Sürerse kaldırıp yeniden kurun."
+private = "Bir program"
+
+[text.de]
+title = "{subject} stürzt immer wieder ab"
+description = "Dieses Programm wurde mehrmals unerwartet beendet."
+steps = "1. Aktualisieren Sie das Programm.\n2. Bleibt der Fehler, deinstallieren Sie es und installieren Sie es neu."
+private = "Ein Programm"
+
+[text.es]
+title = "{subject} se cierra por errores a menudo"
+description = "Este programa se cerró de forma inesperada varias veces."
+steps = "1. Actualiza el programa.\n2. Si continúa, desinstálalo y vuelve a instalarlo."
+private = "Un programa"
+
+[text.fr]
+title = "{subject} plante sans cesse"
+description = "Ce programme s'est fermé de façon inattendue plusieurs fois."
+steps = "1. Mettez le programme à jour.\n2. Si cela continue, désinstallez-le puis réinstallez-le."
+private = "Un programme"
+
+[text.ja]
+title = "{subject} がたびたびクラッシュしています"
+description = "このプログラムが何度か予期せず終了しました。"
+steps = "1. プログラムを更新してください。\n2. 続く場合は、アンインストールして入れ直してください。"
+private = "プログラム"
+
+[text.ko]
+title = "계속 비정상 종료됨: {subject}"
+description = "이 프로그램이 여러 번 예기치 않게 종료되었습니다."
+steps = "1. 프로그램을 업데이트하세요.\n2. 계속되면 제거한 후 다시 설치하세요."
+private = "프로그램"
+
+[text.pt]
+title = "{subject} falha com frequência"
+description = "Este programa fechou de forma inesperada várias vezes."
+steps = "1. Atualize o programa.\n2. Se continuar, desinstale-o e instale de novo."
+private = "Um programa"
+
+[text.ru]
+title = "Часто аварийно закрывается: {subject}"
+description = "Эта программа несколько раз неожиданно закрылась."
+steps = "1. Обновите программу.\n2. Если это продолжается, удалите её и установите заново."
+private = "Программа"
+
+[text.zh]
+title = "{subject} 反复崩溃"
+description = "此程序多次意外关闭。"
+steps = "1. 请更新该程序。\n2. 如果问题仍然存在，请卸载后重新安装。"
+private = "某个程序"

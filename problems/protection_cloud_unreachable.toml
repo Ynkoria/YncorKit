@@ -1,0 +1,58 @@
+[rule]
+channel = "Microsoft-Windows-Windows Defender/Operational"
+sources = ["Microsoft-Windows-Windows Defender"]
+event_ids = [2012, 2021]
+days = 7
+min_count = 1
+status = "manual"
+priority = 7
+
+[text.en]
+title = "Virus protection could not reach its online service"
+description = "Microsoft Defender uses the internet to recognize very new threats and to fetch clean copies of files."
+steps = "Check the internet connection. If you use a VPN or proxy, disconnect it and try again."
+
+[text.tr]
+title = "Virüs koruması çevrimiçi hizmetine ulaşamadı"
+description = "Microsoft Defender çok yeni tehditleri tanımak ve dosyaların temiz kopyalarını almak için interneti kullanır."
+steps = "İnternet bağlantısını kontrol edin. VPN veya vekil sunucu kullanıyorsanız bağlantısını kesip yeniden deneyin."
+
+[text.de]
+title = "Der Virenschutz hat seinen Onlinedienst nicht erreicht"
+description = "Microsoft Defender nutzt das Internet, um ganz neue Bedrohungen zu erkennen und saubere Kopien von Dateien zu holen."
+steps = "Prüfen Sie die Internetverbindung. Trennen Sie ein verwendetes VPN oder einen Proxy und versuchen Sie es erneut."
+
+[text.es]
+title = "La protección antivirus no pudo conectar con su servicio en línea"
+description = "Microsoft Defender usa internet para reconocer amenazas muy recientes y obtener copias limpias de archivos."
+steps = "Comprueba la conexión a internet. Si usas una VPN o un proxy, desconéctalo y vuelve a intentarlo."
+
+[text.fr]
+title = "La protection antivirus n'a pas pu joindre son service en ligne"
+description = "Microsoft Defender utilise Internet pour reconnaître les menaces très récentes et récupérer des copies saines de fichiers."
+steps = "Vérifiez la connexion Internet. Si vous utilisez un VPN ou un proxy, déconnectez-le et réessayez."
+
+[text.ja]
+title = "ウイルス対策がオンライン サービスに接続できませんでした"
+description = "Microsoft Defender は、ごく新しい脅威の検出や、安全なファイルの取得にインターネットを使います。"
+steps = "インターネット接続を確認してください。VPN やプロキシを使っている場合は、切断してからもう一度試してください。"
+
+[text.ko]
+title = "바이러스 방지가 온라인 서비스에 연결하지 못했습니다"
+description = "Microsoft Defender는 아주 새로운 위협을 인식하고 깨끗한 파일 사본을 가져오는 데 인터넷을 사용합니다."
+steps = "인터넷 연결을 확인하세요. VPN이나 프록시를 사용 중이면 연결을 끊고 다시 시도하세요."
+
+[text.pt]
+title = "A proteção contra vírus não conseguiu acessar seu serviço online"
+description = "O Microsoft Defender usa a internet para reconhecer ameaças muito novas e obter cópias limpas de arquivos."
+steps = "Verifique a conexão com a internet. Se usa VPN ou proxy, desconecte e tente de novo."
+
+[text.ru]
+title = "Защита от вирусов не смогла связаться со своей интернет-службой"
+description = "Microsoft Defender использует интернет, чтобы распознавать новейшие угрозы и получать чистые копии файлов."
+steps = "Проверьте подключение к интернету. Если используете VPN или прокси, отключите их и повторите попытку."
+
+[text.zh]
+title = "病毒防护无法连接其在线服务"
+description = "Microsoft Defender 通过互联网识别最新威胁并获取干净的文件副本。"
+steps = "请检查网络连接。如果使用了 VPN 或代理，请断开后重试。"

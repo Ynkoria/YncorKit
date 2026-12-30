@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-WinREAgent"]
+event_ids = [4502]
+days = 30
+min_count = 2
+status = "manual"
+priority = 7
+
+[text.en]
+title = "The recovery environment could not be updated"
+description = "Windows still works. The usual cause is that the hidden recovery partition is too small. Microsoft explains how to enlarge it in article KB5028997. Back up your files before you change partitions."
+steps = "1. Copy your important files to another disk first.\n2. Enlarge the recovery partition as described in Microsoft article KB5028997. If you are not sure, ask a repair service, because a mistake can delete your files.\n3. Install all updates in Settings > Windows Update."
+
+[text.tr]
+title = "Kurtarma ortamı güncellenemedi"
+description = "Windows çalışmaya devam eder. Neden genellikle gizli kurtarma bölümünün küçük olmasıdır. Microsoft, KB5028997 makalesinde bu bölümün nasıl büyütüleceğini anlatır. Bölümleri değiştirmeden önce dosyalarınızı yedekleyin."
+steps = "1. Önce önemli dosyalarınızı başka bir diske kopyalayın.\n2. Kurtarma bölümünü Microsoft'un KB5028997 makalesindeki gibi büyütün. Emin değilseniz bir servisten yardım alın, çünkü bir hata dosyalarınızı silebilir.\n3. Ayarlar > Windows Update bölümündeki tüm güncellemeleri yükleyin."
+
+[text.de]
+title = "Die Wiederherstellungsumgebung konnte nicht aktualisiert werden"
+description = "Windows funktioniert weiter. Meist ist die versteckte Wiederherstellungspartition zu klein. Microsoft erklärt im Artikel KB5028997, wie sie vergrößert wird. Sichern Sie vorher Ihre Dateien."
+steps = "1. Kopieren Sie zuerst Ihre wichtigen Dateien auf einen anderen Datenträger.\n2. Vergrößern Sie die Wiederherstellungspartition wie im Microsoft-Artikel KB5028997 beschrieben. Wenn Sie unsicher sind, fragen Sie eine Werkstatt, denn ein Fehler kann Ihre Dateien löschen.\n3. Installieren Sie alle Updates unter Einstellungen > Windows Update."
+
+[text.es]
+title = "No se pudo actualizar el entorno de recuperación"
+description = "Windows sigue funcionando. Lo habitual es que la partición oculta de recuperación sea pequeña. Microsoft explica cómo ampliarla en el artículo KB5028997. Haz una copia de tus archivos antes de cambiar particiones."
+steps = "1. Primero copia tus archivos importantes a otro disco.\n2. Amplía la partición de recuperación como explica el artículo KB5028997 de Microsoft. Si no lo tienes claro, acude a un servicio técnico, porque un error puede borrar tus archivos.\n3. Instala todas las actualizaciones en Configuración > Windows Update."
+
+[text.fr]
+title = "L'environnement de récupération n'a pas pu être mis à jour"
+description = "Windows fonctionne toujours. La partition de récupération cachée est souvent trop petite. Microsoft explique comment l'agrandir dans l'article KB5028997. Sauvegardez vos fichiers avant de modifier les partitions."
+steps = "1. Copiez d'abord vos fichiers importants sur un autre disque.\n2. Agrandissez la partition de récupération comme l'explique l'article KB5028997 de Microsoft. En cas de doute, adressez-vous à un réparateur, car une erreur peut effacer vos fichiers.\n3. Installez toutes les mises à jour dans Paramètres > Windows Update."
+
+[text.ja]
+title = "回復環境を更新できませんでした"
+description = "Windows は引き続き動作します。多くは隠し回復パーティションが小さいことが原因です。拡張方法は Microsoft の記事 KB5028997 にあります。パーティションを変更する前にファイルをバックアップしてください。"
+steps = "1. まず大切なファイルを別のディスクにコピーしてください。\n2. Microsoft の記事 KB5028997 に従って回復パーティションを広げてください。間違えるとファイルが消えることがあるため、不安な場合は修理業者に相談してください。\n3. 設定 > Windows Update ですべての更新プログラムをインストールしてください。"
+
+[text.ko]
+title = "복구 환경을 업데이트하지 못함"
+description = "Windows는 계속 작동합니다. 대개 숨겨진 복구 파티션이 작은 것이 원인입니다. Microsoft 문서 KB5028997에 확장 방법이 있습니다. 파티션을 변경하기 전에 파일을 백업하세요."
+steps = "1. 먼저 중요한 파일을 다른 디스크에 복사하세요.\n2. Microsoft 문서 KB5028997의 설명대로 복구 파티션을 늘리세요. 실수하면 파일이 삭제될 수 있으므로 확실하지 않으면 수리점에 문의하세요.\n3. 설정 > Windows 업데이트에서 모든 업데이트를 설치하세요."
+
+[text.pt]
+title = "Não foi possível atualizar o ambiente de recuperação"
+description = "O Windows continua funcionando. Em geral, a partição oculta de recuperação é pequena. A Microsoft explica como aumentá-la no artigo KB5028997. Faça backup dos arquivos antes de alterar partições."
+steps = "1. Primeiro copie seus arquivos importantes para outro disco.\n2. Aumente a partição de recuperação como descrito no artigo KB5028997 da Microsoft. Se não tiver certeza, procure uma assistência técnica, pois um erro pode apagar seus arquivos.\n3. Instale todas as atualizações em Configurações > Windows Update."
+
+[text.ru]
+title = "Не удалось обновить среду восстановления"
+description = "Windows продолжает работать. Обычно скрытый раздел восстановления слишком мал. Как его увеличить, Microsoft описывает в статье KB5028997. Перед изменением разделов сделайте резервную копию файлов."
+steps = "1. Сначала скопируйте важные файлы на другой диск.\n2. Увеличьте раздел восстановления, как описано в статье Microsoft KB5028997. Если не уверены, обратитесь в сервис: ошибка может удалить ваши файлы.\n3. Установите все обновления: Параметры > Центр обновления Windows."
+
+[text.zh]
+title = "无法更新恢复环境"
+description = "Windows 仍可正常工作。原因通常是隐藏的恢复分区太小。Microsoft 在文章 KB5028997 中说明了如何扩大它。更改分区之前请备份文件。"
+steps = "1. 请先将重要文件复制到其他磁盘。\n2. 按照 Microsoft 文章 KB5028997 的说明扩大恢复分区。如果没有把握，请找维修服务，因为操作失误可能会删除您的文件。\n3. 请在 设置 > Windows 更新 中安装所有更新。"

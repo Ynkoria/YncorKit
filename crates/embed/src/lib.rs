@@ -1,5 +1,7 @@
+mod problems;
 mod texts;
 
+pub use problems::{embed_problems, problems};
 pub use texts::embed_texts;
 
 use std::fmt::Write;
@@ -7,8 +9,7 @@ use std::path::{Path, PathBuf};
 use std::{env, fs, io};
 
 pub fn embed_plugins(folder: &str, output: &str) -> io::Result<()> {
-    let root = env_path("CARGO_MANIFEST_DIR")?.join("../..").join(folder);
-    println!("cargo:rerun-if-changed={}", root.display());
+    let root = project_folder(folder)?;
     let mut code = String::from("static BUILT_IN: &[&[(&str, &[u8])]] = &[\n");
     for plugin in sorted_paths(&root)? {
         code.push_str("    &[\n");
@@ -24,7 +25,11 @@ pub fn embed_plugins(folder: &str, output: &str) -> io::Result<()> {
 }
 
 pub fn write_code(output: &str, code: &str) -> io::Result<()> {
-    fs::write(env_path("OUT_DIR")?.join(output), code)
+    write_file(output, code.as_bytes())
+}
+
+fn write_file(output: &str, content: &[u8]) -> io::Result<()> {
+    fs::write(env_path("OUT_DIR")?.join(output), content)
 }
 
 pub fn plugin_files(folder: &Path) -> io::Result<Vec<PathBuf>> {
@@ -55,10 +60,18 @@ fn env_path(name: &str) -> io::Result<PathBuf> {
 }
 
 pub fn toml_files(folder: &str) -> io::Result<Vec<(String, String)>> {
-    let root = env_path("CARGO_MANIFEST_DIR")?.join("../..").join(folder);
-    println!("cargo:rerun-if-changed={}", root.display());
+    toml_files_in(&project_folder(folder)?)
+}
+
+fn project_folder(folder: &str) -> io::Result<PathBuf> {
+    let folder = env_path("CARGO_MANIFEST_DIR")?.join("../..").join(folder);
+    println!("cargo:rerun-if-changed={}", folder.display());
+    Ok(folder)
+}
+
+fn toml_files_in(folder: &Path) -> io::Result<Vec<(String, String)>> {
     let mut files = Vec::new();
-    for path in sorted_paths(&root)? {
+    for path in sorted_paths(folder)? {
         if path.extension().is_some_and(|extension| extension == "toml") {
             let name = path.file_stem().unwrap_or_default().to_string_lossy();
             files.push((name.into_owned(), fs::read_to_string(&path)?));

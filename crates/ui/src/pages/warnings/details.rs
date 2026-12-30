@@ -12,7 +12,7 @@ impl MainWindow {
         windows_message: Option<SharedString>,
         cx: &mut Context<Self>,
     ) -> Div {
-        let steps = self.finding_text(finding, "steps");
+        let steps = self.finding_text(finding, |text| &text.steps);
         div()
             .flex()
             .flex_col()
@@ -21,7 +21,7 @@ impl MainWindow {
             .pr(px(18.))
             .pb(px(16.))
             .text_size(font_size(13.))
-            .child(self.finding_text(finding, "description"))
+            .child(self.finding_text(finding, |text| &text.description))
             .children(
                 steps
                     .lines()

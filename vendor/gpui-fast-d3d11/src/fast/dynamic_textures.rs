@@ -1,4 +1,5 @@
 // Modified by Longbridge for gpui-fast.
+// Modified by YNCOR for YncorKit.
 //! Dynamic texture support for the DirectX renderer.
 //!
 //! The core's [`gpui::DynamicTexturePlatform`] contract arrives here with
@@ -22,12 +23,12 @@
 
 use std::{collections::HashMap, sync::Arc};
 
-use anyhow::{Context as _, Result};
+use yncorkit_base::error::{Context as _, Result};
 use gpui::{
     AtlasTextureId, Bounds, DevicePixels, DynamicTextureId, DynamicTexturePlatform, Size,
     set_dynamic_texture_platform,
 };
-use parking_lot::{Mutex, RwLock};
+use yncorkit_base::locks::{Mutex, RwLock};
 use windows::Win32::Graphics::{
     Direct3D11::{
         D3D11_BIND_SHADER_RESOURCE, D3D11_BOX, D3D11_TEXTURE2D_DESC, D3D11_USAGE_DEFAULT,
@@ -179,7 +180,7 @@ impl DynamicTexturePlatform for DirectXDynamicTextures {
             let texture = create_texture_2d(&device, size)?;
             let view = create_view(&device, &texture)?;
             entry.gpu = Some((texture, view));
-            log::warn!(
+            yncorkit_base::log::warn!(
                 "recreated {size:?} dynamic texture after a lost device; its contents are \
                  incomplete until the next full-frame upload"
             );
@@ -209,7 +210,7 @@ fn create_texture_2d(device: &ID3D11Device, size: Size<DevicePixels>) -> Result<
         CPUAccessFlags: 0,
         MiscFlags: 0,
     };
-    anyhow::ensure!(
+    yncorkit_base::error::ensure!(
         desc.Width > 0 && desc.Height > 0,
         "dynamic texture dimensions must be positive"
     );
@@ -240,7 +241,7 @@ fn upload(
     bounds: Bounds<DevicePixels>,
     bytes: &[u8],
 ) -> Result<()> {
-    anyhow::ensure!(
+    yncorkit_base::error::ensure!(
         bounds.origin.x.0 >= 0
             && bounds.origin.y.0 >= 0
             && bounds.size.width.0 > 0
@@ -251,7 +252,7 @@ fn upload(
     );
     let row_pitch = bounds.size.width.0 as u32 * BYTES_PER_PIXEL;
     let expected = row_pitch as usize * bounds.size.height.0 as usize;
-    anyhow::ensure!(
+    yncorkit_base::error::ensure!(
         bytes.len() >= expected,
         "dynamic texture update is shorter than the region"
     );

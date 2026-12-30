@@ -1,0 +1,63 @@
+[rule]
+channel = "Microsoft-Windows-Windows Defender/Operational"
+sources = ["Microsoft-Windows-Windows Defender"]
+event_ids = [2001, 2003, 2006]
+days = 7
+min_count = 3
+status = "manual"
+priority = 4
+group_by = 0
+
+[rule.resolved_by]
+event_id = 2000
+index = 0
+
+[text.en]
+title = "Virus protection could not be updated"
+description = "New threats may not be recognized until the update succeeds."
+steps = "1. Check the internet connection. If you use a VPN or proxy, disconnect it and try again.\n2. Install all updates in Settings > Windows Update.\n3. Open Windows Security and follow the suggestion it shows."
+
+[text.tr]
+title = "Virüs koruması güncellenemedi"
+description = "Güncelleme başarılı olana kadar yeni tehditler tanınmayabilir."
+steps = "1. İnternet bağlantısını kontrol edin. VPN veya vekil sunucu kullanıyorsanız bağlantısını kesip yeniden deneyin.\n2. Ayarlar > Windows Update bölümündeki tüm güncellemeleri yükleyin.\n3. Windows Güvenliği'ni açıp gösterdiği öneriyi uygulayın."
+
+[text.de]
+title = "Der Virenschutz konnte nicht aktualisiert werden"
+description = "Neue Bedrohungen werden bis dahin möglicherweise nicht erkannt."
+steps = "1. Prüfen Sie die Internetverbindung. Trennen Sie ein verwendetes VPN oder einen Proxy und versuchen Sie es erneut.\n2. Installieren Sie alle Updates unter Einstellungen > Windows Update.\n3. Öffnen Sie Windows-Sicherheit und folgen Sie der angezeigten Empfehlung."
+
+[text.es]
+title = "No se pudo actualizar la protección antivirus"
+description = "Hasta que se actualice, puede no reconocer amenazas nuevas."
+steps = "1. Comprueba la conexión a internet. Si usas una VPN o un proxy, desconéctalo y vuelve a intentarlo.\n2. Instala todas las actualizaciones en Configuración > Windows Update.\n3. Abre Seguridad de Windows y sigue la recomendación que muestra."
+
+[text.fr]
+title = "La protection antivirus n'a pas pu être mise à jour"
+description = "Les nouvelles menaces peuvent ne pas être reconnues d'ici là."
+steps = "1. Vérifiez la connexion Internet. Si vous utilisez un VPN ou un proxy, déconnectez-le et réessayez.\n2. Installez toutes les mises à jour dans Paramètres > Windows Update.\n3. Ouvrez Sécurité Windows et suivez la recommandation affichée."
+
+[text.ja]
+title = "ウイルス対策を更新できませんでした"
+description = "更新が成功するまで、新しい脅威を検出できない可能性があります。"
+steps = "1. インターネット接続を確認してください。VPN やプロキシを使っている場合は、切断してからもう一度試してください。\n2. 設定 > Windows Update ですべての更新プログラムをインストールしてください。\n3. Windows セキュリティを開き、表示される提案に従ってください。"
+
+[text.ko]
+title = "바이러스 방지를 업데이트하지 못함"
+description = "업데이트가 성공할 때까지 새로운 위협을 인식하지 못할 수 있습니다."
+steps = "1. 인터넷 연결을 확인하세요. VPN이나 프록시를 사용 중이면 연결을 끊고 다시 시도하세요.\n2. 설정 > Windows 업데이트에서 모든 업데이트를 설치하세요.\n3. Windows 보안을 열고 표시되는 권장 사항을 따르세요."
+
+[text.pt]
+title = "Não foi possível atualizar a proteção contra vírus"
+description = "Até atualizar, novas ameaças podem não ser reconhecidas."
+steps = "1. Verifique a conexão com a internet. Se usa VPN ou proxy, desconecte e tente de novo.\n2. Instale todas as atualizações em Configurações > Windows Update.\n3. Abra a Segurança do Windows e siga a recomendação exibida."
+
+[text.ru]
+title = "Не удалось обновить защиту от вирусов"
+description = "До успешного обновления новые угрозы могут не распознаваться."
+steps = "1. Проверьте подключение к интернету. Если используете VPN или прокси, отключите их и повторите попытку.\n2. Установите все обновления: Параметры > Центр обновления Windows.\n3. Откройте Безопасность Windows и выполните предложенную рекомендацию."
+
+[text.zh]
+title = "无法更新病毒防护"
+description = "在更新成功之前，可能无法识别新的威胁。"
+steps = "1. 请检查网络连接。如果使用了 VPN 或代理，请断开后重试。\n2. 请在 设置 > Windows 更新 中安装所有更新。\n3. 请打开 Windows 安全中心，按照显示的建议操作。"

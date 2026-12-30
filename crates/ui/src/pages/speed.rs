@@ -2,6 +2,7 @@ use crate::main_window::{Approval, Connection, MainWindow, Secret};
 use crate::style::*;
 use gpui::prelude::*;
 use gpui::*;
+use yncorkit_actions::Action;
 use yncorkit_connection::Cause;
 
 impl MainWindow {
@@ -105,6 +106,11 @@ impl MainWindow {
     fn cause_row(&self, cause: Cause, first: bool) -> Div {
         let name = cause.name();
         let heading = self.text(&format!("cause.{name}.title"));
+        let advice = if cause == Cause::Proxy && !Action::Proxy.is_available() {
+            "settings_advice"
+        } else {
+            "advice"
+        };
         let heading = heading.replace("{value}", &cause.value());
         list_row(first)
             .child(icon!("warning").size(px(20.)).text_color(rgb(alert_color())))
@@ -113,7 +119,7 @@ impl MainWindow {
                     .flex_1()
                     .min_w_0()
                     .child(title(14.5, heading.into()))
-                    .child(muted(12.5).child(self.text(&format!("cause.{name}.advice")))),
+                    .child(muted(12.5).child(self.text(&format!("cause.{name}.{advice}")))),
             )
     }
 }

@@ -1,0 +1,863 @@
+// Modified by Longbridge for gpui-fast.
+// Modified by YNCOR for YncorKit.
+use crate::{App, AppContext, GpuiBorrow, VisualContext, Window, seal::Sealed};
+use yncorkit_base::error::{Context as _, Result};
+use gpui_util::collections::FxHashSet;
+use yncorkit_base::locks::RwLock;
+use slotmap::{KeyData, SecondaryMap, SlotMap};
+use std::{
+    any::{Any, TypeId, type_name},
+    cell::RefCell,
+    cmp::Ordering,
+    fmt::{self, Display},
+    hash::{Hash, Hasher},
+    marker::PhantomData,
+    mem,
+    num::NonZeroU64,
+    sync::{
+        Arc, Weak,
+        atomic::{AtomicU64, AtomicUsize, Ordering::SeqCst},
+    },
+    thread::panicking,
+};
+
+use super::Context;
+use crate::util::atomic_incr_if_not_zero;
+
+slotmap::new_key_type! {
+    /// A unique identifier for a entity across the application.
+    pub struct EntityId;
+}
+
+impl From<u64> for EntityId {
+    fn from(value: u64) -> Self {
+        Self(KeyData::from_ffi(value))
+    }
+}
+
+impl EntityId {
+    /// Converts this entity id to a [NonZeroU64]
+    pub fn as_non_zero_u64(self) -> NonZeroU64 {
+        NonZeroU64::new(self.0.as_ffi()).unwrap()
+    }
+
+    /// Converts this entity id to a [u64]
+    pub fn as_u64(self) -> u64 {
+        self.0.as_ffi()
+    }
+}
+
+impl Display for EntityId {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "{}", self.as_u64())
+    }
+}
+
+pub(crate) struct EntityMap {
+    entities: SecondaryMap<EntityId, Box<dyn Any>>,
+    accessed_entities: RefCell<AccessedEntities>,
+    pub(crate) access_log: crate::fast::dependencies::EntityAccessLog,
+    pub(crate) ref_counts: Arc<RwLock<EntityRefCounts>>,
+}
+
+/// The entities accessed during the current draw. An access is recorded only
+/// in the innermost open scope, or in `frame` outside any scope, and a scope's
+/// accesses are added to the one around it when it ends. Each scope therefore
+/// collects exactly what was accessed inside it, without copying what the
+/// draw accessed before it began, and `frame` ends up with every access.
+struct AccessedEntities {
+    /// Every entity accessed during the draw: the window subscribes to
+    /// exactly this set when the draw ends. Accesses outside any scope land
+    /// here directly, and a scope's accesses reach it when the outermost open
+    /// scope ends. It is the innermost set only while no scope is open, and
+    /// unlike a scope it is never ended.
+    frame: FxHashSet<EntityId>,
+    /// The scopes currently recording, innermost last.
+    scopes: Vec<FxHashSet<EntityId>>,
+}
+
+impl AccessedEntities {
+    fn innermost(&mut self) -> &mut FxHashSet<EntityId> {
+        self.scopes.last_mut().unwrap_or(&mut self.frame)
+    }
+}
+
+#[doc(hidden)]
+pub(crate) struct EntityRefCounts {
+    pub(crate) counts: SlotMap<EntityId, AtomicUsize>,
+    dropped_entity_ids: Vec<EntityId>,
+}
+
+pub(super) struct LeaseInner {
+    pub(super) entity: Option<Box<dyn Any>>,
+}
+
+impl EntityMap {
+    pub(super) fn new() -> Self {
+        Self {
+            entities: SecondaryMap::new(),
+            accessed_entities: RefCell::new(AccessedEntities {
+                frame: FxHashSet::default(),
+                scopes: Vec::new(),
+            }),
+            access_log: crate::fast::dependencies::EntityAccessLog::default(),
+            ref_counts: Arc::new(RwLock::new(EntityRefCounts {
+                counts: SlotMap::with_key(),
+                dropped_entity_ids: Vec::new(),
+            })),
+        }
+    }
+
+    #[doc(hidden)]
+    pub(super) fn ref_counts_drop_handle(&self) -> Arc<RwLock<EntityRefCounts>> {
+        self.ref_counts.clone()
+    }
+
+    /// Reserve a slot for an entity, which you can subsequently use with `insert`.
+    pub(super) fn reserve<T: 'static>(&self) -> Slot<T> {
+        let id = self.ref_counts.write().counts.insert(1.into());
+        Slot(Entity::new(id, Arc::downgrade(&self.ref_counts)))
+    }
+
+    /// Insert an entity into a slot obtained by calling `reserve`.
+    pub(super) fn insert<T>(&mut self, slot: Slot<T>, entity: T) -> Entity<T>
+    where
+        T: 'static,
+    {
+        self.accessed_entities
+            .get_mut()
+            .innermost()
+            .insert(slot.entity_id);
+        crate::fast::dependencies::note_access(self, slot.entity_id);
+
+        let handle = slot.0;
+        self.entities.insert(handle.entity_id, Box::new(entity));
+        handle
+    }
+
+    /// Move an entity to the stack.
+    #[track_caller]
+    pub(super) fn lease<T>(&mut self, pointer: &Entity<T>) -> Lease<T> {
+        Lease {
+            inner: self.lease_erased(pointer, type_name::<T>()),
+            id: pointer.entity_id,
+            entity_type: PhantomData,
+        }
+    }
+
+    /// Returns an entity after moving it to the stack.
+    pub(super) fn end_lease<T>(&mut self, lease: Lease<T>) {
+        self.end_lease_erased(lease.id, lease.inner);
+    }
+
+    #[inline(always)]
+    pub(super) fn read<T: 'static>(&self, entity: &Entity<T>) -> &T {
+        self.assert_valid_context(entity);
+        self.read_inner(entity.entity_id)
+            .and_then(|entity| entity.downcast_ref())
+            .unwrap_or_else(|| double_lease_panic("read", type_name::<T>()))
+    }
+
+    #[track_caller]
+    pub(super) fn lease_erased(&mut self, pointer: &AnyEntity, entity_type: &str) -> LeaseInner {
+        self.assert_valid_context(pointer);
+        crate::fast::dependencies::note_update(self, pointer.entity_id);
+        let entity = Some(
+            self.lease_inner(pointer.entity_id)
+                .unwrap_or_else(|| double_lease_panic("update", entity_type)),
+        );
+        LeaseInner { entity }
+    }
+
+    pub(super) fn end_lease_erased(&mut self, entity_id: EntityId, mut lease: LeaseInner) {
+        self.end_lease_inner(entity_id, lease.entity.take().unwrap());
+    }
+
+    fn assert_valid_context(&self, entity: &AnyEntity) {
+        debug_assert!(
+            Weak::ptr_eq(&entity.entity_map, &Arc::downgrade(&self.ref_counts)),
+            "used a entity with the wrong context"
+        );
+    }
+
+    /// Records entities accessed by a reused draw. Entities released since it
+    /// recorded them are skipped, because the window would otherwise subscribe
+    /// to them again after `App` has cleaned up their subscriptions, and
+    /// nothing would clean those up.
+    pub(crate) fn extend_accessed(&mut self, entities: impl IntoIterator<Item = EntityId>) {
+        let ref_counts = self.ref_counts.read();
+        self.accessed_entities.get_mut().innermost().extend(
+            entities
+                .into_iter()
+                .filter(|entity_id| ref_counts.counts.contains_key(*entity_id)),
+        );
+    }
+
+    /// Clears the accessed entities and ends any scope left open.
+    pub(crate) fn clear_accessed(&mut self) {
+        let accessed_entities = self.accessed_entities.get_mut();
+        accessed_entities.scopes.clear();
+        accessed_entities.frame.clear();
+    }
+
+    pub(super) fn push_access_scope(&mut self) {
+        self.accessed_entities
+            .get_mut()
+            .scopes
+            .push(FxHashSet::default());
+    }
+
+    /// Ends the innermost scope, adds its accessed entities to the scope
+    /// around it, and returns them.
+    pub(super) fn pop_access_scope(&mut self) -> FxHashSet<EntityId> {
+        let accessed_entities = self.accessed_entities.get_mut();
+        let Some(scope) = accessed_entities.scopes.pop() else {
+            debug_assert!(false, "popped an access scope that wasn't pushed");
+            return FxHashSet::default();
+        };
+        accessed_entities.innermost().extend(scope.iter().copied());
+        scope
+    }
+
+    /// Takes every entity accessed during the draw, to be handed back with
+    /// [`Self::restore_accessed`].
+    pub(crate) fn take_accessed(&mut self) -> FxHashSet<EntityId> {
+        let accessed_entities = self.accessed_entities.get_mut();
+        debug_assert!(
+            accessed_entities.scopes.is_empty(),
+            "access scope left open"
+        );
+        mem::take(&mut accessed_entities.frame)
+    }
+
+    pub(crate) fn restore_accessed(&mut self, entities: FxHashSet<EntityId>) {
+        self.accessed_entities.get_mut().frame = entities;
+    }
+
+    pub(super) fn take_dropped(&mut self) -> Vec<(EntityId, Box<dyn Any>)> {
+        let ref_counts = &mut *self.ref_counts.write();
+        let dropped_entity_ids = ref_counts.dropped_entity_ids.drain(..);
+        let accessed_entities = self.accessed_entities.get_mut();
+
+        dropped_entity_ids
+            .filter_map(|entity_id| {
+                let count = ref_counts.counts.remove(entity_id).unwrap();
+                debug_assert_eq!(
+                    count.load(SeqCst),
+                    0,
+                    "dropped an entity that was referenced"
+                );
+                accessed_entities.frame.remove(&entity_id);
+                for scope in &mut accessed_entities.scopes {
+                    scope.remove(&entity_id);
+                }
+                crate::fast::dependencies::EntityAccessLog::forget(&mut self.access_log, entity_id);
+                // If the EntityId was allocated with `Context::reserve`,
+                // the entity may not have been inserted.
+                Some((entity_id, self.entities.remove(entity_id)?))
+            })
+            .collect()
+    }
+
+    #[inline(never)]
+    fn read_inner(&self, entity_id: EntityId) -> Option<&dyn Any> {
+        self.accessed_entities
+            .borrow_mut()
+            .innermost()
+            .insert(entity_id);
+        crate::fast::dependencies::note_access(self, entity_id);
+        self.entities.get(entity_id).map(Box::as_ref)
+    }
+
+    #[inline(never)]
+    fn lease_inner(&mut self, entity_id: EntityId) -> Option<Box<dyn Any>> {
+        self.accessed_entities
+            .get_mut()
+            .innermost()
+            .insert(entity_id);
+        self.entities.remove(entity_id)
+    }
+
+    #[inline(never)]
+    fn end_lease_inner(&mut self, entity_id: EntityId, entity: Box<dyn Any>) {
+        self.entities.insert(entity_id, entity);
+    }
+}
+
+#[track_caller]
+fn double_lease_panic(operation: &str, entity_type: &str) -> ! {
+    panic!("cannot {operation} {entity_type} while it is already being updated")
+}
+
+pub(super) struct Lease<T> {
+    pub(super) id: EntityId,
+    inner: LeaseInner,
+    entity_type: PhantomData<T>,
+}
+
+impl<T: 'static> core::ops::Deref for Lease<T> {
+    type Target = T;
+
+    fn deref(&self) -> &Self::Target {
+        self.inner.entity.as_ref().unwrap().downcast_ref().unwrap()
+    }
+}
+
+impl<T: 'static> core::ops::DerefMut for Lease<T> {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        self.inner.entity.as_mut().unwrap().downcast_mut().unwrap()
+    }
+}
+
+impl Drop for LeaseInner {
+    fn drop(&mut self) {
+        if self.entity.is_some() && !panicking() {
+            panic!("Leases must be ended with EntityMap::end_lease")
+        }
+    }
+}
+
+pub(crate) struct Slot<T>(Entity<T>);
+
+yncorkit_base::points_to!(mut [T] Slot<T> => Entity<T>, 0);
+
+/// A dynamically typed reference to a entity, which can be downcast into a `Entity<T>`.
+pub struct AnyEntity {
+    pub(crate) entity_id: EntityId,
+    pub(crate) entity_type: TypeId,
+    entity_map: Weak<RwLock<EntityRefCounts>>,
+}
+
+impl AnyEntity {
+    fn new(
+        id: EntityId,
+        entity_type: TypeId,
+        entity_map: Weak<RwLock<EntityRefCounts>>,
+    ) -> Self {
+        Self {
+            entity_id: id,
+            entity_type,
+            entity_map,
+        }
+    }
+
+    /// Returns the id associated with this entity.
+    #[inline]
+    pub fn entity_id(&self) -> EntityId {
+        self.entity_id
+    }
+
+    /// Returns the [TypeId] associated with this entity.
+    #[inline]
+    pub fn entity_type(&self) -> TypeId {
+        self.entity_type
+    }
+
+    /// Converts this entity handle into a weak variant, which does not prevent it from being released.
+    pub fn downgrade(&self) -> AnyWeakEntity {
+        AnyWeakEntity {
+            entity_id: self.entity_id,
+            entity_type: self.entity_type,
+            entity_ref_counts: self.entity_map.clone(),
+        }
+    }
+
+    /// Converts this entity handle into a strongly-typed entity handle of the given type.
+    /// If this entity handle is not of the specified type, returns itself as an error variant.
+    pub fn downcast<T: 'static>(self) -> Result<Entity<T>, AnyEntity> {
+        if TypeId::of::<T>() == self.entity_type {
+            Ok(Entity {
+                any_entity: self,
+                entity_type: PhantomData,
+            })
+        } else {
+            Err(self)
+        }
+    }
+}
+
+impl Clone for AnyEntity {
+    fn clone(&self) -> Self {
+        if let Some(entity_map) = self.entity_map.upgrade() {
+            let refs = entity_map.read();
+            let count = refs
+                .counts
+                .get(self.entity_id)
+                .expect("detected over-release of a entity");
+            let prev_count = count.fetch_add(1, SeqCst);
+            assert_ne!(prev_count, 0, "Detected over-release of a entity.");
+        }
+
+        Self {
+            entity_id: self.entity_id,
+            entity_type: self.entity_type,
+            entity_map: self.entity_map.clone(),
+        }
+    }
+}
+
+impl Drop for AnyEntity {
+    fn drop(&mut self) {
+        if let Some(entity_map) = self.entity_map.upgrade() {
+            let refs = entity_map.read();
+            let count = refs
+                .counts
+                .get(self.entity_id)
+                .expect("detected over-release of a handle.");
+            let prev_count = count.fetch_sub(1, SeqCst);
+            assert_ne!(prev_count, 0, "Detected over-release of a entity.");
+            if prev_count == 1 {
+                // We were the last reference to this entity, so we can remove it.
+                drop(refs);
+                entity_map.write().dropped_entity_ids.push(self.entity_id);
+            }
+        }
+
+    }
+}
+
+impl<T> From<Entity<T>> for AnyEntity {
+    #[inline]
+    fn from(entity: Entity<T>) -> Self {
+        entity.any_entity
+    }
+}
+
+impl Hash for AnyEntity {
+    #[inline]
+    fn hash<H: Hasher>(&self, state: &mut H) {
+        self.entity_id.hash(state);
+    }
+}
+
+impl PartialEq for AnyEntity {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        self.entity_id == other.entity_id
+    }
+}
+
+impl Eq for AnyEntity {}
+
+impl Ord for AnyEntity {
+    #[inline]
+    fn cmp(&self, other: &Self) -> Ordering {
+        self.entity_id.cmp(&other.entity_id)
+    }
+}
+
+impl PartialOrd for AnyEntity {
+    #[inline]
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+impl std::fmt::Debug for AnyEntity {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("AnyEntity")
+            .field("entity_id", &self.entity_id.as_u64())
+            .finish()
+    }
+}
+
+/// A strong, well-typed reference to a struct which is managed
+/// by GPUI
+pub struct Entity<T> {
+    pub(crate) any_entity: AnyEntity,
+    pub(crate) entity_type: PhantomData<fn(T) -> T>,
+}
+
+yncorkit_base::points_to!(mut [T] Entity<T> => AnyEntity, any_entity);
+
+impl<T> Sealed for Entity<T> {}
+
+impl<T: 'static> Entity<T> {
+    #[inline]
+    fn new(id: EntityId, entity_map: Weak<RwLock<EntityRefCounts>>) -> Self
+    where
+        T: 'static,
+    {
+        Self {
+            any_entity: AnyEntity::new(
+                id,
+                TypeId::of::<T>(),
+                entity_map,
+            ),
+            entity_type: PhantomData,
+        }
+    }
+
+    /// Get the entity ID associated with this entity
+    #[inline]
+    pub fn entity_id(&self) -> EntityId {
+        self.any_entity.entity_id
+    }
+
+    /// Downgrade this entity pointer to a non-retaining weak pointer
+    #[inline]
+    pub fn downgrade(&self) -> WeakEntity<T> {
+        WeakEntity {
+            any_entity: self.any_entity.downgrade(),
+            entity_type: self.entity_type,
+        }
+    }
+
+    /// Convert this into a dynamically typed entity.
+    #[inline]
+    pub fn into_any(self) -> AnyEntity {
+        self.any_entity
+    }
+
+    /// Grab a reference to this entity from the context.
+    #[inline]
+    pub fn read<'a>(&self, cx: &'a App) -> &'a T {
+        cx.entities.read(self)
+    }
+
+    /// Read the entity referenced by this handle with the given function.
+    #[inline]
+    pub fn read_with<R, C: AppContext>(&self, cx: &C, f: impl FnOnce(&T, &App) -> R) -> R {
+        cx.read_entity(self, f)
+    }
+
+    /// Updates the entity referenced by this handle with the given function.
+    #[inline]
+    #[track_caller]
+    pub fn update<R, C: AppContext>(
+        &self,
+        cx: &mut C,
+        update: impl FnOnce(&mut T, &mut Context<T>) -> R,
+    ) -> R {
+        cx.update_entity(self, update)
+    }
+
+    /// Updates the entity referenced by this handle with the given function.
+    #[inline]
+    pub fn as_mut<'a, C: AppContext>(&self, cx: &'a mut C) -> GpuiBorrow<'a, T> {
+        cx.as_mut(self)
+    }
+
+    /// Updates the entity referenced by this handle with the given function.
+    #[track_caller]
+    pub fn write<C: AppContext>(&self, cx: &mut C, value: T) {
+        self.update(cx, |entity, cx| {
+            *entity = value;
+            cx.notify();
+        })
+    }
+
+    /// Updates the entity referenced by this handle with the given function if
+    /// the referenced entity still exists, within a visual context that has a window.
+    /// Returns an error if the window has been closed.
+    #[inline]
+    pub fn update_in<R, C: VisualContext>(
+        &self,
+        cx: &mut C,
+        update: impl FnOnce(&mut T, &mut Window, &mut Context<T>) -> R,
+    ) -> C::Result<R> {
+        cx.update_window_entity(self, update)
+    }
+}
+
+impl<T> Clone for Entity<T> {
+    #[inline]
+    fn clone(&self) -> Self {
+        Self {
+            any_entity: self.any_entity.clone(),
+            entity_type: self.entity_type,
+        }
+    }
+}
+
+impl<T> std::fmt::Debug for Entity<T> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Entity")
+            .field("entity_id", &self.any_entity.entity_id)
+            .field("entity_type", &type_name::<T>())
+            .finish()
+    }
+}
+
+impl<T> Hash for Entity<T> {
+    #[inline]
+    fn hash<H: Hasher>(&self, state: &mut H) {
+        self.any_entity.hash(state);
+    }
+}
+
+impl<T> PartialEq for Entity<T> {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        self.any_entity == other.any_entity
+    }
+}
+
+impl<T> Eq for Entity<T> {}
+
+impl<T> PartialEq<WeakEntity<T>> for Entity<T> {
+    #[inline]
+    fn eq(&self, other: &WeakEntity<T>) -> bool {
+        self.any_entity.entity_id() == other.entity_id()
+    }
+}
+
+impl<T: 'static> Ord for Entity<T> {
+    #[inline]
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
+        self.entity_id().cmp(&other.entity_id())
+    }
+}
+
+impl<T: 'static> PartialOrd for Entity<T> {
+    #[inline]
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+/// A type erased, weak reference to a entity.
+#[derive(Clone)]
+pub struct AnyWeakEntity {
+    pub(crate) entity_id: EntityId,
+    entity_type: TypeId,
+    entity_ref_counts: Weak<RwLock<EntityRefCounts>>,
+}
+
+impl AnyWeakEntity {
+    /// Get the entity ID associated with this weak reference.
+    #[inline]
+    pub fn entity_id(&self) -> EntityId {
+        self.entity_id
+    }
+
+    /// Check if this weak handle can be upgraded, or if the entity has already been dropped
+    pub fn is_upgradable(&self) -> bool {
+        let ref_count = self
+            .entity_ref_counts
+            .upgrade()
+            .and_then(|ref_counts| Some(ref_counts.read().counts.get(self.entity_id)?.load(SeqCst)))
+            .unwrap_or(0);
+        ref_count > 0
+    }
+
+    /// Upgrade this weak entity reference to a strong reference.
+    pub fn upgrade(&self) -> Option<AnyEntity> {
+        let ref_counts = &self.entity_ref_counts.upgrade()?;
+        let ref_counts = ref_counts.read();
+        let ref_count = ref_counts.counts.get(self.entity_id)?;
+
+        if atomic_incr_if_not_zero(ref_count) == 0 {
+            // entity_id is in dropped_entity_ids
+            return None;
+        }
+        drop(ref_counts);
+
+        Some(AnyEntity {
+            entity_id: self.entity_id,
+            entity_type: self.entity_type,
+            entity_map: self.entity_ref_counts.clone(),
+        })
+    }
+
+    /// Creates a weak entity that can never be upgraded.
+    pub fn new_invalid() -> Self {
+        /// To hold the invariant that all ids are unique, and considering that slotmap
+        /// increases their IDs from `0`, we can decrease ours from `u64::MAX` so these
+        /// two will never conflict (u64 is way too large).
+        static UNIQUE_NON_CONFLICTING_ID_GENERATOR: AtomicU64 = AtomicU64::new(u64::MAX);
+        let entity_id = UNIQUE_NON_CONFLICTING_ID_GENERATOR.fetch_sub(1, SeqCst);
+
+        Self {
+            // Safety:
+            //   Docs say this is safe but can be unspecified if slotmap changes the representation
+            //   after `1.0.7`, that said, providing a valid entity_id here is not necessary as long
+            //   as we guarantee that `entity_id` is never used if `entity_ref_counts` equals
+            //   to `Weak::new()` (that is, it's unable to upgrade), that is the invariant that
+            //   actually needs to be hold true.
+            //
+            //   And there is no sane reason to read an entity slot if `entity_ref_counts` can't be
+            //   read in the first place, so we're good!
+            entity_id: entity_id.into(),
+            entity_type: TypeId::of::<()>(),
+            entity_ref_counts: Weak::new(),
+        }
+    }
+}
+
+impl std::fmt::Debug for AnyWeakEntity {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct(type_name::<Self>())
+            .field("entity_id", &self.entity_id)
+            .field("entity_type", &self.entity_type)
+            .finish()
+    }
+}
+
+impl<T> From<WeakEntity<T>> for AnyWeakEntity {
+    #[inline]
+    fn from(entity: WeakEntity<T>) -> Self {
+        entity.any_entity
+    }
+}
+
+impl Hash for AnyWeakEntity {
+    #[inline]
+    fn hash<H: Hasher>(&self, state: &mut H) {
+        self.entity_id.hash(state);
+    }
+}
+
+impl PartialEq for AnyWeakEntity {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        self.entity_id == other.entity_id
+    }
+}
+
+impl Eq for AnyWeakEntity {}
+
+impl Ord for AnyWeakEntity {
+    #[inline]
+    fn cmp(&self, other: &Self) -> Ordering {
+        self.entity_id.cmp(&other.entity_id)
+    }
+}
+
+impl PartialOrd for AnyWeakEntity {
+    #[inline]
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+/// A weak reference to a entity of the given type.
+pub struct WeakEntity<T> {
+    any_entity: AnyWeakEntity,
+    entity_type: PhantomData<fn(T) -> T>,
+}
+
+yncorkit_base::points_to!(mut [T] WeakEntity<T> => AnyWeakEntity, any_entity);
+
+impl<T> std::fmt::Debug for WeakEntity<T> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct(type_name::<Self>())
+            .field("entity_id", &self.any_entity.entity_id)
+            .field("entity_type", &type_name::<T>())
+            .finish()
+    }
+}
+
+impl<T> Clone for WeakEntity<T> {
+    fn clone(&self) -> Self {
+        Self {
+            any_entity: self.any_entity.clone(),
+            entity_type: self.entity_type,
+        }
+    }
+}
+
+impl<T: 'static> WeakEntity<T> {
+    /// Upgrade this weak entity reference into a strong entity reference
+    pub fn upgrade(&self) -> Option<Entity<T>> {
+        Some(Entity {
+            any_entity: self.any_entity.upgrade()?,
+            entity_type: self.entity_type,
+        })
+    }
+
+    /// Updates the entity referenced by this handle with the given function if
+    /// the referenced entity still exists. Returns an error if the entity has
+    /// been released.
+    #[inline(always)]
+    #[track_caller]
+    pub fn update<C, R>(
+        &self,
+        cx: &mut C,
+        update: impl FnOnce(&mut T, &mut Context<T>) -> R,
+    ) -> Result<R>
+    where
+        C: AppContext,
+    {
+        let entity = self.upgrade().context("entity released")?;
+        Ok(cx.update_entity(&entity, update))
+    }
+
+    /// Updates the entity referenced by this handle with the given function if
+    /// the referenced entity still exists, within a visual context that has a window.
+    /// Returns an error if the entity has been released.
+    #[inline(always)]
+    pub fn update_in<C, R>(
+        &self,
+        cx: &mut C,
+        update: impl FnOnce(&mut T, &mut Window, &mut Context<T>) -> R,
+    ) -> Result<R>
+    where
+        C: AppContext,
+    {
+        let entity = self.upgrade().context("entity released")?;
+        cx.with_window(entity.entity_id(), |window, app| {
+            entity.update(app, |entity, cx| update(entity, window, cx))
+        })
+        .context("entity has no current window")
+    }
+
+    /// Reads the entity referenced by this handle with the given function if
+    /// the referenced entity still exists. Returns an error if the entity has
+    /// been released.
+    #[inline(always)]
+    pub fn read_with<C, R>(&self, cx: &C, read: impl FnOnce(&T, &App) -> R) -> Result<R>
+    where
+        C: AppContext,
+    {
+        let entity = self.upgrade().context("entity released")?;
+        Ok(cx.read_entity(&entity, read))
+    }
+
+    /// Create a new weak entity that can never be upgraded.
+    #[inline]
+    pub fn new_invalid() -> Self {
+        Self {
+            any_entity: AnyWeakEntity::new_invalid(),
+            entity_type: PhantomData,
+        }
+    }
+}
+
+impl<T> Hash for WeakEntity<T> {
+    #[inline]
+    fn hash<H: Hasher>(&self, state: &mut H) {
+        self.any_entity.hash(state);
+    }
+}
+
+impl<T> PartialEq for WeakEntity<T> {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        self.any_entity == other.any_entity
+    }
+}
+
+impl<T> Eq for WeakEntity<T> {}
+
+impl<T> PartialEq<Entity<T>> for WeakEntity<T> {
+    #[inline]
+    fn eq(&self, other: &Entity<T>) -> bool {
+        self.entity_id() == other.any_entity.entity_id()
+    }
+}
+
+impl<T: 'static> Ord for WeakEntity<T> {
+    #[inline]
+    fn cmp(&self, other: &Self) -> Ordering {
+        self.entity_id().cmp(&other.entity_id())
+    }
+}
+
+impl<T: 'static> PartialOrd for WeakEntity<T> {
+    #[inline]
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+        Some(self.cmp(other))
+    }
+}
+

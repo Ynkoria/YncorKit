@@ -71,7 +71,8 @@ fn single_program_crash_is_hidden() {
 fn blue_screen_differs_from_power_loss() {
     let power = |code| record("Microsoft-Windows-Kernel-Power", 41, 1, &[code]);
     assert_eq!(scan("System", &[power("0")], true)[0].name, "power_loss");
-    assert_eq!(scan("System", &[power("209")], true)[0].name, "blue_screen");
+    assert_eq!(scan("System", &[power("209")], true)[0].name, "blue_screen_driver");
+    assert_eq!(scan("System", &[power("4242")], true)[0].name, "blue_screen");
 }
 
 #[test]
@@ -83,7 +84,7 @@ fn healthy_volume_notice_is_ignored() {
 
 #[test]
 fn record_without_rule_is_unrecognized() {
-    let result = scan("System", &[record("Volsnap", 36, 1, &[])], true);
+    let result = scan("System", &[record("Unknown Source", 36, 1, &[])], true);
     assert_eq!((result[0].name.as_str(), result[0].status), (UNRECOGNIZED, Status::Unknown));
 }
 
@@ -116,6 +117,6 @@ fn old_problem_is_past_until_it_repeats() {
 
 #[test]
 fn old_unrecognized_record_is_past() {
-    let result = scan("System", &[record("Volsnap", 36, 1000, &[])], true);
+    let result = scan("System", &[record("Unknown Source", 36, 1000, &[])], true);
     assert_eq!(result[0].status, Status::Past);
 }

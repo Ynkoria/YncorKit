@@ -9,28 +9,29 @@ impl ColorPanel {
     pub fn strip(&self, cx: &mut Context<Self>) -> Stateful<Div> {
         let dots = self.recent.iter().skip(1).take(DOTS).map(|color| {
             div()
-                .size(px(10.))
+                .size(px(16.))
                 .rounded_full()
                 .border_1()
                 .border_color(rgba(0x00000066))
                 .bg(rgb(color.number()))
         });
         let name = div()
-            .px(px(8.))
+            .px(px(11.))
+            .py(px(3.))
             .rounded_full()
             .bg(faded(surface_color(), 0xd0))
-            .text_size(font_size(12.))
+            .text_size(font_size(14.))
             .font_weight(FontWeight::MEDIUM)
             .child(self.color.hex());
         let close = div()
             .id("close_colors")
             .role(Role::Button)
             .aria_label(self.text("colors.close", cx))
-            .p(px(4.))
+            .p(px(8.))
             .rounded_full()
             .bg(faded(surface_color(), 0xd0))
             .hover(|style| style.bg(rgb(accent_fill())))
-            .child(icon!("close").size(px(8.)).text_color(rgb(text_color())))
+            .child(icon!("close").size(px(10.)).text_color(rgb(text_color())))
             .on_click(|_, window, cx| {
                 cx.stop_propagation();
                 window.remove_window();
@@ -44,10 +45,10 @@ impl ColorPanel {
             .flex()
             .flex_shrink_0()
             .items_center()
-            .gap(px(5.))
+            .gap(px(7.))
             .when(self.is_open, |strip| strip.h(px(STRIP.1)).rounded_tl(corner_size(11.)))
-            .when(!self.is_open, |strip| strip.flex_1().rounded_l(corner_size(7.)))
-            .px(px(8.))
+            .when(!self.is_open, |strip| strip.flex_1().rounded_l(corner_size(10.)))
+            .px(px(11.))
             .bg(rgb(self.color.number()))
             .cursor_pointer()
             .child(name)

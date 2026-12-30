@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Display"]
+event_ids = [4101]
+days = 7
+min_count = 3
+status = "manual"
+priority = 5
+
+[text.en]
+title = "The display driver keeps stopping"
+description = "The display driver stopped and recovered several times."
+steps = "Update your graphics driver from the manufacturer's website."
+
+[text.tr]
+title = "Ekran sürücüsü sık sık duruyor"
+description = "Ekran sürücüsü birkaç kez durdu ve kendini toparladı."
+steps = "Ekran kartınızın sürücüsünü üreticisinin sitesinden güncelleyin."
+
+[text.de]
+title = "Der Grafiktreiber stürzt immer wieder ab"
+description = "Der Grafiktreiber wurde mehrmals beendet und wiederhergestellt."
+steps = "Aktualisieren Sie den Grafiktreiber von der Website des Herstellers."
+
+[text.es]
+title = "El controlador de pantalla se detiene a menudo"
+description = "El controlador de pantalla se detuvo y se recuperó varias veces."
+steps = "Actualiza el controlador gráfico desde la web del fabricante."
+
+[text.fr]
+title = "Le pilote d'affichage s'arrête sans cesse"
+description = "Le pilote d'affichage s'est arrêté et rétabli plusieurs fois."
+steps = "Mettez à jour le pilote graphique depuis le site du fabricant."
+
+[text.ja]
+title = "ディスプレイドライバーがたびたび停止しています"
+description = "ディスプレイドライバーが何度か停止し、回復しました。"
+steps = "メーカーのサイトからグラフィックドライバーを更新してください。"
+
+[text.ko]
+title = "디스플레이 드라이버가 계속 중지됨"
+description = "디스플레이 드라이버가 여러 번 중지되었다가 복구되었습니다."
+steps = "제조사 웹사이트에서 그래픽 드라이버를 업데이트하세요."
+
+[text.pt]
+title = "O driver de vídeo para com frequência"
+description = "O driver de vídeo parou e se recuperou várias vezes."
+steps = "Atualize o driver de vídeo pelo site do fabricante."
+
+[text.ru]
+title = "Драйвер экрана часто останавливается"
+description = "Драйвер экрана несколько раз останавливался и восстанавливался."
+steps = "Обновите драйвер видеокарты с сайта производителя."
+
+[text.zh]
+title = "显示驱动程序反复停止"
+description = "显示驱动程序多次停止并恢复。"
+steps = "请从厂商网站更新显卡驱动程序。"

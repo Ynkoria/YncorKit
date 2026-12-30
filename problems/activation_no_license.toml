@@ -1,0 +1,59 @@
+[rule]
+channel = "Application"
+sources = ["Microsoft-Windows-Security-SPP"]
+event_ids = [8198]
+days = 7
+min_count = 1
+status = "manual"
+priority = 5
+contains_any = ["hr=0x803f7001", "0x803f7001", "hr=0x800704cf", "0x800704cf", "hr=0xc004f211", "0xc004f211", "hr=0xc004f213", "0xc004f213"]
+
+[text.en]
+title = "Windows has no valid license on this computer"
+description = "Windows could not be activated. This often happens after a part such as the motherboard was replaced, or when no product key was entered."
+steps = "1. In Settings > System > Activation, choose Troubleshoot. After a hardware change, sign in with the Microsoft account you used before.\n2. In Settings > System > Activation, choose Change product key and enter the key that belongs to this Windows edition."
+
+[text.tr]
+title = "Windows bu bilgisayarda geçerli bir lisans bulamadı"
+description = "Windows etkinleştirilemedi. Bu, çoğunlukla anakart gibi bir parça değiştikten sonra veya ürün anahtarı girilmediğinde olur."
+steps = "1. Ayarlar > Sistem > Etkinleştirme bölümünde Sorun gider'i seçin. Donanım değiştirdiyseniz daha önce kullandığınız Microsoft hesabıyla oturum açın.\n2. Ayarlar > Sistem > Etkinleştirme bölümünde Ürün anahtarını değiştir'i seçip bu Windows sürümüne ait anahtarı girin."
+
+[text.de]
+title = "Windows hat auf diesem Computer keine gültige Lizenz"
+description = "Windows konnte nicht aktiviert werden. Das passiert oft nach dem Austausch eines Teils wie der Hauptplatine oder wenn kein Product Key eingegeben wurde."
+steps = "1. Wählen Sie unter Einstellungen > System > Aktivierung die Option Problembehandlung. Melden Sie sich nach einem Hardwaretausch mit Ihrem bisherigen Microsoft-Konto an.\n2. Wählen Sie unter Einstellungen > System > Aktivierung die Option Product Key ändern und geben Sie den Schlüssel für diese Windows-Edition ein."
+
+[text.es]
+title = "Windows no tiene una licencia válida en este equipo"
+description = "No se pudo activar Windows. Suele ocurrir tras cambiar una pieza como la placa base o cuando no se escribió ninguna clave de producto."
+steps = "1. En Configuración > Sistema > Activación, elige Solucionar problemas. Si cambiaste el hardware, inicia sesión con la cuenta Microsoft que usabas antes.\n2. En Configuración > Sistema > Activación, elige Cambiar la clave de producto y escribe la clave que corresponde a esta edición de Windows."
+
+[text.fr]
+title = "Windows n'a pas de licence valide sur cet ordinateur"
+description = "Windows n'a pas pu être activé. Cela arrive souvent après le remplacement d'une pièce comme la carte mère, ou si aucune clé n'a été saisie."
+steps = "1. Dans Paramètres > Système > Activation, choisissez Résoudre les problèmes. Après un changement de matériel, connectez-vous avec le compte Microsoft utilisé auparavant.\n2. Dans Paramètres > Système > Activation, choisissez Changer la clé de produit (Product Key) et saisissez la clé correspondant à cette édition de Windows."
+
+[text.ja]
+title = "このパソコンに有効な Windows ライセンスがありません"
+description = "Windows のライセンス認証ができませんでした。マザーボードなどの部品を交換した後や、プロダクト キーを入力していない場合によく起こります。"
+steps = "1. [設定] > [システム] > [ライセンス認証] で [トラブルシューティング] を選んでください。部品を交換した場合は、以前使っていた Microsoft アカウントでサインインしてください。\n2. [設定] > [システム] > [ライセンス認証] で [プロダクト キーを変更する] を選び、この Windows のエディションに合うキーを入力してください。"
+
+[text.ko]
+title = "이 컴퓨터에 유효한 Windows 라이선스가 없습니다"
+description = "Windows 정품 인증을 하지 못했습니다. 메인보드 같은 부품을 바꾼 뒤나 제품 키를 입력하지 않았을 때 자주 발생합니다."
+steps = "1. 설정 > 시스템 > 정품 인증에서 문제 해결을 선택하세요. 하드웨어를 바꾼 경우 이전에 쓰던 Microsoft 계정으로 로그인하세요.\n2. 설정 > 시스템 > 정품 인증에서 제품 키 변경을 선택하고 이 Windows 버전에 맞는 키를 입력하세요."
+
+[text.pt]
+title = "O Windows não tem uma licença válida neste computador"
+description = "Não foi possível ativar o Windows. Isso costuma ocorrer após a troca de uma peça como a placa-mãe ou quando nenhuma chave foi digitada."
+steps = "1. Em Configurações > Sistema > Ativação, escolha Solução de Problemas. Depois de trocar o hardware, entre com a conta Microsoft que você usava antes.\n2. Em Configurações > Sistema > Ativação, escolha Alterar a chave do produto e digite a chave desta edição do Windows."
+
+[text.ru]
+title = "На этом компьютере нет действительной лицензии Windows"
+description = "Не удалось активировать Windows. Так часто бывает после замены детали, например материнской платы, или если ключ продукта не введён."
+steps = "1. В разделе Параметры > Система > Активация выберите Устранение неполадок. После замены оборудования войдите в прежнюю учётную запись Microsoft.\n2. В разделе Параметры > Система > Активация выберите Изменить ключ продукта и введите ключ для этого выпуска Windows."
+
+[text.zh]
+title = "此电脑上没有有效的 Windows 许可证"
+description = "Windows 未能激活。这通常发生在更换主板等部件之后，或没有输入产品密钥时。"
+steps = "1. 在“设置”>“系统”>“激活”中选择“疑难解答”。如果更换过硬件，请使用以前的 Microsoft 帐户登录。\n2. 在“设置”>“系统”>“激活”中选择“更改产品密钥”，输入与此 Windows 版本相符的密钥。"

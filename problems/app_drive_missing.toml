@@ -1,0 +1,74 @@
+[rule]
+channel = "Microsoft-Windows-AppXDeploymentServer/Operational"
+sources = ["Microsoft-Windows-AppXDeployment-Server"]
+event_ids = [401, 404]
+days = 7
+min_count = 1
+status = "manual"
+priority = 5
+contains_any = ["0x80073d0d", "0x80073d3f"]
+group_by = 1
+
+[rule.resolved_by]
+event_id = 400
+index = 1
+
+[text.en]
+title = "The drive chosen for apps is not connected"
+description = "{subject}\nWindows wanted to install or update an app on a drive that it could not find."
+steps = "1. Connect the missing drive again. If you no longer have it, choose another drive in Settings > System > Storage > Advanced storage settings > Where new content is saved.\n2. Install or update the app again from where you got it, for example Microsoft Store or the website of its maker."
+private = "An app"
+
+[text.tr]
+title = "Uygulamalar için seçilen sürücü bağlı değil"
+description = "{subject}\nWindows bir uygulamayı bulamadığı bir sürücüye kurmak veya orada güncellemek istedi."
+steps = "1. Eksik sürücüyü yeniden bağlayın. Artık yoksa Ayarlar > Sistem > Depolama > Gelişmiş depolama ayarları > Yeni içeriğin kaydedildiği yer bölümünde başka bir sürücü seçin.\n2. Uygulamayı aldığınız yerden, örneğin Microsoft Store'dan veya üreticisinin sitesinden yeniden kurun ya da güncelleyin."
+private = "Bir uygulama"
+
+[text.de]
+title = "Das für Apps gewählte Laufwerk ist nicht angeschlossen"
+description = "{subject}\nWindows wollte eine App auf einem Laufwerk installieren oder aktualisieren, das es nicht finden konnte."
+steps = "1. Schließen Sie das fehlende Laufwerk wieder an. Ist es nicht mehr vorhanden, wählen Sie unter Einstellungen > System > Speicher > Erweiterte Speichereinstellungen > Speicherort für neue Inhalte ein anderes.\n2. Installieren oder aktualisieren Sie die App erneut dort, woher Sie sie haben, zum Beispiel über den Microsoft Store oder die Website des Herstellers."
+private = "Eine App"
+
+[text.es]
+title = "La unidad elegida para las aplicaciones no está conectada"
+description = "{subject}\nWindows quiso instalar o actualizar una aplicación en una unidad que no encontró."
+steps = "1. Vuelve a conectar la unidad que falta. Si ya no la tienes, elige otra en Configuración > Sistema > Almacenamiento > Configuración avanzada de almacenamiento > Dónde se guarda el contenido nuevo.\n2. Vuelve a instalar o actualizar la aplicación desde donde la obtuviste, por ejemplo Microsoft Store o el sitio de su fabricante."
+private = "Una aplicación"
+
+[text.fr]
+title = "Le lecteur choisi pour les applications n'est pas connecté"
+description = "{subject}\nWindows a voulu installer ou mettre à jour une application sur un lecteur introuvable."
+steps = "1. Rebranchez le lecteur manquant. Si vous ne l'avez plus, choisissez-en un autre dans Paramètres > Système > Stockage > Paramètres de stockage avancés > Emplacement d'enregistrement du nouveau contenu.\n2. Réinstallez ou mettez à jour l'application depuis sa source, par exemple le Microsoft Store ou le site de son éditeur."
+private = "Une application"
+
+[text.ja]
+title = "アプリの保存先に選んだドライブが接続されていません"
+description = "{subject}\nWindows は、見つからないドライブにアプリをインストールまたは更新しようとしました。"
+steps = "1. 見つからないドライブを接続し直してください。もうない場合は、[設定] > [システム] > [ストレージ] > [ストレージの詳細設定] > [新しいコンテンツの保存先] で別のドライブを選んでください。\n2. Microsoft Store や開発元のサイトなど、アプリの入手元からもう一度インストールまたは更新してください。"
+private = "アプリ"
+
+[text.ko]
+title = "앱용으로 선택한 드라이브가 연결되어 있지 않습니다"
+description = "{subject}\nWindows가 찾을 수 없는 드라이브에 앱을 설치하거나 업데이트하려고 했습니다."
+steps = "1. 없어진 드라이브를 다시 연결하세요. 더 이상 없다면 설정 > 시스템 > 저장소 > 고급 저장소 설정 > 새 콘텐츠가 저장되는 곳에서 다른 드라이브를 선택하세요.\n2. Microsoft Store나 제작사 웹사이트 등 앱을 받은 곳에서 앱을 다시 설치하거나 업데이트하세요."
+private = "앱"
+
+[text.pt]
+title = "A unidade escolhida para aplicativos não está conectada"
+description = "{subject}\nO Windows tentou instalar ou atualizar um aplicativo em uma unidade que não encontrou."
+steps = "1. Conecte de novo a unidade que falta. Se não a tiver mais, escolha outra em Configurações > Sistema > Armazenamento > Configurações avançadas de armazenamento > Onde o novo conteúdo é salvo.\n2. Instale ou atualize o aplicativo novamente de onde você o obteve, por exemplo a Microsoft Store ou o site do fabricante."
+private = "Um aplicativo"
+
+[text.ru]
+title = "Диск, выбранный для приложений, не подключён"
+description = "{subject}\nWindows пыталась установить или обновить приложение на диске, который не удалось найти."
+steps = "1. Снова подключите недостающий диск. Если его больше нет, выберите другой в разделе Параметры > Система > Память > Дополнительные параметры хранилища > Место сохранения нового содержимого.\n2. Снова установите или обновите приложение оттуда, где вы его взяли, например из Microsoft Store или с сайта разработчика."
+private = "Приложение"
+
+[text.zh]
+title = "为应用选择的驱动器未连接"
+description = "{subject}\nWindows 想在一个找不到的驱动器上安装或更新应用。"
+steps = "1. 重新连接缺少的驱动器。如果已没有该驱动器，请在“设置”>“系统”>“存储”>“高级存储设置”>“保存新内容的地方”中选择其他驱动器。\n2. 从获取该应用的地方重新安装或更新，例如 Microsoft Store 或开发商网站。"
+private = "某个应用"

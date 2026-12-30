@@ -1,0 +1,69 @@
+[rule]
+channel = "Application"
+sources = ["ESENT"]
+event_ids = [508, 509, 510, 533]
+days = 7
+min_count = 10
+status = "manual"
+priority = 7
+group_by = 0
+
+[text.en]
+title = "The disk often makes programs wait"
+description = "{subject}\nA read or write took much longer than normal. The disk may be busy, old or failing."
+steps = "1. Close programs you do not use, especially those with many tabs or large files open.\n2. In File Explorer, right-click the drive and choose Properties > Tools > Check.\n3. Install the latest driver from the website of the computer or device manufacturer."
+private = "A program"
+
+[text.tr]
+title = "Disk programları sık sık bekletiyor"
+description = "{subject}\nBir okuma veya yazma normalden çok uzun sürdü. Disk meşgul, eski veya bozulmakta olabilir."
+steps = "1. Kullanmadığınız programları, özellikle çok sekmesi veya büyük dosyaları açık olanları kapatın.\n2. Dosya Gezgini'nde sürücüye sağ tıklayıp Özellikler > Araçlar > Denetle'yi seçin.\n3. Bilgisayarın veya aygıtın üreticisinin sitesinden en yeni sürücüyü yükleyin."
+private = "Bir program"
+
+[text.de]
+title = "Der Datenträger lässt Programme oft warten"
+description = "{subject}\nEin Lese- oder Schreibvorgang dauerte viel länger als üblich. Der Datenträger ist ausgelastet, alt oder defekt."
+steps = "1. Schließen Sie nicht benötigte Programme, vor allem solche mit vielen Tabs oder großen Dateien.\n2. Klicken Sie im Explorer mit der rechten Maustaste auf das Laufwerk und wählen Sie Eigenschaften > Tools > Prüfen.\n3. Installieren Sie den neuesten Treiber von der Website des Computer- oder Geräteherstellers."
+private = "Ein Programm"
+
+[text.es]
+title = "El disco hace esperar a menudo a los programas"
+description = "{subject}\nUna lectura o escritura tardó mucho más de lo normal. El disco puede estar ocupado, ser antiguo o estar fallando."
+steps = "1. Cierra los programas que no uses, sobre todo los que tengan muchas pestañas o archivos grandes abiertos.\n2. En el Explorador de archivos, haz clic derecho en la unidad y elige Propiedades > Herramientas > Comprobar.\n3. Instala el controlador más reciente desde el sitio web del fabricante del equipo o del dispositivo."
+private = "Un programa"
+
+[text.fr]
+title = "Le disque fait souvent attendre les programmes"
+description = "{subject}\nUne lecture ou écriture a duré bien plus que la normale. Le disque est peut-être occupé, ancien ou défaillant."
+steps = "1. Fermez les programmes inutilisés, surtout ceux avec beaucoup d'onglets ou de gros fichiers ouverts.\n2. Dans l'Explorateur, faites un clic droit sur le lecteur et choisissez Propriétés > Outils > Vérifier.\n3. Installez le dernier pilote depuis le site du fabricant de l'ordinateur ou du périphérique."
+private = "Un programme"
+
+[text.ja]
+title = "ディスクの応答待ちが頻繁に発生しています"
+description = "{subject}\n読み書きに通常よりかなり長い時間がかかりました。ディスクが混雑しているか、古いか、故障しかけています。"
+steps = "1. 使っていないプログラム、特に多くのタブや大きなファイルを開いているものを閉じてください。\n2. エクスプローラーでドライブを右クリックし、プロパティ > ツール > チェック を選んでください。\n3. パソコンまたは機器のメーカーのサイトから最新のドライバーをインストールしてください。"
+private = "プログラム"
+
+[text.ko]
+title = "디스크 때문에 프로그램이 자주 기다림"
+description = "{subject}\n읽기나 쓰기가 평소보다 훨씬 오래 걸렸습니다. 디스크가 바쁘거나 오래되었거나 고장 나는 중일 수 있습니다."
+steps = "1. 사용하지 않는 프로그램, 특히 탭이 많거나 큰 파일을 연 프로그램을 닫으세요.\n2. 파일 탐색기에서 드라이브를 마우스 오른쪽 단추로 클릭하고 속성 > 도구 > 검사를 선택하세요.\n3. 컴퓨터 또는 장치 제조업체 웹사이트에서 최신 드라이버를 설치하세요."
+private = "프로그램"
+
+[text.pt]
+title = "O disco faz os programas esperarem com frequência"
+description = "{subject}\nUma leitura ou gravação demorou muito mais que o normal. O disco pode estar ocupado, velho ou falhando."
+steps = "1. Feche programas que não usa, principalmente os com muitas abas ou arquivos grandes abertos.\n2. No Explorador de Arquivos, clique com o botão direito na unidade e escolha Propriedades > Ferramentas > Verificar.\n3. Instale o driver mais recente do site do fabricante do computador ou do dispositivo."
+private = "Um programa"
+
+[text.ru]
+title = "Программы часто ждут диск"
+description = "{subject}\nЧтение или запись заняли намного больше времени, чем обычно. Диск может быть занят, стар или неисправен."
+steps = "1. Закройте ненужные программы, особенно с множеством вкладок или большими файлами.\n2. В Проводнике щёлкните диск правой кнопкой и выберите Свойства > Сервис > Проверить.\n3. Установите новейший драйвер с сайта производителя компьютера или устройства."
+private = "Программа"
+
+[text.zh]
+title = "程序经常需要等待磁盘"
+description = "{subject}\n读取或写入耗时远超正常。磁盘可能繁忙、老旧或即将损坏。"
+steps = "1. 请关闭不使用的程序，尤其是打开了大量标签页或大文件的程序。\n2. 在文件资源管理器中右键单击该驱动器，选择 属性 > 工具 > 检查。\n3. 请从电脑或设备制造商的网站安装最新的驱动程序。"
+private = "某个程序"

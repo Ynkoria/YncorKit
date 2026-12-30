@@ -1,0 +1,74 @@
+[rule]
+channel = "Microsoft-Windows-AppXDeploymentServer/Operational"
+sources = ["Microsoft-Windows-AppXDeployment-Server"]
+event_ids = [401, 404]
+days = 7
+min_count = 1
+status = "manual"
+priority = 6
+contains_any = ["0x80073d10"]
+group_by = 1
+
+[rule.resolved_by]
+event_id = 400
+index = 1
+
+[text.en]
+title = "An app is not made for the processor of this computer"
+description = "{subject}\nThere are separate versions of apps for different processor types, and the wrong one was chosen."
+steps = "Look at System type in Settings > System > About and download the version of the app made for it, for example x64 or ARM64."
+private = "An app"
+
+[text.tr]
+title = "Bir uygulama bu bilgisayarın işlemcisine uygun değil"
+description = "{subject}\nUygulamaların farklı işlemci türleri için ayrı sürümleri vardır ve yanlış sürüm seçilmiş."
+steps = "Ayarlar > Sistem > Hakkında bölümünde Sistem türü'ne bakın ve uygulamanın ona uygun sürümünü indirin, örneğin x64 veya ARM64."
+private = "Bir uygulama"
+
+[text.de]
+title = "Eine App ist nicht für den Prozessor dieses Computers gemacht"
+description = "{subject}\nFür verschiedene Prozessortypen gibt es eigene App-Versionen, und es wurde die falsche gewählt."
+steps = "Sehen Sie unter Einstellungen > System > Info beim Systemtyp nach und laden Sie die passende Version der App, zum Beispiel x64 oder ARM64."
+private = "Eine App"
+
+[text.es]
+title = "Una aplicación no es para el procesador de este equipo"
+description = "{subject}\nHay versiones distintas para cada tipo de procesador y se eligió la equivocada."
+steps = "Mira el Tipo de sistema en Configuración > Sistema > Acerca de y descarga la versión de la aplicación adecuada, por ejemplo x64 o ARM64."
+private = "Una aplicación"
+
+[text.fr]
+title = "Une application n'est pas conçue pour le processeur de cet ordinateur"
+description = "{subject}\nIl existe des versions différentes selon le type de processeur, et la mauvaise a été choisie."
+steps = "Regardez le Type du système dans Paramètres > Système > Informations système et téléchargez la version adaptée de l'application, par exemple x64 ou ARM64."
+private = "Une application"
+
+[text.ja]
+title = "アプリがこのパソコンのプロセッサに対応していません"
+description = "{subject}\nアプリにはプロセッサの種類ごとに別の版があり、違うものが選ばれています。"
+steps = "[設定] > [システム] > [バージョン情報] の [システムの種類] を確認し、x64 や ARM64 など、それに合ったアプリをダウンロードしてください。"
+private = "アプリ"
+
+[text.ko]
+title = "앱이 이 컴퓨터의 프로세서용이 아닙니다"
+description = "{subject}\n앱은 프로세서 종류마다 버전이 따로 있는데 다른 버전이 선택되었습니다."
+steps = "설정 > 시스템 > 정보에서 시스템 종류를 확인하고 x64나 ARM64처럼 그에 맞는 앱을 받으세요."
+private = "앱"
+
+[text.pt]
+title = "Um aplicativo não foi feito para o processador deste computador"
+description = "{subject}\nHá versões diferentes para cada tipo de processador, e a errada foi escolhida."
+steps = "Veja o Tipo de sistema em Configurações > Sistema > Sobre e baixe a versão adequada do aplicativo, por exemplo x64 ou ARM64."
+private = "Um aplicativo"
+
+[text.ru]
+title = "Приложение не предназначено для процессора этого компьютера"
+description = "{subject}\nДля разных типов процессоров есть отдельные версии приложений, и была выбрана не та."
+steps = "Посмотрите Тип системы в разделе Параметры > Система > О системе и скачайте подходящую версию приложения, например x64 или ARM64."
+private = "Приложение"
+
+[text.zh]
+title = "某个应用不适用于此电脑的处理器"
+description = "{subject}\n应用针对不同处理器类型有不同版本，所选版本不正确。"
+steps = "在“设置”>“系统”>“系统信息”中查看“系统类型”，下载与之相符的应用版本，例如 x64 或 ARM64。"
+private = "某个应用"

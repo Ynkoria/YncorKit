@@ -9,5 +9,5 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
-png.workspace = true
+yncorkit-picture.workspace = true
 yncorkit-platform.workspace = true

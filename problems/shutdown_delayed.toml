@@ -1,0 +1,69 @@
+[rule]
+channel = "System"
+sources = ["winsrvext"]
+event_ids = [100, 101]
+days = 7
+min_count = 5
+status = "manual"
+priority = 8
+group_by = 0
+
+[text.en]
+title = "A program often delays shutdown"
+description = "{subject}\nClose this program yourself before you shut down."
+steps = "Update or reinstall the program it belongs to. If you no longer need it, uninstall it in Settings > Apps."
+private = "A program"
+
+[text.tr]
+title = "Bir program kapanmayı sık sık geciktiriyor"
+description = "{subject}\nBilgisayarı kapatmadan önce bu programı kendiniz kapatın."
+steps = "Ait olduğu programı güncelleyin veya yeniden kurun. Artık gerekmiyorsa Ayarlar > Uygulamalar bölümünden kaldırın."
+private = "Bir program"
+
+[text.de]
+title = "Ein Programm verzögert oft das Herunterfahren"
+description = "{subject}\nSchließen Sie dieses Programm selbst, bevor Sie herunterfahren."
+steps = "Aktualisieren oder installieren Sie das zugehörige Programm neu. Brauchen Sie es nicht mehr, deinstallieren Sie es unter Einstellungen > Apps."
+private = "Ein Programm"
+
+[text.es]
+title = "Un programa retrasa a menudo el apagado"
+description = "{subject}\nCierra tú mismo este programa antes de apagar."
+steps = "Actualiza o reinstala el programa al que pertenece. Si ya no lo necesitas, desinstálalo en Configuración > Aplicaciones."
+private = "Un programa"
+
+[text.fr]
+title = "Un programme retarde souvent l'arrêt"
+description = "{subject}\nFermez vous-même ce programme avant d'arrêter l'ordinateur."
+steps = "Mettez à jour ou réinstallez le programme concerné. Si vous n'en avez plus besoin, désinstallez-le dans Paramètres > Applications."
+private = "Un programme"
+
+[text.ja]
+title = "プログラムがシャットダウンを頻繁に遅らせています"
+description = "{subject}\nシャットダウンの前に、このプログラムを自分で閉じてください。"
+steps = "該当するプログラムを更新するか、再インストールしてください。不要な場合は、設定 > アプリ でアンインストールしてください。"
+private = "プログラム"
+
+[text.ko]
+title = "프로그램이 종료를 자주 지연시킴"
+description = "{subject}\n종료하기 전에 이 프로그램을 직접 닫으세요."
+steps = "해당 프로그램을 업데이트하거나 다시 설치하세요. 더 이상 필요 없으면 설정 > 앱에서 제거하세요."
+private = "프로그램"
+
+[text.pt]
+title = "Um programa atrasa o desligamento com frequência"
+description = "{subject}\nFeche este programa antes de desligar."
+steps = "Atualize ou reinstale o programa correspondente. Se não precisar mais dele, desinstale em Configurações > Aplicativos."
+private = "Um programa"
+
+[text.ru]
+title = "Программа часто задерживает выключение"
+description = "{subject}\nЗакрывайте эту программу сами перед выключением."
+steps = "Обновите или переустановите соответствующую программу. Если она больше не нужна, удалите её: Параметры > Приложения."
+private = "Программа"
+
+[text.zh]
+title = "某个程序经常延迟关机"
+description = "{subject}\n关机前请自行关闭此程序。"
+steps = "请更新或重新安装所属的程序。如果不再需要，请在 设置 > 应用 中卸载。"
+private = "某个程序"

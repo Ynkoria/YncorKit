@@ -25,7 +25,7 @@ impl WheelWindow {
             .problems()
             .take(MAX_PROBLEMS)
             .map(|finding| {
-                let texts = (main.finding_text(finding, "title"), main.when_seen(finding));
+                let texts = (main.finding_text(finding, |text| &text.title), main.when_seen(finding));
                 (finding.clone(), texts)
             })
             .collect();

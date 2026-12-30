@@ -1,0 +1,59 @@
+[rule]
+channel = "Application"
+sources = ["Microsoft-Windows-Security-SPP"]
+event_ids = [8198]
+days = 7
+min_count = 1
+status = "manual"
+priority = 5
+contains_any = ["hr=0xc004f210", "0xc004f210", "hr=0xc004f212", "0xc004f212", "hr=0xc004f034", "0xc004f034", "hr=0xc004e016", "0xc004e016", "hr=0xc004f00f", "0xc004f00f"]
+
+[text.en]
+title = "The product key belongs to a different Windows edition"
+description = "Windows could not be activated because its edition, such as Home or Pro, does not match the key."
+steps = "1. In Settings > System > Activation, choose Change product key and enter the key that belongs to this Windows edition.\n2. If the key is still refused, contact the place where you bought it."
+
+[text.tr]
+title = "Ürün anahtarı başka bir Windows sürümüne ait"
+description = "Home veya Pro gibi Windows sürümü anahtarla uyuşmadığı için Windows etkinleştirilemedi."
+steps = "1. Ayarlar > Sistem > Etkinleştirme bölümünde Ürün anahtarını değiştir'i seçip bu Windows sürümüne ait anahtarı girin.\n2. Anahtar yine reddedilirse satın aldığınız yere başvurun."
+
+[text.de]
+title = "Der Product Key gehört zu einer anderen Windows-Edition"
+description = "Windows konnte nicht aktiviert werden, weil die Edition, etwa Home oder Pro, nicht zum Schlüssel passt."
+steps = "1. Wählen Sie unter Einstellungen > System > Aktivierung die Option Product Key ändern und geben Sie den Schlüssel für diese Windows-Edition ein.\n2. Wird der Schlüssel weiterhin abgelehnt, wenden Sie sich an den Verkäufer."
+
+[text.es]
+title = "La clave de producto es de otra edición de Windows"
+description = "No se pudo activar Windows porque su edición, como Home o Pro, no coincide con la clave."
+steps = "1. En Configuración > Sistema > Activación, elige Cambiar la clave de producto y escribe la clave que corresponde a esta edición de Windows.\n2. Si la clave se sigue rechazando, contacta con quien te la vendió."
+
+[text.fr]
+title = "La clé de produit correspond à une autre édition de Windows"
+description = "Windows n'a pas pu être activé, car son édition, par exemple Famille ou Professionnel, ne correspond pas à la clé."
+steps = "1. Dans Paramètres > Système > Activation, choisissez Changer la clé de produit (Product Key) et saisissez la clé correspondant à cette édition de Windows.\n2. Si la clé est toujours refusée, contactez le vendeur."
+
+[text.ja]
+title = "プロダクト キーが別のエディションの Windows のものです"
+description = "Home や Pro などのエディションがキーと合わないため、Windows のライセンス認証ができませんでした。"
+steps = "1. [設定] > [システム] > [ライセンス認証] で [プロダクト キーを変更する] を選び、この Windows のエディションに合うキーを入力してください。\n2. それでもキーが拒否される場合は、購入先に問い合わせてください。"
+
+[text.ko]
+title = "제품 키가 다른 Windows 버전용입니다"
+description = "Home나 Pro 같은 Windows 버전이 키와 맞지 않아 정품 인증을 하지 못했습니다."
+steps = "1. 설정 > 시스템 > 정품 인증에서 제품 키 변경을 선택하고 이 Windows 버전에 맞는 키를 입력하세요.\n2. 키가 계속 거부되면 구입한 곳에 문의하세요."
+
+[text.pt]
+title = "A chave do produto é de outra edição do Windows"
+description = "Não foi possível ativar o Windows porque a edição, como Home ou Pro, não corresponde à chave."
+steps = "1. Em Configurações > Sistema > Ativação, escolha Alterar a chave do produto e digite a chave desta edição do Windows.\n2. Se a chave continuar sendo recusada, fale com quem a vendeu."
+
+[text.ru]
+title = "Ключ продукта относится к другому выпуску Windows"
+description = "Не удалось активировать Windows: выпуск, например «Домашняя» или «Pro», не соответствует ключу."
+steps = "1. В разделе Параметры > Система > Активация выберите Изменить ключ продукта и введите ключ для этого выпуска Windows.\n2. Если ключ снова отклонён, обратитесь к продавцу."
+
+[text.zh]
+title = "产品密钥属于其他 Windows 版本"
+description = "Windows 未能激活，因为其版本（如家庭版或专业版）与密钥不符。"
+steps = "1. 在“设置”>“系统”>“激活”中选择“更改产品密钥”，输入与此 Windows 版本相符的密钥。\n2. 如果密钥仍被拒绝，请联系购买处。"

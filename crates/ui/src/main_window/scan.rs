@@ -1,6 +1,7 @@
 use gpui::*;
 use std::time::SystemTime;
 use super::MainWindow;
+use yncorkit_actions::Action;
 use yncorkit_scan::{ALL_CHECKS, Check, Finding, Status, sort_findings};
 
 #[derive(Default)]
@@ -29,7 +30,7 @@ impl Scan {
 
     fn add_result(&mut self, check: Check, result: Option<Vec<Finding>>) {
         match result {
-            Some(findings) => self.findings.extend(findings),
+            Some(findings) => self.findings.extend(findings.into_iter().map(with_honest_status)),
             None => self.failed.push(check),
         }
         sort_findings(&mut self.findings);
@@ -38,6 +39,13 @@ impl Scan {
             self.finished_at = Some(SystemTime::now());
         }
     }
+}
+
+fn with_honest_status(mut finding: Finding) -> Finding {
+    if finding.status == Status::Fixable && Action::repair_of(&finding.name).is_none() {
+        finding.status = Status::Manual;
+    }
+    finding
 }
 
 impl MainWindow {
@@ -60,6 +68,9 @@ impl MainWindow {
             let result = job.await.ok().flatten();
             let _ = this.update(cx, |this, cx| {
                 this.scan.add_result(check, result);
+                if !this.scan.is_running() {
+                    this.scan_finished();
+                }
                 cx.notify();
             });
         })

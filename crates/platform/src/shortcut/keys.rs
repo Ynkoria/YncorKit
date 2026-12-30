@@ -3,6 +3,10 @@ use windows::Win32::UI::Input::KeyboardAndMouse::{
     VK_CONTROL, VK_MENU, VK_SHIFT,
 };
 
+pub fn is_shift_down() -> bool {
+    is_down(VK_SHIFT)
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Trigger {
     Mouse(u8),

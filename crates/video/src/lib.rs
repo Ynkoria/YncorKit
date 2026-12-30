@@ -1,0 +1,34 @@
+pub mod clock;
+pub mod camera;
+pub mod canvas;
+mod codec;
+pub mod device;
+mod format;
+mod frames;
+pub mod joiner;
+mod key;
+mod look;
+pub mod media;
+pub mod painter;
+pub mod reader;
+mod repack;
+pub mod room;
+pub mod sound_file;
+mod trim;
+pub mod types;
+mod view;
+mod wave;
+pub mod writer;
+
+pub use camera::{CameraDevice, cameras};
+pub use codec::{Codec, available, order_of_choice};
+pub use format::{Area, Level, Quality, RATES, fit};
+pub use frames::{Frames, clock_of, frame_at, frames, middle_of};
+pub use look::{cover, details, picture_at, pictures, shrunk, strip};
+pub use reader::{Details, Picture};
+pub use repack::repack;
+pub use sound_file::SoundKind;
+pub use wave::{WAVE_PACE, wave};
+pub use windows::core::Error;
+
+pub type Result<T> = windows::core::Result<T>;

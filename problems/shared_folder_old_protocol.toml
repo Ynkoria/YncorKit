@@ -1,0 +1,69 @@
+[rule]
+channel = "Microsoft-Windows-SmbClient/Audit"
+sources = ["Microsoft-Windows-SMBClient"]
+event_ids = [32000]
+days = 7
+min_count = 1
+status = "manual"
+priority = 6
+group_by = 3
+
+[text.en]
+title = "A network device uses an outdated and unsafe sharing method"
+description = "{subject}\nThe device only answers with SMB1, which is turned off in Windows. Do not install SMB1, because malware can spread through it."
+steps = "Install the newest software for that device from the website of its maker. If there is none, consider replacing the device."
+private = "A network device"
+
+[text.tr]
+title = "Bir ağ aygıtı eski ve güvensiz bir paylaşım yöntemi kullanıyor"
+description = "{subject}\nAygıt yalnızca Windows'ta kapalı olan SMB1 ile yanıt veriyor. SMB1'i kurmayın, çünkü zararlı yazılımlar onun üzerinden yayılabilir."
+steps = "O aygıtın en yeni yazılımını üreticisinin sitesinden yükleyin. Yeni yazılımı yoksa aygıtı değiştirmeyi düşünün."
+private = "Bir ağ aygıtı"
+
+[text.de]
+title = "Ein Netzwerkgerät nutzt eine veraltete und unsichere Freigabemethode"
+description = "{subject}\nDas Gerät antwortet nur mit SMB1, das in Windows ausgeschaltet ist. Installieren Sie SMB1 nicht, denn darüber kann sich Schadsoftware verbreiten."
+steps = "Installieren Sie die neueste Software für dieses Gerät von der Website des Herstellers. Gibt es keine, ziehen Sie einen Austausch in Betracht."
+private = "Ein Netzwerkgerät"
+
+[text.es]
+title = "Un dispositivo de red usa un método de uso compartido obsoleto e inseguro"
+description = "{subject}\nEl dispositivo solo responde con SMB1, que está desactivado en Windows. No instales SMB1, porque el software malicioso puede propagarse por él."
+steps = "Instala el software más reciente de ese dispositivo desde el sitio de su fabricante. Si no hay ninguno, plantéate cambiarlo."
+private = "Un dispositivo de red"
+
+[text.fr]
+title = "Un appareil du réseau utilise une méthode de partage obsolète et peu sûre"
+description = "{subject}\nL'appareil ne répond qu'avec SMB1, désactivé dans Windows. N'installez pas SMB1, car des logiciels malveillants peuvent s'y propager."
+steps = "Installez le logiciel le plus récent de cet appareil depuis le site de son fabricant. S'il n'y en a pas, envisagez de le remplacer."
+private = "Un appareil du réseau"
+
+[text.ja]
+title = "ネットワーク機器が古くて安全でない共有方式を使っています"
+description = "{subject}\nこの機器は、Windows で無効になっている SMB1 でしか応答しません。SMB1 はマルウェアの感染経路になるため、インストールしないでください。"
+steps = "その機器の最新のソフトウェアをメーカーのサイトから入手して更新してください。提供されていない場合は、買い替えを検討してください。"
+private = "ネットワーク機器"
+
+[text.ko]
+title = "네트워크 장치가 오래되고 안전하지 않은 공유 방식을 사용합니다"
+description = "{subject}\n이 장치는 Windows에서 꺼져 있는 SMB1로만 응답합니다. 악성 코드가 퍼질 수 있으므로 SMB1을 설치하지 마세요."
+steps = "그 장치의 최신 소프트웨어를 제조사 웹사이트에서 설치하세요. 없다면 장치 교체를 고려하세요."
+private = "네트워크 장치"
+
+[text.pt]
+title = "Um dispositivo de rede usa um método de compartilhamento antigo e inseguro"
+description = "{subject}\nO dispositivo só responde com SMB1, que está desativado no Windows. Não instale o SMB1, porque programas maliciosos podem se espalhar por ele."
+steps = "Instale o software mais recente desse dispositivo pelo site do fabricante. Se não houver, considere trocá-lo."
+private = "Um dispositivo de rede"
+
+[text.ru]
+title = "Сетевое устройство использует устаревший и небезопасный способ общего доступа"
+description = "{subject}\nУстройство отвечает только по SMB1, который отключён в Windows. Не устанавливайте SMB1: через него распространяются вредоносные программы."
+steps = "Установите новейшее ПО этого устройства с сайта производителя. Если его нет, подумайте о замене устройства."
+private = "Сетевое устройство"
+
+[text.zh]
+title = "某个网络设备使用过时且不安全的共享方式"
+description = "{subject}\n该设备只使用 Windows 中已关闭的 SMB1 响应。请勿安装 SMB1，因为恶意软件可能通过它传播。"
+steps = "从制造商网站为该设备安装最新软件。如果没有更新，请考虑更换设备。"
+private = "某个网络设备"

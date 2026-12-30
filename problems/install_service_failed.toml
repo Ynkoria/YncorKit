@@ -1,0 +1,58 @@
+[rule]
+channel = "Application"
+sources = ["MsiInstaller"]
+event_ids = [11920, 11921, 11922, 11923]
+days = 7
+min_count = 1
+status = "manual"
+priority = 7
+
+[text.en]
+title = "A program could not set up its background service"
+description = "The installer could not add, start, stop or remove a service. It needs administrator permission for this."
+steps = "1. Sign in with an administrator account. Right-click the installer and choose Run as administrator, or remove the program in Settings > Apps.\n2. If it continues, ask the maker of the program for help."
+
+[text.tr]
+title = "Bir program arka planda çalışan servisini kuramadı"
+description = "Kurulum programı bir servisi ekleyemedi, başlatamadı, durduramadı veya kaldıramadı. Bunun için yönetici izni gerekir."
+steps = "1. Yönetici hesabıyla oturum açın. Kurulum dosyasına sağ tıklayıp Yönetici olarak çalıştır'ı seçin veya programı Ayarlar > Uygulamalar bölümünden kaldırın.\n2. Devam ederse programın üreticisinden yardım isteyin."
+
+[text.de]
+title = "Ein Programm konnte seinen Hintergrunddienst nicht einrichten"
+description = "Das Installationsprogramm konnte einen Dienst nicht hinzufügen, starten, beenden oder entfernen. Dafür braucht es Administratorrechte."
+steps = "1. Melden Sie sich mit einem Administratorkonto an. Klicken Sie mit der rechten Maustaste auf das Installationsprogramm und wählen Sie Als Administrator ausführen, oder entfernen Sie das Programm unter Einstellungen > Apps.\n2. Besteht das Problem weiter, bitten Sie den Hersteller des Programms um Hilfe."
+
+[text.es]
+title = "Un programa no pudo configurar su servicio en segundo plano"
+description = "El instalador no pudo agregar, iniciar, detener o quitar un servicio. Para ello necesita permiso de administrador."
+steps = "1. Inicia sesión con una cuenta de administrador. Haz clic derecho en el instalador y elige Ejecutar como administrador, o quita el programa en Configuración > Aplicaciones.\n2. Si continúa, pide ayuda al fabricante del programa."
+
+[text.fr]
+title = "Un programme n'a pas pu configurer son service en arrière-plan"
+description = "Le programme d'installation n'a pas pu ajouter, démarrer, arrêter ou supprimer un service. Il lui faut pour cela une autorisation d'administrateur."
+steps = "1. Connectez-vous avec un compte administrateur. Faites un clic droit sur le programme d'installation et choisissez Exécuter en tant qu'administrateur, ou supprimez le programme dans Paramètres > Applications.\n2. Si cela continue, demandez de l'aide à l'éditeur du programme."
+
+[text.ja]
+title = "プログラムがバックグラウンド サービスを設定できませんでした"
+description = "インストーラーがサービスを追加、開始、停止、または削除できませんでした。これには管理者の許可が必要です。"
+steps = "1. 管理者アカウントでサインインしてください。インストーラーを右クリックして [管理者として実行] を選ぶか、[設定] > [アプリ] からプログラムを削除してください。\n2. 解決しない場合は、プログラムの開発元に問い合わせてください。"
+
+[text.ko]
+title = "프로그램이 백그라운드 서비스를 설정하지 못했습니다"
+description = "설치 프로그램이 서비스를 추가, 시작, 중지 또는 제거하지 못했습니다. 이 작업에는 관리자 권한이 필요합니다."
+steps = "1. 관리자 계정으로 로그인하세요. 설치 파일을 마우스 오른쪽 단추로 클릭해 관리자 권한으로 실행을 선택하거나 설정 > 앱에서 프로그램을 제거하세요.\n2. 계속되면 프로그램 제작사에 도움을 요청하세요."
+
+[text.pt]
+title = "Um programa não conseguiu configurar seu serviço em segundo plano"
+description = "O instalador não conseguiu adicionar, iniciar, parar ou remover um serviço. Para isso, precisa de permissão de administrador."
+steps = "1. Entre com uma conta de administrador. Clique com o botão direito no instalador e escolha Executar como administrador, ou remova o programa em Configurações > Aplicativos.\n2. Se continuar, peça ajuda ao fabricante do programa."
+
+[text.ru]
+title = "Программе не удалось настроить свою фоновую службу"
+description = "Установщик не смог добавить, запустить, остановить или удалить службу. Для этого нужны права администратора."
+steps = "1. Войдите с учётной записью администратора. Щёлкните установщик правой кнопкой мыши и выберите Запуск от имени администратора или удалите программу в разделе Параметры > Приложения.\n2. Если проблема остаётся, обратитесь к разработчику программы."
+
+[text.zh]
+title = "某个程序无法设置其后台服务"
+description = "安装程序无法添加、启动、停止或删除某个服务。此操作需要管理员权限。"
+steps = "1. 使用管理员帐户登录。右键单击安装程序并选择“以管理员身份运行”，或在“设置”>“应用”中卸载该程序。\n2. 如果问题仍然存在，请向该程序的开发商求助。"

@@ -1,0 +1,70 @@
+[rule]
+channel = "System"
+sources = ["Service Control Manager"]
+event_ids = [7000]
+days = 7
+min_count = 1
+status = "manual"
+priority = 6
+contains_any = ["%%577", "%%1275"]
+group_by = 0
+
+[text.en]
+title = "Windows blocked an old or unsigned driver"
+description = "{subject}\nWindows did not load it in order to protect the system. A newer version usually works."
+steps = "1. Update or reinstall the program it belongs to. If you no longer need it, uninstall it in Settings > Apps.\n2. Install the latest driver from the website of the computer or device manufacturer."
+private = "A driver"
+
+[text.tr]
+title = "Windows eski veya imzasız bir sürücüyü engelledi"
+description = "{subject}\nWindows sistemi korumak için bunu yüklemedi. Daha yeni bir sürüm genellikle çalışır."
+steps = "1. Ait olduğu programı güncelleyin veya yeniden kurun. Artık gerekmiyorsa Ayarlar > Uygulamalar bölümünden kaldırın.\n2. Bilgisayarın veya aygıtın üreticisinin sitesinden en yeni sürücüyü yükleyin."
+private = "Bir sürücü"
+
+[text.de]
+title = "Windows hat einen alten oder nicht signierten Treiber blockiert"
+description = "{subject}\nWindows hat ihn zum Schutz des Systems nicht geladen. Eine neuere Version funktioniert meist."
+steps = "1. Aktualisieren oder installieren Sie das zugehörige Programm neu. Brauchen Sie es nicht mehr, deinstallieren Sie es unter Einstellungen > Apps.\n2. Installieren Sie den neuesten Treiber von der Website des Computer- oder Geräteherstellers."
+private = "Ein Treiber"
+
+[text.es]
+title = "Windows bloqueó un controlador antiguo o sin firmar"
+description = "{subject}\nWindows no lo cargó para proteger el sistema. Una versión más nueva suele funcionar."
+steps = "1. Actualiza o reinstala el programa al que pertenece. Si ya no lo necesitas, desinstálalo en Configuración > Aplicaciones.\n2. Instala el controlador más reciente desde el sitio web del fabricante del equipo o del dispositivo."
+private = "Un controlador"
+
+[text.fr]
+title = "Windows a bloqué un pilote ancien ou non signé"
+description = "{subject}\nWindows ne l'a pas chargé pour protéger le système. Une version plus récente fonctionne en général."
+steps = "1. Mettez à jour ou réinstallez le programme concerné. Si vous n'en avez plus besoin, désinstallez-le dans Paramètres > Applications.\n2. Installez le dernier pilote depuis le site du fabricant de l'ordinateur ou du périphérique."
+private = "Un pilote"
+
+[text.ja]
+title = "古いまたは署名のないドライバーがブロックされました"
+description = "{subject}\nシステムを保護するため読み込まれませんでした。新しいバージョンならたいてい動作します。"
+steps = "1. 該当するプログラムを更新するか、再インストールしてください。不要な場合は、設定 > アプリ でアンインストールしてください。\n2. パソコンまたは機器のメーカーのサイトから最新のドライバーをインストールしてください。"
+private = "ドライバー"
+
+[text.ko]
+title = "오래되거나 서명되지 않은 드라이버가 차단됨"
+description = "{subject}\n시스템을 보호하기 위해 로드하지 않았습니다. 최신 버전은 대개 작동합니다."
+steps = "1. 해당 프로그램을 업데이트하거나 다시 설치하세요. 더 이상 필요 없으면 설정 > 앱에서 제거하세요.\n2. 컴퓨터 또는 장치 제조업체 웹사이트에서 최신 드라이버를 설치하세요."
+private = "드라이버"
+
+[text.pt]
+title = "O Windows bloqueou um driver antigo ou sem assinatura"
+description = "{subject}\nO Windows não o carregou para proteger o sistema. Uma versão mais nova costuma funcionar."
+steps = "1. Atualize ou reinstale o programa correspondente. Se não precisar mais dele, desinstale em Configurações > Aplicativos.\n2. Instale o driver mais recente do site do fabricante do computador ou do dispositivo."
+private = "Um driver"
+
+[text.ru]
+title = "Windows заблокировала старый или неподписанный драйвер"
+description = "{subject}\nWindows не загрузила его ради защиты системы. Более новая версия обычно работает."
+steps = "1. Обновите или переустановите соответствующую программу. Если она больше не нужна, удалите её: Параметры > Приложения.\n2. Установите новейший драйвер с сайта производителя компьютера или устройства."
+private = "Драйвер"
+
+[text.zh]
+title = "Windows 阻止了旧的或未签名的驱动程序"
+description = "{subject}\n为保护系统，Windows 未加载它。较新的版本通常可以使用。"
+steps = "1. 请更新或重新安装所属的程序。如果不再需要，请在 设置 > 应用 中卸载。\n2. 请从电脑或设备制造商的网站安装最新的驱动程序。"
+private = "某个驱动程序"

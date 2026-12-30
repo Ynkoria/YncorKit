@@ -14,7 +14,7 @@ impl MainWindow {
         let used = self.theme.draft.text_size;
         let sizes = segments().children(sizes.map(|(name, size)| {
             let text = self.text(&format!("theme.{name}"));
-            segment(name, None, text, size == used, highlight_color()).on_click(cx.listener(
+            sliding_segment("text_sizes", name, None, text, size == used, highlight_color()).on_click(cx.listener(
                 move |this, _, _, cx| this.change_theme(|theme| theme.text_size = size, cx),
             ))
         }));
@@ -22,34 +22,71 @@ impl MainWindow {
             .flex()
             .flex_1()
             .items_center()
+            .min_w_0()
             .justify_between()
+            .gap(px(8.))
             .child(
                 div()
                     .flex()
+                    .min_w_0()
                     .items_center()
                     .gap(px(4.))
                     .child(muted(13.5).whitespace_nowrap().child(self.text("theme.font")))
                     .child(self.font_picker(cx)),
             )
-            .child(sizes.w(px(161.)))
-            .child(self.motions(&[Motion::Fast, Motion::Smooth, Motion::Off], false, cx).w(px(176.)))
+            .child(sizes.w(px(161.)).flex_shrink_0())
+            .child(self.motions(cx).w(px(176.)).flex_shrink_0())
     }
 
-    pub fn motions(&self, shown: &[Motion], with_icons: bool, cx: &mut Context<Self>) -> Div {
-        let used = self.theme.draft.motion;
-        segments().children(shown.iter().map(|motion| {
-            let motion = *motion;
-            let (name, icon) = match motion {
-                Motion::Fast => ("fast", icon!("fast")),
-                Motion::Smooth => ("smooth", icon!("curve")),
-                Motion::Off => ("off", icon!("close")),
-            };
+    fn motions(&self, cx: &mut Context<Self>) -> Div {
+        self.motion_speeds("app_motion", self.theme.draft.motion, cx, |this, motion, cx| {
+            this.page_turn += 1;
+            this.change_theme(|theme| theme.motion = motion, cx);
+        })
+    }
+
+    pub fn motion_speeds(
+        &self,
+        group: &'static str,
+        used: Motion,
+        cx: &mut Context<Self>,
+        choose: fn(&mut Self, Motion, &mut Context<Self>),
+    ) -> Div {
+        let speeds = [("fast", Motion::Fast), ("smooth", Motion::Smooth), ("off", Motion::Off)];
+        segments().children(speeds.map(|(name, motion)| {
             let text = self.text(&format!("theme.{name}"));
-            segment(name, with_icons.then_some(icon), text, motion == used, highlight_color())
-                .on_click(cx.listener(move |this, _, _, cx| {
-                    this.change_theme(|theme| theme.motion = motion, cx);
-                }))
+            sliding_segment(group, name, None, text, motion == used, highlight_color())
+                .on_click(cx.listener(move |this, _, _, cx| choose(this, motion, cx)))
         }))
+    }
+
+    pub fn page_motion_row(&self, cx: &mut Context<Self>) -> Div {
+        let used = self.theme.draft.page_motion;
+        let kinds = PageMotion::ALL.map(|kind| {
+            let text = self.text(&format!("theme.page.{}", kind.name()));
+            sliding_segment("page_motions", kind.name(), None, text, kind == used, highlight_color())
+                .on_click(cx.listener(move |this, _, _, cx| this.choose_page_motion(kind, cx)))
+        });
+        div()
+            .flex()
+            .flex_1()
+            .items_center()
+            .gap(px(12.))
+            .child(muted(13.5).whitespace_nowrap().child(self.text("theme.page_motion")))
+            .child(segments().flex_1().min_w_0().children(kinds))
+    }
+
+    fn choose_page_motion(&mut self, kind: PageMotion, cx: &mut Context<Self>) {
+        self.page_turn += 1;
+        self.change_theme(
+            |theme| {
+                theme.page_motion = kind;
+                if theme.motion == Motion::Off {
+                    theme.motion = Motion::Smooth;
+                }
+            },
+            cx,
+        );
     }
 
     fn font_picker(&self, cx: &mut Context<Self>) -> Div {
@@ -78,36 +115,28 @@ impl MainWindow {
                     }))
             });
             let rows: Vec<_> = rows.collect();
-            let list = div()
-                .id("fonts")
-                .absolute()
+            let list = drop_card("fonts")
                 .bottom(px(33.))
                 .left_0()
                 .w(px(190.))
-                .p(px(5.))
-                .occlude()
-                .rounded(corner_size(8.))
-                .border_1()
-                .border_color(rgb(tone(0x5a5b61)))
-                .bg(rgb(tone(0x2d2e33)))
-                .shadow_lg()
                 .on_mouse_down_out(cx.listener(|this, _, _, cx| {
                     this.theme.fonts = None;
                     cx.notify();
                 }))
                 .children(rows);
-            deferred(list)
+            deferred(arrive("list", RISE, list))
         });
         let is_open = list.is_some();
         let used = shown_name(&self.theme.draft.font);
         let picker = field("font", None, used)
-            .w(px(174.))
+            .w_full()
+            .overflow_hidden()
             .justify_between()
             .child(icon!("down").flex_shrink_0().size(px(11.)).text_color(rgb(muted_color())))
             .when(!is_open, |picker| {
                 picker.on_click(cx.listener(|this, _, _, cx| this.toggle_fonts(cx)))
             });
-        div().relative().child(picker).children(list)
+        div().relative().w(px(174.)).min_w_0().child(picker).children(list)
     }
 }
 

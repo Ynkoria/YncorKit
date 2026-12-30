@@ -1,0 +1,29 @@
+[package]
+name = "gpui_derive_refineable"
+version = "0.3.0"
+edition = "2024"
+build = false
+publish = false
+autobins = false
+autotests = false
+autobenches = false
+autoexamples = false
+description = "A derive macro for creating refinement types in Rust"
+license = "Apache-2.0"
+repository = "https://github.com/zed-industries/gpui"
+
+[lib]
+name = "derive_refineable"
+path = "src/derive_refineable.rs"
+test = false
+doctest = false
+proc-macro = true
+
+[dependencies]
+proc-macro2 = "1"
+quote = "1"
+syn = "2"
+
+[lints.rust.unexpected_cfgs]
+level = "allow"
+priority = 0

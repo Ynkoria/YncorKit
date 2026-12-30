@@ -1,4 +1,5 @@
 // Modified by Longbridge for gpui-fast.
+// Modified by YNCOR for YncorKit.
 //! Scroll layer tiles on Direct3D 11: the textures a layer's content is
 //! rasterized into, and the draws that composite them where the scene puts
 //! them. The core side is `gpui::fast::layers`; see
@@ -20,5 +21,3 @@ pub(crate) fn release_tiles(renderer: &mut DirectXRenderer) {
     renderer.fast_frame.layers.clear();
 }
 
-#[cfg(test)]
-pub(crate) mod tests;

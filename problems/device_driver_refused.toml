@@ -1,0 +1,59 @@
+[text.en]
+title = "Windows refused the driver of a device"
+description = "{subject}\nThe driver is not signed or is known to cause problems. Install a newer one from the manufacturer."
+steps = "1. Install all updates in Settings > Windows Update.\n2. Install the latest driver from the website of the computer or device manufacturer."
+private = "A device"
+
+[text.tr]
+title = "Windows bir aygıtın sürücüsünü kabul etmedi"
+description = "{subject}\nSürücü imzasız veya sorun çıkardığı biliniyor. Üreticiden daha yenisini yükleyin."
+steps = "1. Ayarlar > Windows Update bölümündeki tüm güncellemeleri yükleyin.\n2. Bilgisayarın veya aygıtın üreticisinin sitesinden en yeni sürücüyü yükleyin."
+private = "Bir aygıt"
+
+[text.de]
+title = "Windows hat den Treiber eines Geräts abgelehnt"
+description = "{subject}\nDer Treiber ist nicht signiert oder bekannt problematisch. Installieren Sie einen neueren vom Hersteller."
+steps = "1. Installieren Sie alle Updates unter Einstellungen > Windows Update.\n2. Installieren Sie den neuesten Treiber von der Website des Computer- oder Geräteherstellers."
+private = "Ein Gerät"
+
+[text.es]
+title = "Windows rechazó el controlador de un dispositivo"
+description = "{subject}\nNo está firmado o se sabe que causa problemas. Instala uno más nuevo del fabricante."
+steps = "1. Instala todas las actualizaciones en Configuración > Windows Update.\n2. Instala el controlador más reciente desde el sitio web del fabricante del equipo o del dispositivo."
+private = "Un dispositivo"
+
+[text.fr]
+title = "Windows a refusé le pilote d'un périphérique"
+description = "{subject}\nIl n'est pas signé ou est connu pour poser problème. Installez-en un plus récent du fabricant."
+steps = "1. Installez toutes les mises à jour dans Paramètres > Windows Update.\n2. Installez le dernier pilote depuis le site du fabricant de l'ordinateur ou du périphérique."
+private = "Un appareil"
+
+[text.ja]
+title = "機器のドライバーが拒否されました"
+description = "{subject}\n署名がないか、問題を起こすことが知られています。メーカーの新しいドライバーを入れてください。"
+steps = "1. 設定 > Windows Update ですべての更新プログラムをインストールしてください。\n2. パソコンまたは機器のメーカーのサイトから最新のドライバーをインストールしてください。"
+private = "機器"
+
+[text.ko]
+title = "Windows가 장치 드라이버를 거부함"
+description = "{subject}\n서명이 없거나 문제를 일으키는 것으로 알려진 드라이버입니다. 제조업체의 최신 버전을 설치하세요."
+steps = "1. 설정 > Windows 업데이트에서 모든 업데이트를 설치하세요.\n2. 컴퓨터 또는 장치 제조업체 웹사이트에서 최신 드라이버를 설치하세요."
+private = "장치"
+
+[text.pt]
+title = "O Windows recusou o driver de um dispositivo"
+description = "{subject}\nO driver não é assinado ou é conhecido por causar problemas. Instale um mais novo do fabricante."
+steps = "1. Instale todas as atualizações em Configurações > Windows Update.\n2. Instale o driver mais recente do site do fabricante do computador ou do dispositivo."
+private = "Um dispositivo"
+
+[text.ru]
+title = "Windows отклонила драйвер устройства"
+description = "{subject}\nДрайвер не подписан или известен сбоями. Установите более новый от производителя."
+steps = "1. Установите все обновления: Параметры > Центр обновления Windows.\n2. Установите новейший драйвер с сайта производителя компьютера или устройства."
+private = "Устройство"
+
+[text.zh]
+title = "Windows 拒绝了某个设备的驱动程序"
+description = "{subject}\n该驱动程序未签名或已知会引发问题。请安装制造商提供的新版本。"
+steps = "1. 请在 设置 > Windows 更新 中安装所有更新。\n2. 请从电脑或设备制造商的网站安装最新的驱动程序。"
+private = "某个设备"

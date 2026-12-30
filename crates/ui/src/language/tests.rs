@@ -69,17 +69,27 @@ fn every_finding_has_text() {
         "restart_pending",
         "service_disabled",
         "print_queue_stuck",
+        "other_disk_full",
+        "device_driver_missing",
+        "device_not_started",
+        "device_stopped",
+        "device_needs_restart",
+        "device_no_resources",
+        "device_driver_refused",
+        "antivirus_weak",
+        "firewall_off",
+        "windows_unsupported",
     ];
-    let texts = load(FALLBACK);
-    let rules = yncorkit_scan::rule_names().map(|(name, _)| name);
-    for name in rules.chain(current) {
-        for area in ["title", "description", "steps"] {
-            let key = format!("rule.{name}.{area}");
-            assert!(texts.contains_key(&key), "{key}");
-            if texts[&key].contains("{subject}") {
-                let private = format!("rule.{name}.private");
-                assert!(texts.contains_key(&private), "{private}");
-            }
+    for name in yncorkit_scan::problem_names().chain(current) {
+        let fallback = yncorkit_scan::problem_text(FALLBACK, name).unwrap_or_default();
+        for (code, _) in LANGUAGES {
+            let text = yncorkit_scan::problem_text(code, name).unwrap_or_default();
+            let areas = [&text.title, &text.description, &text.steps];
+            assert!(areas.iter().all(|area| !area.is_empty()), "{code}: {name}");
+            let expected = [&fallback.title, &fallback.description, &fallback.steps];
+            assert_eq!(areas.map(|area| placeholders(area)), expected.map(|area| placeholders(area)), "{code}: {name}");
+            let has_subject = areas.iter().any(|area| area.contains("{subject}"));
+            assert!(!has_subject || text.private.is_some(), "{code}: {name}");
         }
     }
 }
@@ -108,6 +118,48 @@ fn every_action_and_cause_has_text() {
         assert_eq!(texts.contains_key(&key), !action.is_repair(), "{key}");
         let key = format!("tool.{}.effect", action.name());
         assert_eq!(texts.contains_key(&key), action.needs_approval(), "{key}");
+    }
+}
+
+#[test]
+fn every_risk_has_text() {
+    use yncorkit_risk::{Level, Operation, Reason, Worst};
+    let texts = load(FALLBACK);
+    let reasons = Reason::ALL.map(|reason| format!("risk.reason.{}", reason.name()));
+    let worst = Worst::ALL.map(|worst| format!("risk.worst.{}", worst.name()));
+    let levels = Level::ALL.map(|level| format!("risk.{}", level.name()));
+    let operations = Operation::ALL.map(|name| format!("risk.operation.{}", name.name()));
+    for key in levels.into_iter().chain(operations).chain(reasons).chain(worst) {
+        assert!(texts.contains_key(&key), "{key}");
+    }
+}
+
+#[test]
+fn every_performance_result_has_text() {
+    use yncorkit_performance::Topic;
+    let texts = load(FALLBACK);
+    for topic in Topic::ALL {
+        for state in ["title", "fine", "attention"] {
+            let key = format!("performance.{}.{state}", topic.name());
+            assert!(texts.contains_key(&key), "{key}");
+        }
+        let key = format!("performance.{}.slow", topic.name());
+        assert_eq!(texts.contains_key(&key), topic.can_be_slow(), "{key}");
+    }
+}
+
+#[test]
+fn every_mod_piece_has_text() {
+    use yncorkit_mods::{FileKind, Folder, Group, Misfit};
+    let texts = load(FALLBACK);
+    let groups = Group::ALL.iter().map(|group| format!("mods.group.{}", group.name()));
+    let pieces = Group::ALL.iter().flat_map(|group| group.pieces());
+    let pieces = pieces.map(|piece| format!("mods.piece.{}", piece.name()));
+    let folders = Folder::ALL.iter().map(|folder| format!("mods.folder.{}", folder.name()));
+    let kinds = FileKind::ALL.iter().map(|kind| format!("mods.kind.{}", kind.name()));
+    let misfits = Misfit::ALL.iter().map(|misfit| format!("mods.message.{}", misfit.name()));
+    for key in groups.chain(pieces).chain(folders).chain(kinds).chain(misfits) {
+        assert!(texts.contains_key(&key), "{key}");
     }
 }
 

@@ -1,0 +1,74 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-WindowsUpdateClient"]
+event_ids = [20]
+days = 7
+min_count = 1
+status = "manual"
+priority = 5
+contains_any = ["0x80246002", "0x80246007", "0x80240031", "0x80242006", "0x80200053", "0x8024000e", "0x8007000d"]
+group_by = 1
+
+[rule.resolved_by]
+event_id = 19
+index = 0
+
+[text.en]
+title = "A Windows update was downloaded incompletely"
+description = "{subject}\nThe downloaded files were missing or damaged. Windows downloads them again on the next try."
+steps = "1. Restart the computer.\n2. Check the internet connection. If you use a VPN or proxy, disconnect it and try again.\n3. Try the update again in Settings > Windows Update.\n4. Open Terminal as administrator and run these two commands in order: DISM /Online /Cleanup-Image /RestoreHealth and sfc /scannow"
+private = "An update"
+
+[text.tr]
+title = "Bir Windows güncellemesi eksik indirildi"
+description = "{subject}\nİndirilen dosyalar eksik veya bozuktu. Windows sonraki denemede bunları yeniden indirir."
+steps = "1. Bilgisayarı yeniden başlatın.\n2. İnternet bağlantısını kontrol edin. VPN veya vekil sunucu kullanıyorsanız bağlantısını kesip yeniden deneyin.\n3. Güncellemeyi Ayarlar > Windows Update üzerinden yeniden deneyin.\n4. Terminal'i yönetici olarak açıp şu iki komutu sırayla çalıştırın: DISM /Online /Cleanup-Image /RestoreHealth ve sfc /scannow"
+private = "Bir güncelleme"
+
+[text.de]
+title = "Ein Windows-Update wurde unvollständig heruntergeladen"
+description = "{subject}\nDie heruntergeladenen Dateien fehlten oder waren beschädigt. Windows lädt sie beim nächsten Versuch erneut."
+steps = "1. Starten Sie den Computer neu.\n2. Prüfen Sie die Internetverbindung. Trennen Sie ein verwendetes VPN oder einen Proxy und versuchen Sie es erneut.\n3. Versuchen Sie das Update unter Einstellungen > Windows Update erneut.\n4. Öffnen Sie das Terminal als Administrator und führen Sie nacheinander diese zwei Befehle aus: DISM /Online /Cleanup-Image /RestoreHealth und sfc /scannow"
+private = "Ein Update"
+
+[text.es]
+title = "Una actualización de Windows se descargó incompleta"
+description = "{subject}\nLos archivos descargados faltaban o estaban dañados. Windows los descargará de nuevo en el próximo intento."
+steps = "1. Reinicia el equipo.\n2. Comprueba la conexión a internet. Si usas una VPN o un proxy, desconéctalo y vuelve a intentarlo.\n3. Vuelve a intentar la actualización en Configuración > Windows Update.\n4. Abre Terminal como administrador y ejecuta estos dos comandos en orden: DISM /Online /Cleanup-Image /RestoreHealth y sfc /scannow"
+private = "Una actualización"
+
+[text.fr]
+title = "Une mise à jour Windows a été téléchargée de façon incomplète"
+description = "{subject}\nLes fichiers téléchargés manquaient ou étaient endommagés. Windows les téléchargera à nouveau au prochain essai."
+steps = "1. Redémarrez l'ordinateur.\n2. Vérifiez la connexion Internet. Si vous utilisez un VPN ou un proxy, déconnectez-le et réessayez.\n3. Réessayez la mise à jour dans Paramètres > Windows Update.\n4. Ouvrez le Terminal en tant qu'administrateur et exécutez ces deux commandes dans l'ordre : DISM /Online /Cleanup-Image /RestoreHealth et sfc /scannow"
+private = "Une mise à jour"
+
+[text.ja]
+title = "Windows の更新が正しくダウンロードされませんでした"
+description = "{subject}\nダウンロードしたファイルが不足しているか壊れていました。次回の試行時に再度ダウンロードされます。"
+steps = "1. パソコンを再起動してください。\n2. インターネット接続を確認してください。VPN やプロキシを使っている場合は、切断してからもう一度試してください。\n3. 設定 > Windows Update で更新をもう一度試してください。\n4. ターミナルを管理者として開き、次の 2 つのコマンドを順に実行してください: DISM /Online /Cleanup-Image /RestoreHealth と sfc /scannow"
+private = "更新プログラム"
+
+[text.ko]
+title = "Windows 업데이트가 불완전하게 다운로드됨"
+description = "{subject}\n다운로드한 파일이 없거나 손상되었습니다. 다음 시도 때 Windows가 다시 다운로드합니다."
+steps = "1. 컴퓨터를 다시 시작하세요.\n2. 인터넷 연결을 확인하세요. VPN이나 프록시를 사용 중이면 연결을 끊고 다시 시도하세요.\n3. 설정 > Windows 업데이트에서 업데이트를 다시 시도하세요.\n4. 터미널을 관리자 권한으로 열고 다음 두 명령을 순서대로 실행하세요: DISM /Online /Cleanup-Image /RestoreHealth 및 sfc /scannow"
+private = "업데이트"
+
+[text.pt]
+title = "Uma atualização do Windows foi baixada incompleta"
+description = "{subject}\nOs arquivos baixados estavam ausentes ou danificados. O Windows os baixa de novo na próxima tentativa."
+steps = "1. Reinicie o computador.\n2. Verifique a conexão com a internet. Se usa VPN ou proxy, desconecte e tente de novo.\n3. Tente a atualização de novo em Configurações > Windows Update.\n4. Abra o Terminal como administrador e execute estes dois comandos em ordem: DISM /Online /Cleanup-Image /RestoreHealth e sfc /scannow"
+private = "Uma atualização"
+
+[text.ru]
+title = "Обновление Windows загружено не полностью"
+description = "{subject}\nЗагруженные файлы отсутствовали или были повреждены. При следующей попытке Windows загрузит их снова."
+steps = "1. Перезагрузите компьютер.\n2. Проверьте подключение к интернету. Если используете VPN или прокси, отключите их и повторите попытку.\n3. Повторите обновление: Параметры > Центр обновления Windows.\n4. Откройте Терминал от имени администратора и выполните по очереди две команды: DISM /Online /Cleanup-Image /RestoreHealth и sfc /scannow"
+private = "Обновление"
+
+[text.zh]
+title = "Windows 更新下载不完整"
+description = "{subject}\n下载的文件缺失或已损坏。Windows 会在下次尝试时重新下载。"
+steps = "1. 请重启电脑。\n2. 请检查网络连接。如果使用了 VPN 或代理，请断开后重试。\n3. 请在 设置 > Windows 更新 中重试更新。\n4. 请以管理员身份打开终端，依次运行以下两条命令：DISM /Online /Cleanup-Image /RestoreHealth 和 sfc /scannow"
+private = "某个更新"

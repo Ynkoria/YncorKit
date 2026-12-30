@@ -1,5 +1,7 @@
 use serde::{Deserialize, Serialize};
-use super::tool::{ALL_TOOLS, Tool};
+use crate::style::{Motion, used_motion};
+use super::Opening;
+use super::tool::{APP_TOOLS, Tool, WHEEL_TOOLS};
 use yncorkit_platform::shortcut::{Shortcut, Trigger};
 
 const DEFAULT_SLICES: [Tool; 8] = [
@@ -15,6 +17,8 @@ const DEFAULT_SLICES: [Tool; 8] = [
 pub const SLICE_COUNTS: [usize; 3] = [4, 6, 8];
 pub const SMALLEST: usize = 60;
 pub const LARGEST: usize = 200;
+pub const SMALLEST_CENTER: usize = 70;
+pub const LARGEST_CENTER: usize = 130;
 const USUAL: usize = 100;
 const USUAL_RADIUS: f32 = 190.;
 const FORMER_SIZES: [usize; 5] = [79, 89, 100, 113, 126];
@@ -28,6 +32,10 @@ pub struct WheelSettings {
     pub keyboard: String,
     pub slices: Vec<Tool>,
     pub size: usize,
+    pub center: usize,
+    pub opening: Opening,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub motion: Option<Motion>,
 }
 
 impl Default for WheelSettings {
@@ -39,6 +47,9 @@ impl Default for WheelSettings {
             keyboard: "Alt + Shift + Space".to_owned(),
             slices: DEFAULT_SLICES.to_vec(),
             size: USUAL,
+            center: USUAL,
+            opening: Opening::Bloom,
+            motion: None,
         }
     }
 }
@@ -65,6 +76,7 @@ impl WheelSettings {
         }
         let size = FORMER_SIZES.get(self.size).copied().unwrap_or(self.size);
         self.size = size.clamp(SMALLEST, LARGEST);
+        self.center = self.center.clamp(SMALLEST_CENTER, LARGEST_CENTER);
         self
     }
 
@@ -94,11 +106,19 @@ impl WheelSettings {
 
     pub fn set_slice_count(&mut self, count: usize) {
         self.slices.truncate(count);
-        for tool in ALL_TOOLS {
+        for tool in WHEEL_TOOLS.into_iter().chain(APP_TOOLS) {
             if self.slices.len() < count && !self.slices.contains(&tool) {
                 self.slices.push(tool);
             }
         }
+    }
+
+    pub fn motion(&self) -> Motion {
+        self.motion.unwrap_or_else(used_motion)
+    }
+
+    pub fn center_scale(&self) -> f32 {
+        self.center as f32 / USUAL as f32
     }
 
     pub fn radius(&self) -> f32 {
@@ -138,12 +158,13 @@ mod tests {
             keyboard: String::new(),
             slices: vec![Tool::Scan; 6],
             size: 900,
+            center: 4,
             ..WheelSettings::default()
         };
         let repaired = broken.repaired();
         assert_eq!(repaired.slices, WheelSettings::default().slices);
         assert_eq!(repaired.shortcuts().len(), 2);
-        assert_eq!(repaired.size, LARGEST);
+        assert_eq!((repaired.size, repaired.center), (LARGEST, SMALLEST_CENTER));
     }
 
     #[test]

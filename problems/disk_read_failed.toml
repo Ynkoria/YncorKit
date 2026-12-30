@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["disk"]
+event_ids = [154]
+days = 30
+min_count = 1
+status = "manual"
+priority = 1
+
+[text.en]
+title = "A disk could not read or write data"
+description = "The disk itself reported a hardware error. Files on it may be at risk."
+steps = "1. Copy your important files to another disk first.\n2. In File Explorer, right-click the drive and choose Properties > Tools > Check.\n3. Shut down the computer, unplug it and check that the disk and its cable are firmly in place.\n4. If it happens again, have the disk replaced."
+
+[text.tr]
+title = "Bir disk veri okuyamadı veya yazamadı"
+description = "Diskin kendisi donanım hatası bildirdi. Üzerindeki dosyalar risk altında olabilir."
+steps = "1. Önce önemli dosyalarınızı başka bir diske kopyalayın.\n2. Dosya Gezgini'nde sürücüye sağ tıklayıp Özellikler > Araçlar > Denetle'yi seçin.\n3. Bilgisayarı kapatıp fişini çekin, diskin ve kablosunun yerine tam oturduğunu kontrol edin.\n4. Tekrarlarsa diski değiştirin."
+
+[text.de]
+title = "Ein Datenträger konnte Daten nicht lesen oder schreiben"
+description = "Der Datenträger selbst meldete einen Hardwarefehler. Dateien darauf können gefährdet sein."
+steps = "1. Kopieren Sie zuerst Ihre wichtigen Dateien auf einen anderen Datenträger.\n2. Klicken Sie im Explorer mit der rechten Maustaste auf das Laufwerk und wählen Sie Eigenschaften > Tools > Prüfen.\n3. Fahren Sie den Computer herunter, ziehen Sie den Netzstecker und prüfen Sie, ob Datenträger und Kabel fest sitzen.\n4. Tritt es erneut auf, lassen Sie den Datenträger austauschen."
+
+[text.es]
+title = "Un disco no pudo leer o escribir datos"
+description = "El propio disco informó de un error de hardware. Sus archivos pueden estar en riesgo."
+steps = "1. Primero copia tus archivos importantes a otro disco.\n2. En el Explorador de archivos, haz clic derecho en la unidad y elige Propiedades > Herramientas > Comprobar.\n3. Apaga y desenchufa el equipo y comprueba que el disco y su cable estén bien conectados.\n4. Si vuelve a ocurrir, cambia el disco."
+
+[text.fr]
+title = "Un disque n'a pas pu lire ou écrire des données"
+description = "Le disque lui-même a signalé une erreur matérielle. Ses fichiers sont peut-être en danger."
+steps = "1. Copiez d'abord vos fichiers importants sur un autre disque.\n2. Dans l'Explorateur, faites un clic droit sur le lecteur et choisissez Propriétés > Outils > Vérifier.\n3. Éteignez et débranchez l'ordinateur, puis vérifiez que le disque et son câble sont bien en place.\n4. Si cela se reproduit, faites remplacer le disque."
+
+[text.ja]
+title = "ディスクがデータを読み書きできませんでした"
+description = "ディスク自体がハードウェア エラーを報告しました。保存されているファイルが危険な状態かもしれません。"
+steps = "1. まず大切なファイルを別のディスクにコピーしてください。\n2. エクスプローラーでドライブを右クリックし、プロパティ > ツール > チェック を選んでください。\n3. パソコンの電源を切ってコンセントを抜き、ディスクとケーブルがしっかり接続されているか確認してください。\n4. 再発する場合は、ディスクを交換してください。"
+
+[text.ko]
+title = "디스크가 데이터를 읽거나 쓰지 못함"
+description = "디스크 자체에서 하드웨어 오류를 보고했습니다. 저장된 파일이 위험할 수 있습니다."
+steps = "1. 먼저 중요한 파일을 다른 디스크에 복사하세요.\n2. 파일 탐색기에서 드라이브를 마우스 오른쪽 단추로 클릭하고 속성 > 도구 > 검사를 선택하세요.\n3. 컴퓨터를 끄고 전원 코드를 뽑은 다음 디스크와 케이블이 제대로 연결되어 있는지 확인하세요.\n4. 다시 발생하면 디스크를 교체하세요."
+
+[text.pt]
+title = "Um disco não conseguiu ler ou gravar dados"
+description = "O próprio disco relatou um erro de hardware. Os arquivos nele podem estar em risco."
+steps = "1. Primeiro copie seus arquivos importantes para outro disco.\n2. No Explorador de Arquivos, clique com o botão direito na unidade e escolha Propriedades > Ferramentas > Verificar.\n3. Desligue o computador da tomada e verifique se o disco e o cabo estão bem encaixados.\n4. Se acontecer de novo, troque o disco."
+
+[text.ru]
+title = "Диск не смог прочитать или записать данные"
+description = "Сам диск сообщил об аппаратной ошибке. Файлы на нём могут быть под угрозой."
+steps = "1. Сначала скопируйте важные файлы на другой диск.\n2. В Проводнике щёлкните диск правой кнопкой и выберите Свойства > Сервис > Проверить.\n3. Выключите компьютер, отсоедините его от сети и проверьте, плотно ли подключены диск и кабель.\n4. Если это повторится, замените диск."
+
+[text.zh]
+title = "磁盘无法读取或写入数据"
+description = "磁盘本身报告了硬件错误，其中的文件可能有风险。"
+steps = "1. 请先将重要文件复制到其他磁盘。\n2. 在文件资源管理器中右键单击该驱动器，选择 属性 > 工具 > 检查。\n3. 请关闭电脑并拔下电源，检查磁盘及其数据线是否连接牢固。\n4. 如果再次出现，请更换磁盘。"

@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-GroupPolicy"]
+event_ids = [1006, 1030, 1053, 1058, 1129]
+days = 7
+min_count = 1
+status = "manual"
+priority = 7
+
+[text.en]
+title = "The settings of your workplace or school could not be loaded"
+description = "This computer is managed by an organization and could not reach or sign in to its server."
+steps = "1. Connect the computer to the network of your workplace or school, directly or with its VPN.\n2. Restart the computer while it is connected and sign in again. If you recently changed your password, use the new one.\n3. If it continues, tell the person who manages the computers there."
+
+[text.tr]
+title = "İş yerinizin veya okulunuzun ayarları alınamadı"
+description = "Bu bilgisayarı bir kurum yönetiyor. Bilgisayar kurumun sunucusuna ulaşamadı veya orada oturum açamadı."
+steps = "1. Bilgisayarı doğrudan veya kurumun VPN'iyle iş yerinizin ya da okulunuzun ağına bağlayın.\n2. Bağlıyken bilgisayarı yeniden başlatıp tekrar oturum açın. Parolanızı yakında değiştirdiyseniz yenisini kullanın.\n3. Devam ederse oradaki bilgisayarları yöneten kişiye haber verin."
+
+[text.de]
+title = "Die Einstellungen Ihrer Firma oder Schule konnten nicht geladen werden"
+description = "Dieser Computer wird von einer Organisation verwaltet und konnte deren Server nicht erreichen oder sich dort nicht anmelden."
+steps = "1. Verbinden Sie den Computer direkt oder über das VPN mit dem Netzwerk Ihrer Firma oder Schule.\n2. Starten Sie den verbundenen Computer neu und melden Sie sich wieder an. Verwenden Sie das neue Kennwort, falls Sie es kürzlich geändert haben.\n3. Besteht das Problem weiter, informieren Sie die dortige IT-Betreuung."
+
+[text.es]
+title = "No se pudo cargar la configuración de tu empresa o centro educativo"
+description = "Una organización administra este equipo, que no pudo conectar con su servidor o iniciar sesión en él."
+steps = "1. Conecta el equipo a la red de tu empresa o centro educativo, directamente o con su VPN.\n2. Con el equipo conectado, reinícialo y vuelve a iniciar sesión. Si cambiaste hace poco la contraseña, usa la nueva.\n3. Si continúa, avisa a la persona que administra los equipos allí."
+
+[text.fr]
+title = "Les réglages de votre entreprise ou école n'ont pas pu être chargés"
+description = "Cet ordinateur est géré par une organisation et n'a pas pu joindre son serveur ou s'y connecter."
+steps = "1. Connectez l'ordinateur au réseau de votre entreprise ou école, directement ou par son VPN.\n2. L'ordinateur étant connecté, redémarrez-le et reconnectez-vous. Si vous avez changé de mot de passe récemment, utilisez le nouveau.\n3. Si cela continue, prévenez la personne qui y gère les ordinateurs."
+
+[text.ja]
+title = "会社や学校の設定を読み込めませんでした"
+description = "このパソコンは組織が管理していますが、そのサーバーに接続またはサインインできませんでした。"
+steps = "1. パソコンを会社や学校のネットワークに、直接または VPN で接続してください。\n2. 接続した状態でパソコンを再起動し、サインインし直してください。最近パスワードを変えた場合は新しいものを使ってください。\n3. 解決しない場合は、そこのコンピューター管理者に伝えてください。"
+
+[text.ko]
+title = "회사나 학교의 설정을 불러오지 못했습니다"
+description = "이 컴퓨터는 조직에서 관리하며, 그 서버에 연결하거나 로그인하지 못했습니다."
+steps = "1. 컴퓨터를 직접 또는 VPN으로 회사나 학교 네트워크에 연결하세요.\n2. 연결된 상태에서 컴퓨터를 다시 시작하고 다시 로그인하세요. 최근 암호를 바꿨다면 새 암호를 사용하세요.\n3. 계속되면 그곳의 컴퓨터 관리자에게 알리세요."
+
+[text.pt]
+title = "As configurações da sua empresa ou escola não puderam ser carregadas"
+description = "Este computador é administrado por uma organização e não conseguiu acessar o servidor dela ou entrar nele."
+steps = "1. Conecte o computador à rede da empresa ou escola, diretamente ou pela VPN dela.\n2. Com o computador conectado, reinicie-o e entre novamente. Se você trocou a senha há pouco, use a nova.\n3. Se continuar, avise a pessoa que administra os computadores de lá."
+
+[text.ru]
+title = "Не удалось загрузить настройки вашей организации или учебного заведения"
+description = "Этим компьютером управляет организация. Он не смог связаться с её сервером или войти на него."
+steps = "1. Подключите компьютер к сети вашей организации или учебного заведения напрямую или через её VPN.\n2. Перезагрузите подключённый к сети компьютер и войдите снова. Если вы недавно сменили пароль, используйте новый.\n3. Если проблема остаётся, сообщите администратору компьютеров этой организации."
+
+[text.zh]
+title = "无法加载单位或学校的设置"
+description = "此电脑由某个组织管理，但无法连接或登录其服务器。"
+steps = "1. 将电脑直接或通过 VPN 连接到单位或学校的网络。\n2. 在保持连接的情况下重启电脑并重新登录。如果最近更改过密码，请使用新密码。\n3. 如果问题仍然存在，请告知那里的电脑管理员。"

@@ -1,4 +1,5 @@
 // Modified by Longbridge for gpui-fast.
+// Modified by YNCOR for YncorKit.
 //! Drawing scroll layer tiles where the scene composites them: polychrome
 //! sprites whose texture id lies in the range no atlas allocates stand for
 //! tiles, and are drawn with the polychrome sprite pipeline from the tiles'
@@ -17,7 +18,7 @@ use windows::Win32::Graphics::Direct3D11::ID3D11ShaderResourceView;
 use crate::fast::layers::TileCache;
 
 /// The layer tiles `scene` composites, in the order it lists them.
-pub(crate) fn composited_tiles(scene: &Scene) -> impl Iterator<Item = (LayerKey, TileCoord)> + '_ {
+pub(crate) fn composited_tiles(scene: &Scene) -> Vec<(LayerKey, TileCoord)> {
     let has_layers = !scene.layers.frames.is_empty();
     let direct = scene
         .polychrome_sprites
@@ -29,7 +30,7 @@ pub(crate) fn composited_tiles(scene: &Scene) -> impl Iterator<Item = (LayerKey,
         .iter()
         .any(|sprite| crate::fast::rounded_clip::group(scene, sprite.tile.texture_id).is_some())
     {
-        return itertools::Either::Left(direct);
+        return direct.collect();
     }
     let mut tiles: Vec<_> = direct.collect();
     for sprite in &scene.polychrome_sprites {
@@ -39,7 +40,7 @@ pub(crate) fn composited_tiles(scene: &Scene) -> impl Iterator<Item = (LayerKey,
             tiles.extend(composited_tiles(child));
         }
     }
-    itertools::Either::Right(tiles.into_iter())
+    tiles
 }
 
 /// Whether sprites of `texture` are layer tiles rather than atlas sprites.
@@ -88,7 +89,7 @@ pub(crate) fn texture_for_run<'a>(
     let (layer, tile) = decode_layer_tile(texture, first.tile.tile_id)?;
     let view = cache.texture(layer, tile).map(|texture| &texture.view);
     if view.is_none() {
-        log::debug!("layer {layer:?} tile {tile:?} is composited but not rasterized");
+        yncorkit_base::log::debug!("layer {layer:?} tile {tile:?} is composited but not rasterized");
     }
     view
 }

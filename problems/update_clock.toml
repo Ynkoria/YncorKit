@@ -1,0 +1,74 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-WindowsUpdateClient"]
+event_ids = [20]
+days = 7
+min_count = 1
+status = "manual"
+priority = 5
+contains_any = ["0x80072f8f"]
+group_by = 1
+
+[rule.resolved_by]
+event_id = 19
+index = 0
+
+[text.en]
+title = "Update blocked by a wrong date or an insecure connection"
+description = "{subject}\nWindows could not make a secure connection to the update server. The usual cause is a wrong date or time."
+steps = "1. In Settings > Time & language > Date & time, check the time zone and press Sync now.\n2. Restart the computer.\n3. Try the update again in Settings > Windows Update."
+private = "An update"
+
+[text.tr]
+title = "Güncelleme yanlış tarih veya güvensiz bağlantı yüzünden engellendi"
+description = "{subject}\nWindows, güncelleme sunucusuna güvenli bağlanamadı. Neden genellikle yanlış tarih veya saattir."
+steps = "1. Ayarlar > Saat ve dil > Tarih ve saat bölümünde saat dilimini kontrol edip Şimdi eşitle'ye basın.\n2. Bilgisayarı yeniden başlatın.\n3. Güncellemeyi Ayarlar > Windows Update üzerinden yeniden deneyin."
+private = "Bir güncelleme"
+
+[text.de]
+title = "Update durch falsches Datum oder unsichere Verbindung blockiert"
+description = "{subject}\nWindows konnte keine sichere Verbindung zum Updateserver herstellen. Meist sind Datum oder Uhrzeit falsch."
+steps = "1. Prüfen Sie unter Einstellungen > Zeit und Sprache > Datum und Uhrzeit die Zeitzone und wählen Sie Jetzt synchronisieren.\n2. Starten Sie den Computer neu.\n3. Versuchen Sie das Update unter Einstellungen > Windows Update erneut."
+private = "Ein Update"
+
+[text.es]
+title = "Actualización bloqueada por una fecha incorrecta o una conexión no segura"
+description = "{subject}\nWindows no pudo establecer una conexión segura con el servidor. Lo habitual es que la fecha o la hora sean incorrectas."
+steps = "1. En Configuración > Hora e idioma > Fecha y hora, comprueba la zona horaria y pulsa Sincronizar ahora.\n2. Reinicia el equipo.\n3. Vuelve a intentar la actualización en Configuración > Windows Update."
+private = "Una actualización"
+
+[text.fr]
+title = "Mise à jour bloquée par une date erronée ou une connexion non sécurisée"
+description = "{subject}\nWindows n'a pas pu établir de connexion sécurisée au serveur. La date ou l'heure est souvent incorrecte."
+steps = "1. Dans Paramètres > Heure et langue > Date et heure, vérifiez le fuseau horaire et appuyez sur Synchroniser maintenant.\n2. Redémarrez l'ordinateur.\n3. Réessayez la mise à jour dans Paramètres > Windows Update."
+private = "Une mise à jour"
+
+[text.ja]
+title = "日付の誤りまたは安全でない接続のため更新できません"
+description = "{subject}\n更新サーバーに安全に接続できませんでした。多くは日付や時刻の誤りが原因です。"
+steps = "1. 設定 > 時刻と言語 > 日付と時刻 でタイム ゾーンを確認し、「今すぐ同期」を押してください。\n2. パソコンを再起動してください。\n3. 設定 > Windows Update で更新をもう一度試してください。"
+private = "更新プログラム"
+
+[text.ko]
+title = "잘못된 날짜 또는 안전하지 않은 연결로 업데이트가 차단됨"
+description = "{subject}\n업데이트 서버에 안전하게 연결하지 못했습니다. 대개 날짜나 시간이 잘못된 경우입니다."
+steps = "1. 설정 > 시간 및 언어 > 날짜 및 시간에서 표준 시간대를 확인하고 지금 동기화를 누르세요.\n2. 컴퓨터를 다시 시작하세요.\n3. 설정 > Windows 업데이트에서 업데이트를 다시 시도하세요."
+private = "업데이트"
+
+[text.pt]
+title = "Atualização bloqueada por data errada ou conexão insegura"
+description = "{subject}\nO Windows não conseguiu se conectar com segurança ao servidor. Em geral, a data ou a hora está errada."
+steps = "1. Em Configurações > Hora e idioma > Data e hora, confira o fuso horário e clique em Sincronizar agora.\n2. Reinicie o computador.\n3. Tente a atualização de novo em Configurações > Windows Update."
+private = "Uma atualização"
+
+[text.ru]
+title = "Обновление не прошло из-за неверной даты или небезопасного соединения"
+description = "{subject}\nНе удалось безопасно подключиться к серверу обновлений. Обычно причина в неверной дате или времени."
+steps = "1. В разделе Параметры > Время и язык > Дата и время проверьте часовой пояс и нажмите «Синхронизировать».\n2. Перезагрузите компьютер.\n3. Повторите обновление: Параметры > Центр обновления Windows."
+private = "Обновление"
+
+[text.zh]
+title = "更新因日期错误或连接不安全而被阻止"
+description = "{subject}\nWindows 无法与更新服务器建立安全连接。原因通常是日期或时间错误。"
+steps = "1. 在 设置 > 时间和语言 > 日期和时间 中检查时区，然后点击“立即同步”。\n2. 请重启电脑。\n3. 请在 设置 > Windows 更新 中重试更新。"
+private = "某个更新"

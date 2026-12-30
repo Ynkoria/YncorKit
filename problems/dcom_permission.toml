@@ -1,0 +1,59 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-DistributedCOM"]
+event_ids = [10016]
+days = 7
+min_count = 1
+status = "hidden"
+priority = 8
+contains_any = ["{D63B10C5-BB46-4990-A94F-E40B9D520160}", "{260EB9DE-5CBE-4BFF-A99A-3710AF55BF1E}", "{C2F03A33-21F5-47FA-B4BB-156362A2F239}", "{6B3B8D23-FA8D-40B9-8DBD-B950333E2C52}"]
+
+[text.en]
+title = "Windows component permission record"
+description = "Microsoft states that this record can be safely ignored."
+steps = "You don't need to do anything."
+
+[text.tr]
+title = "Windows bileşeni izin kaydı"
+description = "Microsoft bu kaydın güvenle yok sayılabileceğini belirtiyor."
+steps = "Bir şey yapmanız gerekmez."
+
+[text.de]
+title = "Eintrag zu einer Berechtigung von Windows-Komponenten"
+description = "Laut Microsoft kann dieser Eintrag ignoriert werden."
+steps = "Sie müssen nichts tun."
+
+[text.es]
+title = "Registro de permisos de un componente de Windows"
+description = "Microsoft indica que este registro se puede ignorar sin problema."
+steps = "No tienes que hacer nada."
+
+[text.fr]
+title = "Trace d'autorisation d'un composant Windows"
+description = "Microsoft indique que cette entrée peut être ignorée sans risque."
+steps = "Vous n'avez rien à faire."
+
+[text.ja]
+title = "Windows コンポーネントのアクセス許可の記録"
+description = "この記録は無視しても問題ないと Microsoft が説明しています。"
+steps = "対応は不要です。"
+
+[text.ko]
+title = "Windows 구성 요소 권한 기록"
+description = "Microsoft는 이 기록을 무시해도 된다고 설명합니다."
+steps = "아무것도 하지 않아도 됩니다."
+
+[text.pt]
+title = "Registro de permissão de um componente do Windows"
+description = "A Microsoft informa que este registro pode ser ignorado com segurança."
+steps = "Você não precisa fazer nada."
+
+[text.ru]
+title = "Запись о разрешениях компонента Windows"
+description = "Microsoft сообщает, что эту запись можно спокойно игнорировать."
+steps = "Ничего делать не нужно."
+
+[text.zh]
+title = "Windows 组件权限记录"
+description = "Microsoft 表示可以放心忽略此记录。"
+steps = "您无需执行任何操作。"

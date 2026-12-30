@@ -1,0 +1,58 @@
+[rule]
+channel = "Microsoft-Windows-PrintService/Admin"
+sources = ["Microsoft-Windows-PrintService"]
+event_ids = [372]
+days = 7
+min_count = 1
+status = "unknown"
+priority = 9
+
+[text.en]
+title = "A document could not be printed"
+description = "A print job did not finish. Waiting jobs are checked separately. No reliable source confirms that this record is harmless, and no certain solution is known."
+steps = "If you don't notice a problem, you don't need to do anything."
+
+[text.tr]
+title = "Bir belge yazdırılamadı"
+description = "Bir yazdırma işi tamamlanamadı. Bekleyen işler ayrıca denetlenir. Güvenilir bir kaynak bu kaydın zararsız olduğunu doğrulamıyor, kesin bir çözümü de bilinmiyor."
+steps = "Bilgisayarınızda bir sorun fark etmiyorsanız bir şey yapmanız gerekmez."
+
+[text.de]
+title = "Ein Dokument konnte nicht gedruckt werden"
+description = "Ein Druckauftrag wurde nicht beendet. Wartende Aufträge werden separat geprüft. Keine verlässliche Quelle bestätigt, dass dieser Eintrag harmlos ist, und eine sichere Lösung ist nicht bekannt."
+steps = "Wenn Sie kein Problem bemerken, müssen Sie nichts tun."
+
+[text.es]
+title = "No se pudo imprimir un documento"
+description = "Un trabajo de impresión no terminó. Los trabajos en espera se comprueban aparte. Ninguna fuente fiable confirma que este registro sea inofensivo y no se conoce una solución segura."
+steps = "Si no notas ningún problema, no tienes que hacer nada."
+
+[text.fr]
+title = "Un document n'a pas pu être imprimé"
+description = "Une impression ne s'est pas terminée. Les impressions en attente sont vérifiées séparément. Aucune source fiable ne confirme que cette entrée est sans danger, et aucune solution sûre n'est connue."
+steps = "Si vous ne remarquez aucun problème, vous n'avez rien à faire."
+
+[text.ja]
+title = "文書を印刷できませんでした"
+description = "印刷ジョブが完了しませんでした。待機中のジョブは別に確認しています。この記録が無害だと確認できる信頼できる情報源はなく、確実な解決方法もわかっていません。"
+steps = "困っていることがなければ、対応は不要です。"
+
+[text.ko]
+title = "문서를 인쇄하지 못함"
+description = "인쇄 작업이 끝나지 않았습니다. 대기 중인 작업은 따로 확인합니다. 이 기록이 해롭지 않다고 확인해 주는 믿을 만한 출처가 없고 확실한 해결 방법도 알려져 있지 않습니다."
+steps = "문제가 느껴지지 않으면 아무것도 하지 않아도 됩니다."
+
+[text.pt]
+title = "Um documento não pôde ser impresso"
+description = "Um trabalho de impressão não terminou. Os trabalhos em espera são verificados separadamente. Nenhuma fonte confiável confirma que este registro é inofensivo, e não se conhece uma solução certa."
+steps = "Se você não notar nenhum problema, não precisa fazer nada."
+
+[text.ru]
+title = "Не удалось напечатать документ"
+description = "Задание печати не завершилось. Ожидающие задания проверяются отдельно. Ни один надёжный источник не подтверждает, что эта запись безвредна, и точное решение неизвестно."
+steps = "Если вы не замечаете проблем, ничего делать не нужно."
+
+[text.zh]
+title = "有文档无法打印"
+description = "某个打印任务没有完成。等待中的任务会单独检查。没有可靠来源确认此记录无害，也没有已知的确定解决方法。"
+steps = "如果您没有遇到问题，则无需处理。"

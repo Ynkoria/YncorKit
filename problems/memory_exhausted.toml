@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-Resource-Exhaustion-Detector"]
+event_ids = [2004]
+days = 7
+min_count = 2
+status = "manual"
+priority = 3
+
+[text.en]
+title = "Windows ran out of memory"
+description = "Programs can slow down or close by themselves. If this happens often in daily use, adding memory helps."
+steps = "1. Close programs you do not use, especially those with many tabs or large files open.\n2. Search for View advanced system settings in the Start menu, open Performance > Settings > Advanced > Change and tick Automatically manage paging file size.\n3. Free up space in Settings > System > Storage."
+
+[text.tr]
+title = "Windows'un belleği tükendi"
+description = "Programlar yavaşlayabilir veya kendiliğinden kapanabilir. Günlük kullanımda sık oluyorsa bellek eklemek işe yarar."
+steps = "1. Kullanmadığınız programları, özellikle çok sekmesi veya büyük dosyaları açık olanları kapatın.\n2. Başlat menüsünde Gelişmiş sistem ayarlarını görüntüle'yi aratın, Performans > Ayarlar > Gelişmiş > Değiştir'i açıp disk belleği boyutunun otomatik yönetilmesini işaretleyin.\n3. Ayarlar > Sistem > Depolama bölümünden yer açın."
+
+[text.de]
+title = "Windows ging der Arbeitsspeicher aus"
+description = "Programme können langsamer werden oder sich schließen. Kommt es oft vor, hilft mehr Arbeitsspeicher."
+steps = "1. Schließen Sie nicht benötigte Programme, vor allem solche mit vielen Tabs oder großen Dateien.\n2. Suchen Sie im Startmenü nach Erweiterte Systemeinstellungen anzeigen, öffnen Sie Leistung > Einstellungen > Erweitert > Ändern und aktivieren Sie die automatische Verwaltung der Auslagerungsdatei.\n3. Geben Sie unter Einstellungen > System > Speicher Platz frei."
+
+[text.es]
+title = "Windows se quedó sin memoria"
+description = "Los programas pueden ir lentos o cerrarse solos. Si ocurre a menudo, ayuda añadir memoria."
+steps = "1. Cierra los programas que no uses, sobre todo los que tengan muchas pestañas o archivos grandes abiertos.\n2. Busca Ver la configuración avanzada del sistema en el menú Inicio, abre Rendimiento > Configuración > Opciones avanzadas > Cambiar y activa la administración automática del archivo de paginación.\n3. Libera espacio en Configuración > Sistema > Almacenamiento."
+
+[text.fr]
+title = "Windows a manqué de mémoire"
+description = "Des programmes peuvent ralentir ou se fermer. Si c'est fréquent, ajoutez de la mémoire."
+steps = "1. Fermez les programmes inutilisés, surtout ceux avec beaucoup d'onglets ou de gros fichiers ouverts.\n2. Cherchez Afficher les paramètres système avancés dans le menu Démarrer, ouvrez Performances > Paramètres > Avancé > Modifier et cochez la gestion automatique du fichier d'échange.\n3. Libérez de l'espace dans Paramètres > Système > Stockage."
+
+[text.ja]
+title = "Windows のメモリが不足しました"
+description = "プログラムが遅くなったり、勝手に終了したりします。普段の使用で頻繁に起きる場合は、メモリの増設が有効です。"
+steps = "1. 使っていないプログラム、特に多くのタブや大きなファイルを開いているものを閉じてください。\n2. スタート メニューで「システムの詳細設定の表示」を検索し、パフォーマンス > 設定 > 詳細設定 > 変更 を開いて、ページング ファイルのサイズを自動的に管理するようにしてください。\n3. 設定 > システム > ストレージ で空き容量を増やしてください。"
+
+[text.ko]
+title = "Windows 메모리가 부족해짐"
+description = "프로그램이 느려지거나 저절로 닫힐 수 있습니다. 자주 발생하면 메모리를 추가하는 것이 도움이 됩니다."
+steps = "1. 사용하지 않는 프로그램, 특히 탭이 많거나 큰 파일을 연 프로그램을 닫으세요.\n2. 시작 메뉴에서 고급 시스템 설정 보기를 검색하고 성능 > 설정 > 고급 > 변경을 열어 페이징 파일 크기 자동 관리를 선택하세요.\n3. 설정 > 시스템 > 저장소에서 공간을 확보하세요."
+
+[text.pt]
+title = "O Windows ficou sem memória"
+description = "Os programas podem ficar lentos ou fechar sozinhos. Se for frequente, adicionar memória ajuda."
+steps = "1. Feche programas que não usa, principalmente os com muitas abas ou arquivos grandes abertos.\n2. Procure Exibir configurações avançadas do sistema no menu Iniciar, abra Desempenho > Configurações > Avançado > Alterar e marque o gerenciamento automático do arquivo de paginação.\n3. Libere espaço em Configurações > Sistema > Armazenamento."
+
+[text.ru]
+title = "Windows не хватило памяти"
+description = "Программы могут замедляться или закрываться сами. Если это бывает часто, поможет добавление памяти."
+steps = "1. Закройте ненужные программы, особенно с множеством вкладок или большими файлами.\n2. Найдите в меню «Пуск» «Просмотр расширенных параметров системы», откройте Быстродействие > Параметры > Дополнительно > Изменить и включите автоматический выбор объёма файла подкачки.\n3. Освободите место: Параметры > Система > Память."
+
+[text.zh]
+title = "Windows 内存不足"
+description = "程序可能变慢或自行关闭。如果日常使用中经常发生，增加内存会有帮助。"
+steps = "1. 请关闭不使用的程序，尤其是打开了大量标签页或大文件的程序。\n2. 在“开始”菜单中搜索“查看高级系统设置”，打开 性能 > 设置 > 高级 > 更改，勾选自动管理分页文件大小。\n3. 请在 设置 > 系统 > 存储 中释放空间。"

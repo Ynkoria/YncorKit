@@ -1,0 +1,74 @@
+[rule]
+channel = "Microsoft-Windows-AppXDeploymentServer/Operational"
+sources = ["Microsoft-Windows-AppXDeployment-Server"]
+event_ids = [401, 404]
+days = 7
+min_count = 1
+status = "manual"
+priority = 7
+contains_any = ["0x80073d25"]
+group_by = 1
+
+[rule.resolved_by]
+event_id = 400
+index = 1
+
+[text.en]
+title = "Another signed-in user is blocking an app installation"
+description = "{subject}\nThe app is installed for another person whose session is still open on this computer."
+steps = "1. Sign out every other user of this computer. Let them save their work first.\n2. Install or update the app again from where you got it, for example Microsoft Store or the website of its maker."
+private = "An app"
+
+[text.tr]
+title = "Oturumu açık başka bir kullanıcı uygulama kurulumunu engelliyor"
+description = "{subject}\nUygulama, bu bilgisayarda oturumu hâlâ açık olan başka biri için de kurulu."
+steps = "1. Bu bilgisayardaki diğer kullanıcıların oturumlarını kapatın. Önce işlerini kaydetmelerini isteyin.\n2. Uygulamayı aldığınız yerden, örneğin Microsoft Store'dan veya üreticisinin sitesinden yeniden kurun ya da güncelleyin."
+private = "Bir uygulama"
+
+[text.de]
+title = "Ein anderer angemeldeter Benutzer blockiert eine App-Installation"
+description = "{subject}\nDie App ist für eine andere Person installiert, deren Sitzung auf diesem Computer noch offen ist."
+steps = "1. Melden Sie alle anderen Benutzer dieses Computers ab. Lassen Sie sie vorher ihre Arbeit speichern.\n2. Installieren oder aktualisieren Sie die App erneut dort, woher Sie sie haben, zum Beispiel über den Microsoft Store oder die Website des Herstellers."
+private = "Eine App"
+
+[text.es]
+title = "Otro usuario con sesión iniciada bloquea la instalación de una aplicación"
+description = "{subject}\nLa aplicación está instalada para otra persona cuya sesión sigue abierta en este equipo."
+steps = "1. Cierra la sesión de los demás usuarios de este equipo. Antes deja que guarden su trabajo.\n2. Vuelve a instalar o actualizar la aplicación desde donde la obtuviste, por ejemplo Microsoft Store o el sitio de su fabricante."
+private = "Una aplicación"
+
+[text.fr]
+title = "Un autre utilisateur connecté bloque l'installation d'une application"
+description = "{subject}\nL'application est installée pour une autre personne dont la session est encore ouverte sur cet ordinateur."
+steps = "1. Déconnectez les autres utilisateurs de cet ordinateur, après les avoir laissés enregistrer leur travail.\n2. Réinstallez ou mettez à jour l'application depuis sa source, par exemple le Microsoft Store ou le site de son éditeur."
+private = "Une application"
+
+[text.ja]
+title = "サインイン中の別のユーザーがアプリのインストールを妨げています"
+description = "{subject}\nこのアプリは、このパソコンでまだサインインしている別の人にもインストールされています。"
+steps = "1. このパソコンのほかのユーザーをサインアウトさせてください。先に作業を保存してもらってください。\n2. Microsoft Store や開発元のサイトなど、アプリの入手元からもう一度インストールまたは更新してください。"
+private = "アプリ"
+
+[text.ko]
+title = "로그인한 다른 사용자가 앱 설치를 막고 있습니다"
+description = "{subject}\n이 앱은 이 컴퓨터에 아직 로그인되어 있는 다른 사람에게도 설치되어 있습니다."
+steps = "1. 이 컴퓨터의 다른 사용자를 모두 로그아웃하세요. 먼저 작업을 저장하게 하세요.\n2. Microsoft Store나 제작사 웹사이트 등 앱을 받은 곳에서 앱을 다시 설치하거나 업데이트하세요."
+private = "앱"
+
+[text.pt]
+title = "Outro usuário conectado está bloqueando a instalação de um aplicativo"
+description = "{subject}\nO aplicativo está instalado para outra pessoa cuja sessão ainda está aberta neste computador."
+steps = "1. Desconecte os outros usuários deste computador. Antes, peça que salvem o trabalho.\n2. Instale ou atualize o aplicativo novamente de onde você o obteve, por exemplo a Microsoft Store ou o site do fabricante."
+private = "Um aplicativo"
+
+[text.ru]
+title = "Другой вошедший пользователь мешает установке приложения"
+description = "{subject}\nПриложение установлено у другого человека, чей сеанс на этом компьютере ещё открыт."
+steps = "1. Завершите сеансы других пользователей этого компьютера. Сначала дайте им сохранить работу.\n2. Снова установите или обновите приложение оттуда, где вы его взяли, например из Microsoft Store или с сайта разработчика."
+private = "Приложение"
+
+[text.zh]
+title = "另一位已登录的用户阻止了应用安装"
+description = "{subject}\n该应用已为另一位在此电脑上仍保持登录的用户安装。"
+steps = "1. 让此电脑上的其他用户全部注销，注销前请他们先保存工作。\n2. 从获取该应用的地方重新安装或更新，例如 Microsoft Store 或开发商网站。"
+private = "某个应用"

@@ -1,0 +1,58 @@
+[rule]
+channel = "Application"
+sources = ["Microsoft-Windows-User Profiles Service"]
+event_ids = [1530]
+days = 7
+min_count = 1
+status = "hidden"
+priority = 9
+
+[text.en]
+title = "A program was still using your settings when you signed out"
+description = "Windows closed the settings file by itself. Microsoft says that this record can be ignored."
+steps = "You do not need to do anything."
+
+[text.tr]
+title = "Oturumunuzu kapatırken bir program ayarlarınızı hâlâ kullanıyordu"
+description = "Windows ayar dosyasını kendisi kapattı. Microsoft bu kaydın göz ardı edilebileceğini bildiriyor."
+steps = "Bir şey yapmanız gerekmez."
+
+[text.de]
+title = "Beim Abmelden verwendete ein Programm noch Ihre Einstellungen"
+description = "Windows hat die Einstellungsdatei selbst geschlossen. Laut Microsoft kann dieser Eintrag ignoriert werden."
+steps = "Sie müssen nichts tun."
+
+[text.es]
+title = "Un programa seguía usando tu configuración al cerrar la sesión"
+description = "Windows cerró el archivo de configuración por sí solo. Microsoft indica que este registro se puede ignorar."
+steps = "No tienes que hacer nada."
+
+[text.fr]
+title = "Un programme utilisait encore vos réglages à la fermeture de session"
+description = "Windows a fermé lui-même le fichier de réglages. Microsoft indique que cette entrée peut être ignorée."
+steps = "Vous n'avez rien à faire."
+
+[text.ja]
+title = "サインアウト時に、プログラムがまだ設定を使用していました"
+description = "Windows が設定ファイルを自動で閉じました。Microsoft によると、この記録は無視してかまいません。"
+steps = "何もする必要はありません。"
+
+[text.ko]
+title = "로그아웃할 때 프로그램이 아직 설정을 사용하고 있었습니다"
+description = "Windows가 설정 파일을 스스로 닫았습니다. Microsoft에 따르면 이 기록은 무시해도 됩니다."
+steps = "아무것도 하지 않아도 됩니다."
+
+[text.pt]
+title = "Um programa ainda usava suas configurações quando você saiu"
+description = "O Windows fechou o arquivo de configurações sozinho. A Microsoft informa que este registro pode ser ignorado."
+steps = "Você não precisa fazer nada."
+
+[text.ru]
+title = "При выходе из системы программа ещё использовала ваши настройки"
+description = "Windows сама закрыла файл настроек. По данным Microsoft, эту запись можно игнорировать."
+steps = "Ничего делать не нужно."
+
+[text.zh]
+title = "注销时仍有程序在使用您的设置"
+description = "Windows 已自行关闭设置文件。Microsoft 表示可以忽略此记录。"
+steps = "无需任何操作。"

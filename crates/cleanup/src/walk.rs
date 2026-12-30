@@ -1,11 +1,20 @@
 use crate::contents::Item;
 use crate::place::{Place, Root};
 use std::fs::{Metadata, self};
-use std::path::Path;
-use std::sync::Arc;
+use std::path::{Path, PathBuf};
+use std::sync::{Arc, Condvar, Mutex, PoisonError};
+use std::thread;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, SystemTime};
 use yncorkit_platform::file::{FoundFile, is_local_file, is_real_folder};
+
+const WORKERS: usize = 4;
+
+#[derive(Default)]
+struct Waiting {
+    folders: Vec<PathBuf>,
+    busy: usize,
+}
 
 pub struct Walk<'a> {
     pub place: Place,
@@ -17,15 +26,54 @@ pub struct Walk<'a> {
 
 impl Walk<'_> {
     pub fn find(&self, root: Root) -> Vec<Item> {
-        let mut items = Vec::new();
-        if fs::symlink_metadata(&root.path).is_ok_and(|details| is_real_folder(&details)) {
-            let root = Arc::new(root);
-            self.visit(&root.path, &root, &mut items);
+        if !fs::symlink_metadata(&root.path).is_ok_and(|details| is_real_folder(&details)) {
+            return Vec::new();
         }
-        items
+        let root = Arc::new(root);
+        let waiting = Mutex::new(Waiting { folders: vec![root.path.clone()], busy: 0 });
+        let changed = Condvar::new();
+        let work = || self.work(&root, &waiting, &changed);
+        if !self.place.includes_subfolders() {
+            return work();
+        }
+        thread::scope(|scope| {
+            let others: Vec<_> = (1..WORKERS)
+                .filter_map(|_| thread::Builder::new().spawn_scoped(scope, work).ok())
+                .collect();
+            let mut items = work();
+            items.extend(others.into_iter().filter_map(|other| other.join().ok()).flatten());
+            items
+        })
     }
 
-    fn visit(&self, folder: &Path, root: &Arc<Root>, items: &mut Vec<Item>) {
+    fn work(&self, root: &Arc<Root>, waiting: &Mutex<Waiting>, changed: &Condvar) -> Vec<Item> {
+        let mut items = Vec::new();
+        let mut found = Vec::new();
+        let mut list = waiting.lock().unwrap_or_else(PoisonError::into_inner);
+        loop {
+            if let Some(folder) = list.folders.pop() {
+                list.busy += 1;
+                drop(list);
+                self.visit(&folder, root, &mut items, &mut found);
+                list = waiting.lock().unwrap_or_else(PoisonError::into_inner);
+                list.busy -= 1;
+                list.folders.append(&mut found);
+                changed.notify_all();
+            } else if list.busy == 0 {
+                return items;
+            } else {
+                list = changed.wait(list).unwrap_or_else(PoisonError::into_inner);
+            }
+        }
+    }
+
+    fn visit(
+        &self,
+        folder: &Path,
+        root: &Arc<Root>,
+        items: &mut Vec<Item>,
+        found: &mut Vec<PathBuf>,
+    ) {
         for entry in fs::read_dir(folder).into_iter().flatten().flatten() {
             if self.cancelled.load(Ordering::Relaxed) {
                 return;
@@ -35,7 +83,7 @@ impl Walk<'_> {
             };
             if is_real_folder(&details) {
                 if self.place.includes_subfolders() {
-                    self.visit(&entry.path(), root, items);
+                    found.push(entry.path());
                 }
             } else if self.is_wanted(&details)
                 && self.place.accepts(&entry.file_name().to_string_lossy())

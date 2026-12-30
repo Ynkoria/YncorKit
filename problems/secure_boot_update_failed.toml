@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-TPM-WMI"]
+event_ids = [1795, 1796, 1797, 1798, 1802, 1803]
+days = 30
+min_count = 2
+status = "manual"
+priority = 5
+
+[text.en]
+title = "The startup security (Secure Boot) could not be updated"
+description = "The firmware of the computer did not accept the update. Windows tries again after a restart, but a BIOS update is often needed."
+steps = "1. Install all updates in Settings > Windows Update.\n2. Before you change anything in the BIOS, save your BitLocker recovery key.\n3. Look for a BIOS update on the website of the computer or motherboard manufacturer and follow its instructions.\n4. If it continues, contact the manufacturer or a repair service."
+
+[text.tr]
+title = "Açılış güvenliği (Güvenli Önyükleme) güncellenemedi"
+description = "Bilgisayarın donanım yazılımı güncellemeyi kabul etmedi. Windows yeniden başlatmadan sonra tekrar dener ama çoğu zaman BIOS güncellemesi gerekir."
+steps = "1. Ayarlar > Windows Update bölümündeki tüm güncellemeleri yükleyin.\n2. BIOS'ta bir şey değiştirmeden önce BitLocker kurtarma anahtarınızı kaydedin.\n3. Bilgisayar veya anakart üreticisinin sitesinde BIOS güncellemesi arayın ve oradaki yönergeleri izleyin.\n4. Devam ederse üreticiye veya bir servise başvurun."
+
+[text.de]
+title = "Der sichere Start konnte nicht aktualisiert werden"
+description = "Die Firmware hat das Update nicht angenommen. Windows versucht es nach einem Neustart erneut, oft ist aber ein BIOS-Update nötig."
+steps = "1. Installieren Sie alle Updates unter Einstellungen > Windows Update.\n2. Sichern Sie Ihren BitLocker-Wiederherstellungsschlüssel, bevor Sie etwas im BIOS ändern.\n3. Suchen Sie auf der Website des Computer- oder Mainboardherstellers nach einem BIOS-Update und folgen Sie der Anleitung.\n4. Bleibt das Problem bestehen, wenden Sie sich an den Hersteller oder eine Werkstatt."
+
+[text.es]
+title = "No se pudo actualizar el arranque seguro"
+description = "El firmware no aceptó la actualización. Windows lo reintenta tras reiniciar, pero a menudo hace falta actualizar la BIOS."
+steps = "1. Instala todas las actualizaciones en Configuración > Windows Update.\n2. Antes de cambiar algo en la BIOS, guarda tu clave de recuperación de BitLocker.\n3. Busca una actualización de BIOS en el sitio web del fabricante del equipo o de la placa base y sigue sus instrucciones.\n4. Si continúa, contacta con el fabricante o un servicio técnico."
+
+[text.fr]
+title = "Le démarrage sécurisé n'a pas pu être mis à jour"
+description = "Le micrologiciel a refusé la mise à jour. Windows réessaie après un redémarrage, mais une mise à jour du BIOS est souvent nécessaire."
+steps = "1. Installez toutes les mises à jour dans Paramètres > Windows Update.\n2. Avant de modifier quoi que ce soit dans le BIOS, enregistrez votre clé de récupération BitLocker.\n3. Cherchez une mise à jour du BIOS sur le site du fabricant de l'ordinateur ou de la carte mère et suivez ses instructions.\n4. Si cela continue, contactez le fabricant ou un réparateur."
+
+[text.ja]
+title = "セキュア ブートを更新できませんでした"
+description = "ファームウェアが更新を受け付けませんでした。再起動後に再試行されますが、BIOS の更新が必要なことが多いです。"
+steps = "1. 設定 > Windows Update ですべての更新プログラムをインストールしてください。\n2. BIOS の設定を変更する前に、BitLocker の回復キーを保存してください。\n3. パソコンまたはマザーボードのメーカーのサイトで BIOS の更新を探し、その手順に従ってください。\n4. 続く場合は、メーカーまたは修理業者に相談してください。"
+
+[text.ko]
+title = "보안 부팅을 업데이트하지 못함"
+description = "펌웨어가 업데이트를 받아들이지 않았습니다. 다시 시작한 후 재시도하지만 BIOS 업데이트가 필요한 경우가 많습니다."
+steps = "1. 설정 > Windows 업데이트에서 모든 업데이트를 설치하세요.\n2. BIOS에서 무언가를 변경하기 전에 BitLocker 복구 키를 저장하세요.\n3. 컴퓨터 또는 메인보드 제조업체 웹사이트에서 BIOS 업데이트를 찾아 안내에 따르세요.\n4. 계속되면 제조업체나 수리점에 문의하세요."
+
+[text.pt]
+title = "Não foi possível atualizar a Inicialização Segura"
+description = "O firmware não aceitou a atualização. O Windows tenta de novo após reiniciar, mas muitas vezes é preciso atualizar a BIOS."
+steps = "1. Instale todas as atualizações em Configurações > Windows Update.\n2. Antes de mudar algo na BIOS, guarde a chave de recuperação do BitLocker.\n3. Procure uma atualização de BIOS no site do fabricante do computador ou da placa-mãe e siga as instruções.\n4. Se continuar, procure o fabricante ou uma assistência técnica."
+
+[text.ru]
+title = "Не удалось обновить безопасную загрузку"
+description = "Прошивка не приняла обновление. Windows повторит попытку после перезагрузки, но часто нужно обновить BIOS."
+steps = "1. Установите все обновления: Параметры > Центр обновления Windows.\n2. Прежде чем что-либо менять в BIOS, сохраните ключ восстановления BitLocker.\n3. Найдите обновление BIOS на сайте производителя компьютера или материнской платы и следуйте его инструкции.\n4. Если проблема сохраняется, обратитесь к производителю или в сервис."
+
+[text.zh]
+title = "无法更新安全启动"
+description = "电脑固件未接受该更新。Windows 会在重启后重试，但通常需要更新 BIOS。"
+steps = "1. 请在 设置 > Windows 更新 中安装所有更新。\n2. 在更改 BIOS 设置之前，请保存 BitLocker 恢复密钥。\n3. 请在电脑或主板制造商的网站查找 BIOS 更新，并按照说明操作。\n4. 如果问题持续，请联系制造商或维修服务。"

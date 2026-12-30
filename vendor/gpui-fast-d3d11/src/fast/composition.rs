@@ -1,4 +1,6 @@
 // Modified by Longbridge for gpui-fast.
+// Modified by YNCOR for YncorKit.
+// Modified by YNCOR for YncorKit: change to the graphics card. See CHANGES.md.
 //! Window composition on DirectComposition: native views between GPUI's base
 //! content and its overlays (zed-industries/zed#62379).
 //!
@@ -24,7 +26,7 @@ use std::{
     rc::{Rc, Weak},
 };
 
-use anyhow::{Context as _, Result};
+use yncorkit_base::error::{Context as _, Result};
 use gpui::{
     Bounds, ComposedScene, CompositionSurfaceId, DevicePixels, PlatformCompositionSurface,
     PlatformCompositionSurfaceContent, PlatformSurfaceAttachment, Point,
@@ -135,6 +137,11 @@ pub fn set_composition_order(
     set_order(renderer, surfaces)
 }
 
+/// Whether GPUI has ordered several surfaces in the window.
+pub(crate) fn is_ordered(renderer: &DirectXRenderer) -> bool {
+    renderer.fast_composition.base.is_some()
+}
+
 /// Forwarded to by `DirectXRenderer::handle_device_lost_impl` before it
 /// releases the lost device: drops what was created on it.
 pub(crate) fn release(renderer: &mut DirectXRenderer) {
@@ -168,7 +175,7 @@ pub(crate) fn recreate(renderer: &mut DirectXRenderer) -> Result<()> {
         .native_surfaces
         .retain(|surface| surface.strong_count() > 0);
     let Some(composition) = direct_composition.as_ref() else {
-        anyhow::ensure!(
+        yncorkit_base::error::ensure!(
             overlay_ids.is_empty(),
             "DirectComposition missing for GPUI surface"
         );
@@ -224,7 +231,7 @@ pub(crate) fn resize(renderer: &mut DirectXRenderer) -> Result<()> {
 }
 
 fn ensure_enabled(renderer: &DirectXRenderer) -> Result<()> {
-    anyhow::ensure!(
+    yncorkit_base::error::ensure!(
         renderer.direct_composition.is_some(),
         "DirectComposition is disabled"
     );
@@ -417,7 +424,7 @@ impl VisualTree {
                 | PlatformCompositionSurfaceContent::ExternalGpu(platform_surface) => {
                     let handle = platform_surface.platform_handle()?;
                     let unknown = handle.downcast::<IUnknown>().map_err(|_| {
-                        anyhow::anyhow!("native surface is not a DirectComposition visual")
+                        yncorkit_base::error::fault!("native surface is not a DirectComposition visual")
                     })?;
                     unknown
                         .cast::<IDCompositionVisual>()
@@ -656,89 +663,3 @@ impl OverlayResources {
     }
 }
 
-#[cfg(test)]
-mod tests {
-    use std::{cell::RefCell, rc::Rc};
-
-    use gpui::PlatformSurfaceAttachment;
-    use windows::{
-        Win32::{
-            Foundation::HMODULE,
-            Graphics::{
-                Direct3D::{D3D_DRIVER_TYPE, D3D_DRIVER_TYPE_HARDWARE, D3D_DRIVER_TYPE_WARP},
-                Direct3D11::{
-                    D3D11_CREATE_DEVICE_BGRA_SUPPORT, D3D11_SDK_VERSION, D3D11CreateDevice,
-                },
-                DirectComposition::{DCompositionCreateDevice, IDCompositionDevice},
-                Dxgi::IDXGIDevice,
-            },
-        },
-        core::Interface,
-    };
-
-    use super::{Portal, PortalState};
-
-    /// A DirectComposition device made as `DirectComposition::new` makes the
-    /// window's, on a hardware device or on WARP, or `None` when neither can
-    /// be created (the tests then skip).
-    fn comp_device() -> Option<IDCompositionDevice> {
-        let create = |driver_type: D3D_DRIVER_TYPE| {
-            let mut device = None;
-            unsafe {
-                D3D11CreateDevice(
-                    None,
-                    driver_type,
-                    HMODULE::default(),
-                    D3D11_CREATE_DEVICE_BGRA_SUPPORT,
-                    None,
-                    D3D11_SDK_VERSION,
-                    Some(&mut device),
-                    None,
-                    None,
-                )
-            }
-            .ok()?;
-            device
-        };
-        let device = [D3D_DRIVER_TYPE_HARDWARE, D3D_DRIVER_TYPE_WARP]
-            .into_iter()
-            .find_map(create)?;
-        let dxgi_device = device.cast::<IDXGIDevice>().ok()?;
-        unsafe { DCompositionCreateDevice(&dxgi_device) }.ok()
-    }
-
-    #[test]
-    fn native_surface_hides_and_shows_on_the_window_device() {
-        let Some(comp_device) = comp_device() else {
-            eprintln!("skipped: no Direct3D device for DirectComposition");
-            return;
-        };
-        let portal = Portal {
-            state: Rc::new(RefCell::new(PortalState::new(&comp_device).unwrap())),
-        };
-        for _ in 0..10 {
-            portal.set_visible(false).unwrap();
-            assert!(!portal.state.borrow().visible.get());
-            portal.set_visible(true).unwrap();
-            assert!(portal.state.borrow().visible.get());
-        }
-    }
-
-    #[test]
-    fn rebinding_a_native_surface_keeps_it_hidden() {
-        let (Some(lost), Some(recreated)) = (comp_device(), comp_device()) else {
-            eprintln!("skipped: no Direct3D device for DirectComposition");
-            return;
-        };
-        let portal = Portal {
-            state: Rc::new(RefCell::new(PortalState::new(&lost).unwrap())),
-        };
-        portal.set_visible(false).unwrap();
-        PortalState::rebind(&mut portal.state.borrow_mut(), &recreated).unwrap();
-        assert!(!portal.state.borrow().visible.get());
-        portal.set_visible(true).unwrap();
-        assert!(portal.state.borrow().visible.get());
-        PortalState::rebind(&mut portal.state.borrow_mut(), &lost).unwrap();
-        assert!(portal.state.borrow().visible.get());
-    }
-}

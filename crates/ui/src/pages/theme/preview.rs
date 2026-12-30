@@ -1,6 +1,6 @@
 use crate::main_window::{MainWindow, Tint};
 use crate::style::*;
-use crate::wheel::{Face, MARGIN, RING};
+use crate::wheel::{Face, Moment, RING, margin};
 use gpui::*;
 use super::tints::field;
 use yncorkit_colors::Color;
@@ -35,12 +35,12 @@ impl MainWindow {
             labels: &labels,
             highlighted: Some(1),
             radius,
-            progress: 1.,
+            moment: Moment::OPEN,
         };
         let face = div()
             .absolute()
-            .left(px(x - radius - MARGIN))
-            .top(px(y - radius - MARGIN))
+            .left(px(x - radius - margin(radius)))
+            .top(px(y - radius - margin(radius)))
             .child(face.view());
         let hint = self.text("theme.try_it").replace("{shortcut}", &self.wheel.draft.mouse);
         let card = panel()

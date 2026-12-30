@@ -89,6 +89,31 @@ pub enum Motion {
     Off,
 }
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PageMotion {
+    #[default]
+    Slide,
+    Side,
+    Spring,
+    Reveal,
+    Fade,
+}
+
+impl PageMotion {
+    pub const ALL: [Self; 5] = [Self::Slide, Self::Side, Self::Spring, Self::Reveal, Self::Fade];
+
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Slide => "slide",
+            Self::Side => "side",
+            Self::Spring => "spring",
+            Self::Reveal => "reveal",
+            Self::Fade => "fade",
+        }
+    }
+}
+
 impl Motion {
     pub fn time(self, smooth: Duration) -> Duration {
         match self {
@@ -114,6 +139,7 @@ pub struct Theme {
     pub font: String,
     pub text_size: TextSize,
     pub motion: Motion,
+    pub page_motion: PageMotion,
 }
 
 impl Default for Theme {
@@ -130,6 +156,7 @@ impl Default for Theme {
             font: FONTS[0].to_owned(),
             text_size: TextSize::Medium,
             motion: Motion::Smooth,
+            page_motion: PageMotion::Slide,
         }
     }
 }

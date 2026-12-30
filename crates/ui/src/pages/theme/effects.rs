@@ -23,7 +23,7 @@ impl MainWindow {
             (
                 "glow_strength",
                 percent(draft.glow_strength),
-                self.theme_slider("glow_strength", 100, PERCENT_STEP, |theme| &mut theme.glow_strength, cx),
+                self.glow_slider(cx),
             ),
         ];
         let mut middle = 435. - 28.8;
@@ -56,6 +56,10 @@ impl MainWindow {
 
     pub fn clearness_slider(&self, cx: &mut Context<Self>) -> Stateful<Div> {
         self.theme_slider("clearness", 100, PERCENT_STEP, |theme| &mut theme.clearness, cx)
+    }
+
+    pub fn glow_slider(&self, cx: &mut Context<Self>) -> Stateful<Div> {
+        self.theme_slider("glow_strength", 100, PERCENT_STEP, |theme| &mut theme.glow_strength, cx)
     }
 
     fn theme_slider(

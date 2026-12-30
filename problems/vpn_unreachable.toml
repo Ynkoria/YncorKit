@@ -1,0 +1,59 @@
+[rule]
+channel = "Application"
+sources = ["RasClient"]
+event_ids = [20227]
+days = 7
+min_count = 1
+status = "manual"
+priority = 6
+contains_any = ["800", "806", "807", "809", "868"]
+
+[text.en]
+title = "A VPN server could not be reached"
+description = "The address may be wrong, the server may be off, or a router or firewall on the way may be blocking the VPN."
+steps = "1. Check the internet connection. In Settings > Network & internet > VPN, check that the server address is written correctly.\n2. Try another network, for example the hotspot of your phone. If the VPN works there, the first router or firewall is blocking it. For most VPNs it must let UDP ports 500 and 4500 through."
+
+[text.tr]
+title = "Bir VPN sunucusuna ulaşılamadı"
+description = "Adres yanlış, sunucu kapalı olabilir veya yoldaki bir yönlendirici ya da güvenlik duvarı VPN'i engelliyor olabilir."
+steps = "1. İnternet bağlantısını kontrol edin. Ayarlar > Ağ ve internet > VPN bölümünde sunucu adresinin doğru yazıldığını kontrol edin.\n2. Başka bir ağı deneyin, örneğin telefonunuzun internetini. VPN orada çalışıyorsa ilk ağdaki yönlendirici veya güvenlik duvarı onu engelliyordur. Çoğu VPN için UDP 500 ve 4500 bağlantı noktalarına izin vermesi gerekir."
+
+[text.de]
+title = "Ein VPN-Server war nicht erreichbar"
+description = "Die Adresse ist vielleicht falsch, der Server ausgeschaltet oder ein Router beziehungsweise eine Firewall blockiert das VPN."
+steps = "1. Prüfen Sie die Internetverbindung. Prüfen Sie unter Einstellungen > Netzwerk und Internet > VPN, ob die Serveradresse richtig geschrieben ist.\n2. Versuchen Sie ein anderes Netzwerk, zum Beispiel den Hotspot Ihres Handys. Funktioniert das VPN dort, blockiert es der Router oder die Firewall des ersten Netzwerks. Für die meisten VPNs müssen die UDP-Ports 500 und 4500 frei sein."
+
+[text.es]
+title = "No se pudo conectar con un servidor VPN"
+description = "Puede que la dirección sea incorrecta, que el servidor esté apagado o que un router o firewall bloquee la VPN."
+steps = "1. Comprueba la conexión a internet. En Configuración > Red e Internet > VPN, comprueba que la dirección del servidor esté bien escrita.\n2. Prueba otra red, por ejemplo el punto de acceso de tu teléfono. Si la VPN funciona allí, la bloquea el router o el firewall de la primera red. La mayoría de las VPN necesitan los puertos UDP 500 y 4500."
+
+[text.fr]
+title = "Un serveur VPN n'a pas pu être joint"
+description = "L'adresse est peut-être fausse, le serveur éteint, ou un routeur ou pare-feu bloque le VPN en chemin."
+steps = "1. Vérifiez la connexion Internet. Dans Paramètres > Réseau et Internet > VPN, vérifiez que l'adresse du serveur est bien écrite.\n2. Essayez un autre réseau, par exemple le partage de connexion de votre téléphone. Si le VPN y fonctionne, le routeur ou le pare-feu du premier réseau le bloque. La plupart des VPN ont besoin des ports UDP 500 et 4500."
+
+[text.ja]
+title = "VPN サーバーに接続できませんでした"
+description = "アドレスの間違い、サーバーの停止、または途中のルーターやファイアウォールによる遮断が考えられます。"
+steps = "1. インターネット接続を確認してください。[設定] > [ネットワークとインターネット] > [VPN] で、サーバー アドレスが正しいか確認してください。\n2. スマートフォンのテザリングなど、別のネットワークで試してください。そこで VPN が使える場合は、元のネットワークのルーターかファイアウォールが遮断しています。多くの VPN では UDP ポート 500 と 4500 を許可する必要があります。"
+
+[text.ko]
+title = "VPN 서버에 연결하지 못했습니다"
+description = "주소가 틀렸거나, 서버가 꺼져 있거나, 중간의 라우터나 방화벽이 VPN을 막고 있을 수 있습니다."
+steps = "1. 인터넷 연결을 확인하세요. 설정 > 네트워크 및 인터넷 > VPN에서 서버 주소가 올바른지 확인하세요.\n2. 휴대폰 핫스팟 같은 다른 네트워크에서 시도하세요. 거기서 VPN이 되면 처음 네트워크의 라우터나 방화벽이 막고 있는 것입니다. 대부분의 VPN은 UDP 포트 500과 4500이 열려 있어야 합니다."
+
+[text.pt]
+title = "Não foi possível acessar um servidor VPN"
+description = "O endereço pode estar errado, o servidor pode estar desligado ou um roteador ou firewall no caminho pode bloquear a VPN."
+steps = "1. Verifique a conexão com a internet. Em Configurações > Rede e Internet > VPN, confira se o endereço do servidor está correto.\n2. Tente outra rede, como o ponto de acesso do celular. Se a VPN funcionar nela, o roteador ou firewall da primeira rede a bloqueia. A maioria das VPNs precisa das portas UDP 500 e 4500."
+
+[text.ru]
+title = "Не удалось связаться с сервером VPN"
+description = "Возможно, адрес неверен, сервер выключен или роутер либо брандмауэр на пути блокирует VPN."
+steps = "1. Проверьте подключение к интернету. В разделе Параметры > Сеть и Интернет > VPN проверьте, правильно ли указан адрес сервера.\n2. Попробуйте другую сеть, например точку доступа телефона. Если VPN там работает, её блокирует роутер или брандмауэр первой сети. Большинству VPN нужны порты UDP 500 и 4500."
+
+[text.zh]
+title = "无法连接 VPN 服务器"
+description = "地址可能有误、服务器可能已关闭，或途中的路由器或防火墙阻止了 VPN。"
+steps = "1. 检查网络连接。在“设置”>“网络和 Internet”>“VPN”中检查服务器地址是否正确。\n2. 尝试其他网络，例如手机热点。如果 VPN 在那里可用，说明原网络的路由器或防火墙阻止了它。大多数 VPN 需要放行 UDP 端口 500 和 4500。"

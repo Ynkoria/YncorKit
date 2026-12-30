@@ -1,0 +1,49 @@
+[text.en]
+title = "Windows is waiting for a restart"
+description = "The computer must restart to finish an update."
+steps = "Save your work and restart the computer."
+
+[text.tr]
+title = "Windows yeniden başlatılmayı bekliyor"
+description = "Bir güncellemenin tamamlanması için bilgisayarın yeniden başlatılması gerekiyor."
+steps = "Açık işlerinizi kaydedip bilgisayarı yeniden başlatın."
+
+[text.de]
+title = "Windows wartet auf einen Neustart"
+description = "Der Computer muss neu starten, um ein Update abzuschließen."
+steps = "Speichern Sie Ihre Arbeit und starten Sie den Computer neu."
+
+[text.es]
+title = "Windows espera un reinicio"
+description = "El equipo debe reiniciarse para terminar una actualización."
+steps = "Guarda tu trabajo y reinicia el equipo."
+
+[text.fr]
+title = "Windows attend un redémarrage"
+description = "L'ordinateur doit redémarrer pour terminer une mise à jour."
+steps = "Enregistrez votre travail et redémarrez l'ordinateur."
+
+[text.ja]
+title = "Windows が再起動を待っています"
+description = "更新を完了するにはパソコンの再起動が必要です。"
+steps = "作業を保存して、パソコンを再起動してください。"
+
+[text.ko]
+title = "Windows가 다시 시작을 기다리는 중"
+description = "업데이트를 마치려면 컴퓨터를 다시 시작해야 합니다."
+steps = "작업을 저장하고 컴퓨터를 다시 시작하세요."
+
+[text.pt]
+title = "O Windows está esperando ser reiniciado"
+description = "O computador precisa reiniciar para concluir uma atualização."
+steps = "Salve seu trabalho e reinicie o computador."
+
+[text.ru]
+title = "Windows ждёт перезагрузки"
+description = "Чтобы завершить обновление, компьютер нужно перезагрузить."
+steps = "Сохраните работу и перезагрузите компьютер."
+
+[text.zh]
+title = "Windows 正在等待重启"
+description = "电脑必须重启才能完成更新。"
+steps = "请保存您的工作并重启电脑。"

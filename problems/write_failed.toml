@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Ntfs", "Microsoft-Windows-Ntfs"]
+event_ids = [50, 140]
+days = 30
+min_count = 2
+status = "manual"
+priority = 2
+
+[text.en]
+title = "Windows could not save all the data of a file"
+description = "A drive or network folder went away while a file was being written. The last changes to that file may be lost."
+steps = "1. Unplug the device and connect it to another port or with another cable.\n2. Shut down the computer, unplug it and check that the disk and its cable are firmly in place.\n3. In File Explorer, right-click the drive and choose Properties > Tools > Check.\n4. If it happens again, have the disk replaced."
+
+[text.tr]
+title = "Windows bir dosyanın bütün verilerini kaydedemedi"
+description = "Dosya yazılırken bir sürücü veya ağ klasörü kayboldu. O dosyadaki son değişiklikler kaybolmuş olabilir."
+steps = "1. Aygıtı çıkarıp başka bir girişe veya başka bir kabloyla bağlayın.\n2. Bilgisayarı kapatıp fişini çekin, diskin ve kablosunun yerine tam oturduğunu kontrol edin.\n3. Dosya Gezgini'nde sürücüye sağ tıklayıp Özellikler > Araçlar > Denetle'yi seçin.\n4. Tekrarlarsa diski değiştirin."
+
+[text.de]
+title = "Windows konnte nicht alle Daten einer Datei speichern"
+description = "Ein Laufwerk oder Netzwerkordner war beim Schreiben nicht mehr erreichbar. Die letzten Änderungen können verloren sein."
+steps = "1. Trennen Sie das Gerät und schließen Sie es an einen anderen Anschluss oder mit einem anderen Kabel an.\n2. Fahren Sie den Computer herunter, ziehen Sie den Netzstecker und prüfen Sie, ob Datenträger und Kabel fest sitzen.\n3. Klicken Sie im Explorer mit der rechten Maustaste auf das Laufwerk und wählen Sie Eigenschaften > Tools > Prüfen.\n4. Tritt es erneut auf, lassen Sie den Datenträger austauschen."
+
+[text.es]
+title = "Windows no pudo guardar todos los datos de un archivo"
+description = "Una unidad o carpeta de red desapareció mientras se escribía un archivo. Pueden haberse perdido los últimos cambios."
+steps = "1. Desconecta el dispositivo y conéctalo a otro puerto o con otro cable.\n2. Apaga y desenchufa el equipo y comprueba que el disco y su cable estén bien conectados.\n3. En el Explorador de archivos, haz clic derecho en la unidad y elige Propiedades > Herramientas > Comprobar.\n4. Si vuelve a ocurrir, cambia el disco."
+
+[text.fr]
+title = "Windows n'a pas pu enregistrer toutes les données d'un fichier"
+description = "Un lecteur ou dossier réseau a disparu pendant l'écriture. Les dernières modifications sont peut-être perdues."
+steps = "1. Débranchez l'appareil et branchez-le sur un autre port ou avec un autre câble.\n2. Éteignez et débranchez l'ordinateur, puis vérifiez que le disque et son câble sont bien en place.\n3. Dans l'Explorateur, faites un clic droit sur le lecteur et choisissez Propriétés > Outils > Vérifier.\n4. Si cela se reproduit, faites remplacer le disque."
+
+[text.ja]
+title = "ファイルのデータを完全に保存できませんでした"
+description = "ファイルの書き込み中にドライブまたはネットワーク フォルダーが切断されました。最後の変更が失われた可能性があります。"
+steps = "1. 機器を取り外し、別のポートまたは別のケーブルで接続してください。\n2. パソコンの電源を切ってコンセントを抜き、ディスクとケーブルがしっかり接続されているか確認してください。\n3. エクスプローラーでドライブを右クリックし、プロパティ > ツール > チェック を選んでください。\n4. 再発する場合は、ディスクを交換してください。"
+
+[text.ko]
+title = "파일의 모든 데이터를 저장하지 못함"
+description = "파일을 쓰는 동안 드라이브나 네트워크 폴더가 사라졌습니다. 마지막 변경 내용이 손실되었을 수 있습니다."
+steps = "1. 장치를 분리하고 다른 포트나 다른 케이블로 연결하세요.\n2. 컴퓨터를 끄고 전원 코드를 뽑은 다음 디스크와 케이블이 제대로 연결되어 있는지 확인하세요.\n3. 파일 탐색기에서 드라이브를 마우스 오른쪽 단추로 클릭하고 속성 > 도구 > 검사를 선택하세요.\n4. 다시 발생하면 디스크를 교체하세요."
+
+[text.pt]
+title = "O Windows não conseguiu salvar todos os dados de um arquivo"
+description = "Uma unidade ou pasta de rede sumiu enquanto um arquivo era gravado. As últimas alterações podem ter se perdido."
+steps = "1. Desconecte o dispositivo e ligue-o em outra porta ou com outro cabo.\n2. Desligue o computador da tomada e verifique se o disco e o cabo estão bem encaixados.\n3. No Explorador de Arquivos, clique com o botão direito na unidade e escolha Propriedades > Ferramentas > Verificar.\n4. Se acontecer de novo, troque o disco."
+
+[text.ru]
+title = "Windows не смогла сохранить все данные файла"
+description = "Диск или сетевая папка пропали во время записи файла. Последние изменения могли быть потеряны."
+steps = "1. Отключите устройство и подключите его к другому порту или другим кабелем.\n2. Выключите компьютер, отсоедините его от сети и проверьте, плотно ли подключены диск и кабель.\n3. В Проводнике щёлкните диск правой кнопкой и выберите Свойства > Сервис > Проверить.\n4. Если это повторится, замените диск."
+
+[text.zh]
+title = "Windows 未能保存文件的全部数据"
+description = "写入文件时，驱动器或网络文件夹断开。该文件的最后更改可能已丢失。"
+steps = "1. 请拔下设备，换一个接口或换一条线连接。\n2. 请关闭电脑并拔下电源，检查磁盘及其数据线是否连接牢固。\n3. 在文件资源管理器中右键单击该驱动器，选择 属性 > 工具 > 检查。\n4. 如果再次出现，请更换磁盘。"

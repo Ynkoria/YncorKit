@@ -1,5 +1,7 @@
+use crate::language::ProblemText;
+use crate::module::Module;
 use gpui::*;
-use super::{Approval, MainWindow, Page, RecordKey};
+use super::{Approval, Library, MainWindow, Page, RecordKey};
 use yncorkit_scan::{Finding, Private};
 
 #[derive(Clone, PartialEq)]
@@ -22,13 +24,14 @@ impl MainWindow {
             .then(|| content.reveal().to_owned().into())
     }
 
-    pub fn finding_text(&self, finding: &Finding, area: &str) -> SharedString {
-        let text = self.text(&format!("rule.{}.{area}", finding.name));
+    pub fn finding_text(&self, finding: &Finding, area: fn(&ProblemText) -> &SharedString) -> SharedString {
+        let problem = self.translation.problem(&finding.name);
+        let text = area(&problem).clone();
         if !text.contains("{subject}") {
             return text;
         }
         let subject = if self.streaming() {
-            self.text(&format!("rule.{}.private", finding.name))
+            problem.private
         } else {
             finding.subject.reveal().to_owned().into()
         };
@@ -62,13 +65,29 @@ impl MainWindow {
         self.settings.streaming_mode = !self.settings.streaming_mode;
         self.save_settings(cx);
         self.hide_secrets();
+        self.update_bar(cx);
         self.forget_picked_files();
         self.refresh_notes(cx);
     }
 
     pub fn go_to(&mut self, page: Page, cx: &mut Context<Self>) {
+        let page = match page {
+            page if self.is_offered(page) => page,
+            page if Module::of_page(page).is_some() => Page::Tools,
+            _ => Page::Settings,
+        };
         self.hide_secrets();
+        self.shows_all_warnings = false;
         self.leave_theme(page, cx);
+        if self.page != page {
+            self.came_from_above = Some(page.is_below(self.page));
+            self.toolbox.forget_filters();
+            self.library = Library::default();
+            self.gallery.message = None;
+            if matches!(self.page, Page::Videos | Page::Recorder) {
+                self.videos.message = None;
+            }
+        }
         self.page = page;
         self.plugin_message = None;
         self.stop_recording(cx);
@@ -77,6 +96,20 @@ impl MainWindow {
         } else {
             self.leave_cleanup();
         }
+        if page == Page::Tools {
+            self.refresh_tools(cx);
+        }
+        if page == Page::Startup {
+            self.read_startup(cx);
+        }
+        if page == Page::Developer {
+            self.open_developer(cx);
+        }
+        self.look_at_bar(page, cx);
+        if page == Page::Performance {
+            self.measure_performance(cx);
+        }
+        self.update_monitor(cx);
         self.refresh_notes(cx);
     }
 }

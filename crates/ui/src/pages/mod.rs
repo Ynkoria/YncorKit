@@ -1,17 +1,28 @@
 mod about;
 mod cleanup;
+mod developer;
+mod editor;
 mod history;
 mod home;
 mod notes;
+mod own_use;
+mod performance;
 mod plugins;
+mod recorder;
+mod saved;
+mod scan;
 mod screenshots;
 mod settings;
 mod speed;
+mod startup;
+mod taskbar;
 mod theme;
 mod tools;
+mod videos;
 mod warnings;
 mod wheel;
 
+pub use notes::open_path;
 pub use tools::action_icon;
 pub use warnings::Appearance;
 
@@ -32,33 +43,35 @@ impl MainWindow {
             .min_h_0()
             .gap(px(14.))
             .py(px(28.))
-            .pl(px(23.))
+            .pl(px(28.))
             .pr(px(28.))
             .overflow_y_scroll();
         match self.page {
             Page::Home => self.home(area, cx),
-            Page::Warnings => {
-                self.warnings_page(area.child(page_title("menu.warnings")), cx)
-            }
-            Page::Tools => {
-                let tools = self.tools(cx);
-                let empty = tools.is_empty();
-                area.child(page_title("menu.tools"))
-                    .children(tools)
-                    .when(empty, |area| area.child(self.no_results()))
-            }
+            Page::Scan => self.scan_page(area, cx),
+            Page::Tools => self.tools_page(area, window, cx),
+            Page::Saved => self.saved_page(area, window, cx),
             Page::Cleanup => self.cleanup_page(area, cx),
+            Page::Developer if self.developer.shows_use => self.own_use_page(area, cx),
+            Page::Developer => self.developer_page(area, cx),
+            Page::Performance => self.performance_page(area, window, cx),
+            Page::Startup => self.startup_page(area, cx),
             Page::Wheel => self.wheel_page(area, window, cx),
             Page::Theme => self.theme_page(area, window, cx),
             Page::Speed => self.speed_page(area, cx),
             Page::Notes => self.notes_page(area, cx),
             Page::Screenshots => self.screenshots_page(area, cx),
+            Page::Recorder => self.recorder_page(area, cx),
+            Page::Taskbar => self.taskbar_page(area, cx),
+            Page::Videos => self.videos_page(area, cx),
+            Page::Editor => self.editor_page(area, window, cx),
             Page::History => area
                 .child(page_title("menu.history"))
                 .child(self.history(cx)),
             Page::Settings => area
-                .child(page_title("menu.settings"))
+                .child(page_title("menu.general"))
                 .child(self.settings(cx))
+                .child(self.own_use_card(cx))
                 .child(self.plugins(cx))
                 .child(self.about()),
         }

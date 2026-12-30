@@ -53,6 +53,22 @@ pub fn open(target: &str, wait: Option<Duration>) -> Result<bool> {
     Ok(finished || wait.is_none())
 }
 
+pub fn open_raised(target: &str) -> Result<()> {
+    let _session = ComSession::open(COINIT_APARTMENTTHREADED);
+    let target = HSTRING::from(target);
+    let mut info = SHELLEXECUTEINFOW {
+        cbSize: size_of::<SHELLEXECUTEINFOW>() as u32,
+        lpVerb: w!("runas"),
+        lpFile: PCWSTR(target.as_ptr()),
+        nShow: SW_SHOWNORMAL.0,
+        ..Default::default()
+    };
+    match unsafe { ShellExecuteExW(&mut info) } {
+        Err(error) if error.code() != ERROR_CANCELLED.to_hresult() => Err(error),
+        _ => Ok(()),
+    }
+}
+
 pub fn start_service(name: &str, limit: Duration) -> Result<bool> {
     let _session = ComSession::open(COINIT_APARTMENTTHREADED);
     let program = HSTRING::from(system_folder().join("net.exe").as_os_str());

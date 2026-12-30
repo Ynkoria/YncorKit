@@ -15,7 +15,9 @@ pub enum PluginMessage {
 
 impl MainWindow {
     pub fn load_plugins(&mut self) {
-        self.plugins = yncorkit_plugins::load_all().into_iter().map(Arc::new).collect();
+        let plugins =
+            if self.is_safe() { yncorkit_plugins::built_in() } else { yncorkit_plugins::load_all() };
+        self.plugins = plugins.into_iter().map(Arc::new).collect();
         self.translation = Translation::new(self.translation.selected);
         self.translation.add_plugins(&self.plugins);
     }

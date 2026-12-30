@@ -1,38 +1,50 @@
 mod look;
+mod opening;
 mod options;
 mod tools;
 
+use super::developer::Ghost;
 use crate::main_window::{HEADER_HEIGHT, MENU_WIDTH, MainWindow, TITLE_HEIGHT};
 use crate::style::*;
-use crate::wheel::{Face, MARGIN, RING, Shape};
+use crate::wheel::{Face, Moment, RING, Shape, margin};
 use gpui::prelude::*;
 use gpui::*;
 
 const SIDE: f32 = 28.;
 const TOP: f32 = TITLE_HEIGHT + HEADER_HEIGHT;
-const CARD_HEIGHT: f32 = 112.;
-const TOOLS_WIDTH: f32 = 248.;
-const BIG_RING: f32 = 1.7;
+const CARD_HEIGHT: f32 = 152.;
+const EDGE: f32 = 30.;
+const TOOLS_PART: f32 = 0.2275;
+const BIG_RING: f32 = 1.8;
+const RING_EDGE: f32 = 14.;
+const PAST_EDGE: f32 = 60.;
 const MOST_GROWTH: f32 = 0.14;
+
+#[derive(Clone, Copy)]
+struct DraggedSlice(usize);
 
 struct Place {
     x: f32,
     y: f32,
     ring: f32,
+    big_ring: f32,
+    tools: f32,
 }
 
 impl Place {
     fn choose(window: &Window) -> Self {
         let size = window.viewport_size();
-        let (width, height) = (f32::from(size.width), f32::from(size.height));
+        let (width, height) = (f32::from(size.width) - MENU_WIDTH, f32::from(size.height));
         let room = height - TOP - SIDE - CARD_HEIGHT;
-        let free = width - TOOLS_WIDTH - 2. * SIDE - MENU_WIDTH;
-        let ring = (room * 0.427).min(free / 2. - 8.).clamp(110., 330.);
-        let farthest = width - TOOLS_WIDTH - SIDE - 14. - ring;
+        let tools = ((width - 2. * SIDE) * TOOLS_PART).clamp(190., 248.);
+        let half = width / 2. - SIDE - tools - RING_EDGE;
+        let ring = (room * 0.39).min(half * 0.8).clamp(110., 330.);
         Self {
-            x: (width / 2.).min(farthest) - MENU_WIDTH,
-            y: room * 0.504,
+            x: width / 2.,
+            y: room / 2.,
             ring,
+            big_ring: (ring * BIG_RING).min(half),
+            tools,
         }
     }
 }
@@ -48,44 +60,42 @@ impl MainWindow {
         let color = glow_color();
         let cards = div()
             .absolute()
-            .left(px(23.))
+            .left(px(SIDE))
             .right(px(SIDE))
             .bottom(px(SIDE))
             .h(px(CARD_HEIGHT))
             .flex()
             .gap(px(17.))
             .child(self.tool_options(cx))
-            .child(self.wheel_look(cx));
-        let heading = div()
-            .absolute()
-            .left(px(SIDE))
-            .top(px(35.))
-            .child(
-                title(14.5, self.text("wheel.preview"))
-                    .text_color(rgb(tinted(0xdfb0a7)))
-                    .whitespace_nowrap(),
-            )
-            .child(muted(13.5).child(self.text("wheel.preview_hint")))
-            .child(self.wheel_size(cx).mt(px(16.)))
-            .children(self.wheel_notice());
+            .child(self.wheel_look(window, cx));
+        let side = |tools: Div| {
+            tools
+                .absolute()
+                .top(px(EDGE))
+                .bottom(px(SIDE + CARD_HEIGHT + EDGE))
+                .w(px(place.tools))
+        };
         area.p_0()
             .relative()
             .overflow_hidden()
-            .child(big_ring(&place, color))
-            .child(self.wheel_preview(&place, cx))
-            .child(heading)
             .child(
-                self.wheel_tools(cx)
+                div()
                     .absolute()
-                    .top(px(29.))
-                    .right(px(SIDE))
-                    .bottom(px(SIDE + CARD_HEIGHT + 29.))
-                    .w(px(TOOLS_WIDTH)),
+                    .top_0()
+                    .left_0()
+                    .right_0()
+                    .bottom(px(SIDE + CARD_HEIGHT))
+                    .overflow_hidden()
+                    .child(big_ring(&place, color)),
             )
+            .child(self.wheel_preview(&place, window, cx))
+            .children(self.wheel_notice(&place))
+            .child(side(self.app_tools(cx)).left(px(SIDE)))
+            .child(side(self.wheel_tools(cx)).right(px(SIDE)))
             .child(cards)
     }
 
-    fn wheel_notice(&self) -> Option<Div> {
+    fn wheel_notice(&self, place: &Place) -> Option<Div> {
         let text = if let Some(shortcut) = self.wheel.taken {
             let text = self.text("wheel.shortcut_taken");
             text.replace("{shortcut}", &shortcut.text()).into()
@@ -96,15 +106,19 @@ impl MainWindow {
         };
         Some(
             div()
-                .mt(px(8.))
-                .w(px(190.))
+                .absolute()
+                .top(px(8.))
+                .left(px(SIDE + place.tools + RING_EDGE))
+                .right(px(SIDE + place.tools + RING_EDGE))
+                .text_center()
+                .truncate()
                 .text_size(font_size(12.5))
                 .text_color(rgb(alert_color()))
                 .child(text),
         )
     }
 
-    fn wheel_preview(&self, place: &Place, cx: &mut Context<Self>) -> Div {
+    fn wheel_preview(&self, place: &Place, window: &Window, cx: &mut Context<Self>) -> Div {
         let draft = &self.wheel.draft;
         let labels: Vec<_> = draft
             .slices
@@ -112,19 +126,25 @@ impl MainWindow {
             .map(|tool| self.text(&format!("wheel.tool.{}", tool.name())))
             .collect();
         let radius = place.ring / RING * shown_size(draft.size);
+        let moment = self.wheel.played_at.map_or(Moment::OPEN, |started| {
+            let motion = draft.motion.unwrap_or(self.theme.draft.motion);
+            Moment::of(draft.opening, motion, started, window)
+        });
+        let highlighted = moment.is_over().then_some(self.wheel.slice);
         let face = Face {
             settings: draft,
             labels: &labels,
-            highlighted: Some(self.wheel.slice),
+            highlighted,
             radius,
-            progress: 1.,
+            moment,
         };
         let shape = Shape {
             count: draft.slices.len(),
             radius,
+            center: draft.center_scale(),
         };
         let half = radius * 0.23;
-        let middle = radius + MARGIN;
+        let middle = radius + margin(radius);
         let targets = (0..shape.count).map(|slice| {
             let (x, y) = shape.label_position(slice);
             div()
@@ -145,6 +165,20 @@ impl MainWindow {
                     this.wheel.slice = slice;
                     cx.notify();
                 }))
+                .when(self.wheel.ordering, |target| {
+                    let name = labels[slice].clone();
+                    target
+                        .border_color(faded(highlight_color(), 0x90))
+                        .border_dashed()
+                        .cursor_grab()
+                        .drag_over::<DraggedSlice>(|style, _, _, _| style.bg(shade(0x24)))
+                        .on_drag(DraggedSlice(slice), move |_, _, _, cx| {
+                            cx.new(|_| Ghost::new(name.clone(), accent_color()))
+                        })
+                        .on_drop(cx.listener(move |this, dragged: &DraggedSlice, _, cx| {
+                            this.swap_slices(dragged.0, slice, cx);
+                        }))
+                })
         });
         div()
             .absolute()
@@ -160,14 +194,13 @@ fn shown_size(size: usize) -> f32 {
 }
 
 fn big_ring(place: &Place, color: u32) -> impl IntoElement {
-    let (middle, radius) = (point(px(place.x), px(place.y)), place.ring * BIG_RING);
+    let (middle, radius) = (point(px(place.x), px(place.y)), place.big_ring);
     canvas(
         |_, _, _| (),
-        move |bounds, _, window, _| {
-            side_arcs(bounds.origin + middle, radius, 0.86, color, window);
+        move |bounds, _, window, cx| {
+            let height = f32::from(bounds.size.height) / 2. + PAST_EDGE;
+            side_arcs(bounds.origin + middle, radius, height.min(radius), color, window, cx);
         },
     )
-    .absolute()
-    .inset_0()
     .size_full()
 }

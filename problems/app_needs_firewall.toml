@@ -1,0 +1,74 @@
+[rule]
+channel = "Microsoft-Windows-AppXDeploymentServer/Operational"
+sources = ["Microsoft-Windows-AppXDeployment-Server"]
+event_ids = [401, 404]
+days = 7
+min_count = 1
+status = "manual"
+priority = 3
+contains_any = ["0x80073d0a"]
+group_by = 1
+
+[rule.resolved_by]
+event_id = 400
+index = 1
+
+[text.en]
+title = "Apps cannot be installed because the firewall service is off"
+description = "{subject}\nMicrosoft Store needs the service called Windows Defender Firewall. Some tuning programs turn it off, so undo such a change."
+steps = "1. Restart the computer.\n2. If it is still not running, search for Services in the Start menu, right-click the service and choose Start.\n3. Install or update the app again from where you got it, for example Microsoft Store or the website of its maker."
+private = "An app"
+
+[text.tr]
+title = "Güvenlik duvarı servisi kapalı olduğu için uygulamalar kurulamıyor"
+description = "{subject}\nMicrosoft Store, Windows Defender Güvenlik Duvarı adlı servise ihtiyaç duyar. Bazı hızlandırma programları bu servisi kapatır, böyle bir değişikliği geri alın."
+steps = "1. Bilgisayarı yeniden başlatın.\n2. Hâlâ çalışmıyorsa Başlat menüsünde Hizmetler'i aratın, servise sağ tıklayıp Başlat'ı seçin.\n3. Uygulamayı aldığınız yerden, örneğin Microsoft Store'dan veya üreticisinin sitesinden yeniden kurun ya da güncelleyin."
+private = "Bir uygulama"
+
+[text.de]
+title = "Apps können nicht installiert werden, weil der Firewalldienst aus ist"
+description = "{subject}\nDer Microsoft Store braucht den Dienst Windows Defender Firewall. Manche Tuningprogramme schalten ihn aus, machen Sie das rückgängig."
+steps = "1. Starten Sie den Computer neu.\n2. Läuft der Dienst weiterhin nicht, suchen Sie im Startmenü nach Dienste, klicken Sie mit der rechten Maustaste darauf und wählen Sie Starten.\n3. Installieren oder aktualisieren Sie die App erneut dort, woher Sie sie haben, zum Beispiel über den Microsoft Store oder die Website des Herstellers."
+private = "Eine App"
+
+[text.es]
+title = "No se pueden instalar aplicaciones porque el servicio de firewall está desactivado"
+description = "{subject}\nMicrosoft Store necesita el servicio Firewall de Windows Defender. Algunos programas de optimización lo desactivan, deshaz ese cambio."
+steps = "1. Reinicia el equipo.\n2. Si sigue sin funcionar, busca Servicios en el menú Inicio, haz clic derecho en el servicio y elige Iniciar.\n3. Vuelve a instalar o actualizar la aplicación desde donde la obtuviste, por ejemplo Microsoft Store o el sitio de su fabricante."
+private = "Una aplicación"
+
+[text.fr]
+title = "Les applications ne peuvent pas être installées car le service de pare-feu est arrêté"
+description = "{subject}\nLe Microsoft Store a besoin du service Pare-feu Windows Defender. Certains logiciels d'optimisation l'arrêtent, annulez ce changement."
+steps = "1. Redémarrez l'ordinateur.\n2. S'il ne fonctionne toujours pas, cherchez Services dans le menu Démarrer, faites un clic droit sur le service et choisissez Démarrer.\n3. Réinstallez ou mettez à jour l'application depuis sa source, par exemple le Microsoft Store ou le site de son éditeur."
+private = "Une application"
+
+[text.ja]
+title = "ファイアウォール サービスが停止しているためアプリをインストールできません"
+description = "{subject}\nMicrosoft Store には Windows Defender Firewall サービスが必要です。最適化ソフトが無効にすることがあるため、その変更を元に戻してください。"
+steps = "1. パソコンを再起動してください。\n2. まだ動いていない場合は、スタート メニューで「サービス」を検索し、該当するサービスを右クリックして「開始」を選んでください。\n3. Microsoft Store や開発元のサイトなど、アプリの入手元からもう一度インストールまたは更新してください。"
+private = "アプリ"
+
+[text.ko]
+title = "방화벽 서비스가 꺼져 있어 앱을 설치할 수 없음"
+description = "{subject}\nMicrosoft Store에는 Windows Defender Firewall 서비스가 필요합니다. 일부 최적화 프로그램이 이를 끄므로 그 변경을 되돌리세요."
+steps = "1. 컴퓨터를 다시 시작하세요.\n2. 여전히 실행되지 않으면 시작 메뉴에서 서비스를 검색하고 해당 서비스를 마우스 오른쪽 단추로 클릭하여 시작을 선택하세요.\n3. Microsoft Store나 제작사 웹사이트 등 앱을 받은 곳에서 앱을 다시 설치하거나 업데이트하세요."
+private = "앱"
+
+[text.pt]
+title = "Não é possível instalar aplicativos porque o serviço de firewall está desligado"
+description = "{subject}\nA Microsoft Store precisa do serviço Windows Defender Firewall. Alguns otimizadores o desligam, desfaça essa mudança."
+steps = "1. Reinicie o computador.\n2. Se ainda não estiver em execução, procure Serviços no menu Iniciar, clique com o botão direito no serviço e escolha Iniciar.\n3. Instale ou atualize o aplicativo novamente de onde você o obteve, por exemplo a Microsoft Store ou o site do fabricante."
+private = "Um aplicativo"
+
+[text.ru]
+title = "Приложения не устанавливаются, потому что служба брандмауэра отключена"
+description = "{subject}\nMicrosoft Store нужна служба «Брандмауэр Защитника Windows». Её отключают некоторые программы оптимизации, отмените это изменение."
+steps = "1. Перезагрузите компьютер.\n2. Если служба всё ещё не работает, найдите в меню «Пуск» «Службы», щёлкните службу правой кнопкой и выберите «Запустить».\n3. Снова установите или обновите приложение оттуда, где вы его взяли, например из Microsoft Store или с сайта разработчика."
+private = "Приложение"
+
+[text.zh]
+title = "由于防火墙服务已关闭，无法安装应用"
+description = "{subject}\nMicrosoft Store 需要名为 Windows Defender Firewall 的服务。某些优化软件会将其关闭，请撤销该更改。"
+steps = "1. 请重启电脑。\n2. 如果仍未运行，请在“开始”菜单中搜索“服务”，右键单击该服务并选择“启动”。\n3. 从获取该应用的地方重新安装或更新，例如 Microsoft Store 或开发商网站。"
+private = "某个应用"

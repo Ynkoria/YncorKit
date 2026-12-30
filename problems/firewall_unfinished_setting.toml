@@ -1,0 +1,63 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-Windows Firewall With Advanced Security"]
+event_ids = [2042]
+days = 7
+min_count = 1
+status = "manual"
+priority = 9
+
+[rule.data]
+index = 1
+values = ["-2147024662", "2147942634", "234", "0x800700ea"]
+equals = true
+
+[text.en]
+title = "The firewall could not read a setting of an unfinished feature"
+description = "Microsoft says that this record does no harm and that an update removes it."
+steps = "Install all updates in Settings > Windows Update."
+
+[text.tr]
+title = "Güvenlik duvarı henüz tamamlanmamış bir özelliğin ayarını okuyamadı"
+description = "Microsoft bu kaydın zarar vermediğini ve bir güncellemeyle giderildiğini bildiriyor."
+steps = "Ayarlar > Windows Update bölümündeki tüm güncellemeleri yükleyin."
+
+[text.de]
+title = "Die Firewall konnte die Einstellung einer unfertigen Funktion nicht lesen"
+description = "Laut Microsoft ist dieser Eintrag harmlos und wird durch ein Update behoben."
+steps = "Installieren Sie alle Updates unter Einstellungen > Windows Update."
+
+[text.es]
+title = "El firewall no pudo leer un ajuste de una función sin terminar"
+description = "Microsoft indica que este registro no causa daño y que una actualización lo elimina."
+steps = "Instala todas las actualizaciones en Configuración > Windows Update."
+
+[text.fr]
+title = "Le pare-feu n'a pas pu lire un réglage d'une fonction inachevée"
+description = "Microsoft indique que cette entrée est sans danger et qu'une mise à jour la supprime."
+steps = "Installez toutes les mises à jour dans Paramètres > Windows Update."
+
+[text.ja]
+title = "ファイアウォールが開発途中の機能の設定を読み込めませんでした"
+description = "Microsoft によると、この記録に害はなく、更新プログラムで解消されます。"
+steps = "設定 > Windows Update ですべての更新プログラムをインストールしてください。"
+
+[text.ko]
+title = "방화벽이 아직 완성되지 않은 기능의 설정을 읽지 못했습니다"
+description = "Microsoft에 따르면 이 기록은 해가 없으며 업데이트로 해결됩니다."
+steps = "설정 > Windows 업데이트에서 모든 업데이트를 설치하세요."
+
+[text.pt]
+title = "O firewall não conseguiu ler uma configuração de um recurso inacabado"
+description = "A Microsoft informa que este registro não causa danos e que uma atualização o elimina."
+steps = "Instale todas as atualizações em Configurações > Windows Update."
+
+[text.ru]
+title = "Брандмауэр не смог прочитать настройку незавершённой функции"
+description = "По данным Microsoft, эта запись безвредна и устраняется обновлением."
+steps = "Установите все обновления: Параметры > Центр обновления Windows."
+
+[text.zh]
+title = "防火墙无法读取一项尚未完成功能的设置"
+description = "Microsoft 表示此记录无害，并可通过更新消除。"
+steps = "请在 设置 > Windows 更新 中安装所有更新。"

@@ -1,5 +1,6 @@
 use crate::Result;
-use windows::Win32::Storage::FileSystem::GetDiskFreeSpaceExW;
+use windows::Win32::Storage::FileSystem::{GetDiskFreeSpaceExW, GetDriveTypeW, GetLogicalDrives};
+use windows::Win32::System::WindowsProgramming::DRIVE_FIXED;
 use windows::core::HSTRING;
 
 #[derive(Clone, Copy, Debug)]
@@ -10,6 +11,13 @@ pub struct DiskSpace {
 
 pub fn windows_drive() -> String {
     std::env::var("SystemDrive").unwrap_or_else(|_| "C:".to_owned())
+}
+
+pub fn fixed_drives() -> Vec<String> {
+    let present = unsafe { GetLogicalDrives() };
+    let letters = ('A'..='Z').enumerate().filter(|(place, _)| present >> place & 1 == 1);
+    let drives = letters.map(|(_, letter)| format!("{letter}:"));
+    drives.filter(|drive| unsafe { GetDriveTypeW(&HSTRING::from(format!("{drive}\\"))) } == DRIVE_FIXED).collect()
 }
 
 pub fn disk_space(drive: &str) -> Result<DiskSpace> {

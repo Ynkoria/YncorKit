@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-MemoryDiagnostics-Results"]
+event_ids = [1102, 1202]
+days = 30
+min_count = 1
+status = "manual"
+priority = 0
+
+[text.en]
+title = "The memory test found a fault"
+description = "A memory module is probably broken."
+steps = "1. Copy your important files to another disk first.\n2. If you have overclocked the processor, memory or graphics card, go back to the default settings.\n3. Shut down and unplug the computer, test the memory modules one at a time and replace the faulty one.\n4. If it continues, contact the manufacturer or a repair service."
+
+[text.tr]
+title = "Bellek testi arıza buldu"
+description = "Büyük olasılıkla bir bellek modülü bozuk."
+steps = "1. Önce önemli dosyalarınızı başka bir diske kopyalayın.\n2. İşlemciye, belleğe veya ekran kartına hız aşırtma yaptıysanız varsayılan ayarlara dönün.\n3. Bilgisayarı kapatıp fişini çekin, bellek modüllerini teker teker takarak test edin ve bozuk olanı değiştirin.\n4. Devam ederse üreticiye veya bir servise başvurun."
+
+[text.de]
+title = "Der Speichertest hat einen Fehler gefunden"
+description = "Vermutlich ist ein Speichermodul defekt."
+steps = "1. Kopieren Sie zuerst Ihre wichtigen Dateien auf einen anderen Datenträger.\n2. Haben Sie Prozessor, Speicher oder Grafikkarte übertaktet, stellen Sie die Standardwerte wieder her.\n3. Schalten Sie den Computer aus, ziehen Sie den Netzstecker, testen Sie die Speichermodule einzeln und tauschen Sie das defekte aus.\n4. Bleibt das Problem bestehen, wenden Sie sich an den Hersteller oder eine Werkstatt."
+
+[text.es]
+title = "La prueba de memoria encontró un fallo"
+description = "Probablemente un módulo de memoria está roto."
+steps = "1. Primero copia tus archivos importantes a otro disco.\n2. Si has aumentado la velocidad del procesador, la memoria o la tarjeta gráfica, vuelve a los valores predeterminados.\n3. Apaga y desenchufa el equipo, prueba los módulos de memoria de uno en uno y cambia el defectuoso.\n4. Si continúa, contacta con el fabricante o un servicio técnico."
+
+[text.fr]
+title = "Le test de mémoire a trouvé une panne"
+description = "Une barrette de mémoire est probablement défectueuse."
+steps = "1. Copiez d'abord vos fichiers importants sur un autre disque.\n2. Si vous avez surcadencé le processeur, la mémoire ou la carte graphique, revenez aux réglages par défaut.\n3. Éteignez et débranchez l'ordinateur, testez les barrettes de mémoire une par une et remplacez celle qui est défectueuse.\n4. Si cela continue, contactez le fabricant ou un réparateur."
+
+[text.ja]
+title = "メモリ テストで故障が見つかりました"
+description = "メモリ モジュールが故障している可能性が高いです。"
+steps = "1. まず大切なファイルを別のディスクにコピーしてください。\n2. プロセッサ、メモリ、グラフィックスカードをオーバークロックしている場合は、既定の設定に戻してください。\n3. パソコンの電源を切ってコンセントを抜き、メモリを 1 枚ずつテストして、故障しているものを交換してください。\n4. 続く場合は、メーカーまたは修理業者に相談してください。"
+
+[text.ko]
+title = "메모리 검사에서 결함 발견"
+description = "메모리 모듈이 고장 난 것 같습니다."
+steps = "1. 먼저 중요한 파일을 다른 디스크에 복사하세요.\n2. 프로세서, 메모리 또는 그래픽 카드를 오버클럭했다면 기본 설정으로 되돌리세요.\n3. 컴퓨터를 끄고 전원 코드를 뽑은 후 메모리 모듈을 하나씩 테스트하여 고장 난 것을 교체하세요.\n4. 계속되면 제조업체나 수리점에 문의하세요."
+
+[text.pt]
+title = "O teste de memória encontrou uma falha"
+description = "Um módulo de memória provavelmente está com defeito."
+steps = "1. Primeiro copie seus arquivos importantes para outro disco.\n2. Se você fez overclock do processador, da memória ou da placa de vídeo, volte às configurações padrão.\n3. Desligue o computador da tomada, teste os módulos de memória um de cada vez e troque o defeituoso.\n4. Se continuar, procure o fabricante ou uma assistência técnica."
+
+[text.ru]
+title = "Проверка памяти нашла неисправность"
+description = "Вероятно, неисправен модуль памяти."
+steps = "1. Сначала скопируйте важные файлы на другой диск.\n2. Если процессор, память или видеокарта разогнаны, верните стандартные настройки.\n3. Выключите компьютер и отсоедините его от сети, проверьте модули памяти по одному и замените неисправный.\n4. Если проблема сохраняется, обратитесь к производителю или в сервис."
+
+[text.zh]
+title = "内存测试发现故障"
+description = "很可能有内存条损坏。"
+steps = "1. 请先将重要文件复制到其他磁盘。\n2. 如果对处理器、内存或显卡进行了超频，请恢复默认设置。\n3. 关闭电脑并拔下电源，逐条测试内存条，更换有故障的那条。\n4. 如果问题持续，请联系制造商或维修服务。"

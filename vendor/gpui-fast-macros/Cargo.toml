@@ -1,0 +1,30 @@
+[package]
+name = "gpui-fast-macros"
+version = "0.1.24"
+edition = "2024"
+build = false
+publish = false
+autobins = false
+autotests = false
+autobenches = false
+autoexamples = false
+description = "gpui_macros: GPUI with gpui-fast rendering and layout optimizations"
+license = "Apache-2.0"
+repository = "https://github.com/longbridge/gpui-fast"
+
+[lib]
+name = "gpui_macros"
+path = "src/gpui_macros.rs"
+test = false
+doctest = true
+proc-macro = true
+
+[dependencies]
+heck = "0.5"
+proc-macro2 = "1"
+quote = "1"
+syn = { version = "2", features = ["full", "extra-traits", "visit-mut"] }
+
+[lints.rust.unexpected_cfgs]
+level = "allow"
+priority = 0

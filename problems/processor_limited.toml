@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-Kernel-Processor-Power"]
+event_ids = [7, 37]
+days = 7
+min_count = 10
+status = "manual"
+priority = 7
+
+[text.en]
+title = "The processor is often slowed down"
+description = "The firmware limits the speed because of heat, battery or a weak power adapter. On a laptop, use the original adapter."
+steps = "1. Clean the dust from the fans and vents and make sure that every fan turns.\n2. Install all updates in Settings > Windows Update.\n3. Before you change anything in the BIOS, save your BitLocker recovery key.\n4. Look for a BIOS update on the website of the computer or motherboard manufacturer and follow its instructions."
+
+[text.tr]
+title = "İşlemci sık sık yavaşlatılıyor"
+description = "Donanım yazılımı ısınma, pil veya zayıf bir adaptör yüzünden hızı sınırlıyor. Dizüstü bilgisayarda orijinal adaptörü kullanın."
+steps = "1. Fanlardaki ve havalandırma deliklerindeki tozu temizleyin, bütün fanların döndüğünden emin olun.\n2. Ayarlar > Windows Update bölümündeki tüm güncellemeleri yükleyin.\n3. BIOS'ta bir şey değiştirmeden önce BitLocker kurtarma anahtarınızı kaydedin.\n4. Bilgisayar veya anakart üreticisinin sitesinde BIOS güncellemesi arayın ve oradaki yönergeleri izleyin."
+
+[text.de]
+title = "Der Prozessor wird oft gedrosselt"
+description = "Die Firmware begrenzt die Geschwindigkeit wegen Hitze, Akku oder eines schwachen Netzteils. Verwenden Sie beim Laptop das Originalnetzteil."
+steps = "1. Entfernen Sie Staub von Lüftern und Lüftungsschlitzen und prüfen Sie, ob sich alle Lüfter drehen.\n2. Installieren Sie alle Updates unter Einstellungen > Windows Update.\n3. Sichern Sie Ihren BitLocker-Wiederherstellungsschlüssel, bevor Sie etwas im BIOS ändern.\n4. Suchen Sie auf der Website des Computer- oder Mainboardherstellers nach einem BIOS-Update und folgen Sie der Anleitung."
+
+[text.es]
+title = "El procesador se ralentiza a menudo"
+description = "El firmware limita la velocidad por calor, batería o un cargador débil. En un portátil, usa el cargador original."
+steps = "1. Limpia el polvo de los ventiladores y las rejillas y comprueba que todos los ventiladores giren.\n2. Instala todas las actualizaciones en Configuración > Windows Update.\n3. Antes de cambiar algo en la BIOS, guarda tu clave de recuperación de BitLocker.\n4. Busca una actualización de BIOS en el sitio web del fabricante del equipo o de la placa base y sigue sus instrucciones."
+
+[text.fr]
+title = "Le processeur est souvent ralenti"
+description = "Le micrologiciel limite la vitesse à cause de la chaleur, de la batterie ou d'un chargeur trop faible. Sur un portable, utilisez le chargeur d'origine."
+steps = "1. Dépoussiérez les ventilateurs et les aérations et vérifiez que tous les ventilateurs tournent.\n2. Installez toutes les mises à jour dans Paramètres > Windows Update.\n3. Avant de modifier quoi que ce soit dans le BIOS, enregistrez votre clé de récupération BitLocker.\n4. Cherchez une mise à jour du BIOS sur le site du fabricant de l'ordinateur ou de la carte mère et suivez ses instructions."
+
+[text.ja]
+title = "プロセッサの速度が頻繁に制限されています"
+description = "熱、バッテリー、または出力の弱い電源アダプターのため、ファームウェアが速度を制限しています。ノート パソコンでは純正アダプターを使ってください。"
+steps = "1. ファンと通気口のほこりを取り除き、すべてのファンが回っているか確認してください。\n2. 設定 > Windows Update ですべての更新プログラムをインストールしてください。\n3. BIOS の設定を変更する前に、BitLocker の回復キーを保存してください。\n4. パソコンまたはマザーボードのメーカーのサイトで BIOS の更新を探し、その手順に従ってください。"
+
+[text.ko]
+title = "프로세서 속도가 자주 제한됨"
+description = "발열, 배터리 또는 약한 전원 어댑터 때문에 펌웨어가 속도를 제한합니다. 노트북은 정품 어댑터를 사용하세요."
+steps = "1. 팬과 통풍구의 먼지를 청소하고 모든 팬이 돌아가는지 확인하세요.\n2. 설정 > Windows 업데이트에서 모든 업데이트를 설치하세요.\n3. BIOS에서 무언가를 변경하기 전에 BitLocker 복구 키를 저장하세요.\n4. 컴퓨터 또는 메인보드 제조업체 웹사이트에서 BIOS 업데이트를 찾아 안내에 따르세요."
+
+[text.pt]
+title = "O processador é desacelerado com frequência"
+description = "O firmware limita a velocidade por calor, bateria ou um carregador fraco. No notebook, use o carregador original."
+steps = "1. Limpe a poeira das ventoinhas e das saídas de ar e verifique se todas giram.\n2. Instale todas as atualizações em Configurações > Windows Update.\n3. Antes de mudar algo na BIOS, guarde a chave de recuperação do BitLocker.\n4. Procure uma atualização de BIOS no site do fabricante do computador ou da placa-mãe e siga as instruções."
+
+[text.ru]
+title = "Процессор часто замедляется"
+description = "Прошивка ограничивает скорость из-за нагрева, батареи или слабого блока питания. Для ноутбука используйте оригинальный блок."
+steps = "1. Очистите вентиляторы и решётки от пыли и убедитесь, что все вентиляторы вращаются.\n2. Установите все обновления: Параметры > Центр обновления Windows.\n3. Прежде чем что-либо менять в BIOS, сохраните ключ восстановления BitLocker.\n4. Найдите обновление BIOS на сайте производителя компьютера или материнской платы и следуйте его инструкции."
+
+[text.zh]
+title = "处理器经常被降速"
+description = "固件因过热、电池或电源适配器功率不足而限制速度。笔记本电脑请使用原装适配器。"
+steps = "1. 请清理风扇和通风口的灰尘，并确认所有风扇都在转动。\n2. 请在 设置 > Windows 更新 中安装所有更新。\n3. 在更改 BIOS 设置之前，请保存 BitLocker 恢复密钥。\n4. 请在电脑或主板制造商的网站查找 BIOS 更新，并按照说明操作。"

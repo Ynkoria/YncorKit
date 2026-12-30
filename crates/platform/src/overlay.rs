@@ -9,10 +9,10 @@ use windows::Win32::Graphics::Dwm::{
 use windows::Win32::Graphics::Gdi::ClientToScreen;
 use windows::Win32::System::Registry::HKEY_CURRENT_USER;
 use windows::Win32::UI::WindowsAndMessaging::{
-    GetClientRect, GetWindowRect, HWND_TOPMOST, IsIconic, SPI_GETCLIENTAREAANIMATION, SW_HIDE, SW_RESTORE, SW_SHOW, SWP_NOACTIVATE,
+    GetClientRect, GetWindowRect, HWND_TOPMOST, IsIconic, IsWindowVisible, SPI_GETCLIENTAREAANIMATION, SW_HIDE, SW_RESTORE, SW_SHOW, SWP_NOACTIVATE,
     SWP_SHOWWINDOW,
-    SYSTEM_PARAMETERS_INFO_UPDATE_FLAGS, SetForegroundWindow, SetWindowPos, ShowWindow,
-    SystemParametersInfoW,
+    SYSTEM_PARAMETERS_INFO_UPDATE_FLAGS, SetForegroundWindow, SetWindowDisplayAffinity, SetWindowPos, ShowWindow,
+    SystemParametersInfoW, WDA_EXCLUDEFROMCAPTURE,
 };
 use windows::core::BOOL;
 
@@ -84,6 +84,10 @@ pub fn round(window: isize) {
             size_of::<i32>() as u32,
         )
     };
+}
+
+pub fn keep_out_of_recordings(window: isize) {
+    let _ = unsafe { SetWindowDisplayAffinity(HWND(window as _), WDA_EXCLUDEFROMCAPTURE) };
 }
 
 pub fn room(at: ScreenPoint) -> Result<(f32, f32)> {
@@ -174,7 +178,7 @@ fn move_to(window: isize, left: i32, top: i32, width: i32, height: i32) -> Resul
     Ok(())
 }
 
-fn frame_of(window: HWND) -> Result<RECT> {
+pub(crate) fn frame_of(window: HWND) -> Result<RECT> {
     let (mut outside, mut inside, mut corner) = (RECT::default(), RECT::default(), POINT::default());
     unsafe {
         GetWindowRect(window, &mut outside)?;
@@ -191,6 +195,16 @@ fn frame_of(window: HWND) -> Result<RECT> {
 
 fn inside(value: i32, first: i32, last: i32) -> i32 {
     value.min(last).max(first)
+}
+
+pub fn screen_is_taken() -> bool {
+    windows_core::link!("gdi32.dll" "system" fn D3DKMTCheckExclusiveOwnership() -> bool);
+    unsafe { D3DKMTCheckExclusiveOwnership() }
+}
+
+pub fn is_seen(window: isize) -> bool {
+    let window = HWND(window as _);
+    unsafe { IsWindowVisible(window).as_bool() && !IsIconic(window).as_bool() }
 }
 
 pub fn hide(window: isize) {

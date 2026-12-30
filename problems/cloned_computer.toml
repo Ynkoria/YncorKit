@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["LsaSrv", "Microsoft-Windows-LSA"]
+event_ids = [6167]
+days = 7
+min_count = 1
+status = "manual"
+priority = 5
+
+[text.en]
+title = "A sign-in on the network failed because of the identity of the computer"
+description = "Computers whose Windows was copied from one another share the same identity, and newer Windows versions refuse such sign-ins."
+steps = "1. If the computer belongs to a workplace or school, tell the person who manages the computers there.\n2. If you copied Windows from another computer yourself, back up your files and install Windows on this computer from the beginning."
+
+[text.tr]
+title = "Bilgisayarın kimliği yüzünden ağda bir oturum açma başarısız oldu"
+description = "Windows'u birbirinden kopyalanan bilgisayarlar aynı kimliği taşır ve yeni Windows sürümleri böyle oturum açmaları reddeder."
+steps = "1. Bilgisayar bir iş yerine veya okula aitse oradaki bilgisayarları yöneten kişiye haber verin.\n2. Windows'u başka bir bilgisayardan kendiniz kopyaladıysanız dosyalarınızı yedekleyip bu bilgisayara Windows'u baştan kurun."
+
+[text.de]
+title = "Eine Anmeldung im Netzwerk scheiterte an der Identität des Computers"
+description = "Computer, deren Windows voneinander kopiert wurde, haben dieselbe Identität. Neuere Windows-Versionen lehnen solche Anmeldungen ab."
+steps = "1. Gehört der Computer einer Firma oder Schule, informieren Sie die dortige IT-Betreuung.\n2. Haben Sie Windows selbst von einem anderen Computer kopiert, sichern Sie Ihre Dateien und installieren Sie Windows auf diesem Computer neu."
+
+[text.es]
+title = "Un inicio de sesión en la red falló por la identidad del equipo"
+description = "Los equipos cuyo Windows se copió de uno a otro comparten la misma identidad, y las versiones nuevas de Windows rechazan esos inicios de sesión."
+steps = "1. Si el equipo es de una empresa o un centro educativo, avisa a la persona que administra los equipos allí.\n2. Si copiaste Windows tú mismo desde otro equipo, haz una copia de tus archivos e instala Windows desde cero en este equipo."
+
+[text.fr]
+title = "Une connexion sur le réseau a échoué à cause de l'identité de l'ordinateur"
+description = "Les ordinateurs dont Windows a été copié de l'un à l'autre partagent la même identité, et les versions récentes de Windows refusent ces connexions."
+steps = "1. Si l'ordinateur appartient à une entreprise ou une école, prévenez la personne qui y gère les ordinateurs.\n2. Si vous avez copié vous-même Windows depuis un autre ordinateur, sauvegardez vos fichiers et réinstallez complètement Windows sur celui-ci."
+
+[text.ja]
+title = "コンピューターの識別情報が原因で、ネットワークのサインインに失敗しました"
+description = "Windows をコピーして作ったパソコン同士は同じ識別情報を持ち、新しい Windows はそのようなサインインを拒否します。"
+steps = "1. 会社や学校のパソコンの場合は、そこのコンピューター管理者に伝えてください。\n2. ご自身で別のパソコンから Windows をコピーした場合は、ファイルをバックアップし、このパソコンに Windows を最初からインストールしてください。"
+
+[text.ko]
+title = "컴퓨터의 식별 정보 때문에 네트워크 로그인이 실패했습니다"
+description = "Windows를 서로 복사한 컴퓨터는 식별 정보가 같으며, 최신 Windows는 그런 로그인을 거부합니다."
+steps = "1. 회사나 학교의 컴퓨터라면 그곳의 컴퓨터 관리자에게 알리세요.\n2. 다른 컴퓨터에서 Windows를 직접 복사했다면 파일을 백업하고 이 컴퓨터에 Windows를 처음부터 설치하세요."
+
+[text.pt]
+title = "Um login na rede falhou por causa da identidade do computador"
+description = "Computadores cujo Windows foi copiado de um para o outro têm a mesma identidade, e versões novas do Windows recusam esses logins."
+steps = "1. Se o computador é de uma empresa ou escola, avise a pessoa que administra os computadores de lá.\n2. Se você mesmo copiou o Windows de outro computador, faça backup dos arquivos e instale o Windows do zero neste computador."
+
+[text.ru]
+title = "Вход в сети не удался из-за идентификатора компьютера"
+description = "Компьютеры, на которые Windows была скопирована с другого, имеют одинаковый идентификатор, и новые версии Windows отклоняют такой вход."
+steps = "1. Если компьютер принадлежит организации или учебному заведению, сообщите администратору компьютеров.\n2. Если вы сами скопировали Windows с другого компьютера, сделайте резервную копию файлов и установите Windows на этот компьютер заново."
+
+[text.zh]
+title = "由于电脑标识的问题，网络登录失败"
+description = "相互复制 Windows 的电脑具有相同的标识，较新的 Windows 会拒绝这样的登录。"
+steps = "1. 如果电脑属于单位或学校，请告知那里的电脑管理员。\n2. 如果是您自己从另一台电脑复制了 Windows，请备份文件，并在此电脑上重新全新安装 Windows。"

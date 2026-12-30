@@ -1,0 +1,58 @@
+[rule]
+channel = "Application"
+sources = ["MsiInstaller"]
+event_ids = [1015, 1023, 1024, 10005, 11316, 11500, 11606, 11714, 11719, 11720, 11721, 11722, 11723, 11935]
+days = 7
+min_count = 1
+status = "manual"
+priority = 7
+
+[text.en]
+title = "A program could not be installed, updated or removed"
+description = "Download the installer again from the website of its maker and run it as administrator. Only one installation can run at a time."
+steps = "1. Restart the computer.\n2. Wait for other installations to finish, download the installer again from the website of its maker and run it as administrator.\n3. Free up space in Settings > System > Storage.\n4. Install the latest Microsoft Visual C++ Redistributable packages, both x64 and x86, from the Microsoft website."
+
+[text.tr]
+title = "Bir program kurulamadı, güncellenemedi veya kaldırılamadı"
+description = "Kurulum dosyasını üreticinin sitesinden yeniden indirip yönetici olarak çalıştırın. Aynı anda yalnızca bir kurulum yapılabilir."
+steps = "1. Bilgisayarı yeniden başlatın.\n2. Diğer kurulumların bitmesini bekleyin, kurulum dosyasını üreticisinin sitesinden yeniden indirip yönetici olarak çalıştırın.\n3. Ayarlar > Sistem > Depolama bölümünden yer açın.\n4. Microsoft'un sitesinden en yeni Microsoft Visual C++ Yeniden Dağıtılabilir paketlerini hem x64 hem x86 olarak yükleyin."
+
+[text.de]
+title = "Ein Programm konnte nicht installiert, aktualisiert oder entfernt werden"
+description = "Laden Sie das Installationsprogramm erneut von der Herstellerwebsite und führen Sie es als Administrator aus. Es kann immer nur eine Installation laufen."
+steps = "1. Starten Sie den Computer neu.\n2. Warten Sie, bis andere Installationen fertig sind, laden Sie das Installationsprogramm erneut von der Website des Herstellers und führen Sie es als Administrator aus.\n3. Geben Sie unter Einstellungen > System > Speicher Platz frei.\n4. Installieren Sie die neuesten Microsoft Visual C++ Redistributable-Pakete (x64 und x86) von der Microsoft-Website."
+
+[text.es]
+title = "No se pudo instalar, actualizar o quitar un programa"
+description = "Descarga de nuevo el instalador desde el sitio del fabricante y ejecútalo como administrador. Solo puede haber una instalación a la vez."
+steps = "1. Reinicia el equipo.\n2. Espera a que terminen otras instalaciones, descarga de nuevo el instalador desde el sitio de su fabricante y ejecútalo como administrador.\n3. Libera espacio en Configuración > Sistema > Almacenamiento.\n4. Instala los paquetes más recientes de Microsoft Visual C++ Redistributable, x64 y x86, desde el sitio web de Microsoft."
+
+[text.fr]
+title = "Un programme n'a pas pu être installé, mis à jour ou supprimé"
+description = "Téléchargez à nouveau l'installateur sur le site de l'éditeur et exécutez-le en tant qu'administrateur. Une seule installation peut s'exécuter à la fois."
+steps = "1. Redémarrez l'ordinateur.\n2. Attendez la fin des autres installations, téléchargez à nouveau le programme d'installation sur le site de son éditeur et exécutez-le en tant qu'administrateur.\n3. Libérez de l'espace dans Paramètres > Système > Stockage.\n4. Installez les derniers packages redistribuables Microsoft Visual C++, x64 et x86, depuis le site de Microsoft."
+
+[text.ja]
+title = "プログラムのインストール、更新、または削除に失敗しました"
+description = "メーカーのサイトからインストーラーをもう一度ダウンロードし、管理者として実行してください。同時に実行できるインストールは 1 つだけです。"
+steps = "1. パソコンを再起動してください。\n2. ほかのインストールが終わるのを待ち、開発元のサイトからインストーラーをダウンロードし直して、管理者として実行してください。\n3. 設定 > システム > ストレージ で空き容量を増やしてください。\n4. Microsoft のサイトから最新の Microsoft Visual C++ 再頒布可能パッケージ (x64 と x86 の両方) をインストールしてください。"
+
+[text.ko]
+title = "프로그램을 설치, 업데이트 또는 제거하지 못함"
+description = "제작사 웹사이트에서 설치 파일을 다시 받아 관리자 권한으로 실행하세요. 한 번에 하나의 설치만 실행할 수 있습니다."
+steps = "1. 컴퓨터를 다시 시작하세요.\n2. 다른 설치가 끝날 때까지 기다린 후 제작사 웹사이트에서 설치 파일을 다시 받아 관리자 권한으로 실행하세요.\n3. 설정 > 시스템 > 저장소에서 공간을 확보하세요.\n4. Microsoft 웹사이트에서 최신 Microsoft Visual C++ 재배포 가능 패키지를 x64와 x86 모두 설치하세요."
+
+[text.pt]
+title = "Não foi possível instalar, atualizar ou remover um programa"
+description = "Baixe o instalador de novo do site do fabricante e execute como administrador. Só uma instalação pode rodar por vez."
+steps = "1. Reinicie o computador.\n2. Aguarde o fim de outras instalações, baixe o instalador novamente no site do fabricante e execute-o como administrador.\n3. Libere espaço em Configurações > Sistema > Armazenamento.\n4. Instale os pacotes mais recentes do Microsoft Visual C++ Redistributable, x64 e x86, do site da Microsoft."
+
+[text.ru]
+title = "Не удалось установить, обновить или удалить программу"
+description = "Скачайте установщик заново с сайта производителя и запустите от имени администратора. Одновременно может идти только одна установка."
+steps = "1. Перезагрузите компьютер.\n2. Дождитесь завершения других установок, снова скачайте установщик с сайта разработчика и запустите его от имени администратора.\n3. Освободите место: Параметры > Система > Память.\n4. Установите с сайта Microsoft новейшие распространяемые пакеты Microsoft Visual C++, x64 и x86."
+
+[text.zh]
+title = "无法安装、更新或卸载某个程序"
+description = "请从开发商网站重新下载安装程序，并以管理员身份运行。同一时间只能进行一个安装。"
+steps = "1. 请重启电脑。\n2. 等待其他安装完成，从开发商网站重新下载安装程序，并以管理员身份运行。\n3. 请在 设置 > 系统 > 存储 中释放空间。\n4. 请从 Microsoft 网站安装最新的 Microsoft Visual C++ 可再发行组件包，x64 和 x86 都要安装。"

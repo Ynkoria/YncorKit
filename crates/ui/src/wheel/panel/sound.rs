@@ -1,3 +1,4 @@
+use crate::latest::Latest;
 use crate::style::*;
 use gpui::prelude::*;
 use gpui::*;
@@ -14,16 +15,20 @@ pub struct Sound {
     has_failed: bool,
     change_failed: bool,
     _reading: Option<Task<()>>,
-    _change: Option<Task<()>>,
+    changes: Latest<(Source, bool), Change>,
 }
 
 impl Sound {
     pub fn start(cx: &mut Context<WheelWindow>) -> Self {
         let reading = cx.spawn(async move |this, cx| {
             loop {
+                let Ok(before) = this.update(cx, |this, _| this.sound_changes()) else {
+                    return;
+                };
                 let levels = cx.background_spawn(async { read_levels() }).await;
                 let shown = this.update(cx, |this, cx| {
-                    let Some(panel) = &mut this.panel else {
+                    let is_old = before.is_none() || this.sound_changes() != before;
+                    let Some(panel) = this.panel.as_mut().filter(|_| !is_old) else {
                         return;
                     };
                     let levels = levels.ok();
@@ -139,6 +144,11 @@ impl WheelWindow {
             .child(rows::faint(13.).w(px(40.)).text_right().child(percent))
     }
 
+    fn sound_changes(&self) -> Option<u64> {
+        let changes = &self.panel.as_ref()?.sound.changes;
+        changes.is_idle().then(|| changes.changes())
+    }
+
     fn change_sound(&mut self, source: &Source, change: Change, cx: &mut Context<Self>) {
         let Some(sound) = self.panel.as_mut().map(|panel| &mut panel.sound) else {
             return;
@@ -150,17 +160,23 @@ impl WheelWindow {
                 Change::Muted(muted) => level.muted = muted,
             }
         }
-        let source = source.clone();
-        let job = cx.background_spawn(async move { change_level(&source, change) });
-        sound._change = Some(cx.spawn(async move |this, cx| {
-            let has_failed = job.await.is_err();
+        sound.changes.put((source.clone(), matches!(change, Change::Volume(_))), change);
+        let changes = sound.changes.clone();
+        let job = cx.background_spawn(async move {
+            changes.run(|(source, _), change| change_level(source, *change).is_ok())
+        });
+        cx.spawn(async move |this, cx| {
+            let Some(is_good) = job.await else {
+                return;
+            };
             let _ = this.update(cx, |this, cx| {
                 if let Some(panel) = &mut this.panel {
-                    panel.sound.change_failed = has_failed;
+                    panel.sound.change_failed = !is_good;
                     cx.notify();
                 }
             });
-        }));
+        })
+        .detach();
         cx.notify();
     }
 }

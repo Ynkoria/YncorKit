@@ -1,0 +1,69 @@
+[rule]
+channel = "System"
+sources = ["Server"]
+event_ids = [2511]
+days = 30
+min_count = 1
+status = "manual"
+priority = 8
+group_by = 0
+
+[text.en]
+title = "A shared folder no longer exists"
+description = "{subject}\nIt was deleted or moved while sharing was still on."
+steps = "Search for Computer Management in the Start menu, open Shared Folders > Shares, right-click the folder and choose Stop Sharing."
+private = "A shared folder"
+
+[text.tr]
+title = "Paylaşılan bir klasör artık yok"
+description = "{subject}\nPaylaşım açıkken silinmiş veya taşınmış."
+steps = "Başlat menüsünde Bilgisayar Yönetimi'ni aratın, Paylaşılan Klasörler > Paylaşımlar bölümünde klasöre sağ tıklayıp Paylaşımı Durdur'u seçin."
+private = "Paylaşılan bir klasör"
+
+[text.de]
+title = "Ein freigegebener Ordner existiert nicht mehr"
+description = "{subject}\nEr wurde trotz aktiver Freigabe gelöscht oder verschoben."
+steps = "Suchen Sie im Startmenü nach Computerverwaltung, öffnen Sie Freigegebene Ordner > Freigaben, klicken Sie mit der rechten Maustaste auf den Ordner und wählen Sie Freigabe aufheben."
+private = "Ein freigegebener Ordner"
+
+[text.es]
+title = "Una carpeta compartida ya no existe"
+description = "{subject}\nSe eliminó o movió mientras se compartía."
+steps = "Busca Administración de equipos en el menú Inicio, abre Carpetas compartidas > Recursos compartidos, haz clic derecho en la carpeta y elige Dejar de compartir."
+private = "Una carpeta compartida"
+
+[text.fr]
+title = "Un dossier partagé n'existe plus"
+description = "{subject}\nIl a été supprimé ou déplacé alors qu'il était partagé."
+steps = "Cherchez Gestion de l'ordinateur dans le menu Démarrer, ouvrez Dossiers partagés > Partages, faites un clic droit sur le dossier et choisissez Arrêter le partage."
+private = "Un dossier partagé"
+
+[text.ja]
+title = "共有フォルダーが見つかりません"
+description = "{subject}\n共有したまま削除または移動されました。"
+steps = "スタート メニューで「コンピューターの管理」を検索し、[共有フォルダー] > [共有] でフォルダーを右クリックして [共有の停止] を選んでください。"
+private = "共有フォルダー"
+
+[text.ko]
+title = "공유 폴더가 더 이상 없음"
+description = "{subject}\n공유 중에 삭제되거나 이동되었습니다."
+steps = "시작 메뉴에서 컴퓨터 관리를 검색하고 공유 폴더 > 공유에서 폴더를 마우스 오른쪽 단추로 클릭한 후 공유 중지를 선택하세요."
+private = "공유 폴더"
+
+[text.pt]
+title = "Uma pasta compartilhada não existe mais"
+description = "{subject}\nFoi excluída ou movida enquanto era compartilhada."
+steps = "Procure Gerenciamento do Computador no menu Iniciar, abra Pastas Compartilhadas > Compartilhamentos, clique com o botão direito na pasta e escolha Parar Compartilhamento."
+private = "Uma pasta compartilhada"
+
+[text.ru]
+title = "Общая папка больше не существует"
+description = "{subject}\nЕё удалили или переместили при включённом общем доступе."
+steps = "Найдите в меню Пуск Управление компьютером, откройте Общие папки > Общие ресурсы, щёлкните папку правой кнопкой и выберите Прекратить общий доступ."
+private = "Общая папка"
+
+[text.zh]
+title = "某个共享文件夹已不存在"
+description = "{subject}\n它在共享期间被删除或移动。"
+steps = "在“开始”菜单中搜索“计算机管理”，打开“共享文件夹”>“共享”，右键单击该文件夹并选择“停止共享”。"
+private = "某个共享文件夹"

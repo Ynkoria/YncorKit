@@ -1,4 +1,5 @@
 // Modified by Longbridge for gpui-fast.
+// Modified by YNCOR for YncorKit.
 //! The textures scroll layer tiles are rasterized into, kept from frame to
 //! frame so that a frame that only scrolled draws them again without
 //! rasterizing anything.
@@ -9,7 +10,7 @@
 //! of the previous generation stays as it is. A tile the cache has missed a
 //! generation of could have changed in it, so it is rasterized again.
 
-use anyhow::{Context as _, Result};
+use yncorkit_base::error::{Context as _, Result};
 use gpui::{LayerKey, SceneLayers, TileCoord};
 use gpui_util::collections::{FxHashMap, FxHashSet};
 use std::collections::hash_map::Entry;
@@ -86,7 +87,7 @@ struct SeenLayer {
 pub(crate) struct TileTexture {
     size: u32,
     /// Read back by the pixel tests; the views keep it alive otherwise.
-    #[cfg_attr(not(test), allow(dead_code))]
+    #[allow(dead_code)]
     pub(crate) texture: ID3D11Texture2D,
     pub(crate) render_target: Option<ID3D11RenderTargetView>,
     pub(crate) view: Option<ID3D11ShaderResourceView>,
@@ -109,21 +110,6 @@ impl TileCache {
     /// composite no layer still age.
     pub(crate) fn has_layers(&self) -> bool {
         !self.layers.is_empty() || !self.tiles.is_empty()
-    }
-
-    #[cfg(test)]
-    pub(crate) fn holds(&self, layer: LayerKey, tile: TileCoord) -> bool {
-        self.tiles
-            .get(&(layer, tile))
-            .is_some_and(|tile| tile.valid)
-    }
-
-    #[cfg(test)]
-    pub(crate) fn is_empty(&self) -> bool {
-        self.tiles.is_empty()
-            && self.layers.is_empty()
-            && self.pool.is_empty()
-            && self.globals.is_empty()
     }
 
     /// Starts a frame that composites the tiles `composited` of the layers in

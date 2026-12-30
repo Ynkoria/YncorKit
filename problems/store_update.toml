@@ -1,0 +1,75 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-WindowsUpdateClient"]
+event_ids = [20]
+days = 7
+min_count = 3
+status = "manual"
+priority = 4
+contains_any = ["{855E8A7C-ECB4-4CA3-B045-1DFA50104289}"]
+group_by = 1
+store_name = true
+
+[rule.resolved_by]
+event_id = 19
+index = 0
+
+[text.en]
+title = "{subject} could not be updated"
+description = "Microsoft Store failed to update this app several times. An app cannot be updated while it is open."
+steps = "1. Close the app.\n2. Update it again from Microsoft Store > Library."
+private = "An app"
+
+[text.tr]
+title = "{subject} güncellenemedi"
+description = "Microsoft Store bu uygulamayı birkaç kez güncelleyemedi. Uygulama açıkken güncelleme yapılamaz."
+steps = "1. Uygulamayı kapatın.\n2. Microsoft Store > Kitaplık bölümünden yeniden güncelleyin."
+private = "Bir uygulama"
+
+[text.de]
+title = "{subject} konnte nicht aktualisiert werden"
+description = "Der Microsoft Store konnte diese App mehrmals nicht aktualisieren. Eine geöffnete App kann nicht aktualisiert werden."
+steps = "1. Schließen Sie die App.\n2. Aktualisieren Sie sie erneut unter Microsoft Store > Bibliothek."
+private = "Eine App"
+
+[text.es]
+title = "No se pudo actualizar {subject}"
+description = "Microsoft Store no pudo actualizar esta aplicación varias veces. Una aplicación abierta no se puede actualizar."
+steps = "1. Cierra la aplicación.\n2. Actualízala de nuevo en Microsoft Store > Biblioteca."
+private = "Una aplicación"
+
+[text.fr]
+title = "{subject} n'a pas pu être mis à jour"
+description = "Microsoft Store n'a pas pu mettre à jour cette application plusieurs fois. Une application ouverte ne peut pas être mise à jour."
+steps = "1. Fermez l'application.\n2. Relancez sa mise à jour dans Microsoft Store > Bibliothèque."
+private = "Une application"
+
+[text.ja]
+title = "{subject} を更新できませんでした"
+description = "Microsoft Store がこのアプリの更新に何度か失敗しました。開いているアプリは更新できません。"
+steps = "1. アプリを閉じてください。\n2. Microsoft Store > ライブラリ でもう一度更新してください。"
+private = "アプリ"
+
+[text.ko]
+title = "{subject} 업데이트 실패"
+description = "Microsoft Store가 이 앱을 여러 번 업데이트하지 못했습니다. 열려 있는 앱은 업데이트할 수 없습니다."
+steps = "1. 앱을 닫으세요.\n2. Microsoft Store > 라이브러리에서 다시 업데이트하세요."
+private = "앱"
+
+[text.pt]
+title = "{subject} não pôde ser atualizado"
+description = "A Microsoft Store não conseguiu atualizar este aplicativo várias vezes. Um aplicativo aberto não pode ser atualizado."
+steps = "1. Feche o aplicativo.\n2. Atualize-o de novo em Microsoft Store > Biblioteca."
+private = "Um aplicativo"
+
+[text.ru]
+title = "Не удалось обновить: {subject}"
+description = "Microsoft Store несколько раз не смог обновить это приложение. Открытое приложение обновить нельзя."
+steps = "1. Закройте приложение.\n2. Обновите его снова: Microsoft Store > Библиотека."
+private = "Приложение"
+
+[text.zh]
+title = "{subject} 无法更新"
+description = "Microsoft Store 多次未能更新此应用。应用打开时无法更新。"
+steps = "1. 请关闭该应用。\n2. 在 Microsoft Store > 库 中重新更新。"
+private = "某个应用"

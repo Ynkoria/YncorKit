@@ -68,6 +68,20 @@ fn removed_notes_return_to_their_place() {
 }
 
 #[test]
+fn an_edited_note_keeps_its_time_and_neighbours() {
+    let folder = Folder::new("edit");
+    for (hour, text) in [(8, "bir"), (9, "iki\nüç"), (10, "dört")] {
+        folder.add(23, hour, text);
+    }
+    let path = file_of(&folder.0, "2026-12-23");
+    let note = parse(&fs::read_to_string(&path).unwrap_or_default()).remove(1);
+    assert!(change_in(&folder.0, "2026-12-23", &note, "yeni\n\n satır  iki").is_ok());
+    let expected = ["2026-12-23 10:05 dört", "2026-12-23 09:05 yeni\nsatır iki", "2026-12-23 08:05 bir"];
+    assert_eq!(folder.texts(), expected);
+    assert!(change_in(&folder.0, "2026-12-23", &note, "geç").is_err());
+}
+
+#[test]
 fn a_changed_file_is_left_alone() {
     let folder = Folder::new("changed");
     folder.add(23, 8, "eski");

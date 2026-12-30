@@ -1,0 +1,63 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-Kernel-Power"]
+event_ids = [41]
+days = 30
+min_count = 1
+status = "manual"
+priority = 1
+
+[rule.data]
+index = 0
+values = ["10", "24", "30", "59", "126", "190", "194", "197", "199", "209", "252", "265", "269", "307", "313"]
+equals = true
+
+[text.en]
+title = "Blue screen: driver problem"
+description = "Windows stopped because of a faulty operation in its core. The cause is usually an old or incompatible driver, less often the memory."
+steps = "1. Install all updates in Settings > Windows Update.\n2. Install the latest driver from the website of the computer or device manufacturer.\n3. If it began after a driver update, open Device Manager, right-click the device and choose Properties > Driver > Roll Back Driver.\n4. If it began after you added a device or a program, try removing it.\n5. Save your work, search for Windows Memory Diagnostic in the Start menu and run the test."
+
+[text.tr]
+title = "Mavi ekran: sürücü sorunu"
+description = "Windows çekirdeğindeki hatalı bir işlem yüzünden durdu. Neden genellikle eski veya uyumsuz bir sürücü, daha seyrek olarak bellektir."
+steps = "1. Ayarlar > Windows Update bölümündeki tüm güncellemeleri yükleyin.\n2. Bilgisayarın veya aygıtın üreticisinin sitesinden en yeni sürücüyü yükleyin.\n3. Sorun bir sürücü güncellemesinden sonra başladıysa Aygıt Yöneticisi'ni açın, aygıta sağ tıklayıp Özellikler > Sürücü > Sürücüyü Geri Al seçeneğini kullanın.\n4. Yeni bir donanım veya program ekledikten sonra başladıysa onu kaldırıp deneyin.\n5. İşlerinizi kaydedin, Başlat menüsünde Windows Bellek Tanılama'yı aratıp testi çalıştırın."
+
+[text.de]
+title = "Bluescreen: Treiberproblem"
+description = "Windows wurde wegen eines fehlerhaften Vorgangs im Kern angehalten. Meist liegt es an einem alten oder unpassenden Treiber, seltener am Speicher."
+steps = "1. Installieren Sie alle Updates unter Einstellungen > Windows Update.\n2. Installieren Sie den neuesten Treiber von der Website des Computer- oder Geräteherstellers.\n3. Begann es nach einem Treiberupdate, öffnen Sie den Geräte-Manager, klicken Sie mit der rechten Maustaste auf das Gerät und wählen Sie Eigenschaften > Treiber > Vorheriger Treiber.\n4. Begann es, nachdem Sie ein Gerät oder Programm hinzugefügt haben, entfernen Sie es versuchsweise.\n5. Speichern Sie Ihre Arbeit, suchen Sie im Startmenü nach Windows-Speicherdiagnose und führen Sie den Test aus."
+
+[text.es]
+title = "Pantalla azul: problema de controlador"
+description = "Windows se detuvo por una operación incorrecta en su núcleo. La causa suele ser un controlador antiguo o incompatible y, con menos frecuencia, la memoria."
+steps = "1. Instala todas las actualizaciones en Configuración > Windows Update.\n2. Instala el controlador más reciente desde el sitio web del fabricante del equipo o del dispositivo.\n3. Si empezó tras actualizar un controlador, abre el Administrador de dispositivos, haz clic derecho en el dispositivo y elige Propiedades > Controlador > Revertir al controlador anterior.\n4. Si empezó después de añadir un dispositivo o un programa, prueba a quitarlo.\n5. Guarda tu trabajo, busca Diagnóstico de memoria de Windows en el menú Inicio y ejecuta la prueba."
+
+[text.fr]
+title = "Écran bleu : problème de pilote"
+description = "Windows s'est arrêté à cause d'une opération incorrecte dans son noyau. La cause est souvent un pilote ancien ou incompatible, plus rarement la mémoire."
+steps = "1. Installez toutes les mises à jour dans Paramètres > Windows Update.\n2. Installez le dernier pilote depuis le site du fabricant de l'ordinateur ou du périphérique.\n3. Si cela a commencé après une mise à jour de pilote, ouvrez le Gestionnaire de périphériques, faites un clic droit sur le périphérique et choisissez Propriétés > Pilote > Restaurer le pilote.\n4. Si cela a commencé après l'ajout d'un appareil ou d'un programme, essayez de le retirer.\n5. Enregistrez votre travail, cherchez Diagnostic de mémoire Windows dans le menu Démarrer et lancez le test."
+
+[text.ja]
+title = "ブルースクリーン: ドライバーの問題"
+description = "Windows の中核で不正な処理が起きたため停止しました。原因の多くは古いまたは互換性のないドライバーで、まれにメモリです。"
+steps = "1. 設定 > Windows Update ですべての更新プログラムをインストールしてください。\n2. パソコンまたは機器のメーカーのサイトから最新のドライバーをインストールしてください。\n3. ドライバーの更新後に始まった場合は、デバイス マネージャーで機器を右クリックし、プロパティ > ドライバー > ドライバーを元に戻す を選んでください。\n4. 機器やプログラムを追加した後に始まった場合は、それを取り外すか削除してみてください。\n5. 作業を保存し、スタート メニューで「Windows メモリ診断」を検索してテストを実行してください。"
+
+[text.ko]
+title = "블루 스크린: 드라이버 문제"
+description = "Windows 핵심부의 잘못된 작업으로 중지되었습니다. 대개 오래되거나 호환되지 않는 드라이버가 원인이며 드물게 메모리가 원인입니다."
+steps = "1. 설정 > Windows 업데이트에서 모든 업데이트를 설치하세요.\n2. 컴퓨터 또는 장치 제조업체 웹사이트에서 최신 드라이버를 설치하세요.\n3. 드라이버 업데이트 후에 시작되었다면 장치 관리자에서 장치를 마우스 오른쪽 단추로 클릭하고 속성 > 드라이버 > 드라이버 롤백을 선택하세요.\n4. 장치나 프로그램을 추가한 후에 시작되었다면 제거해 보세요.\n5. 작업을 저장하고 시작 메뉴에서 Windows 메모리 진단을 검색하여 검사를 실행하세요."
+
+[text.pt]
+title = "Tela azul: problema de driver"
+description = "O Windows parou por uma operação incorreta em seu núcleo. A causa costuma ser um driver antigo ou incompatível e, mais raramente, a memória."
+steps = "1. Instale todas as atualizações em Configurações > Windows Update.\n2. Instale o driver mais recente do site do fabricante do computador ou do dispositivo.\n3. Se começou após a atualização de um driver, abra o Gerenciador de Dispositivos, clique com o botão direito no dispositivo e escolha Propriedades > Driver > Reverter Driver.\n4. Se começou depois de adicionar um dispositivo ou programa, tente removê-lo.\n5. Salve seu trabalho, procure Diagnóstico de Memória do Windows no menu Iniciar e execute o teste."
+
+[text.ru]
+title = "Синий экран: проблема с драйвером"
+description = "Windows остановилась из-за ошибки в ядре. Обычно причина в старом или несовместимом драйвере, реже в памяти."
+steps = "1. Установите все обновления: Параметры > Центр обновления Windows.\n2. Установите новейший драйвер с сайта производителя компьютера или устройства.\n3. Если это началось после обновления драйвера, откройте Диспетчер устройств, щёлкните устройство правой кнопкой и выберите Свойства > Драйвер > Откатить.\n4. Если это началось после добавления устройства или программы, попробуйте их убрать.\n5. Сохраните работу, найдите в меню «Пуск» средство проверки памяти Windows и запустите проверку."
+
+[text.zh]
+title = "蓝屏：驱动程序问题"
+description = "Windows 因核心中的错误操作而停止。原因通常是旧的或不兼容的驱动程序，较少情况下是内存。"
+steps = "1. 请在 设置 > Windows 更新 中安装所有更新。\n2. 请从电脑或设备制造商的网站安装最新的驱动程序。\n3. 如果问题在更新驱动程序后出现，请打开设备管理器，右键单击该设备，选择 属性 > 驱动程序 > 回退驱动程序。\n4. 如果是在添加设备或程序后出现的，请尝试将其移除。\n5. 请保存工作，在“开始”菜单中搜索“Windows 内存诊断”并运行测试。"

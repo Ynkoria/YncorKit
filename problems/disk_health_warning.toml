@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-DiskDiagnostic"]
+event_ids = [1]
+days = 30
+min_count = 1
+status = "manual"
+priority = 0
+
+[text.en]
+title = "Windows warns that a disk is about to fail"
+description = "The disk's own health check failed. Copy your files now and plan to replace the disk."
+steps = "1. Copy your important files to another disk first.\n2. Have the disk replaced, even if it still seems to work."
+
+[text.tr]
+title = "Windows bir diskin bozulmak üzere olduğunu bildiriyor"
+description = "Diskin kendi sağlık denetimi başarısız oldu. Dosyalarınızı hemen kopyalayın ve diski değiştirmeyi planlayın."
+steps = "1. Önce önemli dosyalarınızı başka bir diske kopyalayın.\n2. Hâlâ çalışıyor gibi görünse de diski değiştirin."
+
+[text.de]
+title = "Windows warnt vor dem baldigen Ausfall eines Datenträgers"
+description = "Die Selbstprüfung des Datenträgers ist fehlgeschlagen. Kopieren Sie Ihre Dateien jetzt und planen Sie den Austausch."
+steps = "1. Kopieren Sie zuerst Ihre wichtigen Dateien auf einen anderen Datenträger.\n2. Lassen Sie das Laufwerk austauschen, auch wenn es noch zu funktionieren scheint."
+
+[text.es]
+title = "Windows avisa de que un disco está a punto de fallar"
+description = "Falló la autocomprobación del disco. Copia tus archivos ya y prepárate para cambiarlo."
+steps = "1. Primero copia tus archivos importantes a otro disco.\n2. Cambia el disco aunque parezca que todavía funciona."
+
+[text.fr]
+title = "Windows avertit qu'un disque est sur le point de tomber en panne"
+description = "L'autocontrôle du disque a échoué. Copiez vos fichiers maintenant et prévoyez son remplacement."
+steps = "1. Copiez d'abord vos fichiers importants sur un autre disque.\n2. Faites remplacer le disque, même s'il semble encore fonctionner."
+
+[text.ja]
+title = "ディスクが故障寸前であると警告されています"
+description = "ディスクの自己診断に失敗しました。今すぐファイルをコピーし、交換を検討してください。"
+steps = "1. まず大切なファイルを別のディスクにコピーしてください。\n2. まだ動いているように見えても、ディスクを交換してください。"
+
+[text.ko]
+title = "디스크가 곧 고장 날 것이라는 경고"
+description = "디스크의 자체 상태 검사가 실패했습니다. 지금 파일을 복사하고 디스크 교체를 준비하세요."
+steps = "1. 먼저 중요한 파일을 다른 디스크에 복사하세요.\n2. 아직 작동하는 것처럼 보여도 디스크를 교체하세요."
+
+[text.pt]
+title = "O Windows avisa que um disco está prestes a falhar"
+description = "A verificação de saúde do próprio disco falhou. Copie seus arquivos agora e planeje a troca."
+steps = "1. Primeiro copie seus arquivos importantes para outro disco.\n2. Troque o disco, mesmo que ele ainda pareça funcionar."
+
+[text.ru]
+title = "Windows предупреждает о скором отказе диска"
+description = "Самопроверка диска не пройдена. Скопируйте файлы сейчас и подготовьтесь к замене диска."
+steps = "1. Сначала скопируйте важные файлы на другой диск.\n2. Замените диск, даже если кажется, что он ещё работает."
+
+[text.zh]
+title = "Windows 警告某个磁盘即将损坏"
+description = "磁盘自检未通过。请立即复制文件并准备更换磁盘。"
+steps = "1. 请先将重要文件复制到其他磁盘。\n2. 即使磁盘看起来仍能使用，也请更换它。"

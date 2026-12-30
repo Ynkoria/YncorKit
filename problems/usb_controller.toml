@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-USB-USBXHCI"]
+event_ids = [14]
+days = 30
+min_count = 1
+status = "manual"
+priority = 3
+
+[text.en]
+title = "The USB controller could not start"
+description = "Devices on some USB ports may not work until this is solved."
+steps = "1. Hold Shift while you choose Shut down, so that Windows closes completely, then turn the computer on again.\n2. Install the latest driver from the website of the computer or device manufacturer.\n3. Before you change anything in the BIOS, save your BitLocker recovery key.\n4. Look for a BIOS update on the website of the computer or motherboard manufacturer and follow its instructions."
+
+[text.tr]
+title = "USB denetleyicisi başlayamadı"
+description = "Bu çözülene kadar bazı USB girişlerindeki aygıtlar çalışmayabilir."
+steps = "1. Kapat'ı seçerken Shift tuşunu basılı tutun, böylece Windows tamamen kapanır. Sonra bilgisayarı yeniden açın.\n2. Bilgisayarın veya aygıtın üreticisinin sitesinden en yeni sürücüyü yükleyin.\n3. BIOS'ta bir şey değiştirmeden önce BitLocker kurtarma anahtarınızı kaydedin.\n4. Bilgisayar veya anakart üreticisinin sitesinde BIOS güncellemesi arayın ve oradaki yönergeleri izleyin."
+
+[text.de]
+title = "Der USB-Controller konnte nicht starten"
+description = "Geräte an manchen USB-Anschlüssen funktionieren bis dahin möglicherweise nicht."
+steps = "1. Halten Sie die Umschalttaste gedrückt, während Sie Herunterfahren wählen, damit Windows vollständig beendet wird, und schalten Sie den Computer wieder ein.\n2. Installieren Sie den neuesten Treiber von der Website des Computer- oder Geräteherstellers.\n3. Sichern Sie Ihren BitLocker-Wiederherstellungsschlüssel, bevor Sie etwas im BIOS ändern.\n4. Suchen Sie auf der Website des Computer- oder Mainboardherstellers nach einem BIOS-Update und folgen Sie der Anleitung."
+
+[text.es]
+title = "El controlador USB no pudo iniciarse"
+description = "Hasta resolverlo, es posible que no funcionen los dispositivos de algunos puertos USB."
+steps = "1. Mantén pulsada la tecla Mayús al elegir Apagar para que Windows se cierre por completo y vuelve a encender el equipo.\n2. Instala el controlador más reciente desde el sitio web del fabricante del equipo o del dispositivo.\n3. Antes de cambiar algo en la BIOS, guarda tu clave de recuperación de BitLocker.\n4. Busca una actualización de BIOS en el sitio web del fabricante del equipo o de la placa base y sigue sus instrucciones."
+
+[text.fr]
+title = "Le contrôleur USB n'a pas pu démarrer"
+description = "Tant que ce n'est pas résolu, certains ports USB peuvent ne pas fonctionner."
+steps = "1. Maintenez la touche Maj enfoncée en choisissant Arrêter pour fermer complètement Windows, puis rallumez l'ordinateur.\n2. Installez le dernier pilote depuis le site du fabricant de l'ordinateur ou du périphérique.\n3. Avant de modifier quoi que ce soit dans le BIOS, enregistrez votre clé de récupération BitLocker.\n4. Cherchez une mise à jour du BIOS sur le site du fabricant de l'ordinateur ou de la carte mère et suivez ses instructions."
+
+[text.ja]
+title = "USB コントローラーを開始できませんでした"
+description = "解決するまで、一部の USB ポートの機器が動かない可能性があります。"
+steps = "1. Shift キーを押しながら「シャットダウン」を選んで Windows を完全に終了し、もう一度電源を入れてください。\n2. パソコンまたは機器のメーカーのサイトから最新のドライバーをインストールしてください。\n3. BIOS の設定を変更する前に、BitLocker の回復キーを保存してください。\n4. パソコンまたはマザーボードのメーカーのサイトで BIOS の更新を探し、その手順に従ってください。"
+
+[text.ko]
+title = "USB 컨트롤러를 시작하지 못함"
+description = "해결될 때까지 일부 USB 포트의 장치가 작동하지 않을 수 있습니다."
+steps = "1. Shift 키를 누른 채 시스템 종료를 선택하여 Windows를 완전히 종료한 다음 다시 켜세요.\n2. 컴퓨터 또는 장치 제조업체 웹사이트에서 최신 드라이버를 설치하세요.\n3. BIOS에서 무언가를 변경하기 전에 BitLocker 복구 키를 저장하세요.\n4. 컴퓨터 또는 메인보드 제조업체 웹사이트에서 BIOS 업데이트를 찾아 안내에 따르세요."
+
+[text.pt]
+title = "O controlador USB não pôde iniciar"
+description = "Até resolver, dispositivos em algumas portas USB podem não funcionar."
+steps = "1. Segure Shift ao escolher Desligar para que o Windows feche por completo e ligue o computador de novo.\n2. Instale o driver mais recente do site do fabricante do computador ou do dispositivo.\n3. Antes de mudar algo na BIOS, guarde a chave de recuperação do BitLocker.\n4. Procure uma atualização de BIOS no site do fabricante do computador ou da placa-mãe e siga as instruções."
+
+[text.ru]
+title = "USB-контроллер не запустился"
+description = "Пока это не решено, устройства в некоторых портах USB могут не работать."
+steps = "1. Удерживая Shift, выберите «Завершение работы», чтобы Windows выключилась полностью, затем включите компьютер снова.\n2. Установите новейший драйвер с сайта производителя компьютера или устройства.\n3. Прежде чем что-либо менять в BIOS, сохраните ключ восстановления BitLocker.\n4. Найдите обновление BIOS на сайте производителя компьютера или материнской платы и следуйте его инструкции."
+
+[text.zh]
+title = "USB 控制器无法启动"
+description = "解决之前，部分 USB 接口上的设备可能无法使用。"
+steps = "1. 按住 Shift 键再选择“关机”，让 Windows 完全关闭，然后重新开机。\n2. 请从电脑或设备制造商的网站安装最新的驱动程序。\n3. 在更改 BIOS 设置之前，请保存 BitLocker 恢复密钥。\n4. 请在电脑或主板制造商的网站查找 BIOS 更新，并按照说明操作。"

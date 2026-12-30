@@ -1,0 +1,74 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-WindowsUpdateClient"]
+event_ids = [20]
+days = 7
+min_count = 1
+status = "manual"
+priority = 5
+contains_any = ["0x80070070", "0x8007000e", "0x800f0922"]
+group_by = 1
+
+[rule.resolved_by]
+event_id = 19
+index = 0
+
+[text.en]
+title = "Not enough space for a Windows update"
+description = "{subject}\nWindows could not find enough free space or memory to install this update."
+steps = "1. Free up space in Settings > System > Storage.\n2. Restart the computer.\n3. Try the update again in Settings > Windows Update."
+private = "An update"
+
+[text.tr]
+title = "Windows güncellemesi için yer yetersiz"
+description = "{subject}\nWindows bu güncellemeyi yüklemek için yeterli boş alan veya bellek bulamadı."
+steps = "1. Ayarlar > Sistem > Depolama bölümünden yer açın.\n2. Bilgisayarı yeniden başlatın.\n3. Güncellemeyi Ayarlar > Windows Update üzerinden yeniden deneyin."
+private = "Bir güncelleme"
+
+[text.de]
+title = "Nicht genug Platz für ein Windows-Update"
+description = "{subject}\nWindows fand nicht genug freien Speicherplatz oder Arbeitsspeicher für dieses Update."
+steps = "1. Geben Sie unter Einstellungen > System > Speicher Platz frei.\n2. Starten Sie den Computer neu.\n3. Versuchen Sie das Update unter Einstellungen > Windows Update erneut."
+private = "Ein Update"
+
+[text.es]
+title = "No hay espacio suficiente para una actualización de Windows"
+description = "{subject}\nWindows no encontró suficiente espacio libre o memoria para instalar esta actualización."
+steps = "1. Libera espacio en Configuración > Sistema > Almacenamiento.\n2. Reinicia el equipo.\n3. Vuelve a intentar la actualización en Configuración > Windows Update."
+private = "Una actualización"
+
+[text.fr]
+title = "Espace insuffisant pour une mise à jour Windows"
+description = "{subject}\nWindows n'a pas trouvé assez d'espace libre ou de mémoire pour installer cette mise à jour."
+steps = "1. Libérez de l'espace dans Paramètres > Système > Stockage.\n2. Redémarrez l'ordinateur.\n3. Réessayez la mise à jour dans Paramètres > Windows Update."
+private = "Une mise à jour"
+
+[text.ja]
+title = "Windows の更新に必要な空き容量が足りません"
+description = "{subject}\nこの更新をインストールするための空き容量またはメモリが足りませんでした。"
+steps = "1. 設定 > システム > ストレージ で空き容量を増やしてください。\n2. パソコンを再起動してください。\n3. 設定 > Windows Update で更新をもう一度試してください。"
+private = "更新プログラム"
+
+[text.ko]
+title = "Windows 업데이트를 위한 공간 부족"
+description = "{subject}\n이 업데이트를 설치할 여유 공간이나 메모리가 부족했습니다."
+steps = "1. 설정 > 시스템 > 저장소에서 공간을 확보하세요.\n2. 컴퓨터를 다시 시작하세요.\n3. 설정 > Windows 업데이트에서 업데이트를 다시 시도하세요."
+private = "업데이트"
+
+[text.pt]
+title = "Espaço insuficiente para uma atualização do Windows"
+description = "{subject}\nO Windows não encontrou espaço livre ou memória suficiente para instalar esta atualização."
+steps = "1. Libere espaço em Configurações > Sistema > Armazenamento.\n2. Reinicie o computador.\n3. Tente a atualização de novo em Configurações > Windows Update."
+private = "Uma atualização"
+
+[text.ru]
+title = "Недостаточно места для обновления Windows"
+description = "{subject}\nWindows не хватило свободного места или памяти для установки этого обновления."
+steps = "1. Освободите место: Параметры > Система > Память.\n2. Перезагрузите компьютер.\n3. Повторите обновление: Параметры > Центр обновления Windows."
+private = "Обновление"
+
+[text.zh]
+title = "空间不足，无法安装 Windows 更新"
+description = "{subject}\nWindows 没有足够的可用空间或内存来安装此更新。"
+steps = "1. 请在 设置 > 系统 > 存储 中释放空间。\n2. 请重启电脑。\n3. 请在 设置 > Windows 更新 中重试更新。"
+private = "某个更新"

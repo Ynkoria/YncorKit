@@ -1,0 +1,69 @@
+[rule]
+channel = "Application"
+sources = ["SideBySide"]
+event_ids = [33, 35, 59, 63, 72, 80]
+days = 7
+min_count = 1
+status = "manual"
+priority = 6
+group_by = 0
+
+[text.en]
+title = "A program cannot start because a part it needs is missing"
+description = "{subject}\nThe Visual C++ files that many programs share are usually missing or damaged."
+steps = "1. Install the latest Microsoft Visual C++ Redistributable packages, both x64 and x86, from the Microsoft website.\n2. Update or reinstall the program it belongs to. If you no longer need it, uninstall it in Settings > Apps."
+private = "A program"
+
+[text.tr]
+title = "Bir program, gereken bir bileşen eksik olduğu için başlayamıyor"
+description = "{subject}\nGenellikle birçok programın ortak kullandığı Visual C++ dosyaları eksik veya bozuktur."
+steps = "1. Microsoft'un sitesinden en yeni Microsoft Visual C++ Yeniden Dağıtılabilir paketlerini hem x64 hem x86 olarak yükleyin.\n2. Ait olduğu programı güncelleyin veya yeniden kurun. Artık gerekmiyorsa Ayarlar > Uygulamalar bölümünden kaldırın."
+private = "Bir program"
+
+[text.de]
+title = "Ein Programm kann nicht starten, weil eine Komponente fehlt"
+description = "{subject}\nMeist fehlen die von vielen Programmen genutzten Visual C++-Dateien oder sind beschädigt."
+steps = "1. Installieren Sie die neuesten Microsoft Visual C++ Redistributable-Pakete (x64 und x86) von der Microsoft-Website.\n2. Aktualisieren oder installieren Sie das zugehörige Programm neu. Brauchen Sie es nicht mehr, deinstallieren Sie es unter Einstellungen > Apps."
+private = "Ein Programm"
+
+[text.es]
+title = "Un programa no puede iniciarse porque falta un componente"
+description = "{subject}\nSuelen faltar o estar dañados los archivos de Visual C++ que comparten muchos programas."
+steps = "1. Instala los paquetes más recientes de Microsoft Visual C++ Redistributable, x64 y x86, desde el sitio web de Microsoft.\n2. Actualiza o reinstala el programa al que pertenece. Si ya no lo necesitas, desinstálalo en Configuración > Aplicaciones."
+private = "Un programa"
+
+[text.fr]
+title = "Un programme ne peut pas démarrer car un composant manque"
+description = "{subject}\nLes fichiers Visual C++ partagés par de nombreux programmes manquent souvent ou sont endommagés."
+steps = "1. Installez les derniers packages redistribuables Microsoft Visual C++, x64 et x86, depuis le site de Microsoft.\n2. Mettez à jour ou réinstallez le programme concerné. Si vous n'en avez plus besoin, désinstallez-le dans Paramètres > Applications."
+private = "Un programme"
+
+[text.ja]
+title = "必要な部品がないためプログラムを開始できません"
+description = "{subject}\n多くのプログラムが共有する Visual C++ のファイルがないか、壊れていることがほとんどです。"
+steps = "1. Microsoft のサイトから最新の Microsoft Visual C++ 再頒布可能パッケージ (x64 と x86 の両方) をインストールしてください。\n2. 該当するプログラムを更新するか、再インストールしてください。不要な場合は、設定 > アプリ でアンインストールしてください。"
+private = "プログラム"
+
+[text.ko]
+title = "필요한 구성 요소가 없어 프로그램을 시작할 수 없음"
+description = "{subject}\n대개 여러 프로그램이 함께 쓰는 Visual C++ 파일이 없거나 손상된 경우입니다."
+steps = "1. Microsoft 웹사이트에서 최신 Microsoft Visual C++ 재배포 가능 패키지를 x64와 x86 모두 설치하세요.\n2. 해당 프로그램을 업데이트하거나 다시 설치하세요. 더 이상 필요 없으면 설정 > 앱에서 제거하세요."
+private = "프로그램"
+
+[text.pt]
+title = "Um programa não inicia porque falta um componente"
+description = "{subject}\nEm geral faltam ou estão danificados os arquivos do Visual C++ que muitos programas usam."
+steps = "1. Instale os pacotes mais recentes do Microsoft Visual C++ Redistributable, x64 e x86, do site da Microsoft.\n2. Atualize ou reinstale o programa correspondente. Se não precisar mais dele, desinstale em Configurações > Aplicativos."
+private = "Um programa"
+
+[text.ru]
+title = "Программа не запускается, потому что не хватает компонента"
+description = "{subject}\nОбычно отсутствуют или повреждены общие для многих программ файлы Visual C++."
+steps = "1. Установите с сайта Microsoft новейшие распространяемые пакеты Microsoft Visual C++, x64 и x86.\n2. Обновите или переустановите соответствующую программу. Если она больше не нужна, удалите её: Параметры > Приложения."
+private = "Программа"
+
+[text.zh]
+title = "由于缺少所需组件，某个程序无法启动"
+description = "{subject}\n通常是许多程序共用的 Visual C++ 文件缺失或损坏。"
+steps = "1. 请从 Microsoft 网站安装最新的 Microsoft Visual C++ 可再发行组件包，x64 和 x86 都要安装。\n2. 请更新或重新安装所属的程序。如果不再需要，请在 设置 > 应用 中卸载。"
+private = "某个程序"

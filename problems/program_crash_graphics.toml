@@ -1,0 +1,70 @@
+[rule]
+channel = "Application"
+sources = ["Application Error"]
+event_ids = [1000]
+days = 7
+min_count = 2
+status = "manual"
+priority = 5
+contains_any = ["nvwgf2um.dll", "nvwgf2umx.dll", "nvoglv32.dll", "nvoglv64.dll", "nvd3dum.dll", "nvd3dumx.dll", "nvgpucomp64.dll", "atidxx32.dll", "atidxx64.dll", "amdxx64.dll", "atio6axx.dll", "amdvlk64.dll", "igd10iumd64.dll", "igd10um64xe.dll", "igd10umt64xe.dll", "igc64.dll"]
+group_by = 0
+
+[text.en]
+title = "A program closes because of the graphics driver"
+description = "{subject}\nThe crash happened inside the graphics driver. Removing the driver and installing it again cleanly may help."
+steps = "1. Install the latest graphics driver from the website of the graphics card manufacturer.\n2. If it began after a driver update, open Device Manager, right-click the device and choose Properties > Driver > Roll Back Driver.\n3. If you have overclocked the processor, memory or graphics card, go back to the default settings.\n4. Clean the dust from the fans and vents and make sure that every fan turns."
+private = "A program"
+
+[text.tr]
+title = "Bir program ekran kartı sürücüsü yüzünden kapanıyor"
+description = "{subject}\nÇökme ekran kartı sürücüsünün içinde oldu. Sürücüyü kaldırıp temiz bir şekilde yeniden yüklemek yardımcı olabilir."
+steps = "1. Ekran kartı üreticisinin sitesinden en yeni ekran kartı sürücüsünü yükleyin.\n2. Sorun bir sürücü güncellemesinden sonra başladıysa Aygıt Yöneticisi'ni açın, aygıta sağ tıklayıp Özellikler > Sürücü > Sürücüyü Geri Al seçeneğini kullanın.\n3. İşlemciye, belleğe veya ekran kartına hız aşırtma yaptıysanız varsayılan ayarlara dönün.\n4. Fanlardaki ve havalandırma deliklerindeki tozu temizleyin, bütün fanların döndüğünden emin olun."
+private = "Bir program"
+
+[text.de]
+title = "Ein Programm schließt sich wegen des Grafiktreibers"
+description = "{subject}\nDer Absturz geschah im Grafiktreiber. Es kann helfen, den Treiber zu entfernen und sauber neu zu installieren."
+steps = "1. Installieren Sie den neuesten Grafiktreiber von der Website des Grafikkartenherstellers.\n2. Begann es nach einem Treiberupdate, öffnen Sie den Geräte-Manager, klicken Sie mit der rechten Maustaste auf das Gerät und wählen Sie Eigenschaften > Treiber > Vorheriger Treiber.\n3. Haben Sie Prozessor, Speicher oder Grafikkarte übertaktet, stellen Sie die Standardwerte wieder her.\n4. Entfernen Sie Staub von Lüftern und Lüftungsschlitzen und prüfen Sie, ob sich alle Lüfter drehen."
+private = "Ein Programm"
+
+[text.es]
+title = "Un programa se cierra por el controlador gráfico"
+description = "{subject}\nEl fallo ocurrió dentro del controlador gráfico. Puede ayudar quitar el controlador e instalarlo de nuevo desde cero."
+steps = "1. Instala el controlador gráfico más reciente desde el sitio web del fabricante de la tarjeta.\n2. Si empezó tras actualizar un controlador, abre el Administrador de dispositivos, haz clic derecho en el dispositivo y elige Propiedades > Controlador > Revertir al controlador anterior.\n3. Si has aumentado la velocidad del procesador, la memoria o la tarjeta gráfica, vuelve a los valores predeterminados.\n4. Limpia el polvo de los ventiladores y las rejillas y comprueba que todos los ventiladores giren."
+private = "Un programa"
+
+[text.fr]
+title = "Un programme se ferme à cause du pilote graphique"
+description = "{subject}\nLe plantage s'est produit dans le pilote graphique. Supprimer le pilote puis le réinstaller proprement peut aider."
+steps = "1. Installez le dernier pilote graphique depuis le site du fabricant de la carte.\n2. Si cela a commencé après une mise à jour de pilote, ouvrez le Gestionnaire de périphériques, faites un clic droit sur le périphérique et choisissez Propriétés > Pilote > Restaurer le pilote.\n3. Si vous avez surcadencé le processeur, la mémoire ou la carte graphique, revenez aux réglages par défaut.\n4. Dépoussiérez les ventilateurs et les aérations et vérifiez que tous les ventilateurs tournent."
+private = "Un programme"
+
+[text.ja]
+title = "グラフィックス ドライバーが原因でプログラムが終了します"
+description = "{subject}\nグラフィックス ドライバーの内部でクラッシュしました。ドライバーを削除して入れ直すと直る場合があります。"
+steps = "1. グラフィックスカードのメーカーのサイトから最新のドライバーをインストールしてください。\n2. ドライバーの更新後に始まった場合は、デバイス マネージャーで機器を右クリックし、プロパティ > ドライバー > ドライバーを元に戻す を選んでください。\n3. プロセッサ、メモリ、グラフィックスカードをオーバークロックしている場合は、既定の設定に戻してください。\n4. ファンと通気口のほこりを取り除き、すべてのファンが回っているか確認してください。"
+private = "プログラム"
+
+[text.ko]
+title = "그래픽 드라이버 때문에 프로그램이 종료됨"
+description = "{subject}\n그래픽 드라이버 내부에서 충돌했습니다. 드라이버를 제거하고 새로 설치하면 도움이 될 수 있습니다."
+steps = "1. 그래픽 카드 제조업체 웹사이트에서 최신 그래픽 드라이버를 설치하세요.\n2. 드라이버 업데이트 후에 시작되었다면 장치 관리자에서 장치를 마우스 오른쪽 단추로 클릭하고 속성 > 드라이버 > 드라이버 롤백을 선택하세요.\n3. 프로세서, 메모리 또는 그래픽 카드를 오버클럭했다면 기본 설정으로 되돌리세요.\n4. 팬과 통풍구의 먼지를 청소하고 모든 팬이 돌아가는지 확인하세요."
+private = "프로그램"
+
+[text.pt]
+title = "Um programa fecha por causa do driver de vídeo"
+description = "{subject}\nA falha ocorreu dentro do driver de vídeo. Remover o driver e instalá-lo novamente do zero pode ajudar."
+steps = "1. Instale o driver de vídeo mais recente do site do fabricante da placa.\n2. Se começou após a atualização de um driver, abra o Gerenciador de Dispositivos, clique com o botão direito no dispositivo e escolha Propriedades > Driver > Reverter Driver.\n3. Se você fez overclock do processador, da memória ou da placa de vídeo, volte às configurações padrão.\n4. Limpe a poeira das ventoinhas e das saídas de ar e verifique se todas giram."
+private = "Um programa"
+
+[text.ru]
+title = "Программа закрывается из-за графического драйвера"
+description = "{subject}\nСбой произошёл внутри графического драйвера. Может помочь удаление драйвера и его чистая установка."
+steps = "1. Установите новейший графический драйвер с сайта производителя видеокарты.\n2. Если это началось после обновления драйвера, откройте Диспетчер устройств, щёлкните устройство правой кнопкой и выберите Свойства > Драйвер > Откатить.\n3. Если процессор, память или видеокарта разогнаны, верните стандартные настройки.\n4. Очистите вентиляторы и решётки от пыли и убедитесь, что все вентиляторы вращаются."
+private = "Программа"
+
+[text.zh]
+title = "某个程序因显卡驱动程序而关闭"
+description = "{subject}\n崩溃发生在显卡驱动程序内部。卸载驱动程序后重新全新安装可能会有帮助。"
+steps = "1. 请从显卡制造商的网站安装最新的显卡驱动程序。\n2. 如果问题在更新驱动程序后出现，请打开设备管理器，右键单击该设备，选择 属性 > 驱动程序 > 回退驱动程序。\n3. 如果对处理器、内存或显卡进行了超频，请恢复默认设置。\n4. 请清理风扇和通风口的灰尘，并确认所有风扇都在转动。"
+private = "某个程序"

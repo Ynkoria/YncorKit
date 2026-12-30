@@ -1,0 +1,60 @@
+[rule]
+channel = "System"
+sources = ["Service Control Manager"]
+event_ids = [7000, 7009, 7023, 7031, 7034]
+days = 7
+min_count = 1
+status = "fixable"
+priority = 4
+contains_any = ["wuauserv", "BITS", "UsoSvc", "CryptSvc"]
+check_service = true
+
+[text.en]
+title = "The update service is not running"
+description = "A service needed for Windows updates stopped and is not running now."
+steps = "Restart the computer and check for updates again."
+
+[text.tr]
+title = "Güncelleme servisi çalışmıyor"
+description = "Windows güncellemeleri için gereken bir servis durdu ve şu an çalışmıyor."
+steps = "Bilgisayarı yeniden başlatıp güncellemeleri yeniden denetleyin."
+
+[text.de]
+title = "Der Update-Dienst läuft nicht"
+description = "Ein Dienst, der für Windows-Updates nötig ist, wurde beendet und läuft gerade nicht."
+steps = "Starten Sie den Computer neu und suchen Sie erneut nach Updates."
+
+[text.es]
+title = "El servicio de actualización no está en marcha"
+description = "Un servicio necesario para las actualizaciones de Windows se detuvo y ahora no está en marcha."
+steps = "Reinicia el equipo y vuelve a buscar actualizaciones."
+
+[text.fr]
+title = "Le service de mise à jour ne fonctionne pas"
+description = "Un service nécessaire aux mises à jour Windows s'est arrêté et ne fonctionne pas actuellement."
+steps = "Redémarrez l'ordinateur et recherchez à nouveau les mises à jour."
+
+[text.ja]
+title = "更新サービスが動作していません"
+description = "Windows の更新に必要なサービスが停止し、現在動作していません。"
+steps = "パソコンを再起動し、もう一度更新を確認してください。"
+
+[text.ko]
+title = "업데이트 서비스가 실행되지 않음"
+description = "Windows 업데이트에 필요한 서비스가 중지되어 현재 실행되지 않습니다."
+steps = "컴퓨터를 다시 시작하고 업데이트를 다시 확인하세요."
+
+[text.pt]
+title = "O serviço de atualização não está funcionando"
+description = "Um serviço necessário para as atualizações do Windows parou e não está funcionando agora."
+steps = "Reinicie o computador e procure atualizações de novo."
+
+[text.ru]
+title = "Служба обновлений не работает"
+description = "Служба, нужная для обновлений Windows, остановилась и сейчас не работает."
+steps = "Перезагрузите компьютер и снова проверьте обновления."
+
+[text.zh]
+title = "更新服务未运行"
+description = "Windows 更新所需的一项服务已停止，目前未运行。"
+steps = "请重启电脑，然后重新检查更新。"

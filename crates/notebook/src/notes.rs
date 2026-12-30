@@ -46,19 +46,30 @@ pub fn remove_note(date: &str, note: &Note) -> io::Result<RemovedNote> {
     remove_from(&notes_folder()?, date, note)
 }
 
+pub fn change_note(date: &str, note: &Note, text: &str) -> io::Result<()> {
+    change_in(&notes_folder()?, date, note, text)
+}
+
 pub fn restore_note(removed: &RemovedNote) -> io::Result<()> {
     restore_to(&notes_folder()?, removed)
 }
 
 fn add_to(folder: &Path, text: &str, time: &LocalTime) -> io::Result<()> {
-    let lines = text.lines().map(|line| line.split_whitespace().collect::<Vec<_>>().join(" "));
-    let lines: Vec<_> = lines.filter(|line| !line.is_empty()).collect();
-    let text = lines.join(&format!("\r\n{INDENT}"));
     let path = file_of(folder, &time.date());
     let mut file = OpenOptions::new().create(true).append(true).open(path)?;
-    let line = format!("{:02}:{:02}{GAP}{text}\r\n", time.hour, time.minute);
+    let line = written(&format!("{:02}:{:02}", time.hour, time.minute), text);
     file.write_all(line.as_bytes())?;
     file.sync_all()
+}
+
+fn written(time: &str, text: &str) -> String {
+    let lines = text.lines().map(|line| line.split_whitespace().collect::<Vec<_>>().join(" "));
+    let lines: Vec<_> = lines.filter(|line| !line.is_empty()).collect();
+    if time.is_empty() {
+        format!("{}\r\n", lines.join(" "))
+    } else {
+        format!("{time}{GAP}{}\r\n", lines.join(&format!("\r\n{INDENT}")))
+    }
 }
 
 fn read_from(folder: &Path) -> io::Result<Vec<Day>> {
@@ -81,6 +92,21 @@ fn read_from(folder: &Path) -> io::Result<Vec<Day>> {
 }
 
 fn remove_from(folder: &Path, date: &str, note: &Note) -> io::Result<RemovedNote> {
+    let (path, content, Range { start, end }) = find_in(folder, date, note)?;
+    write(&path, &format!("{}{}", &content[..start], &content[end..]))?;
+    Ok(RemovedNote {
+        date: date.to_owned(),
+        line: note.lines.start,
+        content: content[start..end].to_owned(),
+    })
+}
+
+fn change_in(folder: &Path, date: &str, note: &Note, text: &str) -> io::Result<()> {
+    let (path, content, Range { start, end }) = find_in(folder, date, note)?;
+    write(&path, &format!("{}{}{}", &content[..start], written(&note.time, text), &content[end..]))
+}
+
+fn find_in(folder: &Path, date: &str, note: &Note) -> io::Result<(PathBuf, String, Range<usize>)> {
     let path = file_of(folder, date);
     let content = fs::read_to_string(&path)?;
     if !parse(&content).contains(note) {
@@ -88,13 +114,8 @@ fn remove_from(folder: &Path, date: &str, note: &Note) -> io::Result<RemovedNote
     }
     let lines: Vec<_> = content.split_inclusive('\n').collect();
     let place = |line: usize| lines.iter().take(line).map(|line| line.len()).sum::<usize>();
-    let (start, end) = (place(note.lines.start), place(note.lines.end));
-    write(&path, &format!("{}{}", &content[..start], &content[end..]))?;
-    Ok(RemovedNote {
-        date: date.to_owned(),
-        line: note.lines.start,
-        content: content[start..end].to_owned(),
-    })
+    let range = place(note.lines.start)..place(note.lines.end);
+    Ok((path, content, range))
 }
 
 fn restore_to(folder: &Path, removed: &RemovedNote) -> io::Result<()> {

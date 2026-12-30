@@ -1,10 +1,13 @@
 use crate::Result;
 use std::time::Duration;
-use windows::Win32::Foundation::FILETIME;
-use windows::Win32::System::Power::{GetSystemPowerStatus, SYSTEM_POWER_STATUS};
+use windows::Win32::Foundation::{ERROR_SUCCESS, FILETIME, HLOCAL, LocalFree};
+use windows::Win32::System::Power::{
+    GetSystemPowerStatus, PowerGetActiveScheme, SYSTEM_POWER_STATUS,
+};
 use windows::Win32::System::SystemInformation::{
     GetTickCount64, GlobalMemoryStatusEx, MEMORYSTATUSEX,
 };
+use windows::Win32::System::SystemServices::GUID_MAX_POWER_SAVINGS;
 use windows::Win32::System::Threading::GetSystemTimes;
 
 const NO_BATTERY: u8 = 128;
@@ -68,6 +71,19 @@ pub fn battery() -> Option<Battery> {
         percent: status.BatteryLifePercent,
         plugged_in: status.ACLineStatus == 1,
     })
+}
+
+pub fn saves_power() -> Option<bool> {
+    let mut status = SYSTEM_POWER_STATUS::default();
+    unsafe { GetSystemPowerStatus(&mut status) }.ok()?;
+    let mut plan = std::ptr::null_mut();
+    let result = unsafe { PowerGetActiveScheme(None, &mut plan) };
+    if result != ERROR_SUCCESS || plan.is_null() {
+        return Some(status.SystemStatusFlag == 1).filter(|saving| *saving);
+    }
+    let saving_plan = unsafe { *plan } == GUID_MAX_POWER_SAVINGS;
+    unsafe { LocalFree(Some(HLOCAL(plan.cast()))) };
+    Some(saving_plan || status.SystemStatusFlag == 1)
 }
 
 pub fn time_since_start() -> Duration {

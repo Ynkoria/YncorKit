@@ -1,0 +1,58 @@
+[rule]
+channel = "Application"
+sources = ["MsiInstaller"]
+event_ids = [11306, 11603]
+days = 7
+min_count = 1
+status = "manual"
+priority = 7
+
+[text.en]
+title = "A program could not be installed because one of its files was in use"
+description = "Windows cannot replace a file while another program has it open."
+steps = "1. Save your work and close all open programs.\n2. Restart the computer.\n3. Run the installer again."
+
+[text.tr]
+title = "Dosyalarından biri kullanımda olduğu için bir program kurulamadı"
+description = "Windows, başka bir programın açık tuttuğu bir dosyayı değiştiremez."
+steps = "1. İşlerinizi kaydedip açık programların hepsini kapatın.\n2. Bilgisayarı yeniden başlatın.\n3. Kurulumu yeniden çalıştırın."
+
+[text.de]
+title = "Ein Programm konnte nicht installiert werden, weil eine seiner Dateien verwendet wurde"
+description = "Windows kann eine Datei nicht ersetzen, solange ein anderes Programm sie geöffnet hat."
+steps = "1. Speichern Sie Ihre Arbeit und schließen Sie alle geöffneten Programme.\n2. Starten Sie den Computer neu.\n3. Führen Sie das Installationsprogramm erneut aus."
+
+[text.es]
+title = "No se pudo instalar un programa porque uno de sus archivos estaba en uso"
+description = "Windows no puede reemplazar un archivo mientras otro programa lo tiene abierto."
+steps = "1. Guarda tu trabajo y cierra todos los programas abiertos.\n2. Reinicia el equipo.\n3. Ejecuta de nuevo el instalador."
+
+[text.fr]
+title = "Un programme n'a pas pu être installé, car l'un de ses fichiers était utilisé"
+description = "Windows ne peut pas remplacer un fichier ouvert par un autre programme."
+steps = "1. Enregistrez votre travail et fermez tous les programmes ouverts.\n2. Redémarrez l'ordinateur.\n3. Relancez le programme d'installation."
+
+[text.ja]
+title = "ファイルが使用中だったため、プログラムをインストールできませんでした"
+description = "ほかのプログラムが開いているファイルは、Windows では置き換えられません。"
+steps = "1. 作業を保存し、開いているプログラムをすべて閉じてください。\n2. パソコンを再起動してください。\n3. インストーラーをもう一度実行してください。"
+
+[text.ko]
+title = "파일이 사용 중이어서 프로그램을 설치하지 못했습니다"
+description = "다른 프로그램이 열어 둔 파일은 Windows가 바꿀 수 없습니다."
+steps = "1. 작업을 저장하고 열려 있는 프로그램을 모두 닫으세요.\n2. 컴퓨터를 다시 시작하세요.\n3. 설치 파일을 다시 실행하세요."
+
+[text.pt]
+title = "Um programa não pôde ser instalado porque um de seus arquivos estava em uso"
+description = "O Windows não pode substituir um arquivo que outro programa mantém aberto."
+steps = "1. Salve seu trabalho e feche todos os programas abertos.\n2. Reinicie o computador.\n3. Execute o instalador novamente."
+
+[text.ru]
+title = "Программу не удалось установить, потому что один из её файлов был занят"
+description = "Windows не может заменить файл, пока он открыт другой программой."
+steps = "1. Сохраните работу и закройте все открытые программы.\n2. Перезагрузите компьютер.\n3. Запустите установщик ещё раз."
+
+[text.zh]
+title = "某个程序的文件正在使用中，因此无法安装"
+description = "当文件被其他程序打开时，Windows 无法替换该文件。"
+steps = "1. 保存您的工作并关闭所有打开的程序。\n2. 请重启电脑。\n3. 重新运行安装程序。"

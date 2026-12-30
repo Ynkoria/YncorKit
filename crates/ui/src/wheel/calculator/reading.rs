@@ -7,13 +7,14 @@ use super::super::cover::drag::Drag;
 use super::super::cover::shade::around;
 use super::{Calculator, dock};
 use yncorkit_calculator::{Alphabet, find_number, read_lines, solve};
+use yncorkit_platform::journal;
 use yncorkit_platform::{overlay, screen};
 
 const SMALLEST: u32 = 6;
 
 #[derive(Default)]
 pub struct Reading {
-    pub is_paused: bool,
+    pub is_on: bool,
     drag: Option<Drag>,
     state: State,
     letters: Option<Arc<Alphabet>>,
@@ -38,7 +39,10 @@ enum Found {
 }
 
 impl Calculator {
-    pub fn learn_letters(&mut self, cx: &mut Context<Self>) {
+    fn learn_letters(&mut self, cx: &mut Context<Self>) {
+        if self.reading.learning.is_some() {
+            return;
+        }
         let job = cx.background_spawn(async { Arc::new(known_letters()) });
         self.reading.learning = Some(cx.spawn(async move |this, cx| {
             let letters = job.await;
@@ -51,7 +55,7 @@ impl Calculator {
 
     pub fn reading_note(&self, cx: &App) -> SharedString {
         let name = match self.reading.state {
-            _ if self.reading.is_paused => "paused",
+            _ if !self.reading.is_on => "paused",
             State::Choosing => "choose_on_screen",
             State::Reading => "reading",
             State::Read => "read",
@@ -61,8 +65,11 @@ impl Calculator {
         self.text(&format!("calculator.{name}"), cx)
     }
 
-    pub fn pause_reading(&mut self, window: &Window, cx: &mut Context<Self>) {
-        self.reading.is_paused = !self.reading.is_paused;
+    pub fn switch_reading(&mut self, window: &Window, cx: &mut Context<Self>) {
+        self.reading.is_on = !self.reading.is_on;
+        if self.reading.is_on {
+            self.learn_letters(cx);
+        }
         self.reading.drag = None;
         self.reading.state = State::Choosing;
         self.move_window(window, cx);
@@ -70,11 +77,11 @@ impl Calculator {
     }
 
     pub fn move_window(&self, window: &Window, cx: &mut Context<Self>) {
-        let (at, place) = (self.at, dock(self.reading.is_paused.then_some(self.height)));
+        let (at, place) = (self.at, dock((!self.reading.is_on).then(|| self.height.get())));
         if let Some(native) = native_window(window) {
             cx.spawn(async move |_, _| {
                 if let Err(error) = overlay::dock(native, at, place) {
-                    eprintln!("Could not move the calculator: {error}");
+                    journal::note(format_args!("Could not move the calculator: {error}"));
                 }
             })
             .detach();
@@ -82,6 +89,9 @@ impl Calculator {
     }
 
     pub fn start_drag(&mut self, event: &MouseDownEvent, cx: &mut Context<Self>) {
+        if !self.reading.is_on {
+            return;
+        }
         self.reading.drag = Some(Drag::new(event.position));
         self.reading.state = State::Choosing;
         self.reading.waiting = None;
@@ -188,10 +198,10 @@ impl Calculator {
     }
 
     pub fn reading_bar(&self, cx: &mut Context<Self>) -> Div {
-        let name = if self.reading.is_paused { "resume" } else { "pause" };
+        let name = if self.reading.is_on { "pause" } else { "resume" };
         let text = self.text(&format!("calculator.{name}"), cx);
         let pause = button("pause", ButtonKind::Plain, Some(icon!("solve")), text)
-            .on_click(cx.listener(|this, _, window, cx| this.pause_reading(window, cx)));
+            .on_click(cx.listener(|this, _, window, cx| this.switch_reading(window, cx)));
         let is_missing = matches!(self.reading.state, State::Nothing | State::Failed);
         div()
             .flex()

@@ -1,0 +1,44 @@
+[package]
+name = "gpui-fast"
+version = "0.1.24"
+edition = "2024"
+build = false
+publish = false
+autobins = false
+autotests = false
+autobenches = false
+autoexamples = false
+description = "gpui: GPUI with gpui-fast rendering and layout optimizations"
+license = "Apache-2.0"
+repository = "https://github.com/longbridge/gpui-fast"
+
+[lib]
+name = "gpui"
+path = "src/gpui.rs"
+
+[dependencies]
+accesskit = { version = "0.25.2", features = ["enumn"] }
+async-task = "4.8"
+yncorkit-base = { path = "../../crates/base" }
+gpui_macros = { version = "0.1.24", package = "gpui-fast-macros" }
+gpui_scheduler = { version = "0.1.24", package = "gpui-fast-scheduler" }
+gpui_shared_string = "=0.3.0"
+gpui_util = "=0.3.0"
+refineable = { version = "=0.3.0", package = "gpui_refineable" }
+slotmap = "1.0"
+smallvec = { version = "1.6", features = ["union", "const_new"] }
+sum_tree = { version = "=0.3.0", package = "gpui_sum_tree" }
+taffy = { version = "0.16.1", default-features = false, features = ["std", "taffy_tree", "flexbox", "grid", "block_layout"] }
+yncorkit-breaks = { path = "../../crates/breaks" }
+yncorkit-picture = { path = "../../crates/picture" }
+yncorkit-shapes = { path = "../../crates/shapes" }
+uuid = { version = "1", default-features = false }
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_System_RemoteDesktop",
+    "Win32_System_Threading",
+] }
+
+[lints.rust.unexpected_cfgs]
+level = "allow"
+priority = 0

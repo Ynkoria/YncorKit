@@ -1,0 +1,59 @@
+[text.en]
+title = "A device was stopped because it reported a problem"
+description = "{subject}\nThis can be a driver fault or a broken device. The number is the Device Manager code."
+steps = "1. Hold Shift while you choose Shut down, so that Windows closes completely, then turn the computer on again.\n2. Unplug the device and connect it to another port or with another cable.\n3. Install the latest driver from the website of the computer or device manufacturer.\n4. In Device Manager, right-click the device, choose Uninstall device and restart the computer. Windows sets it up again.\n5. If it continues, contact the manufacturer or a repair service."
+private = "A device"
+
+[text.tr]
+title = "Bir aygıt sorun bildirdiği için durduruldu"
+description = "{subject}\nSürücü hatası olabilir veya aygıt bozulmuş olabilir. Sayı, Aygıt Yöneticisi kodudur."
+steps = "1. Kapat'ı seçerken Shift tuşunu basılı tutun, böylece Windows tamamen kapanır. Sonra bilgisayarı yeniden açın.\n2. Aygıtı çıkarıp başka bir girişe veya başka bir kabloyla bağlayın.\n3. Bilgisayarın veya aygıtın üreticisinin sitesinden en yeni sürücüyü yükleyin.\n4. Aygıt Yöneticisi'nde aygıta sağ tıklayıp Cihazı kaldır'ı seçin ve bilgisayarı yeniden başlatın. Windows aygıtı yeniden kurar.\n5. Devam ederse üreticiye veya bir servise başvurun."
+private = "Bir aygıt"
+
+[text.de]
+title = "Ein Gerät wurde angehalten, weil es ein Problem gemeldet hat"
+description = "{subject}\nTreiber oder Gerät können defekt sein. Die Zahl ist der Code im Geräte-Manager."
+steps = "1. Halten Sie die Umschalttaste gedrückt, während Sie Herunterfahren wählen, damit Windows vollständig beendet wird, und schalten Sie den Computer wieder ein.\n2. Trennen Sie das Gerät und schließen Sie es an einen anderen Anschluss oder mit einem anderen Kabel an.\n3. Installieren Sie den neuesten Treiber von der Website des Computer- oder Geräteherstellers.\n4. Klicken Sie im Geräte-Manager mit der rechten Maustaste auf das Gerät, wählen Sie Gerät deinstallieren und starten Sie neu. Windows richtet es wieder ein.\n5. Bleibt das Problem bestehen, wenden Sie sich an den Hersteller oder eine Werkstatt."
+private = "Ein Gerät"
+
+[text.es]
+title = "Un dispositivo se detuvo porque informó de un problema"
+description = "{subject}\nPuede ser un fallo del controlador o un dispositivo averiado. El número es el código del Administrador de dispositivos."
+steps = "1. Mantén pulsada la tecla Mayús al elegir Apagar para que Windows se cierre por completo y vuelve a encender el equipo.\n2. Desconecta el dispositivo y conéctalo a otro puerto o con otro cable.\n3. Instala el controlador más reciente desde el sitio web del fabricante del equipo o del dispositivo.\n4. En el Administrador de dispositivos, haz clic derecho en el dispositivo, elige Desinstalar el dispositivo y reinicia. Windows lo configurará de nuevo.\n5. Si continúa, contacta con el fabricante o un servicio técnico."
+private = "Un dispositivo"
+
+[text.fr]
+title = "Un périphérique a été arrêté car il a signalé un problème"
+description = "{subject}\nLe pilote ou le périphérique peut être défectueux. Le nombre est le code du Gestionnaire de périphériques."
+steps = "1. Maintenez la touche Maj enfoncée en choisissant Arrêter pour fermer complètement Windows, puis rallumez l'ordinateur.\n2. Débranchez l'appareil et branchez-le sur un autre port ou avec un autre câble.\n3. Installez le dernier pilote depuis le site du fabricant de l'ordinateur ou du périphérique.\n4. Dans le Gestionnaire de périphériques, faites un clic droit sur le périphérique, choisissez Désinstaller l'appareil et redémarrez. Windows le réinstallera.\n5. Si cela continue, contactez le fabricant ou un réparateur."
+private = "Un appareil"
+
+[text.ja]
+title = "問題が報告されたため機器が停止されました"
+description = "{subject}\nドライバーの不具合か機器の故障が考えられます。数字はデバイス マネージャーのコードです。"
+steps = "1. Shift キーを押しながら「シャットダウン」を選んで Windows を完全に終了し、もう一度電源を入れてください。\n2. 機器を取り外し、別のポートまたは別のケーブルで接続してください。\n3. パソコンまたは機器のメーカーのサイトから最新のドライバーをインストールしてください。\n4. デバイス マネージャーで機器を右クリックして「デバイスのアンインストール」を選び、パソコンを再起動してください。Windows が再設定します。\n5. 続く場合は、メーカーまたは修理業者に相談してください。"
+private = "機器"
+
+[text.ko]
+title = "문제를 보고하여 장치가 중지됨"
+description = "{subject}\n드라이버 오류이거나 장치 고장일 수 있습니다. 숫자는 장치 관리자 코드입니다."
+steps = "1. Shift 키를 누른 채 시스템 종료를 선택하여 Windows를 완전히 종료한 다음 다시 켜세요.\n2. 장치를 분리하고 다른 포트나 다른 케이블로 연결하세요.\n3. 컴퓨터 또는 장치 제조업체 웹사이트에서 최신 드라이버를 설치하세요.\n4. 장치 관리자에서 장치를 마우스 오른쪽 단추로 클릭하고 디바이스 제거를 선택한 뒤 다시 시작하세요. Windows가 다시 설정합니다.\n5. 계속되면 제조업체나 수리점에 문의하세요."
+private = "장치"
+
+[text.pt]
+title = "Um dispositivo foi parado porque relatou um problema"
+description = "{subject}\nPode ser falha do driver ou dispositivo com defeito. O número é o código do Gerenciador de Dispositivos."
+steps = "1. Segure Shift ao escolher Desligar para que o Windows feche por completo e ligue o computador de novo.\n2. Desconecte o dispositivo e ligue-o em outra porta ou com outro cabo.\n3. Instale o driver mais recente do site do fabricante do computador ou do dispositivo.\n4. No Gerenciador de Dispositivos, clique com o botão direito no dispositivo, escolha Desinstalar dispositivo e reinicie. O Windows o configura de novo.\n5. Se continuar, procure o fabricante ou uma assistência técnica."
+private = "Um dispositivo"
+
+[text.ru]
+title = "Устройство остановлено, так как сообщило о проблеме"
+description = "{subject}\nВозможен сбой драйвера или поломка устройства. Число означает код Диспетчера устройств."
+steps = "1. Удерживая Shift, выберите «Завершение работы», чтобы Windows выключилась полностью, затем включите компьютер снова.\n2. Отключите устройство и подключите его к другому порту или другим кабелем.\n3. Установите новейший драйвер с сайта производителя компьютера или устройства.\n4. В Диспетчере устройств щёлкните устройство правой кнопкой, выберите «Удалить устройство» и перезагрузите компьютер. Windows настроит его заново.\n5. Если проблема сохраняется, обратитесь к производителю или в сервис."
+private = "Устройство"
+
+[text.zh]
+title = "某个设备因报告问题而被停止"
+description = "{subject}\n可能是驱动程序故障或设备损坏。数字是设备管理器代码。"
+steps = "1. 按住 Shift 键再选择“关机”，让 Windows 完全关闭，然后重新开机。\n2. 请拔下设备，换一个接口或换一条线连接。\n3. 请从电脑或设备制造商的网站安装最新的驱动程序。\n4. 在设备管理器中右键单击该设备，选择“卸载设备”，然后重启电脑。Windows 会重新设置它。\n5. 如果问题持续，请联系制造商或维修服务。"
+private = "某个设备"

@@ -9,6 +9,10 @@ publish.workspace = true
 name = "YncorKit"
 path = "src/main.rs"
 
+[features]
+store = ["yncorkit-ui/store"]
+taskbar = ["yncorkit-ui/taskbar"]
+
 [lints]
 workspace = true
 

@@ -1,0 +1,58 @@
+[rule]
+channel = "Microsoft-Windows-Windows Defender/Operational"
+sources = ["Microsoft-Windows-Windows Defender"]
+event_ids = [2005, 2007]
+days = 7
+min_count = 1
+status = "manual"
+priority = 4
+
+[text.en]
+title = "Virus protection needs a newer version of itself"
+description = "The installed version of Microsoft Defender is too old for its latest detection engine, or soon will be."
+steps = "1. Install all updates in Settings > Windows Update.\n2. Restart the computer."
+
+[text.tr]
+title = "Virüs korumasının daha yeni bir sürümü gerekiyor"
+description = "Kurulu Microsoft Defender sürümü en yeni algılama altyapısı için çok eski veya yakında öyle olacak."
+steps = "1. Ayarlar > Windows Update bölümündeki tüm güncellemeleri yükleyin.\n2. Bilgisayarı yeniden başlatın."
+
+[text.de]
+title = "Der Virenschutz braucht eine neuere Version"
+description = "Die installierte Version von Microsoft Defender ist für das neueste Erkennungsmodul zu alt oder wird es bald sein."
+steps = "1. Installieren Sie alle Updates unter Einstellungen > Windows Update.\n2. Starten Sie den Computer neu."
+
+[text.es]
+title = "La protección antivirus necesita una versión más reciente"
+description = "La versión instalada de Microsoft Defender es demasiado antigua para su motor de detección más reciente, o pronto lo será."
+steps = "1. Instala todas las actualizaciones en Configuración > Windows Update.\n2. Reinicia el equipo."
+
+[text.fr]
+title = "La protection antivirus a besoin d'une version plus récente"
+description = "La version installée de Microsoft Defender est trop ancienne pour son dernier moteur de détection, ou le sera bientôt."
+steps = "1. Installez toutes les mises à jour dans Paramètres > Windows Update.\n2. Redémarrez l'ordinateur."
+
+[text.ja]
+title = "ウイルス対策を新しいバージョンにする必要があります"
+description = "インストールされている Microsoft Defender は、最新の検出エンジンには古すぎるか、まもなく対応できなくなります。"
+steps = "1. 設定 > Windows Update ですべての更新プログラムをインストールしてください。\n2. パソコンを再起動してください。"
+
+[text.ko]
+title = "바이러스 방지를 새 버전으로 업데이트해야 합니다"
+description = "설치된 Microsoft Defender가 최신 검색 엔진에 비해 너무 오래되었거나 곧 그렇게 됩니다."
+steps = "1. 설정 > Windows 업데이트에서 모든 업데이트를 설치하세요.\n2. 컴퓨터를 다시 시작하세요."
+
+[text.pt]
+title = "A proteção contra vírus precisa de uma versão mais nova"
+description = "A versão instalada do Microsoft Defender é antiga demais para o mecanismo de detecção mais recente, ou logo será."
+steps = "1. Instale todas as atualizações em Configurações > Windows Update.\n2. Reinicie o computador."
+
+[text.ru]
+title = "Защите от вирусов нужна более новая версия"
+description = "Установленная версия Microsoft Defender слишком старая для новейшего модуля обнаружения или скоро станет такой."
+steps = "1. Установите все обновления: Параметры > Центр обновления Windows.\n2. Перезагрузите компьютер."
+
+[text.zh]
+title = "病毒防护需要更新到较新版本"
+description = "已安装的 Microsoft Defender 版本对最新检测引擎来说过旧，或即将过旧。"
+steps = "1. 请在 设置 > Windows 更新 中安装所有更新。\n2. 请重启电脑。"

@@ -19,6 +19,37 @@ pub fn segment(
     chosen: bool,
     color: u32,
 ) -> Stateful<Div> {
+    frame(id, &text, chosen)
+        .when(chosen, |segment| lit(segment, color))
+        .children(icon.map(|icon| icon.size(px(15.)).text_color(rgb(color))))
+        .child(text)
+}
+
+pub fn sliding_segment(
+    group: &'static str,
+    id: impl Into<ElementId>,
+    icon: Option<Svg>,
+    text: SharedString,
+    chosen: bool,
+    color: u32,
+) -> Stateful<Div> {
+    let id = id.into();
+    let mark = chosen.then(|| glide(group, id.clone(), lit(div(), color).rounded(corner_size(6.))));
+    frame(id, &text, chosen)
+        .children(mark)
+        .children(icon.map(|icon| icon.size(px(15.)).text_color(rgb(color))))
+        .child(text)
+}
+
+fn lit<E: Styled>(segment: E, color: u32) -> E {
+    segment
+        .border_1()
+        .border_color(rgba((color << 8) | 0xc8))
+        .bg(chosen_color(color))
+        .shadow(glow(color, 0x28, 8.))
+}
+
+fn frame(id: impl Into<ElementId>, text: &SharedString, chosen: bool) -> Stateful<Div> {
     div()
         .id(id)
         .role(Role::Button)
@@ -41,12 +72,4 @@ pub fn segment(
         .cursor_pointer()
         .hover(|style| style.text_color(rgb(text_color())))
         .focus_visible(|style| style.border_color(rgb(text_color())))
-        .when(chosen, |segment| {
-            segment
-                .border_color(rgba((color << 8) | 0xc8))
-                .bg(chosen_color(color))
-                .shadow(glow(color, 0x28, 8.))
-        })
-        .children(icon.map(|icon| icon.size(px(15.)).text_color(rgb(color))))
-        .child(text)
 }

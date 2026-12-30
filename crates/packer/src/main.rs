@@ -1,15 +1,17 @@
-use minisign::{KeyAlgorithm, KeyPair, SecretKey, SecretKeyBox};
+use minisign::{KeyAlgorithm, KeyPair, PublicKey, SecretKey, SecretKeyBox};
 use std::error::Error;
 use std::io::Cursor;
 use std::path::Path;
 use std::{env, fs};
+use yncorkit_database::Database;
 use yncorkit_plugins::package::Files;
 use yncorkit_plugins::{Plugin, package};
 
 const USAGE: &str = "\
 packer new-key <folder>
 packer test-key <folder>
-packer pack <plugin folder> <secret key> <output file>";
+packer pack <plugin folder> <secret key> <output file>
+packer problems <problem folder> <secret key> <output file>";
 
 fn main() -> Result<(), Box<dyn Error>> {
     let arguments: Vec<_> = env::args().skip(1).collect();
@@ -18,6 +20,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         ["new-key", folder] => new_key(folder.as_ref(), true),
         ["test-key", folder] => new_key(folder.as_ref(), false),
         ["pack", folder, key, output] => pack(folder.as_ref(), key.as_ref(), output.as_ref()),
+        ["problems", folder, key, output] => problems(folder.as_ref(), key.as_ref(), output.as_ref()),
         _ => Err(USAGE.into()),
     }
 }
@@ -55,6 +58,18 @@ fn pack(folder: &Path, key: &Path, output: &Path) -> Result<(), Box<dyn Error>> 
     let data = package::join(&content, &signature.into_string()).ok_or("The package is too big.")?;
     fs::write(output, data)?;
     println!("{} {}", plugin.manifest.id, plugin.manifest.version);
+    Ok(())
+}
+
+fn problems(folder: &Path, key: &Path, output: &Path) -> Result<(), Box<dyn Error>> {
+    let database = yncorkit_database::build(yncorkit_embed::problems(folder)?)?;
+    let key = read_key(&fs::read_to_string(key)?)?;
+    let sign = |header: &[u8]| Some(minisign::sign(None, &key, Cursor::new(header), None, None).ok()?.into_string());
+    let database = yncorkit_database::attach_signature(database, sign)?;
+    let public_key = PublicKey::from_secret_key(&key)?.to_base64();
+    let count = Database::open_signed(database.clone(), &[&public_key])?.problem_count();
+    fs::write(output, database)?;
+    println!("{count} problems");
     Ok(())
 }
 

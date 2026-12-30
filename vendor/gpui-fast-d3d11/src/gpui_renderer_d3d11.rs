@@ -1,12 +1,13 @@
 // Modified by Longbridge for gpui-fast.
-#![cfg(target_os = "windows")]
+// Modified by YNCOR for YncorKit.
+// Modified by YNCOR for YncorKit: change to the graphics card. See CHANGES.md.
 
 mod directx_atlas;
 mod directx_devices;
 mod directx_renderer;
+mod upgrade;
 pub mod fast;
-#[cfg(any(test, feature = "headless-renderer"))]
-mod headless;
+pub use upgrade::stay_on_software;
 
 use std::sync::{
     Arc,
@@ -14,13 +15,12 @@ use std::sync::{
 };
 use std::time::Duration;
 
-use anyhow::{Context, Result};
+use yncorkit_base::error::{Context, Result};
+use yncorkit_base::locks::Mutex;
 use windows::Win32::Foundation::HWND;
 
 use directx_devices::{DirectXDevices, try_to_recover_from_device_lost};
 pub use directx_renderer::D3D11Renderer;
-#[cfg(any(test, feature = "headless-renderer"))]
-pub use headless::D3D11HeadlessRenderer;
 
 /// Text rendering preferences used by the D3D11 glyph shaders.
 #[derive(Clone, Copy)]
@@ -90,15 +90,28 @@ impl D3D11Session {
         &self,
         on_recovered: impl Fn(&D3D11Session) + Send + 'static,
     ) -> impl FnMut() -> Result<()> + Send + 'static {
+        let on_recovered = Arc::new(Mutex::new(on_recovered));
         let mut graphics = self.clone();
+        let mut upgrade = upgrade::Upgrade::default();
         move || {
             let device_lost = unsafe { graphics.devices.device.GetDeviceRemovedReason() };
             if let Err(error) = device_lost {
-                log::error!("DirectX device lost detected: {error:?}");
+                yncorkit_base::log::error!("DirectX device lost detected: {error:?}");
                 fast::on_device_removed(error.code().0);
             } else if !graphics.invalidate_devices.swap(false, Ordering::Acquire) {
+                // The callback pauses its thread, and a healthy window keeps drawing.
+                let callback = on_recovered.clone();
+                let install = move |session: &D3D11Session| callback.lock()(session);
+                if let Some(opened) = upgrade.ready(&graphics, install.clone()) {
+                    graphics = opened.session;
+                    if !opened.is_installed {
+                        let graphics = graphics.clone();
+                        std::thread::spawn(move || install(&graphics));
+                    }
+                }
                 return Ok(());
             }
+            upgrade.restart();
 
             // Recreating the device too soon after loss can leave windows blank.
             std::thread::sleep(Duration::from_millis(350));
@@ -106,10 +119,10 @@ impl D3D11Session {
                 DirectXDevices::new()
                     .context("Failed to recreate new DirectX devices after device lost")
             })?;
-            log::info!("DirectX devices successfully recreated.");
+            yncorkit_base::log::info!("DirectX devices successfully recreated.");
 
             graphics.fast_idle_flush = Default::default();
-            on_recovered(&graphics);
+            on_recovered.lock()(&graphics);
             Ok(())
         }
     }

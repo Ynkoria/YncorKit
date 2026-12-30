@@ -1,0 +1,63 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-Kernel-Power"]
+event_ids = [41]
+days = 30
+min_count = 1
+status = "manual"
+priority = 1
+
+[rule.data]
+index = 0
+values = ["116"]
+equals = true
+
+[text.en]
+title = "Blue screen: Windows settings could not be read"
+description = "An important part of the registry, where Windows keeps its settings, is missing or damaged. A program or a manual change can cause this."
+steps = "1. Open Terminal as administrator and run these two commands in order: DISM /Online /Cleanup-Image /RestoreHealth and sfc /scannow\n2. Free up space in Settings > System > Storage.\n3. If it still happens, search for Create a restore point in the Start menu, choose System Restore and go back to a date before the problem. Programs installed after that date are removed."
+
+[text.tr]
+title = "Mavi ekran: Windows ayarları okunamadı"
+description = "Windows'un ayarlarını tuttuğu kayıt defterinin önemli bir bölümü eksik veya bozuk. Buna bir program ya da elle yapılan bir değişiklik neden olabilir."
+steps = "1. Terminal'i yönetici olarak açıp şu iki komutu sırayla çalıştırın: DISM /Online /Cleanup-Image /RestoreHealth ve sfc /scannow\n2. Ayarlar > Sistem > Depolama bölümünden yer açın.\n3. Devam ederse Başlat menüsünde Geri yükleme noktası oluştur'u aratın, Sistem Geri Yükleme'yi seçip sorundan önceki bir tarihe dönün. O tarihten sonra kurulan programlar kaldırılır."
+
+[text.de]
+title = "Bluescreen: Windows-Einstellungen nicht lesbar"
+description = "Ein wichtiger Teil der Registrierung, in der Windows seine Einstellungen speichert, fehlt oder ist beschädigt. Ein Programm oder eine Änderung von Hand kann die Ursache sein."
+steps = "1. Öffnen Sie das Terminal als Administrator und führen Sie nacheinander diese zwei Befehle aus: DISM /Online /Cleanup-Image /RestoreHealth und sfc /scannow\n2. Geben Sie unter Einstellungen > System > Speicher Platz frei.\n3. Tritt es weiter auf, suchen Sie im Startmenü nach Wiederherstellungspunkt erstellen, wählen Sie Systemwiederherstellung und kehren Sie zu einem früheren Datum zurück. Danach installierte Programme werden entfernt."
+
+[text.es]
+title = "Pantalla azul: no se pudo leer la configuración de Windows"
+description = "Falta o está dañada una parte importante del Registro, donde Windows guarda su configuración. Puede deberse a un programa o a un cambio manual."
+steps = "1. Abre Terminal como administrador y ejecuta estos dos comandos en orden: DISM /Online /Cleanup-Image /RestoreHealth y sfc /scannow\n2. Libera espacio en Configuración > Sistema > Almacenamiento.\n3. Si sigue ocurriendo, busca Crear un punto de restauración en el menú Inicio, elige Restaurar sistema y vuelve a una fecha anterior al problema. Se quitan los programas instalados después."
+
+[text.fr]
+title = "Écran bleu : réglages de Windows illisibles"
+description = "Une partie importante du Registre, où Windows conserve ses réglages, est absente ou endommagée. Un programme ou une modification manuelle peut en être la cause."
+steps = "1. Ouvrez le Terminal en tant qu'administrateur et exécutez ces deux commandes dans l'ordre : DISM /Online /Cleanup-Image /RestoreHealth et sfc /scannow\n2. Libérez de l'espace dans Paramètres > Système > Stockage.\n3. Si cela se reproduit, recherchez Créer un point de restauration dans le menu Démarrer, choisissez Restauration du système et revenez à une date antérieure au problème. Les programmes installés depuis sont supprimés."
+
+[text.ja]
+title = "ブルー スクリーン: Windows の設定を読み込めませんでした"
+description = "Windows の設定を保存するレジストリの重要な部分が、なくなっているか壊れています。プログラムや手動での変更が原因の場合があります。"
+steps = "1. ターミナルを管理者として開き、次の 2 つのコマンドを順に実行してください: DISM /Online /Cleanup-Image /RestoreHealth と sfc /scannow\n2. 設定 > システム > ストレージ で空き容量を増やしてください。\n3. 解決しない場合は、スタート メニューで「復元ポイントの作成」を検索し、[システムの復元] を選んで問題が起きる前の日付に戻してください。その後にインストールしたプログラムは削除されます。"
+
+[text.ko]
+title = "블루 스크린: Windows 설정을 읽지 못함"
+description = "Windows 설정이 저장되는 레지스트리의 중요한 부분이 없거나 손상되었습니다. 프로그램이나 직접 한 변경이 원인일 수 있습니다."
+steps = "1. 터미널을 관리자 권한으로 열고 다음 두 명령을 순서대로 실행하세요: DISM /Online /Cleanup-Image /RestoreHealth 및 sfc /scannow\n2. 설정 > 시스템 > 저장소에서 공간을 확보하세요.\n3. 계속 발생하면 시작 메뉴에서 복원 지점 만들기를 검색하고 시스템 복원을 선택해 문제가 생기기 전 날짜로 되돌리세요. 그 뒤에 설치한 프로그램은 제거됩니다."
+
+[text.pt]
+title = "Tela azul: não foi possível ler as configurações do Windows"
+description = "Uma parte importante do Registro, onde o Windows guarda suas configurações, está ausente ou danificada. Um programa ou uma alteração manual pode causar isso."
+steps = "1. Abra o Terminal como administrador e execute estes dois comandos em ordem: DISM /Online /Cleanup-Image /RestoreHealth e sfc /scannow\n2. Libere espaço em Configurações > Sistema > Armazenamento.\n3. Se continuar, procure Criar um ponto de restauração no menu Iniciar, escolha Restauração do Sistema e volte a uma data anterior ao problema. Programas instalados depois dela são removidos."
+
+[text.ru]
+title = "Синий экран: не удалось прочитать настройки Windows"
+description = "Важная часть реестра, где Windows хранит настройки, отсутствует или повреждена. Причиной может быть программа или изменение вручную."
+steps = "1. Откройте Терминал от имени администратора и выполните по очереди две команды: DISM /Online /Cleanup-Image /RestoreHealth и sfc /scannow\n2. Освободите место: Параметры > Система > Память.\n3. Если это повторяется, найдите в меню «Пуск» Создание точки восстановления, выберите Восстановление системы и вернитесь к дате до появления проблемы. Установленные позже программы будут удалены."
+
+[text.zh]
+title = "蓝屏：无法读取 Windows 设置"
+description = "注册表是 Windows 保存设置的地方，其中的重要部分缺失或损坏。程序或手动更改都可能导致这种情况。"
+steps = "1. 请以管理员身份打开终端，依次运行以下两条命令：DISM /Online /Cleanup-Image /RestoreHealth 和 sfc /scannow\n2. 请在 设置 > 系统 > 存储 中释放空间。\n3. 如果仍然发生，请在“开始”菜单中搜索“创建还原点”，选择“系统还原”，回到问题出现之前的日期。此后安装的程序将被删除。"

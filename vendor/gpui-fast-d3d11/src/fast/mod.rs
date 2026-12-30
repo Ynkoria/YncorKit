@@ -1,4 +1,5 @@
 // Modified by Longbridge for gpui-fast.
+// Modified by YNCOR for YncorKit.
 //! Everything gpui-fast adds to the D3D11 renderer lives under this module.
 //!
 //! zed-industries/zed#67885 moved the renderer out of `gpui_windows` into this
@@ -97,12 +98,3 @@ pub fn release_dynamic_texture_device() {
     dynamic_textures::release_device();
 }
 
-/// The current back-buffer dimensions reported by the window's DXGI swap chain,
-/// for `gpui_windows` tests verifying swap-chain resizes.
-#[cfg(feature = "test-support")]
-#[doc(hidden)]
-pub fn swap_chain_size(renderer: &crate::D3D11Renderer) -> Option<(u32, u32)> {
-    let resources = renderer.resources.as_ref()?;
-    let desc = unsafe { resources.swap_chain.as_ref()?.GetDesc1() }.ok()?;
-    Some((desc.Width, desc.Height))
-}

@@ -1,0 +1,24 @@
+name: Hata bildir / Report a bug
+description: YncorKit'te bir sorun mu var? / Something wrong in YncorKit?
+title: "[Hata] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Buraya yazdıklarınız herkese açıktır. Kişisel bilgi yazmayın.
+        Everything you post here is public. Leave out personal details.
+  - type: textarea
+    id: what
+    attributes:
+      label: Ne yapıyordunuz, ne oldu? / What were you doing, and what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Hata raporu / Error report
+      description: YncorKit'te Raporu kopyala düğmesine basın ve buraya yapıştırın. / Press Copy the report in YncorKit and paste it here.
+      render: text
+    validations:
+      required: false

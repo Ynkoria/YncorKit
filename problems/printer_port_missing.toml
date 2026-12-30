@@ -1,0 +1,58 @@
+[rule]
+channel = "Microsoft-Windows-PrintService/Admin"
+sources = ["Microsoft-Windows-PrintService"]
+event_ids = [320, 361]
+days = 7
+min_count = 1
+status = "manual"
+priority = 4
+
+[text.en]
+title = "Windows cannot find the connection of a printer"
+description = "The printer was unplugged, moved to another port or got a new network address."
+steps = "1. Unplug the device and connect it to another port or with another cable.\n2. Restart the computer.\n3. In Settings > Bluetooth & devices > Printers & scanners, remove the printer and add it again."
+
+[text.tr]
+title = "Windows bir yazıcının bağlantısını bulamıyor"
+description = "Yazıcı çıkarılmış, başka bir girişe takılmış veya yeni bir ağ adresi almış."
+steps = "1. Aygıtı çıkarıp başka bir girişe veya başka bir kabloyla bağlayın.\n2. Bilgisayarı yeniden başlatın.\n3. Ayarlar > Bluetooth ve cihazlar > Yazıcılar ve tarayıcılar bölümünde yazıcıyı kaldırıp yeniden ekleyin."
+
+[text.de]
+title = "Windows findet den Anschluss eines Druckers nicht"
+description = "Der Drucker wurde getrennt, umgesteckt oder hat eine neue Netzwerkadresse."
+steps = "1. Trennen Sie das Gerät und schließen Sie es an einen anderen Anschluss oder mit einem anderen Kabel an.\n2. Starten Sie den Computer neu.\n3. Entfernen Sie den Drucker unter Einstellungen > Bluetooth und Geräte > Drucker & Scanner und fügen Sie ihn erneut hinzu."
+
+[text.es]
+title = "Windows no encuentra la conexión de una impresora"
+description = "La impresora se desconectó, cambió de puerto o tiene otra dirección de red."
+steps = "1. Desconecta el dispositivo y conéctalo a otro puerto o con otro cable.\n2. Reinicia el equipo.\n3. En Configuración > Bluetooth y dispositivos > Impresoras y escáneres, quita la impresora y vuelve a agregarla."
+
+[text.fr]
+title = "Windows ne trouve pas la connexion d'une imprimante"
+description = "L'imprimante a été débranchée, déplacée ou a une nouvelle adresse réseau."
+steps = "1. Débranchez l'appareil et branchez-le sur un autre port ou avec un autre câble.\n2. Redémarrez l'ordinateur.\n3. Dans Paramètres > Bluetooth et appareils > Imprimantes et scanners, supprimez l'imprimante puis ajoutez-la à nouveau."
+
+[text.ja]
+title = "プリンターの接続先が見つかりません"
+description = "プリンターが取り外されたか、別のポートに接続されたか、ネットワーク アドレスが変わりました。"
+steps = "1. 機器を取り外し、別のポートまたは別のケーブルで接続してください。\n2. パソコンを再起動してください。\n3. [設定] > [Bluetooth とデバイス] > [プリンターとスキャナー] でプリンターを削除し、もう一度追加してください。"
+
+[text.ko]
+title = "프린터 연결을 찾을 수 없음"
+description = "프린터가 분리되었거나 다른 포트로 옮겨졌거나 네트워크 주소가 바뀌었습니다."
+steps = "1. 장치를 분리하고 다른 포트나 다른 케이블로 연결하세요.\n2. 컴퓨터를 다시 시작하세요.\n3. 설정 > Bluetooth 및 장치 > 프린터 및 스캐너에서 프린터를 제거한 후 다시 추가하세요."
+
+[text.pt]
+title = "O Windows não encontra a conexão de uma impressora"
+description = "A impressora foi desconectada, mudou de porta ou de endereço de rede."
+steps = "1. Desconecte o dispositivo e ligue-o em outra porta ou com outro cabo.\n2. Reinicie o computador.\n3. Em Configurações > Bluetooth e dispositivos > Impressoras e scanners, remova a impressora e adicione-a novamente."
+
+[text.ru]
+title = "Windows не находит подключение принтера"
+description = "Принтер отключили, переставили в другой порт, или у него новый сетевой адрес."
+steps = "1. Отключите устройство и подключите его к другому порту или другим кабелем.\n2. Перезагрузите компьютер.\n3. В разделе Параметры > Bluetooth и устройства > Принтеры и сканеры удалите принтер и добавьте его снова."
+
+[text.zh]
+title = "Windows 找不到打印机的连接"
+description = "打印机已断开、换了接口或网络地址已变化。"
+steps = "1. 请拔下设备，换一个接口或换一条线连接。\n2. 请重启电脑。\n3. 在“设置”>“蓝牙和其他设备”>“打印机和扫描仪”中删除该打印机，然后重新添加。"

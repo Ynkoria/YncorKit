@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["disk"]
+event_ids = [52]
+days = 30
+min_count = 1
+status = "manual"
+priority = 0
+
+[text.en]
+title = "A disk may fail soon"
+description = "The disk reported that it may fail soon."
+steps = "1. Back up your important files to another disk now.\n2. Plan to replace the disk."
+
+[text.tr]
+title = "Disk arızalanabilir"
+description = "Disk, yakında bozulabileceğini bildirdi."
+steps = "1. Önemli dosyalarınızı hemen başka bir diske yedekleyin.\n2. Diski değiştirmeyi planlayın."
+
+[text.de]
+title = "Ein Datenträger könnte bald ausfallen"
+description = "Der Datenträger hat gemeldet, dass er bald ausfallen könnte."
+steps = "1. Sichern Sie wichtige Dateien jetzt auf einem anderen Datenträger.\n2. Planen Sie den Austausch des Datenträgers."
+
+[text.es]
+title = "Un disco puede fallar pronto"
+description = "El disco avisó de que puede fallar pronto."
+steps = "1. Copia ahora tus archivos importantes en otro disco.\n2. Planea cambiar el disco."
+
+[text.fr]
+title = "Un disque pourrait bientôt tomber en panne"
+description = "Le disque a signalé qu'il pourrait bientôt tomber en panne."
+steps = "1. Copiez dès maintenant vos fichiers importants sur un autre disque.\n2. Prévoyez de remplacer le disque."
+
+[text.ja]
+title = "ディスクがまもなく故障する可能性があります"
+description = "ディスクが、まもなく故障する可能性があると報告しました。"
+steps = "1. 大切なファイルを今すぐ別のディスクにバックアップしてください。\n2. ディスクの交換を計画してください。"
+
+[text.ko]
+title = "디스크가 곧 고장 날 수 있음"
+description = "디스크가 곧 고장 날 수 있다고 알렸습니다."
+steps = "1. 중요한 파일을 지금 다른 디스크에 백업하세요.\n2. 디스크 교체를 계획하세요."
+
+[text.pt]
+title = "Um disco pode falhar em breve"
+description = "O disco informou que pode falhar em breve."
+steps = "1. Copie agora seus arquivos importantes para outro disco.\n2. Planeje a troca do disco."
+
+[text.ru]
+title = "Диск может скоро выйти из строя"
+description = "Диск сообщил, что может скоро выйти из строя."
+steps = "1. Сейчас же скопируйте важные файлы на другой диск.\n2. Запланируйте замену диска."
+
+[text.zh]
+title = "有磁盘可能即将损坏"
+description = "磁盘报告自己可能即将损坏。"
+steps = "1. 请立即将重要文件备份到其他磁盘。\n2. 请计划更换该磁盘。"

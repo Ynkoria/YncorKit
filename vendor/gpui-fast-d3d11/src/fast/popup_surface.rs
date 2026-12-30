@@ -1,4 +1,5 @@
 // Modified by Longbridge for gpui-fast.
+// Modified by YNCOR for YncorKit.
 //! What a popup's window shows: a swap chain of its own on a DirectComposition
 //! target of its window, drawn with its owner's renderer.
 //!
@@ -14,7 +15,7 @@
 
 use std::mem;
 
-use anyhow::{Context as _, Result};
+use yncorkit_base::error::{Context as _, Result};
 use gpui::{Scene, WindowBackgroundAppearance};
 use windows::Win32::{
     Foundation::HWND,

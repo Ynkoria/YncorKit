@@ -1,0 +1,69 @@
+[rule]
+channel = "Microsoft-Windows-Windows Defender/Operational"
+sources = ["Microsoft-Windows-Windows Defender"]
+event_ids = [1123, 1127]
+days = 7
+min_count = 1
+status = "manual"
+priority = 7
+group_by = 7
+
+[text.en]
+title = "Windows stopped a program from changing protected files"
+description = "{subject}\nIf you know and trust this program, add it to the allowed apps in Windows Security > Ransomware protection."
+steps = "1. If you know and trust the program, open Windows Security > Virus & threat protection > Manage ransomware protection > Allow an app through Controlled folder access and add it.\n2. If you do not know the program, open Windows Security > Virus & threat protection and run a full scan."
+private = "A program"
+
+[text.tr]
+title = "Windows bir programın korunan dosyaları değiştirmesini engelledi"
+description = "{subject}\nBu programı tanıyor ve güveniyorsanız Windows Güvenliği > Fidye yazılımı koruması bölümünde izin verilen uygulamalara ekleyin."
+steps = "1. Programı tanıyor ve ona güveniyorsanız Windows Güvenliği > Virüs ve tehdit koruması > Fidye yazılımı korumasını yönet bölümünde, denetimli klasör erişimi için izin verilen uygulamalara ekleyin.\n2. Programı tanımıyorsanız Windows Güvenliği > Virüs ve tehdit koruması bölümünü açıp tam tarama yapın."
+private = "Bir program"
+
+[text.de]
+title = "Windows hat ein Programm am Ändern geschützter Dateien gehindert"
+description = "{subject}\nKennen Sie das Programm und vertrauen ihm, lassen Sie es unter Windows-Sicherheit > Ransomware-Schutz zu."
+steps = "1. Wenn Sie das Programm kennen und ihm vertrauen, fügen Sie es unter Windows-Sicherheit > Viren- & Bedrohungsschutz > Ransomware-Schutz verwalten zu den zugelassenen Apps für den überwachten Ordnerzugriff hinzu.\n2. Wenn Sie das Programm nicht kennen, öffnen Sie Windows-Sicherheit > Viren- & Bedrohungsschutz und führen Sie eine vollständige Überprüfung durch."
+private = "Ein Programm"
+
+[text.es]
+title = "Windows impidió que un programa cambiara archivos protegidos"
+description = "{subject}\nSi conoces el programa y confías en él, permítelo en Seguridad de Windows > Protección contra ransomware."
+steps = "1. Si conoces el programa y confías en él, añádelo a las aplicaciones permitidas del acceso controlado a carpetas en Seguridad de Windows > Protección antivirus y contra amenazas > Administrar la protección contra ransomware.\n2. Si no conoces el programa, abre Seguridad de Windows > Protección antivirus y contra amenazas y haz un examen completo."
+private = "Un programa"
+
+[text.fr]
+title = "Windows a empêché un programme de modifier des fichiers protégés"
+description = "{subject}\nSi vous connaissez ce programme et lui faites confiance, autorisez-le dans Sécurité Windows > Protection contre les ransomware."
+steps = "1. Si vous connaissez ce programme et lui faites confiance, ajoutez-le aux applications autorisées du dispositif d'accès contrôlé aux dossiers dans Sécurité Windows > Protection contre les virus et menaces > Gérer la protection contre les ransomware.\n2. Si vous ne connaissez pas ce programme, ouvrez Sécurité Windows > Protection contre les virus et menaces et lancez une analyse complète."
+private = "Un programme"
+
+[text.ja]
+title = "保護されたファイルの変更がブロックされました"
+description = "{subject}\n信頼できるプログラムであれば、Windows セキュリティ > ランサムウェアの防止 で許可してください。"
+steps = "1. 信頼できるプログラムであれば、[Windows セキュリティ] > [ウイルスと脅威の防止] > [ランサムウェア防止の管理] で、コントロールされたフォルダー アクセスの許可アプリに追加してください。\n2. 知らないプログラムであれば、[Windows セキュリティ] > [ウイルスと脅威の防止] を開いてフル スキャンを実行してください。"
+private = "プログラム"
+
+[text.ko]
+title = "프로그램이 보호된 파일을 변경하지 못하도록 차단됨"
+description = "{subject}\n알고 있고 신뢰하는 프로그램이면 Windows 보안 > 랜섬웨어 방지에서 허용하세요."
+steps = "1. 알고 있고 신뢰하는 프로그램이면 Windows 보안 > 바이러스 및 위협 방지 > 랜섬웨어 방지 관리에서 제어된 폴더 액세스의 허용 앱에 추가하세요.\n2. 모르는 프로그램이면 Windows 보안 > 바이러스 및 위협 방지를 열고 전체 검사를 실행하세요."
+private = "프로그램"
+
+[text.pt]
+title = "O Windows impediu um programa de alterar arquivos protegidos"
+description = "{subject}\nSe você conhece e confia no programa, permita-o em Segurança do Windows > Proteção contra ransomware."
+steps = "1. Se você conhece o programa e confia nele, adicione-o aos aplicativos permitidos do acesso a pastas controladas em Segurança do Windows > Proteção contra vírus e ameaças > Gerenciar a proteção contra ransomware.\n2. Se você não conhece o programa, abra Segurança do Windows > Proteção contra vírus e ameaças e faça uma verificação completa."
+private = "Um programa"
+
+[text.ru]
+title = "Windows не дала программе изменить защищённые файлы"
+description = "{subject}\nЕсли вы знаете программу и доверяете ей, разрешите её: Безопасность Windows > Защита от программ-шантажистов."
+steps = "1. Если вы знаете эту программу и доверяете ей, добавьте её в разрешённые приложения контролируемого доступа к папкам: Безопасность Windows > Защита от вирусов и угроз > Управление защитой от программ-шантажистов.\n2. Если вы не знаете эту программу, откройте Безопасность Windows > Защита от вирусов и угроз и запустите полное сканирование."
+private = "Программа"
+
+[text.zh]
+title = "Windows 阻止了某个程序更改受保护的文件"
+description = "{subject}\n如果您了解并信任该程序，请在 Windows 安全中心 > 勒索软件防护 中允许它。"
+steps = "1. 如果您了解并信任该程序，请在“Windows 安全中心”>“病毒和威胁防护”>“管理勒索软件防护”中，将其添加到受控文件夹访问的允许应用。\n2. 如果您不认识该程序，请打开“Windows 安全中心”>“病毒和威胁防护”并运行完全扫描。"
+private = "某个程序"

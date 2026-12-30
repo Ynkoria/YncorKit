@@ -1,0 +1,63 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-Kernel-Power"]
+event_ids = [41]
+days = 30
+min_count = 1
+status = "manual"
+priority = 1
+
+[rule.data]
+index = 0
+values = ["270", "278", "279", "281", "321"]
+equals = true
+
+[text.en]
+title = "Blue screen: graphics card problem"
+description = "The graphics card stopped responding and could not be restarted. The driver, heat or insufficient power can cause this."
+steps = "1. Install the latest graphics driver from the website of the graphics card manufacturer.\n2. If it began after a driver update, open Device Manager, right-click the device and choose Properties > Driver > Roll Back Driver.\n3. If you have overclocked the processor, memory or graphics card, go back to the default settings.\n4. Clean the dust from the fans and vents and make sure that every fan turns.\n5. If it continues, contact the manufacturer or a repair service."
+
+[text.tr]
+title = "Mavi ekran: ekran kartı sorunu"
+description = "Ekran kartı yanıt vermeyi kesti ve yeniden başlatılamadı. Buna sürücü, ısınma veya yetersiz güç yol açabilir."
+steps = "1. Ekran kartı üreticisinin sitesinden en yeni ekran kartı sürücüsünü yükleyin.\n2. Sorun bir sürücü güncellemesinden sonra başladıysa Aygıt Yöneticisi'ni açın, aygıta sağ tıklayıp Özellikler > Sürücü > Sürücüyü Geri Al seçeneğini kullanın.\n3. İşlemciye, belleğe veya ekran kartına hız aşırtma yaptıysanız varsayılan ayarlara dönün.\n4. Fanlardaki ve havalandırma deliklerindeki tozu temizleyin, bütün fanların döndüğünden emin olun.\n5. Devam ederse üreticiye veya bir servise başvurun."
+
+[text.de]
+title = "Bluescreen: Problem mit der Grafikkarte"
+description = "Die Grafikkarte reagierte nicht mehr und ließ sich nicht neu starten. Ursache können Treiber, Hitze oder zu wenig Strom sein."
+steps = "1. Installieren Sie den neuesten Grafiktreiber von der Website des Grafikkartenherstellers.\n2. Begann es nach einem Treiberupdate, öffnen Sie den Geräte-Manager, klicken Sie mit der rechten Maustaste auf das Gerät und wählen Sie Eigenschaften > Treiber > Vorheriger Treiber.\n3. Haben Sie Prozessor, Speicher oder Grafikkarte übertaktet, stellen Sie die Standardwerte wieder her.\n4. Entfernen Sie Staub von Lüftern und Lüftungsschlitzen und prüfen Sie, ob sich alle Lüfter drehen.\n5. Bleibt das Problem bestehen, wenden Sie sich an den Hersteller oder eine Werkstatt."
+
+[text.es]
+title = "Pantalla azul: problema de la tarjeta gráfica"
+description = "La tarjeta gráfica dejó de responder y no se pudo reiniciar. Puede deberse al controlador, al calor o a falta de energía."
+steps = "1. Instala el controlador gráfico más reciente desde el sitio web del fabricante de la tarjeta.\n2. Si empezó tras actualizar un controlador, abre el Administrador de dispositivos, haz clic derecho en el dispositivo y elige Propiedades > Controlador > Revertir al controlador anterior.\n3. Si has aumentado la velocidad del procesador, la memoria o la tarjeta gráfica, vuelve a los valores predeterminados.\n4. Limpia el polvo de los ventiladores y las rejillas y comprueba que todos los ventiladores giren.\n5. Si continúa, contacta con el fabricante o un servicio técnico."
+
+[text.fr]
+title = "Écran bleu : problème de carte graphique"
+description = "La carte graphique a cessé de répondre et n'a pas pu redémarrer. Le pilote, la chaleur ou une alimentation insuffisante peuvent en être la cause."
+steps = "1. Installez le dernier pilote graphique depuis le site du fabricant de la carte.\n2. Si cela a commencé après une mise à jour de pilote, ouvrez le Gestionnaire de périphériques, faites un clic droit sur le périphérique et choisissez Propriétés > Pilote > Restaurer le pilote.\n3. Si vous avez surcadencé le processeur, la mémoire ou la carte graphique, revenez aux réglages par défaut.\n4. Dépoussiérez les ventilateurs et les aérations et vérifiez que tous les ventilateurs tournent.\n5. Si cela continue, contactez le fabricant ou un réparateur."
+
+[text.ja]
+title = "ブルースクリーン: グラフィックスカードの問題"
+description = "グラフィックスカードが応答しなくなり、再起動できませんでした。ドライバー、熱、電力不足が原因になります。"
+steps = "1. グラフィックスカードのメーカーのサイトから最新のドライバーをインストールしてください。\n2. ドライバーの更新後に始まった場合は、デバイス マネージャーで機器を右クリックし、プロパティ > ドライバー > ドライバーを元に戻す を選んでください。\n3. プロセッサ、メモリ、グラフィックスカードをオーバークロックしている場合は、既定の設定に戻してください。\n4. ファンと通気口のほこりを取り除き、すべてのファンが回っているか確認してください。\n5. 続く場合は、メーカーまたは修理業者に相談してください。"
+
+[text.ko]
+title = "블루 스크린: 그래픽 카드 문제"
+description = "그래픽 카드가 응답을 멈추고 다시 시작되지 않았습니다. 드라이버, 발열 또는 전력 부족이 원인일 수 있습니다."
+steps = "1. 그래픽 카드 제조업체 웹사이트에서 최신 그래픽 드라이버를 설치하세요.\n2. 드라이버 업데이트 후에 시작되었다면 장치 관리자에서 장치를 마우스 오른쪽 단추로 클릭하고 속성 > 드라이버 > 드라이버 롤백을 선택하세요.\n3. 프로세서, 메모리 또는 그래픽 카드를 오버클럭했다면 기본 설정으로 되돌리세요.\n4. 팬과 통풍구의 먼지를 청소하고 모든 팬이 돌아가는지 확인하세요.\n5. 계속되면 제조업체나 수리점에 문의하세요."
+
+[text.pt]
+title = "Tela azul: problema na placa de vídeo"
+description = "A placa de vídeo parou de responder e não pôde ser reiniciada. O driver, o calor ou pouca energia podem causar isso."
+steps = "1. Instale o driver de vídeo mais recente do site do fabricante da placa.\n2. Se começou após a atualização de um driver, abra o Gerenciador de Dispositivos, clique com o botão direito no dispositivo e escolha Propriedades > Driver > Reverter Driver.\n3. Se você fez overclock do processador, da memória ou da placa de vídeo, volte às configurações padrão.\n4. Limpe a poeira das ventoinhas e das saídas de ar e verifique se todas giram.\n5. Se continuar, procure o fabricante ou uma assistência técnica."
+
+[text.ru]
+title = "Синий экран: проблема с видеокартой"
+description = "Видеокарта перестала отвечать, и её не удалось перезапустить. Причиной могут быть драйвер, перегрев или нехватка питания."
+steps = "1. Установите новейший графический драйвер с сайта производителя видеокарты.\n2. Если это началось после обновления драйвера, откройте Диспетчер устройств, щёлкните устройство правой кнопкой и выберите Свойства > Драйвер > Откатить.\n3. Если процессор, память или видеокарта разогнаны, верните стандартные настройки.\n4. Очистите вентиляторы и решётки от пыли и убедитесь, что все вентиляторы вращаются.\n5. Если проблема сохраняется, обратитесь к производителю или в сервис."
+
+[text.zh]
+title = "蓝屏：显卡问题"
+description = "显卡停止响应且无法重新启动。驱动程序、过热或供电不足都可能导致此问题。"
+steps = "1. 请从显卡制造商的网站安装最新的显卡驱动程序。\n2. 如果问题在更新驱动程序后出现，请打开设备管理器，右键单击该设备，选择 属性 > 驱动程序 > 回退驱动程序。\n3. 如果对处理器、内存或显卡进行了超频，请恢复默认设置。\n4. 请清理风扇和通风口的灰尘，并确认所有风扇都在转动。\n5. 如果问题持续，请联系制造商或维修服务。"

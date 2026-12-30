@@ -1,14 +1,18 @@
 mod proxy;
 mod service;
 mod store;
+#[cfg(test)]
+mod tests;
 
 pub use yncorkit_platform::folders::app_data;
 pub use yncorkit_platform::safe_file;
 
 pub use service::Services;
+use service::CAN_START_SERVICES;
 use std::io;
 use yncorkit_platform::network::Connectivity;
 use yncorkit_platform::{network, printing, shell};
+use yncorkit_risk::{Operation, Step, Undo};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Action {
@@ -54,12 +58,17 @@ impl Action {
         match problem {
             "name_lookup_failed" => Some(Self::NameLookup),
             "print_queue_stuck" => Some(Self::PrintQueue),
+            _ if !CAN_START_SERVICES => None,
             _ => {
                 let services = Services::ALL.into_iter();
                 let mut services = services.filter(|services| services.action_name() == problem);
                 services.next().map(Self::StartServices)
             }
         }
+    }
+
+    pub fn is_available(self) -> bool {
+        self != Self::Proxy || cfg!(not(feature = "store"))
     }
 
     pub fn is_repair(self) -> bool {
@@ -81,6 +90,9 @@ impl Action {
     }
 
     pub fn run(self) -> io::Result<Outcome> {
+        if !self.is_available() {
+            return Ok(Outcome::NothingToDo);
+        }
         match self {
             Self::DnsCache => {
                 network::clear_name_cache()?;
@@ -106,12 +118,34 @@ impl Action {
         }
     }
 
+    pub fn step(self) -> Step {
+        match self {
+            Self::DnsCache | Self::NameLookup => Step::new(Operation::RefreshRecord),
+            Self::StoreDownloads => Step::new(Operation::Read),
+            Self::StoreCache => Step::new(Operation::DeleteFile),
+            Self::Explorer | Self::Display => Step::new(Operation::Interrupt),
+            Self::StartServices(_) => Step {
+                administrator: true,
+                ..Step::new(Operation::StartService)
+            },
+            Self::Proxy => Step {
+                undo: Undo::Possible,
+                ..Step::new(Operation::ChangeSetting)
+            },
+            Self::PrintQueue => Step {
+                undo: Undo::Impossible,
+                redoable: true,
+                ..Step::new(Operation::RemoveJob)
+            },
+        }
+    }
+
     pub fn needs_approval(self) -> bool {
         !matches!(self, Self::DnsCache | Self::StoreDownloads)
     }
 
     pub fn can_undo(self) -> bool {
-        self == Self::Proxy && proxy::has_backup()
+        self == Self::Proxy && self.is_available() && proxy::has_backup()
     }
 
     pub fn undo(self) -> io::Result<Outcome> {

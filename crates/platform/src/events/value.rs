@@ -8,6 +8,7 @@ use windows::Win32::System::EventLog::{
 };
 
 const ARRAY_FLAG: u32 = 128;
+const USUAL_SIZE: usize = 512;
 
 pub(super) struct Values {
     buffer: Vec<u64>,
@@ -18,17 +19,22 @@ impl Values {
     pub fn read(context: &Handle, event: &Handle) -> Result<Self> {
         let (mut needed, mut count) = (0, 0);
         let flag = EvtRenderEventValues.0 as u32;
-        let first = unsafe {
-            EvtRender(Some(context.0), event.0, flag, 0, None, &mut needed, &mut count)
+        let mut render = |buffer: &mut Vec<u64>| {
+            let size = size_of_val(buffer.as_slice()) as u32;
+            let target = Some(buffer.as_mut_ptr().cast());
+            let done = unsafe {
+                EvtRender(Some(context.0), event.0, flag, size, target, &mut needed, &mut count)
+            };
+            (done, needed as usize)
         };
-        if needed == 0 {
-            first?;
+        let mut buffer = vec![0u64; USUAL_SIZE];
+        if let (Err(error), needed) = render(&mut buffer) {
+            if needed <= size_of_val(buffer.as_slice()) {
+                return Err(error);
+            }
+            buffer = vec![0u64; needed.div_ceil(size_of::<u64>())];
+            render(&mut buffer).0?;
         }
-        let mut buffer = vec![0u64; (needed as usize).div_ceil(size_of::<u64>())];
-        let target = Some(buffer.as_mut_ptr().cast());
-        unsafe {
-            EvtRender(Some(context.0), event.0, flag, needed, target, &mut needed, &mut count)
-        }?;
         Ok(Self {
             buffer,
             count: count as usize,

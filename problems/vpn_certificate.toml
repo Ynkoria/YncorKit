@@ -1,0 +1,59 @@
+[rule]
+channel = "Application"
+sources = ["RasClient"]
+event_ids = [20227]
+days = 7
+min_count = 1
+status = "manual"
+priority = 6
+contains_any = ["766", "786", "13801", "13806"]
+
+[text.en]
+title = "A VPN did not accept the security certificate"
+description = "This VPN uses a certificate to prove who is connecting. It is missing, has expired or does not match."
+steps = "Ask the provider of the VPN for a valid certificate and for instructions on how to install it."
+
+[text.tr]
+title = "Bir VPN bağlantısında güvenlik sertifikası kabul edilmedi"
+description = "Bu VPN, bağlananın kim olduğunu bir sertifikayla doğrular. Sertifika eksik, süresi dolmuş veya uyuşmuyor."
+steps = "VPN'i sağlayan yerden geçerli bir sertifika ve kurulum yönergelerini isteyin."
+
+[text.de]
+title = "Bei einer VPN-Verbindung wurde das Sicherheitszertifikat nicht akzeptiert"
+description = "Dieses VPN weist die Beteiligten mit einem Zertifikat aus. Es fehlt, ist abgelaufen oder passt nicht."
+steps = "Bitten Sie den VPN-Anbieter um ein gültiges Zertifikat und eine Anleitung zur Installation."
+
+[text.es]
+title = "En una conexión VPN no se aceptó el certificado de seguridad"
+description = "Esta VPN usa un certificado para demostrar quién se conecta. Falta, ha caducado o no coincide."
+steps = "Pide al proveedor de la VPN un certificado válido y las instrucciones para instalarlo."
+
+[text.fr]
+title = "Le certificat de sécurité d'une connexion VPN n'a pas été accepté"
+description = "Ce VPN utilise un certificat pour vérifier qui se connecte. Il est absent, expiré ou ne correspond pas."
+steps = "Demandez au fournisseur du VPN un certificat valable et la marche à suivre pour l'installer."
+
+[text.ja]
+title = "VPN 接続でセキュリティ証明書が受け入れられませんでした"
+description = "この VPN は証明書で接続相手を確認します。証明書がないか、期限切れか、一致していません。"
+steps = "VPN の提供元に、有効な証明書とそのインストール方法を問い合わせてください。"
+
+[text.ko]
+title = "VPN 연결에서 보안 인증서가 허용되지 않았습니다"
+description = "이 VPN은 인증서로 연결 상대를 확인합니다. 인증서가 없거나 만료되었거나 맞지 않습니다."
+steps = "VPN 제공자에게 유효한 인증서와 설치 방법을 요청하세요."
+
+[text.pt]
+title = "O certificado de segurança de uma conexão VPN não foi aceito"
+description = "Esta VPN usa um certificado para provar quem está se conectando. Ele falta, expirou ou não corresponde."
+steps = "Peça ao provedor da VPN um certificado válido e as instruções para instalá-lo."
+
+[text.ru]
+title = "Сертификат безопасности подключения VPN не принят"
+description = "Эта VPN проверяет участников по сертификату. Он отсутствует, просрочен или не подходит."
+steps = "Попросите у поставщика VPN действующий сертификат и инструкцию по его установке."
+
+[text.zh]
+title = "VPN 连接的安全证书未被接受"
+description = "此 VPN 使用证书验证连接双方。证书缺失、已过期或不匹配。"
+steps = "向 VPN 提供方索取有效证书及安装说明。"

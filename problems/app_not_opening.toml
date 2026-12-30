@@ -1,0 +1,69 @@
+[rule]
+channel = "Application"
+sources = ["Microsoft-Windows-Immersive-Shell"]
+event_ids = [5973]
+days = 7
+min_count = 3
+status = "manual"
+priority = 6
+group_by = 0
+
+[text.en]
+title = "An app does not open"
+description = "{subject}\nWindows tried to start this app several times without success."
+steps = "1. In Settings > Apps > Installed apps, open Advanced options for the app and choose Repair. If that does not help, choose Reset, which deletes the data of the app.\n2. Install all updates in Settings > Windows Update.\n3. Restart the computer."
+private = "A program"
+
+[text.tr]
+title = "Bir uygulama açılmıyor"
+description = "{subject}\nWindows bu uygulamayı birkaç kez başlatmayı denedi ama başaramadı."
+steps = "1. Ayarlar > Uygulamalar > Yüklü uygulamalar bölümünde uygulamanın Gelişmiş seçeneklerini açıp Onar'ı seçin. İşe yaramazsa Sıfırla'yı seçin, bu işlem uygulamanın verilerini siler.\n2. Ayarlar > Windows Update bölümündeki tüm güncellemeleri yükleyin.\n3. Bilgisayarı yeniden başlatın."
+private = "Bir program"
+
+[text.de]
+title = "Eine App lässt sich nicht öffnen"
+description = "{subject}\nWindows hat mehrmals erfolglos versucht, diese App zu starten."
+steps = "1. Öffnen Sie unter Einstellungen > Apps > Installierte Apps die erweiterten Optionen der App und wählen Sie Reparieren. Hilft das nicht, wählen Sie Zurücksetzen. Dabei werden die Daten der App gelöscht.\n2. Installieren Sie alle Updates unter Einstellungen > Windows Update.\n3. Starten Sie den Computer neu."
+private = "Ein Programm"
+
+[text.es]
+title = "Una aplicación no se abre"
+description = "{subject}\nWindows intentó iniciar esta aplicación varias veces sin éxito."
+steps = "1. En Configuración > Aplicaciones > Aplicaciones instaladas, abre las opciones avanzadas de la aplicación y elige Reparar. Si no ayuda, elige Restablecer, que borra los datos de la aplicación.\n2. Instala todas las actualizaciones en Configuración > Windows Update.\n3. Reinicia el equipo."
+private = "Un programa"
+
+[text.fr]
+title = "Une application ne s'ouvre pas"
+description = "{subject}\nWindows a tenté plusieurs fois de lancer cette application sans succès."
+steps = "1. Dans Paramètres > Applications > Applications installées, ouvrez les options avancées de l'application et choisissez Réparer. Si cela ne suffit pas, choisissez Réinitialiser, ce qui efface les données de l'application.\n2. Installez toutes les mises à jour dans Paramètres > Windows Update.\n3. Redémarrez l'ordinateur."
+private = "Un programme"
+
+[text.ja]
+title = "アプリが開きません"
+description = "{subject}\nこのアプリの起動が何度も失敗しました。"
+steps = "1. 設定 > アプリ > インストールされているアプリ でアプリの詳細オプションを開き、「修復」を選んでください。直らない場合は「リセット」を選びますが、アプリのデータは削除されます。\n2. 設定 > Windows Update ですべての更新プログラムをインストールしてください。\n3. パソコンを再起動してください。"
+private = "プログラム"
+
+[text.ko]
+title = "앱이 열리지 않음"
+description = "{subject}\nWindows가 이 앱을 여러 번 시작하려 했지만 실패했습니다."
+steps = "1. 설정 > 앱 > 설치된 앱에서 앱의 고급 옵션을 열고 복구를 선택하세요. 해결되지 않으면 초기화를 선택하세요. 이때 앱 데이터가 삭제됩니다.\n2. 설정 > Windows 업데이트에서 모든 업데이트를 설치하세요.\n3. 컴퓨터를 다시 시작하세요."
+private = "프로그램"
+
+[text.pt]
+title = "Um aplicativo não abre"
+description = "{subject}\nO Windows tentou iniciar este aplicativo várias vezes sem sucesso."
+steps = "1. Em Configurações > Aplicativos > Aplicativos instalados, abra as opções avançadas do aplicativo e escolha Reparar. Se não ajudar, escolha Redefinir, o que apaga os dados do aplicativo.\n2. Instale todas as atualizações em Configurações > Windows Update.\n3. Reinicie o computador."
+private = "Um programa"
+
+[text.ru]
+title = "Приложение не открывается"
+description = "{subject}\nWindows несколько раз безуспешно пыталась запустить это приложение."
+steps = "1. В разделе Параметры > Приложения > Установленные приложения откройте дополнительные параметры приложения и выберите «Исправить». Если не поможет, выберите «Сброс», при этом данные приложения будут удалены.\n2. Установите все обновления: Параметры > Центр обновления Windows.\n3. Перезагрузите компьютер."
+private = "Программа"
+
+[text.zh]
+title = "某个应用无法打开"
+description = "{subject}\nWindows 多次尝试启动此应用均未成功。"
+steps = "1. 在 设置 > 应用 > 安装的应用 中打开该应用的高级选项，选择“修复”。如果无效，请选择“重置”，这会删除该应用的数据。\n2. 请在 设置 > Windows 更新 中安装所有更新。\n3. 请重启电脑。"
+private = "某个程序"

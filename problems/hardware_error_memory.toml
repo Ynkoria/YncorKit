@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-WHEA-Logger"]
+event_ids = [47]
+days = 30
+min_count = 2
+status = "manual"
+priority = 1
+
+[text.en]
+title = "The memory makes errors that are being corrected"
+description = "The computer still works, but this can be an early sign of a failing memory module."
+steps = "1. Copy your important files to another disk first.\n2. Save your work, search for Windows Memory Diagnostic in the Start menu and run the test.\n3. If you have overclocked the processor, memory or graphics card, go back to the default settings.\n4. If it continues, contact the manufacturer or a repair service."
+
+[text.tr]
+title = "Bellekte düzeltilen hatalar oluşuyor"
+description = "Bilgisayar çalışmaya devam ediyor ama bu, bir bellek modülünün bozulmakta olduğunun erken belirtisi olabilir."
+steps = "1. Önce önemli dosyalarınızı başka bir diske kopyalayın.\n2. İşlerinizi kaydedin, Başlat menüsünde Windows Bellek Tanılama'yı aratıp testi çalıştırın.\n3. İşlemciye, belleğe veya ekran kartına hız aşırtma yaptıysanız varsayılan ayarlara dönün.\n4. Devam ederse üreticiye veya bir servise başvurun."
+
+[text.de]
+title = "Der Arbeitsspeicher erzeugt Fehler, die korrigiert werden"
+description = "Der Computer funktioniert noch, aber dies kann ein frühes Zeichen für ein defektes Speichermodul sein."
+steps = "1. Kopieren Sie zuerst Ihre wichtigen Dateien auf einen anderen Datenträger.\n2. Speichern Sie Ihre Arbeit, suchen Sie im Startmenü nach Windows-Speicherdiagnose und führen Sie den Test aus.\n3. Haben Sie Prozessor, Speicher oder Grafikkarte übertaktet, stellen Sie die Standardwerte wieder her.\n4. Bleibt das Problem bestehen, wenden Sie sich an den Hersteller oder eine Werkstatt."
+
+[text.es]
+title = "La memoria produce errores que se corrigen"
+description = "El equipo aún funciona, pero puede ser una señal temprana de un módulo de memoria que falla."
+steps = "1. Primero copia tus archivos importantes a otro disco.\n2. Guarda tu trabajo, busca Diagnóstico de memoria de Windows en el menú Inicio y ejecuta la prueba.\n3. Si has aumentado la velocidad del procesador, la memoria o la tarjeta gráfica, vuelve a los valores predeterminados.\n4. Si continúa, contacta con el fabricante o un servicio técnico."
+
+[text.fr]
+title = "La mémoire produit des erreurs qui sont corrigées"
+description = "L'ordinateur fonctionne encore, mais cela peut annoncer la panne d'une barrette."
+steps = "1. Copiez d'abord vos fichiers importants sur un autre disque.\n2. Enregistrez votre travail, cherchez Diagnostic de mémoire Windows dans le menu Démarrer et lancez le test.\n3. Si vous avez surcadencé le processeur, la mémoire ou la carte graphique, revenez aux réglages par défaut.\n4. Si cela continue, contactez le fabricant ou un réparateur."
+
+[text.ja]
+title = "メモリで訂正されたエラーが発生しています"
+description = "パソコンはまだ動きますが、メモリ モジュールの故障の前兆かもしれません。"
+steps = "1. まず大切なファイルを別のディスクにコピーしてください。\n2. 作業を保存し、スタート メニューで「Windows メモリ診断」を検索してテストを実行してください。\n3. プロセッサ、メモリ、グラフィックスカードをオーバークロックしている場合は、既定の設定に戻してください。\n4. 続く場合は、メーカーまたは修理業者に相談してください。"
+
+[text.ko]
+title = "메모리에서 수정된 오류가 발생함"
+description = "컴퓨터는 아직 작동하지만 메모리 모듈 고장의 초기 징후일 수 있습니다."
+steps = "1. 먼저 중요한 파일을 다른 디스크에 복사하세요.\n2. 작업을 저장하고 시작 메뉴에서 Windows 메모리 진단을 검색하여 검사를 실행하세요.\n3. 프로세서, 메모리 또는 그래픽 카드를 오버클럭했다면 기본 설정으로 되돌리세요.\n4. 계속되면 제조업체나 수리점에 문의하세요."
+
+[text.pt]
+title = "A memória gera erros que estão sendo corrigidos"
+description = "O computador ainda funciona, mas isso pode ser um sinal precoce de módulo com defeito."
+steps = "1. Primeiro copie seus arquivos importantes para outro disco.\n2. Salve seu trabalho, procure Diagnóstico de Memória do Windows no menu Iniciar e execute o teste.\n3. Se você fez overclock do processador, da memória ou da placa de vídeo, volte às configurações padrão.\n4. Se continuar, procure o fabricante ou uma assistência técnica."
+
+[text.ru]
+title = "В памяти возникают исправляемые ошибки"
+description = "Компьютер ещё работает, но это может быть ранним признаком отказа модуля памяти."
+steps = "1. Сначала скопируйте важные файлы на другой диск.\n2. Сохраните работу, найдите в меню «Пуск» средство проверки памяти Windows и запустите проверку.\n3. Если процессор, память или видеокарта разогнаны, верните стандартные настройки.\n4. Если проблема сохраняется, обратитесь к производителю или в сервис."
+
+[text.zh]
+title = "内存出现已被纠正的错误"
+description = "电脑仍可使用，但这可能是内存条即将损坏的早期迹象。"
+steps = "1. 请先将重要文件复制到其他磁盘。\n2. 请保存工作，在“开始”菜单中搜索“Windows 内存诊断”并运行测试。\n3. 如果对处理器、内存或显卡进行了超频，请恢复默认设置。\n4. 如果问题持续，请联系制造商或维修服务。"

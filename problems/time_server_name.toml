@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-Time-Service"]
+event_ids = [134]
+days = 7
+min_count = 1
+status = "manual"
+priority = 8
+
+[text.en]
+title = "The address of the time server could not be found"
+description = "Windows sets its clock over the internet. It could not look up the name of the server, usually because of the connection."
+steps = "1. Check the internet connection. If you use a VPN or proxy, disconnect it and try again.\n2. In Settings > Time & language > Date & time, check the time zone and press Sync now."
+
+[text.tr]
+title = "Saat sunucusunun adresi bulunamadı"
+description = "Windows saatini internet üzerinden ayarlar. Çoğunlukla bağlantı yüzünden sunucunun adını bulamadı."
+steps = "1. İnternet bağlantısını kontrol edin. VPN veya vekil sunucu kullanıyorsanız bağlantısını kesip yeniden deneyin.\n2. Ayarlar > Saat ve dil > Tarih ve saat bölümünde saat dilimini kontrol edip Şimdi eşitle'ye basın."
+
+[text.de]
+title = "Die Adresse des Zeitservers wurde nicht gefunden"
+description = "Windows stellt die Uhr über das Internet. Der Name des Servers ließ sich nicht auflösen, meist wegen der Verbindung."
+steps = "1. Prüfen Sie die Internetverbindung. Trennen Sie ein verwendetes VPN oder einen Proxy und versuchen Sie es erneut.\n2. Prüfen Sie unter Einstellungen > Zeit und Sprache > Datum und Uhrzeit die Zeitzone und wählen Sie Jetzt synchronisieren."
+
+[text.es]
+title = "No se encontró la dirección del servidor de hora"
+description = "Windows ajusta la hora por internet. No pudo encontrar el nombre del servidor, normalmente por la conexión."
+steps = "1. Comprueba la conexión a internet. Si usas una VPN o un proxy, desconéctalo y vuelve a intentarlo.\n2. En Configuración > Hora e idioma > Fecha y hora, comprueba la zona horaria y pulsa Sincronizar ahora."
+
+[text.fr]
+title = "L'adresse du serveur de temps est introuvable"
+description = "Windows règle son horloge par Internet. Le nom du serveur n'a pas pu être trouvé, le plus souvent à cause de la connexion."
+steps = "1. Vérifiez la connexion Internet. Si vous utilisez un VPN ou un proxy, déconnectez-le et réessayez.\n2. Dans Paramètres > Heure et langue > Date et heure, vérifiez le fuseau horaire et appuyez sur Synchroniser maintenant."
+
+[text.ja]
+title = "時刻サーバーのアドレスが見つかりませんでした"
+description = "Windows はインターネット経由で時刻を合わせます。主に接続の問題で、サーバー名を調べられませんでした。"
+steps = "1. インターネット接続を確認してください。VPN やプロキシを使っている場合は、切断してからもう一度試してください。\n2. 設定 > 時刻と言語 > 日付と時刻 でタイム ゾーンを確認し、「今すぐ同期」を押してください。"
+
+[text.ko]
+title = "시간 서버의 주소를 찾지 못했습니다"
+description = "Windows는 인터넷으로 시계를 맞춥니다. 주로 연결 문제로 서버 이름을 찾지 못했습니다."
+steps = "1. 인터넷 연결을 확인하세요. VPN이나 프록시를 사용 중이면 연결을 끊고 다시 시도하세요.\n2. 설정 > 시간 및 언어 > 날짜 및 시간에서 표준 시간대를 확인하고 지금 동기화를 누르세요."
+
+[text.pt]
+title = "O endereço do servidor de horário não foi encontrado"
+description = "O Windows acerta o relógio pela internet. Não conseguiu localizar o nome do servidor, geralmente por causa da conexão."
+steps = "1. Verifique a conexão com a internet. Se usa VPN ou proxy, desconecte e tente de novo.\n2. Em Configurações > Hora e idioma > Data e hora, confira o fuso horário e clique em Sincronizar agora."
+
+[text.ru]
+title = "Адрес сервера времени не найден"
+description = "Windows настраивает часы через интернет. Имя сервера не удалось найти, обычно из-за подключения."
+steps = "1. Проверьте подключение к интернету. Если используете VPN или прокси, отключите их и повторите попытку.\n2. В разделе Параметры > Время и язык > Дата и время проверьте часовой пояс и нажмите «Синхронизировать»."
+
+[text.zh]
+title = "找不到时间服务器的地址"
+description = "Windows 通过互联网校准时间。它未能查到服务器名称，通常是连接问题所致。"
+steps = "1. 请检查网络连接。如果使用了 VPN 或代理，请断开后重试。\n2. 在 设置 > 时间和语言 > 日期和时间 中检查时区，然后点击“立即同步”。"

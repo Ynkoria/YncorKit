@@ -2,6 +2,7 @@ use crate::browsers;
 use serde::Deserialize;
 use std::path::PathBuf;
 use yncorkit_platform::{Result, folders};
+use yncorkit_risk::{Operation, Step, Undo};
 
 const SHADER_CACHES: [&str; 9] = [
     "D3DSCache",
@@ -74,6 +75,25 @@ impl Place {
 
     pub fn needs_administrator(self) -> bool {
         matches!(self, Self::WindowsUpdate | Self::WindowsLogs | Self::OldWindows)
+    }
+
+    pub fn step(self) -> Step {
+        if self.needs_administrator() {
+            return Step::new(Operation::ChangeWindowsFile);
+        }
+        if self.goes_to_bin() {
+            return Step {
+                undo: Undo::Possible,
+                personal: true,
+                ..Step::new(Operation::MoveFile)
+            };
+        }
+        Step {
+            undo: if self.is_personal() { Undo::Impossible } else { Undo::Unneeded },
+            personal: self == Self::RecycleBin,
+            redoable: self == Self::BrowserCookies,
+            ..Step::new(Operation::DeleteFile)
+        }
     }
 
     pub fn min_age_hours(self) -> u64 {

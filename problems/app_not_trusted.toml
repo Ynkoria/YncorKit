@@ -1,0 +1,74 @@
+[rule]
+channel = "Microsoft-Windows-AppXDeploymentServer/Operational"
+sources = ["Microsoft-Windows-AppXDeployment-Server"]
+event_ids = [401, 404]
+days = 7
+min_count = 1
+status = "manual"
+priority = 5
+contains_any = ["0x800b0100", "0x800b0109", "0x800b010a"]
+group_by = 1
+
+[rule.resolved_by]
+event_id = 400
+index = 1
+
+[text.en]
+title = "Windows refused an app because its signature is not trusted"
+description = "{subject}\nThe signature shows who made the app and that nobody changed it. Here it is missing or cannot be verified."
+steps = "Delete the downloaded file and get the app from Microsoft Store or from the website of its maker."
+private = "An app"
+
+[text.tr]
+title = "Windows, imzasına güvenilmediği için bir uygulamayı reddetti"
+description = "{subject}\nİmza, uygulamayı kimin yaptığını ve kimsenin değiştirmediğini gösterir. Burada imza yok veya doğrulanamıyor."
+steps = "İndirdiğiniz dosyayı silin ve uygulamayı Microsoft Store'dan veya üreticisinin sitesinden alın."
+private = "Bir uygulama"
+
+[text.de]
+title = "Windows hat eine App abgelehnt, weil ihre Signatur nicht vertrauenswürdig ist"
+description = "{subject}\nDie Signatur zeigt, wer die App erstellt hat und dass niemand sie verändert hat. Hier fehlt sie oder lässt sich nicht prüfen."
+steps = "Löschen Sie die heruntergeladene Datei und beziehen Sie die App aus dem Microsoft Store oder von der Website des Herstellers."
+private = "Eine App"
+
+[text.es]
+title = "Windows rechazó una aplicación porque su firma no es de confianza"
+description = "{subject}\nLa firma muestra quién creó la aplicación y que nadie la modificó. Aquí falta o no se puede comprobar."
+steps = "Elimina el archivo descargado y consigue la aplicación en Microsoft Store o en el sitio de su fabricante."
+private = "Una aplicación"
+
+[text.fr]
+title = "Windows a refusé une application, car sa signature n'est pas approuvée"
+description = "{subject}\nLa signature indique qui a créé l'application et que personne ne l'a modifiée. Ici, elle est absente ou impossible à vérifier."
+steps = "Supprimez le fichier téléchargé et obtenez l'application sur le Microsoft Store ou sur le site de son éditeur."
+private = "Une application"
+
+[text.ja]
+title = "署名を信頼できないため、Windows がアプリを拒否しました"
+description = "{subject}\n署名は、アプリの作成者と改変されていないことを示すものです。今回は署名がないか、確認できません。"
+steps = "ダウンロードしたファイルを削除し、Microsoft Store または開発元のサイトからアプリを入手してください。"
+private = "アプリ"
+
+[text.ko]
+title = "서명을 신뢰할 수 없어 Windows가 앱을 거부했습니다"
+description = "{subject}\n서명은 앱을 만든 사람과 변경되지 않았음을 보여 줍니다. 여기서는 서명이 없거나 확인할 수 없습니다."
+steps = "내려받은 파일을 삭제하고 Microsoft Store나 제작사 웹사이트에서 앱을 받으세요."
+private = "앱"
+
+[text.pt]
+title = "O Windows recusou um aplicativo porque a assinatura dele não é confiável"
+description = "{subject}\nA assinatura mostra quem fez o aplicativo e que ninguém o alterou. Aqui ela falta ou não pode ser verificada."
+steps = "Exclua o arquivo baixado e obtenha o aplicativo na Microsoft Store ou no site do fabricante."
+private = "Um aplicativo"
+
+[text.ru]
+title = "Windows отклонила приложение, потому что его подписи нельзя доверять"
+description = "{subject}\nПодпись показывает, кто создал приложение и что его никто не изменил. Здесь её нет или её нельзя проверить."
+steps = "Удалите скачанный файл и получите приложение из Microsoft Store или с сайта разработчика."
+private = "Приложение"
+
+[text.zh]
+title = "由于签名不受信任，Windows 拒绝了某个应用"
+description = "{subject}\n签名用于表明应用的制作者以及应用未被改动。此应用没有签名或签名无法验证。"
+steps = "删除下载的文件，从 Microsoft Store 或开发商网站获取该应用。"
+private = "某个应用"

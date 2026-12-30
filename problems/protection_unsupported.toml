@@ -1,0 +1,58 @@
+[rule]
+channel = "Microsoft-Windows-Windows Defender/Operational"
+sources = ["Microsoft-Windows-Windows Defender"]
+event_ids = [2042]
+days = 30
+min_count = 1
+status = "manual"
+priority = 1
+
+[text.en]
+title = "Virus protection no longer supports this Windows"
+description = "Microsoft Defender has stopped working because this Windows version is too old. Move to a newer version, or use another current antivirus until then."
+steps = "1. Copy your important files to another disk first.\n2. Open Settings > Windows Update and install the newer Windows version if it is offered."
+
+[text.tr]
+title = "Virüs koruması bu Windows'u artık desteklemiyor"
+description = "Bu Windows sürümü çok eski olduğu için Microsoft Defender çalışmayı durdurdu. Daha yeni bir sürüme geçin, o zamana kadar başka güncel bir virüsten koruma programı kullanın."
+steps = "1. Önce önemli dosyalarınızı başka bir diske kopyalayın.\n2. Ayarlar > Windows Update bölümünü açın, daha yeni bir Windows sürümü sunuluyorsa yükleyin."
+
+[text.de]
+title = "Der Virenschutz unterstützt dieses Windows nicht mehr"
+description = "Microsoft Defender arbeitet nicht mehr, weil diese Windows-Version zu alt ist. Wechseln Sie zu einer neueren Version oder nutzen Sie bis dahin ein anderes aktuelles Antivirenprogramm."
+steps = "1. Kopieren Sie zuerst Ihre wichtigen Dateien auf einen anderen Datenträger.\n2. Öffnen Sie Einstellungen > Windows Update und installieren Sie die neuere Windows-Version, falls sie angeboten wird."
+
+[text.es]
+title = "La protección antivirus ya no es compatible con este Windows"
+description = "Microsoft Defender dejó de funcionar porque esta versión de Windows es muy antigua. Pasa a una más nueva o usa mientras tanto otro antivirus actual."
+steps = "1. Primero copia tus archivos importantes a otro disco.\n2. Abre Configuración > Windows Update e instala la versión más reciente de Windows si se ofrece."
+
+[text.fr]
+title = "La protection antivirus ne prend plus en charge ce Windows"
+description = "Microsoft Defender a cessé de fonctionner car cette version de Windows est trop ancienne. Passez à une version plus récente ou utilisez un autre antivirus à jour d'ici là."
+steps = "1. Copiez d'abord vos fichiers importants sur un autre disque.\n2. Ouvrez Paramètres > Windows Update et installez la version plus récente de Windows si elle est proposée."
+
+[text.ja]
+title = "ウイルス対策がこの Windows に対応しなくなりました"
+description = "この Windows は古すぎるため、Microsoft Defender が停止しました。新しいバージョンに移行するか、それまで別の最新のウイルス対策ソフトを使ってください。"
+steps = "1. まず大切なファイルを別のディスクにコピーしてください。\n2. [設定] > [Windows Update] を開き、新しいバージョンの Windows が表示されていればインストールしてください。"
+
+[text.ko]
+title = "바이러스 방지가 이 Windows를 더 이상 지원하지 않음"
+description = "이 Windows 버전이 너무 오래되어 Microsoft Defender가 작동을 멈췄습니다. 최신 버전으로 옮기거나 그때까지 다른 최신 백신을 사용하세요."
+steps = "1. 먼저 중요한 파일을 다른 디스크에 복사하세요.\n2. 설정 > Windows 업데이트를 열고 새 Windows 버전이 제공되면 설치하세요."
+
+[text.pt]
+title = "A proteção contra vírus não oferece mais suporte a este Windows"
+description = "O Microsoft Defender parou porque esta versão do Windows é muito antiga. Mude para uma mais nova ou use outro antivírus atual até lá."
+steps = "1. Primeiro copie seus arquivos importantes para outro disco.\n2. Abra Configurações > Windows Update e instale a versão mais recente do Windows, se for oferecida."
+
+[text.ru]
+title = "Защита от вирусов больше не поддерживает эту Windows"
+description = "Microsoft Defender перестал работать, потому что эта версия Windows слишком старая. Перейдите на новую или временно используйте другой актуальный антивирус."
+steps = "1. Сначала скопируйте важные файлы на другой диск.\n2. Откройте Параметры > Центр обновления Windows и установите более новую версию Windows, если она предлагается."
+
+[text.zh]
+title = "病毒防护不再支持此 Windows"
+description = "由于此 Windows 版本过旧，Microsoft Defender 已停止工作。请升级到较新版本，或在此之前使用其他最新的杀毒软件。"
+steps = "1. 请先将重要文件复制到其他磁盘。\n2. 打开“设置”>“Windows 更新”，如果提供了较新的 Windows 版本，请安装。"

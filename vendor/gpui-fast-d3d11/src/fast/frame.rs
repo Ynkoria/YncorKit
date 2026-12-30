@@ -1,4 +1,5 @@
 // Modified by Longbridge for gpui-fast.
+// Modified by YNCOR for YncorKit.
 //! A frame's batches drawn with state set only when it changes.
 //!
 //! Upstream's `DirectXRenderer::render` draws each batch through its
@@ -14,7 +15,7 @@
 
 use std::slice;
 
-use anyhow::{Context as _, Result};
+use yncorkit_base::error::{Context as _, Result};
 use gpui::{PaintedPath, PrimitiveBatch, Scene};
 use windows::Win32::Graphics::{
     Direct3D::D3D_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP,
@@ -470,7 +471,7 @@ impl Draw<'_> {
         if instance_count == 0 {
             return Ok(());
         }
-        anyhow::ensure!(
+        yncorkit_base::error::ensure!(
             first_instance + instance_count <= pipeline.instances.capacity,
             "DirectX instance range exceeds the {} buffer",
             pipeline.instances.label
@@ -501,7 +502,7 @@ fn depth_viewport(target: &Target<'_>) -> Result<Option<D3D11_VIEWPORT>> {
             .device_context
             .RSGetViewports(&mut count, Some(viewport.as_mut_ptr()))
     };
-    anyhow::ensure!(count == 1, "no viewport bound");
+    yncorkit_base::error::ensure!(count == 1, "no viewport bound");
     Ok(Some(viewport[0]))
 }
 
@@ -524,8 +525,8 @@ fn set_depth_range(
 /// field; the scenes this module draws outside a renderer's own `pre_draw`
 /// (rounded clip content, layer tiles) read the latest ones from here. They
 /// are the same for every window of a platform.
-static FONT_PARAMS: parking_lot::RwLock<crate::FontRenderingParams> =
-    parking_lot::RwLock::new(crate::FontRenderingParams {
+static FONT_PARAMS: yncorkit_base::locks::RwLock<crate::FontRenderingParams> =
+    yncorkit_base::locks::RwLock::new(crate::FontRenderingParams {
         gamma_ratios: [0.0; 4],
         grayscale_enhanced_contrast: 0.0,
         subpixel_enhanced_contrast: 0.0,

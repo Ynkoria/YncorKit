@@ -1,0 +1,59 @@
+[text.en]
+title = "This Windows version no longer gets free security updates"
+description = "{subject}\nMicrosoft has ended regular support. If you joined the extended security updates program, you still get updates. Otherwise move to a newer version."
+steps = "1. Copy your important files to another disk first.\n2. Open Settings > Windows Update and install the newer Windows version if it is offered."
+private = "This version"
+
+[text.tr]
+title = "Bu Windows sürümü artık ücretsiz güvenlik güncellemesi almıyor"
+description = "{subject}\nMicrosoft normal desteği sonlandırdı. Genişletilmiş güvenlik güncelleştirmeleri programına katıldıysanız güncelleme almaya devam edersiniz. Katılmadıysanız daha yeni bir sürüme geçin."
+steps = "1. Önce önemli dosyalarınızı başka bir diske kopyalayın.\n2. Ayarlar > Windows Update bölümünü açın, daha yeni bir Windows sürümü sunuluyorsa yükleyin."
+private = "Bu sürüm"
+
+[text.de]
+title = "Diese Windows-Version erhält keine kostenlosen Sicherheitsupdates mehr"
+description = "{subject}\nMicrosoft hat den regulären Support beendet. Mit dem Programm für erweiterte Sicherheitsupdates erhalten Sie weiterhin Updates. Wechseln Sie andernfalls zu einer neueren Version."
+steps = "1. Kopieren Sie zuerst Ihre wichtigen Dateien auf einen anderen Datenträger.\n2. Öffnen Sie Einstellungen > Windows Update und installieren Sie die neuere Windows-Version, falls sie angeboten wird."
+private = "Diese Version"
+
+[text.es]
+title = "Esta versión de Windows ya no recibe actualizaciones de seguridad gratuitas"
+description = "{subject}\nMicrosoft terminó el soporte normal. Si te uniste al programa de actualizaciones de seguridad extendidas, las sigues recibiendo. Si no, pasa a una versión más nueva."
+steps = "1. Primero copia tus archivos importantes a otro disco.\n2. Abre Configuración > Windows Update e instala la versión más reciente de Windows si se ofrece."
+private = "Esta versión"
+
+[text.fr]
+title = "Cette version de Windows ne reçoit plus de mises à jour de sécurité gratuites"
+description = "{subject}\nMicrosoft a mis fin au support normal. Si vous avez rejoint le programme de mises à jour de sécurité étendues, vous les recevez encore. Sinon, passez à une version plus récente."
+steps = "1. Copiez d'abord vos fichiers importants sur un autre disque.\n2. Ouvrez Paramètres > Windows Update et installez la version plus récente de Windows si elle est proposée."
+private = "Cette version"
+
+[text.ja]
+title = "このバージョンの Windows には無料のセキュリティ更新が提供されなくなりました"
+description = "{subject}\nMicrosoft の通常サポートは終了しました。拡張セキュリティ更新プログラムに参加している場合は引き続き更新されます。そうでなければ新しいバージョンに移行してください。"
+steps = "1. まず大切なファイルを別のディスクにコピーしてください。\n2. [設定] > [Windows Update] を開き、新しいバージョンの Windows が表示されていればインストールしてください。"
+private = "このバージョン"
+
+[text.ko]
+title = "이 Windows 버전은 더 이상 무료 보안 업데이트를 받지 않음"
+description = "{subject}\nMicrosoft의 일반 지원이 종료되었습니다. 확장 보안 업데이트 프로그램에 가입했다면 계속 업데이트를 받습니다. 아니면 최신 버전으로 옮기세요."
+steps = "1. 먼저 중요한 파일을 다른 디스크에 복사하세요.\n2. 설정 > Windows 업데이트를 열고 새 Windows 버전이 제공되면 설치하세요."
+private = "이 버전"
+
+[text.pt]
+title = "Esta versão do Windows não recebe mais atualizações de segurança gratuitas"
+description = "{subject}\nA Microsoft encerrou o suporte normal. Se você entrou no programa de atualizações de segurança estendidas, continua recebendo. Caso contrário, mude para uma versão mais nova."
+steps = "1. Primeiro copie seus arquivos importantes para outro disco.\n2. Abra Configurações > Windows Update e instale a versão mais recente do Windows, se for oferecida."
+private = "Esta versão"
+
+[text.ru]
+title = "Эта версия Windows больше не получает бесплатные обновления безопасности"
+description = "{subject}\nMicrosoft прекратила обычную поддержку. Участники программы расширенных обновлений безопасности продолжают их получать. Иначе перейдите на более новую версию."
+steps = "1. Сначала скопируйте важные файлы на другой диск.\n2. Откройте Параметры > Центр обновления Windows и установите более новую версию Windows, если она предлагается."
+private = "Эта версия"
+
+[text.zh]
+title = "此 Windows 版本不再获得免费安全更新"
+description = "{subject}\nMicrosoft 已结束常规支持。如果您加入了扩展安全更新计划，仍会收到更新。否则请升级到较新的版本。"
+steps = "1. 请先将重要文件复制到其他磁盘。\n2. 打开“设置”>“Windows 更新”，如果提供了较新的 Windows 版本，请安装。"
+private = "此版本"

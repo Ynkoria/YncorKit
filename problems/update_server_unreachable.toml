@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-WindowsUpdateClient"]
+event_ids = [16]
+days = 7
+min_count = 3
+status = "manual"
+priority = 6
+
+[text.en]
+title = "Windows cannot check for updates"
+description = "Windows could not reach the update service several times, so the computer may miss security updates."
+steps = "1. Check the internet connection. If you use a VPN or proxy, disconnect it and try again.\n2. Turn the modem and router off, wait 30 seconds and turn them on again."
+
+[text.tr]
+title = "Windows güncellemeleri denetleyemiyor"
+description = "Windows güncelleme servisine birkaç kez ulaşamadı, bu yüzden bilgisayar güvenlik güncellemelerini kaçırabilir."
+steps = "1. İnternet bağlantısını kontrol edin. VPN veya vekil sunucu kullanıyorsanız bağlantısını kesip yeniden deneyin.\n2. Modemi ve yönlendiriciyi kapatın, 30 saniye bekleyip yeniden açın."
+
+[text.de]
+title = "Windows kann nicht nach Updates suchen"
+description = "Windows konnte den Updatedienst mehrmals nicht erreichen. Dem Computer können Sicherheitsupdates fehlen."
+steps = "1. Prüfen Sie die Internetverbindung. Trennen Sie ein verwendetes VPN oder einen Proxy und versuchen Sie es erneut.\n2. Schalten Sie Modem und Router aus, warten Sie 30 Sekunden und schalten Sie sie wieder ein."
+
+[text.es]
+title = "Windows no puede buscar actualizaciones"
+description = "Windows no pudo contactar varias veces con el servicio de actualización, así que pueden faltar actualizaciones de seguridad."
+steps = "1. Comprueba la conexión a internet. Si usas una VPN o un proxy, desconéctalo y vuelve a intentarlo.\n2. Apaga el módem y el router, espera 30 segundos y vuelve a encenderlos."
+
+[text.fr]
+title = "Windows ne peut pas rechercher les mises à jour"
+description = "Windows n'a pas pu joindre plusieurs fois le service de mise à jour. Des mises à jour de sécurité peuvent manquer."
+steps = "1. Vérifiez la connexion Internet. Si vous utilisez un VPN ou un proxy, déconnectez-le et réessayez.\n2. Éteignez le modem et le routeur, attendez 30 secondes et rallumez-les."
+
+[text.ja]
+title = "Windows が更新を確認できません"
+description = "更新サービスに何度も接続できませんでした。セキュリティ更新が不足している可能性があります。"
+steps = "1. インターネット接続を確認してください。VPN やプロキシを使っている場合は、切断してからもう一度試してください。\n2. モデムとルーターの電源を切り、30 秒待ってから入れ直してください。"
+
+[text.ko]
+title = "Windows가 업데이트를 확인할 수 없음"
+description = "업데이트 서비스에 여러 번 연결하지 못했습니다. 보안 업데이트가 누락될 수 있습니다."
+steps = "1. 인터넷 연결을 확인하세요. VPN이나 프록시를 사용 중이면 연결을 끊고 다시 시도하세요.\n2. 모뎀과 공유기를 끄고 30초 기다린 후 다시 켜세요."
+
+[text.pt]
+title = "O Windows não consegue procurar atualizações"
+description = "O Windows não conseguiu acessar o serviço de atualização várias vezes, e podem faltar atualizações de segurança."
+steps = "1. Verifique a conexão com a internet. Se usa VPN ou proxy, desconecte e tente de novo.\n2. Desligue o modem e o roteador, espere 30 segundos e ligue de novo."
+
+[text.ru]
+title = "Windows не может проверить обновления"
+description = "Windows несколько раз не смогла связаться со службой обновлений, поэтому могут отсутствовать обновления безопасности."
+steps = "1. Проверьте подключение к интернету. Если используете VPN или прокси, отключите их и повторите попытку.\n2. Выключите модем и роутер, подождите 30 секунд и включите снова."
+
+[text.zh]
+title = "Windows 无法检查更新"
+description = "Windows 多次无法连接更新服务，电脑可能缺少安全更新。"
+steps = "1. 请检查网络连接。如果使用了 VPN 或代理，请断开后重试。\n2. 请关闭调制解调器和路由器，等待 30 秒后重新打开。"

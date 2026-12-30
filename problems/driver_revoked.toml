@@ -1,0 +1,69 @@
+[rule]
+channel = "Microsoft-Windows-CodeIntegrity/Operational"
+sources = ["Microsoft-Windows-CodeIntegrity"]
+event_ids = [3023, 3036]
+days = 7
+min_count = 1
+status = "manual"
+priority = 5
+group_by = 1
+
+[text.en]
+title = "Windows blocked an unsafe driver or file"
+description = "{subject}\nIts signature has been withdrawn, so Windows does not load it. Look for a newer version of the program it belongs to."
+steps = "1. Install the latest driver from the website of the computer or device manufacturer.\n2. Update or reinstall the program it belongs to. If you no longer need it, uninstall it in Settings > Apps.\n3. Open Windows Security > Virus & threat protection and run a full scan."
+private = "A file"
+
+[text.tr]
+title = "Windows güvensiz bir sürücüyü veya dosyayı engelledi"
+description = "{subject}\nİmzası geri çekildiği için Windows bunu yüklemiyor. Ait olduğu programın daha yeni bir sürümünü arayın."
+steps = "1. Bilgisayarın veya aygıtın üreticisinin sitesinden en yeni sürücüyü yükleyin.\n2. Ait olduğu programı güncelleyin veya yeniden kurun. Artık gerekmiyorsa Ayarlar > Uygulamalar bölümünden kaldırın.\n3. Windows Güvenliği > Virüs ve tehdit koruması bölümünü açıp tam tarama yapın."
+private = "Bir dosya"
+
+[text.de]
+title = "Windows hat einen unsicheren Treiber oder eine Datei blockiert"
+description = "{subject}\nDie Signatur wurde zurückgezogen, daher lädt Windows die Datei nicht. Suchen Sie eine neuere Version des Programms."
+steps = "1. Installieren Sie den neuesten Treiber von der Website des Computer- oder Geräteherstellers.\n2. Aktualisieren oder installieren Sie das zugehörige Programm neu. Brauchen Sie es nicht mehr, deinstallieren Sie es unter Einstellungen > Apps.\n3. Öffnen Sie Windows-Sicherheit > Viren- & Bedrohungsschutz und führen Sie eine vollständige Überprüfung aus."
+private = "Eine Datei"
+
+[text.es]
+title = "Windows bloqueó un controlador o archivo no seguro"
+description = "{subject}\nSu firma fue revocada y Windows no lo carga. Busca una versión más nueva del programa."
+steps = "1. Instala el controlador más reciente desde el sitio web del fabricante del equipo o del dispositivo.\n2. Actualiza o reinstala el programa al que pertenece. Si ya no lo necesitas, desinstálalo en Configuración > Aplicaciones.\n3. Abre Seguridad de Windows > Protección contra virus y amenazas y haz un examen completo."
+private = "Un archivo"
+
+[text.fr]
+title = "Windows a bloqué un pilote ou fichier non sûr"
+description = "{subject}\nSa signature a été révoquée, Windows ne le charge donc pas. Cherchez une version plus récente du programme."
+steps = "1. Installez le dernier pilote depuis le site du fabricant de l'ordinateur ou du périphérique.\n2. Mettez à jour ou réinstallez le programme concerné. Si vous n'en avez plus besoin, désinstallez-le dans Paramètres > Applications.\n3. Ouvrez Sécurité Windows > Protection contre les virus et menaces et lancez une analyse complète."
+private = "Un fichier"
+
+[text.ja]
+title = "安全でないドライバーまたはファイルがブロックされました"
+description = "{subject}\n署名が取り消されているため読み込まれません。該当するプログラムの新しいバージョンを探してください。"
+steps = "1. パソコンまたは機器のメーカーのサイトから最新のドライバーをインストールしてください。\n2. 該当するプログラムを更新するか、再インストールしてください。不要な場合は、設定 > アプリ でアンインストールしてください。\n3. Windows セキュリティ > ウイルスと脅威の防止 を開き、フル スキャンを実行してください。"
+private = "ファイル"
+
+[text.ko]
+title = "안전하지 않은 드라이버 또는 파일이 차단됨"
+description = "{subject}\n서명이 취소되어 Windows가 로드하지 않습니다. 해당 프로그램의 최신 버전을 찾으세요."
+steps = "1. 컴퓨터 또는 장치 제조업체 웹사이트에서 최신 드라이버를 설치하세요.\n2. 해당 프로그램을 업데이트하거나 다시 설치하세요. 더 이상 필요 없으면 설정 > 앱에서 제거하세요.\n3. Windows 보안 > 바이러스 및 위협 방지를 열고 전체 검사를 실행하세요."
+private = "파일"
+
+[text.pt]
+title = "O Windows bloqueou um driver ou arquivo inseguro"
+description = "{subject}\nA assinatura foi revogada, por isso o Windows não o carrega. Procure uma versão mais nova do programa."
+steps = "1. Instale o driver mais recente do site do fabricante do computador ou do dispositivo.\n2. Atualize ou reinstale o programa correspondente. Se não precisar mais dele, desinstale em Configurações > Aplicativos.\n3. Abra Segurança do Windows > Proteção contra vírus e ameaças e faça uma verificação completa."
+private = "Um arquivo"
+
+[text.ru]
+title = "Windows заблокировала небезопасный драйвер или файл"
+description = "{subject}\nЕго подпись отозвана, поэтому Windows его не загружает. Найдите более новую версию программы."
+steps = "1. Установите новейший драйвер с сайта производителя компьютера или устройства.\n2. Обновите или переустановите соответствующую программу. Если она больше не нужна, удалите её: Параметры > Приложения.\n3. Откройте Безопасность Windows > Защита от вирусов и угроз и запустите полную проверку."
+private = "Файл"
+
+[text.zh]
+title = "Windows 阻止了不安全的驱动程序或文件"
+description = "{subject}\n其签名已被吊销，因此 Windows 不会加载它。请查找所属程序的新版本。"
+steps = "1. 请从电脑或设备制造商的网站安装最新的驱动程序。\n2. 请更新或重新安装所属的程序。如果不再需要，请在 设置 > 应用 中卸载。\n3. 请打开 Windows 安全中心 > 病毒和威胁防护，运行完全扫描。"
+private = "某个文件"

@@ -1,0 +1,59 @@
+[text.en]
+title = "A device works again after a restart"
+description = "{subject}\nWindows has to restart to finish setting it up."
+steps = "Restart the computer."
+private = "A device"
+
+[text.tr]
+title = "Bir aygıt yeniden başlatmadan sonra çalışacak"
+description = "{subject}\nWindows'un kurulumu tamamlaması için yeniden başlatılması gerekiyor."
+steps = "Bilgisayarı yeniden başlatın."
+private = "Bir aygıt"
+
+[text.de]
+title = "Ein Gerät funktioniert erst nach einem Neustart wieder"
+description = "{subject}\nWindows muss neu starten, um die Einrichtung abzuschließen."
+steps = "Starten Sie den Computer neu."
+private = "Ein Gerät"
+
+[text.es]
+title = "Un dispositivo volverá a funcionar tras reiniciar"
+description = "{subject}\nWindows debe reiniciarse para terminar de configurarlo."
+steps = "Reinicia el equipo."
+private = "Un dispositivo"
+
+[text.fr]
+title = "Un périphérique fonctionnera après un redémarrage"
+description = "{subject}\nWindows doit redémarrer pour terminer sa configuration."
+steps = "Redémarrez l'ordinateur."
+private = "Un appareil"
+
+[text.ja]
+title = "再起動すると使えるようになる機器があります"
+description = "{subject}\n設定を完了するには Windows の再起動が必要です。"
+steps = "パソコンを再起動してください。"
+private = "機器"
+
+[text.ko]
+title = "다시 시작하면 작동하는 장치가 있음"
+description = "{subject}\n설정을 마치려면 Windows를 다시 시작해야 합니다."
+steps = "컴퓨터를 다시 시작하세요."
+private = "장치"
+
+[text.pt]
+title = "Um dispositivo volta a funcionar após reiniciar"
+description = "{subject}\nO Windows precisa reiniciar para concluir a configuração."
+steps = "Reinicie o computador."
+private = "Um dispositivo"
+
+[text.ru]
+title = "Устройство заработает после перезагрузки"
+description = "{subject}\nWindows нужно перезагрузить, чтобы завершить настройку."
+steps = "Перезагрузите компьютер."
+private = "Устройство"
+
+[text.zh]
+title = "某个设备需要重启后才能工作"
+description = "{subject}\nWindows 需要重启才能完成设置。"
+steps = "请重启电脑。"
+private = "某个设备"

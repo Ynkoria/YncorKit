@@ -22,24 +22,41 @@ pub enum Tool {
     Ruler,
     Sound,
     System,
+    Mods,
+    Converter,
+    Clipboard,
+    Stopwatch,
+    Media,
+    Brightness,
+    VideoRecorder,
 }
 
-pub const ALL_TOOLS: [Tool; 15] = [
+pub const APP_TOOLS: [Tool; 9] = [
     Tool::Tools,
     Tool::Settings,
-    Tool::QuickNote,
-    Tool::Calculator,
-    Tool::ColorPicker,
-    Tool::Screenshot,
-    Tool::Ruler,
-    Tool::Sound,
-    Tool::System,
     Tool::Scan,
     Tool::Speed,
     Tool::Cleanup,
     Tool::Warnings,
     Tool::History,
     Tool::Internet,
+    Tool::Mods,
+];
+
+pub const WHEEL_TOOLS: [Tool; 13] = [
+    Tool::QuickNote,
+    Tool::Calculator,
+    Tool::ColorPicker,
+    Tool::Screenshot,
+    Tool::VideoRecorder,
+    Tool::Ruler,
+    Tool::Clipboard,
+    Tool::Stopwatch,
+    Tool::Converter,
+    Tool::Sound,
+    Tool::Media,
+    Tool::Brightness,
+    Tool::System,
 ];
 
 impl Tool {
@@ -49,13 +66,14 @@ impl Tool {
 
     pub fn page(self) -> Option<Page> {
         Some(match self {
-            Self::Scan => Page::Home,
+            Self::Scan => Page::Scan,
+            Self::Warnings => Page::Home,
             Self::Speed => Page::Speed,
             Self::Cleanup => Page::Cleanup,
-            Self::Warnings => Page::Warnings,
             Self::History => Page::History,
             Self::Internet | Self::Tools => Page::Tools,
             Self::Settings => Page::Settings,
+            Self::Mods => Page::Developer,
             _ => return None,
         })
     }
@@ -81,6 +99,13 @@ impl Tool {
             Self::Ruler => "ruler",
             Self::Sound => "sound",
             Self::System => "system",
+            Self::Mods => "mods",
+            Self::Converter => "converter",
+            Self::Clipboard => "clipboard",
+            Self::Stopwatch => "stopwatch",
+            Self::Media => "media",
+            Self::Brightness => "brightness",
+            Self::VideoRecorder => "video_recorder",
         }
     }
 
@@ -101,6 +126,13 @@ impl Tool {
             Self::Ruler => icon!("ruler"),
             Self::Sound => icon!("sound"),
             Self::System => icon!("gauge"),
+            Self::Mods => icon!("plugin"),
+            Self::Converter => icon!("swap"),
+            Self::Clipboard => icon!("clipboard"),
+            Self::Stopwatch => icon!("stopwatch"),
+            Self::Media => icon!("media"),
+            Self::Brightness => icon!("sun"),
+            Self::VideoRecorder => icon!("video"),
         }
     }
 

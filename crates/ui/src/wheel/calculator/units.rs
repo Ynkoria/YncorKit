@@ -1,7 +1,7 @@
 use crate::style::*;
 use gpui::prelude::*;
 use gpui::*;
-use super::{Calculator, chosen};
+use super::{Calculator, Mode, chosen};
 use yncorkit_calculator::{CATEGORIES, Category, Unit, convert};
 
 impl Calculator {
@@ -34,6 +34,14 @@ impl Calculator {
             .child(div().flex().flex_col().gap(px(6.)).children(rows))
     }
 
+    pub fn start_units(&mut self, name: &str) {
+        self.mode = Mode::Units;
+        if let Some(category) = CATEGORIES.iter().find(|category| category.name == name) {
+            self.unit = category.usual();
+            self.category = category;
+        }
+    }
+
     fn choose_category(
         &mut self,
         category: &'static Category,
@@ -41,7 +49,7 @@ impl Calculator {
         cx: &mut Context<Self>,
     ) {
         self.category = category;
-        self.unit = 0;
+        self.unit = category.usual();
         self.copied = false;
         self.focus_input(window, cx);
         cx.notify();

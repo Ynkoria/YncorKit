@@ -1,0 +1,60 @@
+[rule]
+channel = "System"
+sources = ["Service Control Manager"]
+event_ids = [7000, 7009, 7023, 7031, 7034]
+days = 7
+min_count = 1
+status = "fixable"
+priority = 3
+contains_any = ["Dhcp", "Dnscache", "NlaSvc", "netprofm"]
+check_service = true
+
+[text.en]
+title = "A network service is not running"
+description = "A Windows service needed for internet access stopped and is not running now."
+steps = "Restarting the computer is often enough."
+
+[text.tr]
+title = "Bir ağ servisi çalışmıyor"
+description = "İnternet bağlantısı için gereken bir Windows servisi durdu ve şu an çalışmıyor."
+steps = "Bilgisayarı yeniden başlatmak çoğu zaman yeterli olur."
+
+[text.de]
+title = "Ein Netzwerkdienst läuft nicht"
+description = "Ein Windows-Dienst, der für das Internet nötig ist, wurde beendet und läuft gerade nicht."
+steps = "Oft reicht ein Neustart des Computers."
+
+[text.es]
+title = "Un servicio de red no está en marcha"
+description = "Un servicio de Windows necesario para internet se detuvo y ahora no está en marcha."
+steps = "A menudo basta con reiniciar el equipo."
+
+[text.fr]
+title = "Un service réseau ne fonctionne pas"
+description = "Un service Windows nécessaire à internet s'est arrêté et ne fonctionne pas actuellement."
+steps = "Redémarrer l'ordinateur suffit souvent."
+
+[text.ja]
+title = "ネットワークのサービスが動作していません"
+description = "インターネット接続に必要な Windows サービスが停止し、現在動作していません。"
+steps = "多くの場合、パソコンの再起動で解決します。"
+
+[text.ko]
+title = "네트워크 서비스가 실행되지 않음"
+description = "인터넷에 필요한 Windows 서비스가 중지되어 현재 실행되지 않습니다."
+steps = "컴퓨터를 다시 시작하면 해결되는 경우가 많습니다."
+
+[text.pt]
+title = "Um serviço de rede não está funcionando"
+description = "Um serviço do Windows necessário para a internet parou e não está funcionando agora."
+steps = "Reiniciar o computador costuma bastar."
+
+[text.ru]
+title = "Сетевая служба не работает"
+description = "Служба Windows, нужная для интернета, остановилась и сейчас не работает."
+steps = "Часто достаточно перезагрузить компьютер."
+
+[text.zh]
+title = "有网络服务未运行"
+description = "上网所需的一项 Windows 服务已停止，目前未运行。"
+steps = "通常重启电脑即可解决。"

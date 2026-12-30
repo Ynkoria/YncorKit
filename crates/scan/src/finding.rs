@@ -11,6 +11,17 @@ pub enum Status {
     Hidden,
 }
 
+impl From<yncorkit_database::Status> for Status {
+    fn from(status: yncorkit_database::Status) -> Self {
+        match status {
+            yncorkit_database::Status::Fixable => Self::Fixable,
+            yncorkit_database::Status::Manual => Self::Manual,
+            yncorkit_database::Status::Unknown => Self::Unknown,
+            yncorkit_database::Status::Hidden => Self::Hidden,
+        }
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct RecordAddress {
     pub channel: &'static str,
@@ -31,6 +42,10 @@ pub struct Finding {
 }
 
 impl Finding {
+    pub fn is_disk_problem(&self) -> bool {
+        matches!(self.name.as_str(), "disk_failing" | "disk_bad_sector" | "file_system")
+    }
+
     pub fn current(name: &str, status: Status, priority: u8) -> Self {
         Self {
             name: name.to_owned(),

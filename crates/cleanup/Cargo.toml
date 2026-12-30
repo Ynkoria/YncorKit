@@ -12,3 +12,4 @@ workspace = true
 serde.workspace = true
 toml.workspace = true
 yncorkit-platform.workspace = true
+yncorkit-risk.workspace = true

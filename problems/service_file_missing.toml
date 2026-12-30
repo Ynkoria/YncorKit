@@ -1,0 +1,70 @@
+[rule]
+channel = "System"
+sources = ["Service Control Manager"]
+event_ids = [7000]
+days = 7
+min_count = 1
+status = "manual"
+priority = 7
+contains_any = ["%%2", "%%3"]
+group_by = 0
+
+[text.en]
+title = "A service cannot start because its file is missing"
+description = "{subject}\nThis is usually left over from a program that was removed or only partly installed."
+steps = "Update or reinstall the program it belongs to. If you no longer need it, uninstall it in Settings > Apps."
+private = "A service"
+
+[text.tr]
+title = "Bir servis, dosyası bulunamadığı için başlayamıyor"
+description = "{subject}\nBu genellikle kaldırılmış veya yarım kurulmuş bir programdan kalmıştır."
+steps = "Ait olduğu programı güncelleyin veya yeniden kurun. Artık gerekmiyorsa Ayarlar > Uygulamalar bölümünden kaldırın."
+private = "Bir servis"
+
+[text.de]
+title = "Ein Dienst kann nicht starten, weil seine Datei fehlt"
+description = "{subject}\nMeist ist dies der Rest eines entfernten oder unvollständig installierten Programms."
+steps = "Aktualisieren oder installieren Sie das zugehörige Programm neu. Brauchen Sie es nicht mehr, deinstallieren Sie es unter Einstellungen > Apps."
+private = "Ein Dienst"
+
+[text.es]
+title = "Un servicio no puede iniciarse porque falta su archivo"
+description = "{subject}\nSuele ser un resto de un programa eliminado o instalado a medias."
+steps = "Actualiza o reinstala el programa al que pertenece. Si ya no lo necesitas, desinstálalo en Configuración > Aplicaciones."
+private = "Un servicio"
+
+[text.fr]
+title = "Un service ne peut pas démarrer car son fichier est introuvable"
+description = "{subject}\nC'est généralement le reste d'un programme supprimé ou mal installé."
+steps = "Mettez à jour ou réinstallez le programme concerné. Si vous n'en avez plus besoin, désinstallez-le dans Paramètres > Applications."
+private = "Un service"
+
+[text.ja]
+title = "ファイルが見つからないためサービスを開始できません"
+description = "{subject}\n多くは、削除されたか途中までしかインストールされていないプログラムの残りです。"
+steps = "該当するプログラムを更新するか、再インストールしてください。不要な場合は、設定 > アプリ でアンインストールしてください。"
+private = "サービス"
+
+[text.ko]
+title = "파일이 없어 서비스를 시작할 수 없음"
+description = "{subject}\n대개 제거되었거나 일부만 설치된 프로그램의 흔적입니다."
+steps = "해당 프로그램을 업데이트하거나 다시 설치하세요. 더 이상 필요 없으면 설정 > 앱에서 제거하세요."
+private = "서비스"
+
+[text.pt]
+title = "Um serviço não inicia porque o arquivo dele não existe"
+description = "{subject}\nCostuma ser resto de um programa removido ou instalado pela metade."
+steps = "Atualize ou reinstale o programa correspondente. Se não precisar mais dele, desinstale em Configurações > Aplicativos."
+private = "Um serviço"
+
+[text.ru]
+title = "Служба не запускается, потому что её файл отсутствует"
+description = "{subject}\nОбычно это остаток удалённой или не до конца установленной программы."
+steps = "Обновите или переустановите соответствующую программу. Если она больше не нужна, удалите её: Параметры > Приложения."
+private = "Служба"
+
+[text.zh]
+title = "由于文件缺失，某个服务无法启动"
+description = "{subject}\n这通常是已卸载或未完整安装的程序留下的。"
+steps = "请更新或重新安装所属的程序。如果不再需要，请在 设置 > 应用 中卸载。"
+private = "某个服务"

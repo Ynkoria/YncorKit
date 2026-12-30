@@ -1,0 +1,59 @@
+[text.en]
+title = "The Windows disk is running out of space"
+description = "Free space: {subject}. Updates may fail because of this."
+steps = "Remove files you don't need from Settings > System > Storage."
+private = "low"
+
+[text.tr]
+title = "Windows diskinde az yer kaldı"
+description = "Boş alan: {subject}. Güncellemeler bu yüzden yüklenemeyebilir."
+steps = "Ayarlar > Sistem > Depolama bölümünden gereksiz dosyaları temizleyin."
+private = "az"
+
+[text.de]
+title = "Auf dem Windows-Datenträger wird der Platz knapp"
+description = "Freier Speicher: {subject}. Updates können deshalb fehlschlagen."
+steps = "Entfernen Sie nicht benötigte Dateien unter Einstellungen > System > Speicher."
+private = "wenig"
+
+[text.es]
+title = "El disco de Windows se está quedando sin espacio"
+description = "Espacio libre: {subject}. Por eso pueden fallar las actualizaciones."
+steps = "Elimina archivos que no necesites en Configuración > Sistema > Almacenamiento."
+private = "poco"
+
+[text.fr]
+title = "Le disque Windows manque d'espace"
+description = "Espace libre : {subject}. Des mises à jour peuvent échouer pour cette raison."
+steps = "Supprimez les fichiers inutiles dans Paramètres > Système > Stockage."
+private = "faible"
+
+[text.ja]
+title = "Windows のディスクの空き容量が少なくなっています"
+description = "空き容量: {subject}。このため更新に失敗することがあります。"
+steps = "設定 > システム > ストレージ で不要なファイルを削除してください。"
+private = "残りわずか"
+
+[text.ko]
+title = "Windows 디스크의 공간이 부족함"
+description = "남은 공간: {subject}. 이 때문에 업데이트가 실패할 수 있습니다."
+steps = "설정 > 시스템 > 저장소에서 필요 없는 파일을 제거하세요."
+private = "부족"
+
+[text.pt]
+title = "O disco do Windows está ficando sem espaço"
+description = "Espaço livre: {subject}. Por isso, atualizações podem falhar."
+steps = "Remova arquivos de que não precisa em Configurações > Sistema > Armazenamento."
+private = "pouco"
+
+[text.ru]
+title = "На диске Windows заканчивается место"
+description = "Свободно: {subject}. Из-за этого обновления могут не установиться."
+steps = "Удалите ненужные файлы: Параметры > Система > Память."
+private = "мало"
+
+[text.zh]
+title = "Windows 所在磁盘空间不足"
+description = "可用空间: {subject}。更新可能因此失败。"
+steps = "请在 设置 > 系统 > 存储 中删除不需要的文件。"
+private = "不足"

@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["volmgr", "Microsoft-Windows-Subsys-SMSS"]
+event_ids = [12, 45, 46, 49, 161]
+days = 30
+min_count = 1
+status = "manual"
+priority = 8
+
+[text.en]
+title = "Windows cannot save details of a blue screen"
+description = "The computer works normally, but the cause of a future blue screen would be hard to find."
+steps = "1. Search for View advanced system settings in the Start menu, open Performance > Settings > Advanced > Change and tick Automatically manage paging file size.\n2. Free up space in Settings > System > Storage."
+
+[text.tr]
+title = "Windows mavi ekran ayrıntılarını kaydedemiyor"
+description = "Bilgisayar normal çalışır ama ileride çıkacak bir mavi ekranın nedenini bulmak zorlaşır."
+steps = "1. Başlat menüsünde Gelişmiş sistem ayarlarını görüntüle'yi aratın, Performans > Ayarlar > Gelişmiş > Değiştir'i açıp disk belleği boyutunun otomatik yönetilmesini işaretleyin.\n2. Ayarlar > Sistem > Depolama bölümünden yer açın."
+
+[text.de]
+title = "Windows kann Einzelheiten eines Bluescreens nicht speichern"
+description = "Der Computer arbeitet normal, aber die Ursache eines künftigen Bluescreens wäre schwer zu finden."
+steps = "1. Suchen Sie im Startmenü nach Erweiterte Systemeinstellungen anzeigen, öffnen Sie Leistung > Einstellungen > Erweitert > Ändern und aktivieren Sie die automatische Verwaltung der Auslagerungsdatei.\n2. Geben Sie unter Einstellungen > System > Speicher Platz frei."
+
+[text.es]
+title = "Windows no puede guardar los detalles de una pantalla azul"
+description = "El equipo funciona con normalidad, pero sería difícil hallar la causa de una futura pantalla azul."
+steps = "1. Busca Ver la configuración avanzada del sistema en el menú Inicio, abre Rendimiento > Configuración > Opciones avanzadas > Cambiar y activa la administración automática del archivo de paginación.\n2. Libera espacio en Configuración > Sistema > Almacenamiento."
+
+[text.fr]
+title = "Windows ne peut pas enregistrer les détails d'un écran bleu"
+description = "L'ordinateur fonctionne normalement, mais la cause d'un futur écran bleu serait difficile à trouver."
+steps = "1. Cherchez Afficher les paramètres système avancés dans le menu Démarrer, ouvrez Performances > Paramètres > Avancé > Modifier et cochez la gestion automatique du fichier d'échange.\n2. Libérez de l'espace dans Paramètres > Système > Stockage."
+
+[text.ja]
+title = "ブルースクリーンの詳細を保存できません"
+description = "パソコンは正常に動きますが、今後ブルースクリーンが起きたときに原因を特定しにくくなります。"
+steps = "1. スタート メニューで「システムの詳細設定の表示」を検索し、パフォーマンス > 設定 > 詳細設定 > 変更 を開いて、ページング ファイルのサイズを自動的に管理するようにしてください。\n2. 設定 > システム > ストレージ で空き容量を増やしてください。"
+
+[text.ko]
+title = "블루 스크린 정보를 저장할 수 없음"
+description = "컴퓨터는 정상 작동하지만 앞으로 블루 스크린이 생기면 원인을 찾기 어렵습니다."
+steps = "1. 시작 메뉴에서 고급 시스템 설정 보기를 검색하고 성능 > 설정 > 고급 > 변경을 열어 페이징 파일 크기 자동 관리를 선택하세요.\n2. 설정 > 시스템 > 저장소에서 공간을 확보하세요."
+
+[text.pt]
+title = "O Windows não consegue salvar os detalhes de uma tela azul"
+description = "O computador funciona normalmente, mas seria difícil achar a causa de uma futura tela azul."
+steps = "1. Procure Exibir configurações avançadas do sistema no menu Iniciar, abra Desempenho > Configurações > Avançado > Alterar e marque o gerenciamento automático do arquivo de paginação.\n2. Libere espaço em Configurações > Sistema > Armazenamento."
+
+[text.ru]
+title = "Windows не может сохранить сведения о синем экране"
+description = "Компьютер работает нормально, но причину будущего синего экрана будет трудно найти."
+steps = "1. Найдите в меню «Пуск» «Просмотр расширенных параметров системы», откройте Быстродействие > Параметры > Дополнительно > Изменить и включите автоматический выбор объёма файла подкачки.\n2. Освободите место: Параметры > Система > Память."
+
+[text.zh]
+title = "Windows 无法保存蓝屏的详细信息"
+description = "电脑可正常使用，但以后出现蓝屏时将难以查明原因。"
+steps = "1. 在“开始”菜单中搜索“查看高级系统设置”，打开 性能 > 设置 > 高级 > 更改，勾选自动管理分页文件大小。\n2. 请在 设置 > 系统 > 存储 中释放空间。"

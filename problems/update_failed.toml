@@ -1,0 +1,73 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-WindowsUpdateClient"]
+event_ids = [20]
+days = 7
+min_count = 1
+status = "manual"
+priority = 5
+group_by = 1
+
+[rule.resolved_by]
+event_id = 19
+index = 0
+
+[text.en]
+title = "A Windows update could not be installed"
+description = "{subject}\nThis update has not been installed since then either."
+steps = "Restart the computer and try again from Settings > Windows Update."
+private = "An update"
+
+[text.tr]
+title = "Windows güncellemesi yüklenemedi"
+description = "{subject}\nBu güncelleme sonradan da yüklenmedi."
+steps = "Bilgisayarı yeniden başlatıp Ayarlar > Windows Update üzerinden yeniden deneyin."
+private = "Bir güncelleme"
+
+[text.de]
+title = "Ein Windows-Update konnte nicht installiert werden"
+description = "{subject}\nDieses Update wurde auch später nicht installiert."
+steps = "Starten Sie den Computer neu und versuchen Sie es unter Einstellungen > Windows Update erneut."
+private = "Ein Update"
+
+[text.es]
+title = "No se pudo instalar una actualización de Windows"
+description = "{subject}\nDesde entonces tampoco se ha instalado esta actualización."
+steps = "Reinicia el equipo y vuelve a intentarlo en Configuración > Windows Update."
+private = "Una actualización"
+
+[text.fr]
+title = "Une mise à jour Windows n'a pas pu être installée"
+description = "{subject}\nCette mise à jour n'a pas non plus été installée depuis."
+steps = "Redémarrez l'ordinateur et réessayez dans Paramètres > Windows Update."
+private = "Une mise à jour"
+
+[text.ja]
+title = "Windows の更新をインストールできませんでした"
+description = "{subject}\nこの更新はその後もインストールされていません。"
+steps = "パソコンを再起動し、設定 > Windows Update でもう一度試してください。"
+private = "更新プログラム"
+
+[text.ko]
+title = "Windows 업데이트를 설치하지 못함"
+description = "{subject}\n그 후에도 이 업데이트는 설치되지 않았습니다."
+steps = "컴퓨터를 다시 시작하고 설정 > Windows 업데이트에서 다시 시도하세요."
+private = "업데이트"
+
+[text.pt]
+title = "Uma atualização do Windows não pôde ser instalada"
+description = "{subject}\nDesde então, esta atualização também não foi instalada."
+steps = "Reinicie o computador e tente de novo em Configurações > Windows Update."
+private = "Uma atualização"
+
+[text.ru]
+title = "Не удалось установить обновление Windows"
+description = "{subject}\nПозже это обновление тоже не установилось."
+steps = "Перезагрузите компьютер и повторите попытку: Параметры > Центр обновления Windows."
+private = "Обновление"
+
+[text.zh]
+title = "有 Windows 更新无法安装"
+description = "{subject}\n此后该更新也一直没有安装成功。"
+steps = "请重启电脑，然后在 设置 > Windows 更新 中重试。"
+private = "某个更新"

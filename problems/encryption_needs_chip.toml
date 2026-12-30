@@ -1,0 +1,58 @@
+[rule]
+channel = "Microsoft-Windows-BitLocker/BitLocker Management"
+sources = ["Microsoft-Windows-BitLocker-API"]
+event_ids = [853]
+days = 7
+min_count = 1
+status = "manual"
+priority = 6
+
+[text.en]
+title = "Automatic drive encryption could not start"
+description = "Windows cannot use the security chip (TPM) that BitLocker needs. It may be turned off, or a startup disk was connected."
+steps = "1. Remove any CD, DVD or USB drive that a computer can start from, then restart.\n2. Before you change anything in the BIOS, save your BitLocker recovery key.\n3. Open the BIOS settings and turn on the TPM, which may be called Intel PTT or AMD fTPM.\n4. If the computer belongs to a workplace or school, tell the person who manages the computers there."
+
+[text.tr]
+title = "Otomatik sürücü şifrelemesi başlatılamadı"
+description = "Windows, BitLocker'ın ihtiyaç duyduğu güvenlik çipini (TPM) kullanamıyor. Çip kapalı olabilir veya bir başlangıç diski takılı kalmıştır."
+steps = "1. Bilgisayarın açılışta kullanabileceği CD, DVD veya USB bellekleri çıkarıp bilgisayarı yeniden başlatın.\n2. BIOS'ta bir şey değiştirmeden önce BitLocker kurtarma anahtarınızı kaydedin.\n3. BIOS ayarlarını açıp TPM'i etkinleştirin. Adı Intel PTT veya AMD fTPM olabilir.\n4. Bilgisayar bir iş yerine veya okula aitse oradaki bilgisayarları yöneten kişiye haber verin."
+
+[text.de]
+title = "Die automatische Laufwerkverschlüsselung konnte nicht starten"
+description = "Windows kann den Sicherheitschip (TPM) nicht nutzen, den BitLocker braucht. Er ist vielleicht ausgeschaltet, oder ein Startmedium war angeschlossen."
+steps = "1. Entfernen Sie startfähige CDs, DVDs und USB-Laufwerke und starten Sie den Computer neu.\n2. Sichern Sie Ihren BitLocker-Wiederherstellungsschlüssel, bevor Sie etwas im BIOS ändern.\n3. Öffnen Sie die BIOS-Einstellungen und schalten Sie das TPM ein. Es kann Intel PTT oder AMD fTPM heißen.\n4. Gehört der Computer einer Firma oder Schule, informieren Sie die dortige IT-Betreuung."
+
+[text.es]
+title = "No se pudo iniciar el cifrado automático de la unidad"
+description = "Windows no puede usar el chip de seguridad (TPM) que BitLocker necesita. Puede estar desactivado o había un disco de arranque conectado."
+steps = "1. Quita los CD, DVD o memorias USB de arranque y reinicia el equipo.\n2. Antes de cambiar algo en la BIOS, guarda tu clave de recuperación de BitLocker.\n3. Abre la configuración de la BIOS y activa el TPM, que puede llamarse Intel PTT o AMD fTPM.\n4. Si el equipo es de una empresa o un centro educativo, avisa a la persona que administra los equipos allí."
+
+[text.fr]
+title = "Le chiffrement automatique du lecteur n'a pas pu démarrer"
+description = "Windows ne peut pas utiliser la puce de sécurité (TPM) dont BitLocker a besoin. Elle est peut-être désactivée, ou un disque de démarrage était branché."
+steps = "1. Retirez les CD, DVD ou clés USB de démarrage, puis redémarrez l'ordinateur.\n2. Avant de modifier quoi que ce soit dans le BIOS, enregistrez votre clé de récupération BitLocker.\n3. Ouvrez les réglages du BIOS et activez le TPM, parfois appelé Intel PTT ou AMD fTPM.\n4. Si l'ordinateur appartient à une entreprise ou une école, prévenez la personne qui y gère les ordinateurs."
+
+[text.ja]
+title = "ドライブの自動暗号化を開始できませんでした"
+description = "BitLocker に必要なセキュリティ チップ (TPM) を Windows が使用できません。無効になっているか、起動用ディスクが接続されていた可能性があります。"
+steps = "1. 起動に使える CD、DVD、USB メモリを取り外し、パソコンを再起動してください。\n2. BIOS の設定を変更する前に、BitLocker の回復キーを保存してください。\n3. BIOS 設定を開き、TPM を有効にしてください。Intel PTT や AMD fTPM という名前の場合もあります。\n4. 会社や学校のパソコンの場合は、そこのコンピューター管理者に伝えてください。"
+
+[text.ko]
+title = "드라이브 자동 암호화를 시작하지 못했습니다"
+description = "BitLocker에 필요한 보안 칩(TPM)을 Windows가 사용할 수 없습니다. 꺼져 있거나 부팅 디스크가 연결되어 있었을 수 있습니다."
+steps = "1. 부팅에 쓸 수 있는 CD, DVD, USB 드라이브를 빼고 컴퓨터를 다시 시작하세요.\n2. BIOS에서 무언가를 변경하기 전에 BitLocker 복구 키를 저장하세요.\n3. BIOS 설정을 열고 TPM을 켜세요. Intel PTT 또는 AMD fTPM으로 표시될 수 있습니다.\n4. 회사나 학교의 컴퓨터라면 그곳의 컴퓨터 관리자에게 알리세요."
+
+[text.pt]
+title = "A criptografia automática da unidade não pôde ser iniciada"
+description = "O Windows não consegue usar o chip de segurança (TPM) de que o BitLocker precisa. Ele pode estar desativado, ou havia um disco de inicialização conectado."
+steps = "1. Retire CDs, DVDs ou pen drives inicializáveis e reinicie o computador.\n2. Antes de mudar algo na BIOS, guarde a chave de recuperação do BitLocker.\n3. Abra as configurações da BIOS e ative o TPM, que pode aparecer como Intel PTT ou AMD fTPM.\n4. Se o computador é de uma empresa ou escola, avise a pessoa que administra os computadores de lá."
+
+[text.ru]
+title = "Не удалось запустить автоматическое шифрование диска"
+description = "Windows не может использовать чип безопасности (TPM), нужный для BitLocker. Возможно, он выключен или был подключён загрузочный диск."
+steps = "1. Извлеките загрузочные CD, DVD и USB-накопители и перезагрузите компьютер.\n2. Прежде чем что-либо менять в BIOS, сохраните ключ восстановления BitLocker.\n3. Откройте настройки BIOS и включите TPM. Он может называться Intel PTT или AMD fTPM.\n4. Если компьютер принадлежит организации или учебному заведению, сообщите администратору компьютеров."
+
+[text.zh]
+title = "无法启动驱动器自动加密"
+description = "Windows 无法使用 BitLocker 所需的安全芯片 (TPM)。它可能已关闭，或者当时连接了启动盘。"
+steps = "1. 取出可用于启动的 CD、DVD 或 U 盘，然后重启电脑。\n2. 在更改 BIOS 设置之前，请保存 BitLocker 恢复密钥。\n3. 打开 BIOS 设置并启用 TPM，其名称可能是 Intel PTT 或 AMD fTPM。\n4. 如果电脑属于单位或学校，请告知那里的电脑管理员。"

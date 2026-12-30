@@ -1,0 +1,28 @@
+[package]
+name = "gpui-fast-platform"
+version = "0.1.24"
+edition = "2024"
+build = false
+publish = false
+autobins = false
+autotests = false
+autobenches = false
+autoexamples = false
+description = "gpui_platform: GPUI with gpui-fast rendering and layout optimizations"
+license = "Apache-2.0"
+repository = "https://github.com/longbridge/gpui-fast"
+
+[lib]
+name = "gpui_platform"
+path = "src/gpui_platform.rs"
+test = false
+doctest = false
+
+[dependencies]
+yncorkit-base = { path = "../../crates/base" }
+gpui = { version = "0.1.24", package = "gpui-fast" }
+gpui_platform_windows = { version = "0.1.24", package = "gpui-fast-windows" }
+
+[lints.rust.unexpected_cfgs]
+level = "allow"
+priority = 0

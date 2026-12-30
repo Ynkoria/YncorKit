@@ -1,0 +1,69 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-Kernel-PnP"]
+event_ids = [219]
+days = 7
+min_count = 3
+status = "manual"
+priority = 6
+group_by = 4
+
+[text.en]
+title = "A device driver could not be loaded"
+description = "{subject}\nThe device that uses this driver may not work."
+steps = "1. Install the latest driver from the website of the computer or device manufacturer.\n2. In Device Manager, right-click the device, choose Uninstall device and restart the computer. Windows sets it up again."
+private = "A driver"
+
+[text.tr]
+title = "Bir aygıt sürücüsü yüklenemedi"
+description = "{subject}\nBu sürücüyü kullanan aygıt çalışmayabilir."
+steps = "1. Bilgisayarın veya aygıtın üreticisinin sitesinden en yeni sürücüyü yükleyin.\n2. Aygıt Yöneticisi'nde aygıta sağ tıklayıp Cihazı kaldır'ı seçin ve bilgisayarı yeniden başlatın. Windows aygıtı yeniden kurar."
+private = "Bir sürücü"
+
+[text.de]
+title = "Ein Gerätetreiber konnte nicht geladen werden"
+description = "{subject}\nDas Gerät mit diesem Treiber funktioniert möglicherweise nicht."
+steps = "1. Installieren Sie den neuesten Treiber von der Website des Computer- oder Geräteherstellers.\n2. Klicken Sie im Geräte-Manager mit der rechten Maustaste auf das Gerät, wählen Sie Gerät deinstallieren und starten Sie neu. Windows richtet es wieder ein."
+private = "Ein Treiber"
+
+[text.es]
+title = "No se pudo cargar el controlador de un dispositivo"
+description = "{subject}\nEs posible que el dispositivo que lo usa no funcione."
+steps = "1. Instala el controlador más reciente desde el sitio web del fabricante del equipo o del dispositivo.\n2. En el Administrador de dispositivos, haz clic derecho en el dispositivo, elige Desinstalar el dispositivo y reinicia. Windows lo configurará de nuevo."
+private = "Un controlador"
+
+[text.fr]
+title = "Le pilote d'un périphérique n'a pas pu être chargé"
+description = "{subject}\nLe périphérique qui utilise ce pilote peut ne pas fonctionner."
+steps = "1. Installez le dernier pilote depuis le site du fabricant de l'ordinateur ou du périphérique.\n2. Dans le Gestionnaire de périphériques, faites un clic droit sur le périphérique, choisissez Désinstaller l'appareil et redémarrez. Windows le réinstallera."
+private = "Un pilote"
+
+[text.ja]
+title = "デバイス ドライバーを読み込めませんでした"
+description = "{subject}\nこのドライバーを使う機器が動作しない可能性があります。"
+steps = "1. パソコンまたは機器のメーカーのサイトから最新のドライバーをインストールしてください。\n2. デバイス マネージャーで機器を右クリックして「デバイスのアンインストール」を選び、パソコンを再起動してください。Windows が再設定します。"
+private = "ドライバー"
+
+[text.ko]
+title = "장치 드라이버를 로드하지 못함"
+description = "{subject}\n이 드라이버를 사용하는 장치가 작동하지 않을 수 있습니다."
+steps = "1. 컴퓨터 또는 장치 제조업체 웹사이트에서 최신 드라이버를 설치하세요.\n2. 장치 관리자에서 장치를 마우스 오른쪽 단추로 클릭하고 디바이스 제거를 선택한 뒤 다시 시작하세요. Windows가 다시 설정합니다."
+private = "드라이버"
+
+[text.pt]
+title = "O driver de um dispositivo não pôde ser carregado"
+description = "{subject}\nO dispositivo que usa este driver pode não funcionar."
+steps = "1. Instale o driver mais recente do site do fabricante do computador ou do dispositivo.\n2. No Gerenciador de Dispositivos, clique com o botão direito no dispositivo, escolha Desinstalar dispositivo e reinicie. O Windows o configura de novo."
+private = "Um driver"
+
+[text.ru]
+title = "Не удалось загрузить драйвер устройства"
+description = "{subject}\nУстройство, использующее этот драйвер, может не работать."
+steps = "1. Установите новейший драйвер с сайта производителя компьютера или устройства.\n2. В Диспетчере устройств щёлкните устройство правой кнопкой, выберите «Удалить устройство» и перезагрузите компьютер. Windows настроит его заново."
+private = "Драйвер"
+
+[text.zh]
+title = "无法加载某个设备驱动程序"
+description = "{subject}\n使用此驱动程序的设备可能无法工作。"
+steps = "1. 请从电脑或设备制造商的网站安装最新的驱动程序。\n2. 在设备管理器中右键单击该设备，选择“卸载设备”，然后重启电脑。Windows 会重新设置它。"
+private = "某个驱动程序"

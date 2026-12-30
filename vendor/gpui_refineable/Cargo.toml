@@ -1,0 +1,26 @@
+[package]
+name = "gpui_refineable"
+version = "0.3.0"
+edition = "2024"
+build = false
+publish = false
+autobins = false
+autotests = false
+autobenches = false
+autoexamples = false
+description = "A macro for creating 'refinement' types that can be used to partially initialize or mutate a complex struct"
+license = "Apache-2.0"
+repository = "https://github.com/zed-industries/gpui"
+
+[lib]
+name = "refineable"
+path = "src/refineable.rs"
+test = false
+doctest = false
+
+[dependencies]
+derive_refineable = { version = "=0.3.0", package = "gpui_derive_refineable" }
+
+[lints.rust.unexpected_cfgs]
+level = "allow"
+priority = 0

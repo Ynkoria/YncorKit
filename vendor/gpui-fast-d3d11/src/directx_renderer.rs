@@ -1,21 +1,20 @@
 // Modified by Longbridge for gpui-fast.
+// Modified by YNCOR for YncorKit.
+// Modified by YNCOR for YncorKit: change to the graphics card. See CHANGES.md.
 use std::{
     ops::Range,
     slice,
     sync::{Arc, atomic::AtomicBool},
 };
 
-use anyhow::{Context, Result};
+use yncorkit_base::error::{Context, Result};
 use gpui::{
     AtlasTextureId, DevicePixels, GpuSpecs, MonochromeSprite, PaintSurface, PaintedPath, PathCurve,
     PathPaint, PathTile, PlatformAtlas, PolychromeSprite, PrimitiveBatch, Quad, Scene, Shadow,
     Size, SubpixelSprite, Underline, WindowBackgroundAppearance, quad_depth, quad_depth_scale,
 };
 use gpui_util::ResultExt;
-#[cfg(any(test, feature = "headless-renderer"))]
-use windows::Win32::Graphics::Direct3D11::{
-    D3D11_CPU_ACCESS_READ, D3D11_MAP_READ, D3D11_MAPPED_SUBRESOURCE, D3D11_USAGE_STAGING,
-};
+use windows::Win32::Graphics::Gdi::{RDW_INVALIDATE, RedrawWindow};
 #[cfg(debug_assertions)]
 use windows::Win32::Graphics::Direct3D11::{D3D11_RLDO_DETAIL, ID3D11Debug};
 use windows::{
@@ -78,9 +77,6 @@ enum RenderTargetKind {
         hwnd: HWND,
         disable_direct_composition: bool,
     },
-    /// A texture that is read back or discarded, never presented.
-    #[cfg(any(test, feature = "headless-renderer"))]
-    Offscreen,
 }
 
 impl RenderTargetKind {
@@ -104,6 +100,8 @@ pub struct D3D11Renderer {
     pub(crate) globals: DirectXGlobalElements,
     pub(crate) pipelines: DirectXRenderPipelines,
     pub(crate) direct_composition: Option<DirectComposition>,
+    /// Keeps the last picture on screen until the new devices have drawn one.
+    replaced_composition: Option<DirectComposition>,
     pub(crate) font_rendering_params: FontRenderingParams,
     pub(crate) invalidate_devices: Arc<AtomicBool>,
 
@@ -227,7 +225,7 @@ impl D3D11Renderer {
         invalidate_devices: Arc<AtomicBool>,
     ) -> Result<Self> {
         if disable_direct_composition {
-            log::info!("Direct Composition is disabled.");
+            yncorkit_base::log::info!("Direct Composition is disabled.");
         }
         Self::with_target(
             RenderTargetKind::Window {
@@ -237,20 +235,6 @@ impl D3D11Renderer {
             directx_devices,
             font_rendering_params,
             invalidate_devices,
-        )
-    }
-
-    /// Creates a renderer that draws into an offscreen texture instead of a window.
-    #[cfg(any(test, feature = "headless-renderer"))]
-    pub(crate) fn new_offscreen(
-        directx_devices: &DirectXDevices,
-        font_rendering_params: FontRenderingParams,
-    ) -> Result<Self> {
-        Self::with_target(
-            RenderTargetKind::Offscreen,
-            directx_devices,
-            font_rendering_params,
-            Arc::new(AtomicBool::new(false)),
         )
     }
 
@@ -286,6 +270,7 @@ impl D3D11Renderer {
             globals,
             pipelines,
             direct_composition,
+            replaced_composition: None,
             font_rendering_params,
             invalidate_devices,
             width: 1,
@@ -301,36 +286,6 @@ impl D3D11Renderer {
     /// Returns the atlas used to store sprites for this renderer.
     pub fn sprite_atlas(&self) -> Arc<dyn PlatformAtlas> {
         self.atlas.clone()
-    }
-
-    #[cfg(feature = "bench-support")]
-    pub(crate) fn device_context(&self) -> &ID3D11DeviceContext {
-        &self
-            .devices
-            .as_ref()
-            .expect("offscreen renderers keep their devices")
-            .device_context
-    }
-
-    /// Submits recorded commands to the GPU without waiting for them.
-    #[cfg(any(test, feature = "headless-renderer"))]
-    pub(crate) fn flush(&self) {
-        if let Some(devices) = &self.devices {
-            unsafe { devices.device_context.Flush() };
-        }
-    }
-
-    /// Fails if the device was removed, which offscreen renderers don't recover from.
-    #[cfg(any(test, feature = "headless-renderer"))]
-    pub(crate) fn check_device(&self) -> Result<()> {
-        let devices = self.devices.as_ref().context("devices missing")?;
-        unsafe { devices.device.GetDeviceRemovedReason() }
-            .context("DirectX device was lost during headless rendering")
-    }
-
-    #[cfg(test)]
-    pub(crate) fn render_target(&self) -> Option<ID3D11Texture2D> {
-        self.resources.as_ref()?.render_target.clone()
     }
 
     pub(crate) fn pre_draw(&self, clear_color: &[f32; 4], depth_scale: f32) -> Result<()> {
@@ -415,7 +370,8 @@ impl D3D11Renderer {
         if let RenderTargetKind::Window { hwnd, .. } = self.target {
             crate::fast::on_present(hwnd, self.direct_composition.is_some(), result.0);
         }
-        result.ok().context("Presenting swap chain failed")
+        result.ok().context("Presenting swap chain failed")?;
+        self.show_replacement()
     }
 
     pub(crate) fn handle_device_lost(&mut self, directx_devices: &DirectXDevices) -> Result<()> {
@@ -429,6 +385,10 @@ impl D3D11Renderer {
         crate::fast::layers::release_tiles(self);
         crate::fast::composition::release(self);
         let target = self.target;
+        let can_wait = !crate::fast::composition::is_ordered(self)
+            && self.devices.as_ref().is_some_and(|devices| {
+                unsafe { devices.device.GetDeviceRemovedReason() }.is_ok()
+            });
 
         unsafe {
             #[cfg(debug_assertions)]
@@ -449,7 +409,7 @@ impl D3D11Renderer {
                     .log_err();
             }
 
-            self.direct_composition.take();
+            self.replaced_composition = self.direct_composition.take().filter(|_| can_wait);
             self.devices.take();
         }
 
@@ -469,7 +429,11 @@ impl D3D11Renderer {
         let pipelines = DirectXRenderPipelines::new(&devices.device)
             .context("Creating DirectXRenderPipelines")?;
 
-        let direct_composition = create_direct_composition(&devices, &resources, target)?;
+        let direct_composition = if self.replaced_composition.is_some() {
+            None
+        } else {
+            create_direct_composition(&devices, &resources, target)?
+        };
 
         self.atlas
             .handle_device_lost(&devices.device, &devices.device_context);
@@ -485,9 +449,28 @@ impl D3D11Renderer {
         self.globals = globals;
         self.pipelines = pipelines;
         self.direct_composition = direct_composition;
-        crate::fast::composition::recreate(self)?;
         self.skip_draws = true;
+        if self.replaced_composition.is_none() {
+            return crate::fast::composition::recreate(self);
+        }
+        #[allow(
+            irrefutable_let_patterns,
+            reason = "fast: one variant without headless-renderer"
+        )]
+        if let RenderTargetKind::Window { hwnd, .. } = target {
+            let _ = unsafe { RedrawWindow(Some(hwnd), None, None, RDW_INVALIDATE) };
+        }
         Ok(())
+    }
+
+    fn show_replacement(&mut self) -> Result<()> {
+        if self.replaced_composition.take().is_none() {
+            return Ok(());
+        }
+        let devices = self.devices.as_ref().context("devices missing")?;
+        let resources = self.resources.as_ref().context("resources missing")?;
+        self.direct_composition = create_direct_composition(devices, resources, self.target)?;
+        crate::fast::composition::recreate(self)
     }
 
     /// Renders and presents a scene unless drawing is paused after device recovery.
@@ -598,89 +581,6 @@ impl D3D11Renderer {
         }
         self.discard_depth_buffer();
         Ok(())
-    }
-
-    /// Render `scene` to an offscreen CPU image **without presenting** so
-    /// the window need never be shown or visible (the macOS headless path
-    /// goes through MetalRenderer; this is the Windows analogue). Draws into
-    /// the existing render target, copies it into a `D3D11_USAGE_STAGING`
-    /// texture, maps it, and converts BGRA to RGBA.
-    #[cfg(feature = "test-support")]
-    pub fn render_to_image(
-        &mut self,
-        scene: &Scene,
-        background_appearance: WindowBackgroundAppearance,
-    ) -> Result<image::RgbaImage> {
-        // A pending device-lost recovery (`skip_draws`) leaves the atlas holding
-        // tile references from the previous device; drawing before the forced
-        // re-render rebuilds them panics in `DirectXAtlasTextures::texture`.
-        anyhow::ensure!(
-            !self.skip_draws,
-            "render_to_image unavailable while recovering from a lost device"
-        );
-        self.render(scene, clear_color(background_appearance))?;
-        self.read_render_target()
-    }
-
-    /// Copies the render target into a CPU-readable texture and returns it as RGBA.
-    #[cfg(any(test, feature = "headless-renderer"))]
-    pub(crate) fn read_render_target(&self) -> Result<image::RgbaImage> {
-        let devices = self.devices.as_ref().context("devices missing")?;
-        let device = &devices.device;
-        let context = &devices.device_context;
-        let resources = self.resources.as_ref().context("resources missing")?;
-        let render_target = resources
-            .render_target
-            .as_ref()
-            .context("render target missing")?;
-
-        // A CPU-readable copy of the render target.
-        let mut desc = D3D11_TEXTURE2D_DESC::default();
-        unsafe { render_target.GetDesc(&mut desc) };
-        let width = desc.Width;
-        let height = desc.Height;
-        let staging_desc = D3D11_TEXTURE2D_DESC {
-            Usage: D3D11_USAGE_STAGING,
-            BindFlags: 0,
-            CPUAccessFlags: D3D11_CPU_ACCESS_READ.0 as u32,
-            MiscFlags: 0,
-            MipLevels: 1,
-            ArraySize: 1,
-            SampleDesc: DXGI_SAMPLE_DESC {
-                Count: 1,
-                Quality: 0,
-            },
-            ..desc
-        };
-        let mut staging: Option<ID3D11Texture2D> = None;
-        unsafe { device.CreateTexture2D(&staging_desc, None, Some(&mut staging))? };
-        let staging = staging.context("creating staging texture")?;
-        unsafe { context.CopyResource(&staging, render_target) };
-
-        let mut mapped = D3D11_MAPPED_SUBRESOURCE::default();
-        unsafe { context.Map(&staging, 0, D3D11_MAP_READ, 0, Some(&mut mapped))? };
-        let row_bytes = (width as usize) * 4;
-        let mut pixels = vec![0u8; row_bytes * height as usize];
-        // SAFETY: `Map` succeeded, so `pData` points at `RowPitch * height`
-        // readable bytes for as long as the mapping is held, and `RowPitch >=
-        // row_bytes` (it only ever adds trailing padding). `pixels` is sized
-        // `row_bytes * height`, so every copy stays in bounds on both sides,
-        // and the regions cannot overlap (`pixels` is a fresh allocation).
-        unsafe {
-            let src = mapped.pData as *const u8;
-            for row in 0..height as usize {
-                let s = src.add(row * mapped.RowPitch as usize);
-                let d = pixels.as_mut_ptr().add(row * row_bytes);
-                std::ptr::copy_nonoverlapping(s, d, row_bytes);
-            }
-            context.Unmap(&staging, 0);
-        }
-        // The render target is BGRA; image::RgbaImage expects RGBA.
-        for px in pixels.chunks_exact_mut(4) {
-            px.swap(0, 2);
-        }
-        image::RgbaImage::from_raw(width, height, pixels)
-            .context("Failed to build RgbaImage from staging readback")
     }
 
     fn set_viewport_depth_range(&self, minimum_depth: f32, maximum_depth: f32) -> Result<()> {
@@ -1070,8 +970,6 @@ impl DirectXResources {
                 width,
                 height,
             )?),
-            #[cfg(any(test, feature = "headless-renderer"))]
-            RenderTargetKind::Offscreen => None,
         };
 
         let (
@@ -1295,7 +1193,7 @@ impl<T> StructuredBuffer<T> {
         if self.capacity < len {
             let element_size = std::mem::size_of::<T>().max(1);
             let required_size = len.checked_mul(element_size);
-            anyhow::ensure!(
+            yncorkit_base::error::ensure!(
                 required_size.is_some_and(|size| size <= MAX_INSTANCE_BUFFER_SIZE),
                 "{} buffer needs {len} elements of {element_size} bytes, above the maximum of {MAX_INSTANCE_BUFFER_SIZE} bytes",
                 self.label
@@ -1303,7 +1201,7 @@ impl<T> StructuredBuffer<T> {
             let new_capacity = len
                 .next_power_of_two()
                 .min(MAX_INSTANCE_BUFFER_SIZE / element_size);
-            log::debug!(
+            yncorkit_base::log::debug!(
                 "Updating {} buffer size from {} to {}",
                 self.label,
                 self.capacity,
@@ -1415,7 +1313,7 @@ impl<T> PipelineState<T> {
     }
 
     pub(crate) fn ensure_range(&self, first_instance: u32, instance_count: u32) -> Result<()> {
-        anyhow::ensure!(
+        yncorkit_base::error::ensure!(
             first_instance as usize + instance_count as usize <= self.instances.capacity,
             "DirectX instance range exceeds the {} buffer",
             self.instances.label
@@ -1937,7 +1835,7 @@ fn report_live_objects(device: &ID3D11Device) -> Result<()> {
 pub(crate) const BUFFER_COUNT: usize = 3;
 
 pub(crate) mod shader_resources {
-    use anyhow::Result;
+    use yncorkit_base::error::Result;
 
     #[derive(Copy, Clone, Debug, Eq, PartialEq)]
     pub(crate) enum ShaderModule {
@@ -1995,7 +1893,7 @@ pub(crate) mod shader_resources {
             }
         };
         // The build script emits empty placeholders when it cannot run fxc.exe.
-        anyhow::ensure!(
+        yncorkit_base::error::ensure!(
             !bytes.is_empty(),
             "gpui_renderer_d3d11 was built without compiled shaders; see build.rs"
         );

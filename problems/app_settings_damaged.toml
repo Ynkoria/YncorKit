@@ -1,0 +1,69 @@
+[rule]
+channel = "Application"
+sources = ["Microsoft-Windows-AppModel-State"]
+event_ids = [10, 11, 12]
+days = 7
+min_count = 2
+status = "manual"
+priority = 7
+group_by = 0
+
+[text.en]
+title = "The settings of an app cannot be read or saved"
+description = "{subject}\nThe app may forget its settings or close right after it opens."
+steps = "In Settings > Apps > Installed apps, open Advanced options for the app and choose Repair. If that does not help, choose Reset, which deletes the data of the app."
+private = "A program"
+
+[text.tr]
+title = "Bir uygulamanın ayarları okunamıyor veya kaydedilemiyor"
+description = "{subject}\nUygulama ayarlarını unutabilir veya açılır açılmaz kapanabilir."
+steps = "Ayarlar > Uygulamalar > Yüklü uygulamalar bölümünde uygulamanın Gelişmiş seçeneklerini açıp Onar'ı seçin. İşe yaramazsa Sıfırla'yı seçin, bu işlem uygulamanın verilerini siler."
+private = "Bir program"
+
+[text.de]
+title = "Die Einstellungen einer App können nicht gelesen oder gespeichert werden"
+description = "{subject}\nDie App vergisst eventuell Einstellungen oder schließt sich sofort wieder."
+steps = "Öffnen Sie unter Einstellungen > Apps > Installierte Apps die erweiterten Optionen der App und wählen Sie Reparieren. Hilft das nicht, wählen Sie Zurücksetzen. Dabei werden die Daten der App gelöscht."
+private = "Ein Programm"
+
+[text.es]
+title = "No se pueden leer o guardar los ajustes de una aplicación"
+description = "{subject}\nLa aplicación puede olvidar sus ajustes o cerrarse nada más abrirse."
+steps = "En Configuración > Aplicaciones > Aplicaciones instaladas, abre las opciones avanzadas de la aplicación y elige Reparar. Si no ayuda, elige Restablecer, que borra los datos de la aplicación."
+private = "Un programa"
+
+[text.fr]
+title = "Les réglages d'une application ne peuvent pas être lus ou enregistrés"
+description = "{subject}\nL'application peut oublier ses réglages ou se fermer aussitôt ouverte."
+steps = "Dans Paramètres > Applications > Applications installées, ouvrez les options avancées de l'application et choisissez Réparer. Si cela ne suffit pas, choisissez Réinitialiser, ce qui efface les données de l'application."
+private = "Un programme"
+
+[text.ja]
+title = "アプリの設定を読み書きできません"
+description = "{subject}\nアプリの設定が消えたり、開いてすぐ閉じたりすることがあります。"
+steps = "設定 > アプリ > インストールされているアプリ でアプリの詳細オプションを開き、「修復」を選んでください。直らない場合は「リセット」を選びますが、アプリのデータは削除されます。"
+private = "プログラム"
+
+[text.ko]
+title = "앱 설정을 읽거나 저장할 수 없음"
+description = "{subject}\n앱이 설정을 잊거나 열자마자 닫힐 수 있습니다."
+steps = "설정 > 앱 > 설치된 앱에서 앱의 고급 옵션을 열고 복구를 선택하세요. 해결되지 않으면 초기화를 선택하세요. 이때 앱 데이터가 삭제됩니다."
+private = "프로그램"
+
+[text.pt]
+title = "Não é possível ler ou salvar as configurações de um aplicativo"
+description = "{subject}\nO aplicativo pode esquecer as configurações ou fechar logo ao abrir."
+steps = "Em Configurações > Aplicativos > Aplicativos instalados, abra as opções avançadas do aplicativo e escolha Reparar. Se não ajudar, escolha Redefinir, o que apaga os dados do aplicativo."
+private = "Um programa"
+
+[text.ru]
+title = "Не удаётся прочитать или сохранить настройки приложения"
+description = "{subject}\nПриложение может забывать настройки или сразу закрываться."
+steps = "В разделе Параметры > Приложения > Установленные приложения откройте дополнительные параметры приложения и выберите «Исправить». Если не поможет, выберите «Сброс», при этом данные приложения будут удалены."
+private = "Программа"
+
+[text.zh]
+title = "无法读取或保存某个应用的设置"
+description = "{subject}\n该应用可能会丢失设置或一打开就关闭。"
+steps = "在 设置 > 应用 > 安装的应用 中打开该应用的高级选项，选择“修复”。如果无效，请选择“重置”，这会删除该应用的数据。"
+private = "某个程序"

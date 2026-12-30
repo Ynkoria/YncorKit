@@ -1,14 +1,16 @@
+mod area;
 pub mod drag;
 mod picker;
-mod ruler;
+pub mod ruler;
 mod screenshot;
 pub mod shade;
 
 use crate::main_window::MainWindow;
 use crate::style::*;
 use gpui::*;
+use area::AreaCover;
 use picker::Picker;
-use ruler::Ruler;
+use ruler::{Ruler, RulerScreen};
 use screenshot::ScreenshotCover;
 use super::Tool;
 use super::control::native_window;
@@ -38,13 +40,29 @@ pub fn open(tool: Tool, main: &Entity<MainWindow>, cx: &mut App) {
                 });
             }
         }
+        Tool::VideoRecorder => {
+            open_area(main, false, cx);
+        }
         Tool::Ruler => {
-            let hint = text("wheel.ruler_hint");
-            let straight = main.read(cx).settings.tools.ruler_straight;
-            open_window(at, cx, move |window, cx| Ruler::new(hint, straight, window, cx));
+            let main = main.clone();
+            let screen = RulerScreen {
+                capture: screen::capture(at).ok(),
+                corner: screen::monitor(at).map_or([0, 0], |[left, top, ..]| [left, top]),
+                dots_per_inch: screen::dots_per_inch(at),
+            };
+            open_window(at, cx, move |window, cx| Ruler::new(screen, main, window, cx));
         }
         _ => {}
     }
+}
+
+pub fn open_area(main: &Entity<MainWindow>, returns: bool, cx: &mut App) {
+    let at = screen::pointer();
+    let (hint, main) = (main.read(cx).text("video.area_hint"), main.clone());
+    let corner = screen::monitor(at).map_or((0, 0), |[left, top, ..]| (left, top));
+    open_window(at, cx, move |window, cx| {
+        AreaCover::new(hint, corner, main, returns, window, cx)
+    });
 }
 
 fn capture(at: ScreenPoint, main: &Entity<MainWindow>, cx: &mut App) -> Option<screen::Capture> {

@@ -1,0 +1,59 @@
+[rule]
+channel = "Application"
+sources = ["Microsoft-Windows-Security-SPP"]
+event_ids = [8198]
+days = 7
+min_count = 1
+status = "manual"
+priority = 6
+contains_any = ["hr=0x8007267c", "0x8007267c", "hr=0xc004fc03", "0xc004fc03", "hr=0x80072f8f", "0x80072f8f", "hr=0xd0000272", "0xd0000272", "hr=0xc0000272", "0xc0000272", "hr=0xc004c012", "0xc004c012", "hr=0xc004c013", "0xc004c013", "hr=0xc004c014", "0xc004c014"]
+
+[text.en]
+title = "Windows could not reach the activation server"
+description = "The internet connection, a wrong clock or a short outage of the server can cause this."
+steps = "1. Check the internet connection. If you use a VPN or proxy, disconnect it and try again.\n2. In Settings > Time & language > Date & time, check the time zone and press Sync now.\n3. If the internet works, wait. Windows tries to activate again by itself."
+
+[text.tr]
+title = "Windows etkinleştirme sunucusuna ulaşamadı"
+description = "Buna internet bağlantısı, yanlış saat veya sunucudaki kısa bir kesinti neden olabilir."
+steps = "1. İnternet bağlantısını kontrol edin. VPN veya vekil sunucu kullanıyorsanız bağlantısını kesip yeniden deneyin.\n2. Ayarlar > Saat ve dil > Tarih ve saat bölümünde saat dilimini kontrol edip Şimdi eşitle'ye basın.\n3. İnternet çalışıyorsa bekleyin. Windows etkinleştirmeyi kendisi yeniden dener."
+
+[text.de]
+title = "Windows konnte den Aktivierungsserver nicht erreichen"
+description = "Ursache kann die Internetverbindung, eine falsche Uhrzeit oder ein kurzer Serverausfall sein."
+steps = "1. Prüfen Sie die Internetverbindung. Trennen Sie ein verwendetes VPN oder einen Proxy und versuchen Sie es erneut.\n2. Prüfen Sie unter Einstellungen > Zeit und Sprache > Datum und Uhrzeit die Zeitzone und wählen Sie Jetzt synchronisieren.\n3. Wenn das Internet funktioniert, warten Sie. Windows versucht die Aktivierung von selbst erneut."
+
+[text.es]
+title = "Windows no pudo conectar con el servidor de activación"
+description = "Puede deberse a la conexión a internet, a una hora incorrecta o a una breve caída del servidor."
+steps = "1. Comprueba la conexión a internet. Si usas una VPN o un proxy, desconéctalo y vuelve a intentarlo.\n2. En Configuración > Hora e idioma > Fecha y hora, comprueba la zona horaria y pulsa Sincronizar ahora.\n3. Si internet funciona, espera. Windows vuelve a intentar la activación por sí solo."
+
+[text.fr]
+title = "Windows n'a pas pu joindre le serveur d'activation"
+description = "La connexion Internet, une mauvaise heure ou une courte panne du serveur peuvent en être la cause."
+steps = "1. Vérifiez la connexion Internet. Si vous utilisez un VPN ou un proxy, déconnectez-le et réessayez.\n2. Dans Paramètres > Heure et langue > Date et heure, vérifiez le fuseau horaire et appuyez sur Synchroniser maintenant.\n3. Si Internet fonctionne, patientez. Windows réessaie l'activation tout seul."
+
+[text.ja]
+title = "Windows がライセンス認証サーバーに接続できませんでした"
+description = "インターネット接続、時刻のずれ、またはサーバーの一時的な停止が原因と考えられます。"
+steps = "1. インターネット接続を確認してください。VPN やプロキシを使っている場合は、切断してからもう一度試してください。\n2. 設定 > 時刻と言語 > 日付と時刻 でタイム ゾーンを確認し、「今すぐ同期」を押してください。\n3. インターネットにつながっている場合は、しばらくお待ちください。Windows が自動でもう一度認証を試みます。"
+
+[text.ko]
+title = "Windows가 정품 인증 서버에 연결하지 못했습니다"
+description = "인터넷 연결, 잘못된 시계 또는 서버의 일시적인 장애가 원인일 수 있습니다."
+steps = "1. 인터넷 연결을 확인하세요. VPN이나 프록시를 사용 중이면 연결을 끊고 다시 시도하세요.\n2. 설정 > 시간 및 언어 > 날짜 및 시간에서 표준 시간대를 확인하고 지금 동기화를 누르세요.\n3. 인터넷이 되면 기다리세요. Windows가 스스로 다시 정품 인증을 시도합니다."
+
+[text.pt]
+title = "O Windows não conseguiu acessar o servidor de ativação"
+description = "A conexão com a internet, um relógio errado ou uma breve falha do servidor podem causar isso."
+steps = "1. Verifique a conexão com a internet. Se usa VPN ou proxy, desconecte e tente de novo.\n2. Em Configurações > Hora e idioma > Data e hora, confira o fuso horário e clique em Sincronizar agora.\n3. Se a internet funciona, aguarde. O Windows tenta ativar de novo sozinho."
+
+[text.ru]
+title = "Windows не удалось связаться с сервером активации"
+description = "Причиной может быть подключение к интернету, неверное время или кратковременный сбой сервера."
+steps = "1. Проверьте подключение к интернету. Если используете VPN или прокси, отключите их и повторите попытку.\n2. В разделе Параметры > Время и язык > Дата и время проверьте часовой пояс и нажмите «Синхронизировать».\n3. Если интернет работает, подождите. Windows сама повторит активацию."
+
+[text.zh]
+title = "Windows 无法连接激活服务器"
+description = "原因可能是网络连接、时间不正确或服务器短暂中断。"
+steps = "1. 请检查网络连接。如果使用了 VPN 或代理，请断开后重试。\n2. 在 设置 > 时间和语言 > 日期和时间 中检查时区，然后点击“立即同步”。\n3. 如果网络正常，请等待。Windows 会自动再次尝试激活。"

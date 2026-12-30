@@ -46,13 +46,11 @@ group = "suggestion"
 name = "browser_cookies"
 place = "browser_cookies"
 group = "caution"
-risk = "medium"
 
 [[category]]
 name = "crash_reports"
 place = "crash_reports"
 group = "caution"
-risk = "low"
 
 [[category]]
 name = "large_files"

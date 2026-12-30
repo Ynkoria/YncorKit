@@ -1,8 +1,12 @@
 use std::fs;
 use std::io::{Write, self};
 use std::path::Path;
+use std::sync::{Mutex, PoisonError};
+
+static TURN: Mutex<()> = Mutex::new(());
 
 pub fn write(path: &Path, content: &str) -> io::Result<()> {
+    let _turn = TURN.lock().unwrap_or_else(PoisonError::into_inner);
     if let Some(folder) = path.parent() {
         fs::create_dir_all(folder)?;
     }

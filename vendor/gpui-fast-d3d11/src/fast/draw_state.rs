@@ -1,4 +1,5 @@
 // Modified by Longbridge for gpui-fast.
+// Modified by YNCOR for YncorKit.
 //! Device context state set only when it changes.
 //!
 //! Upstream sets the vertex and pixel shaders, the blend state, the topology,
@@ -14,7 +15,7 @@
 //! rasterization (`direct_write.rs`) sets its own shaders and state on the
 //! same context between frames.
 
-use anyhow::Result;
+use yncorkit_base::error::Result;
 use windows::Win32::Graphics::{
     Direct3D::D3D_PRIMITIVE_TOPOLOGY,
     Direct3D11::{

@@ -1,0 +1,74 @@
+[rule]
+channel = "Microsoft-Windows-AppXDeploymentServer/Operational"
+sources = ["Microsoft-Windows-AppXDeployment-Server"]
+event_ids = [401, 404]
+days = 7
+min_count = 1
+status = "manual"
+priority = 6
+contains_any = ["0x80073cf5", "0x80073d1c"]
+group_by = 1
+
+[rule.resolved_by]
+event_id = 400
+index = 1
+
+[text.en]
+title = "An app could not be downloaded"
+description = "{subject}\nThe connection failed while Windows was downloading or checking the app."
+steps = "1. Check the internet connection. If you use a VPN or proxy, disconnect it and try again.\n2. Install or update the app again from where you got it, for example Microsoft Store or the website of its maker."
+private = "An app"
+
+[text.tr]
+title = "Bir uygulama indirilemedi"
+description = "{subject}\nWindows uygulamayı indirirken veya denetlerken bağlantı kesildi."
+steps = "1. İnternet bağlantısını kontrol edin. VPN veya vekil sunucu kullanıyorsanız bağlantısını kesip yeniden deneyin.\n2. Uygulamayı aldığınız yerden, örneğin Microsoft Store'dan veya üreticisinin sitesinden yeniden kurun ya da güncelleyin."
+private = "Bir uygulama"
+
+[text.de]
+title = "Eine App konnte nicht heruntergeladen werden"
+description = "{subject}\nDie Verbindung brach ab, während Windows die App herunterlud oder prüfte."
+steps = "1. Prüfen Sie die Internetverbindung. Trennen Sie ein verwendetes VPN oder einen Proxy und versuchen Sie es erneut.\n2. Installieren oder aktualisieren Sie die App erneut dort, woher Sie sie haben, zum Beispiel über den Microsoft Store oder die Website des Herstellers."
+private = "Eine App"
+
+[text.es]
+title = "No se pudo descargar una aplicación"
+description = "{subject}\nLa conexión falló mientras Windows descargaba o comprobaba la aplicación."
+steps = "1. Comprueba la conexión a internet. Si usas una VPN o un proxy, desconéctalo y vuelve a intentarlo.\n2. Vuelve a instalar o actualizar la aplicación desde donde la obtuviste, por ejemplo Microsoft Store o el sitio de su fabricante."
+private = "Una aplicación"
+
+[text.fr]
+title = "Une application n'a pas pu être téléchargée"
+description = "{subject}\nLa connexion a échoué pendant que Windows téléchargeait ou vérifiait l'application."
+steps = "1. Vérifiez la connexion Internet. Si vous utilisez un VPN ou un proxy, déconnectez-le et réessayez.\n2. Réinstallez ou mettez à jour l'application depuis sa source, par exemple le Microsoft Store ou le site de son éditeur."
+private = "Une application"
+
+[text.ja]
+title = "アプリをダウンロードできませんでした"
+description = "{subject}\nWindows がアプリをダウンロードまたは確認している間に接続が失敗しました。"
+steps = "1. インターネット接続を確認してください。VPN やプロキシを使っている場合は、切断してからもう一度試してください。\n2. Microsoft Store や開発元のサイトなど、アプリの入手元からもう一度インストールまたは更新してください。"
+private = "アプリ"
+
+[text.ko]
+title = "앱을 다운로드하지 못했습니다"
+description = "{subject}\nWindows가 앱을 다운로드하거나 확인하는 동안 연결이 실패했습니다."
+steps = "1. 인터넷 연결을 확인하세요. VPN이나 프록시를 사용 중이면 연결을 끊고 다시 시도하세요.\n2. Microsoft Store나 제작사 웹사이트 등 앱을 받은 곳에서 앱을 다시 설치하거나 업데이트하세요."
+private = "앱"
+
+[text.pt]
+title = "Não foi possível baixar um aplicativo"
+description = "{subject}\nA conexão falhou enquanto o Windows baixava ou verificava o aplicativo."
+steps = "1. Verifique a conexão com a internet. Se usa VPN ou proxy, desconecte e tente de novo.\n2. Instale ou atualize o aplicativo novamente de onde você o obteve, por exemplo a Microsoft Store ou o site do fabricante."
+private = "Um aplicativo"
+
+[text.ru]
+title = "Не удалось скачать приложение"
+description = "{subject}\nСоединение прервалось, пока Windows скачивала или проверяла приложение."
+steps = "1. Проверьте подключение к интернету. Если используете VPN или прокси, отключите их и повторите попытку.\n2. Снова установите или обновите приложение оттуда, где вы его взяли, например из Microsoft Store или с сайта разработчика."
+private = "Приложение"
+
+[text.zh]
+title = "无法下载某个应用"
+description = "{subject}\nWindows 下载或检查该应用时连接失败。"
+steps = "1. 请检查网络连接。如果使用了 VPN 或代理，请断开后重试。\n2. 从获取该应用的地方重新安装或更新，例如 Microsoft Store 或开发商网站。"
+private = "某个应用"

@@ -1,0 +1,60 @@
+[rule]
+channel = "System"
+sources = ["Service Control Manager"]
+event_ids = [7000, 7009, 7023, 7031, 7034]
+days = 7
+min_count = 1
+status = "manual"
+priority = 3
+contains_any = ["Audiosrv", "AudioEndpointBuilder"]
+check_service = true
+
+[text.en]
+title = "The sound service is not running"
+description = "Windows cannot play or record sound without this service. Its name is Windows Audio."
+steps = "1. Restart the computer.\n2. If it is still not running, search for Services in the Start menu, right-click the service and choose Start.\n3. Install the latest driver from the website of the computer or device manufacturer."
+
+[text.tr]
+title = "Ses servisi çalışmıyor"
+description = "Windows bu servis olmadan ses çalamaz ve kaydedemez. Servisin adı Windows Ses'tir."
+steps = "1. Bilgisayarı yeniden başlatın.\n2. Hâlâ çalışmıyorsa Başlat menüsünde Hizmetler'i aratın, servise sağ tıklayıp Başlat'ı seçin.\n3. Bilgisayarın veya aygıtın üreticisinin sitesinden en yeni sürücüyü yükleyin."
+
+[text.de]
+title = "Der Audiodienst läuft nicht"
+description = "Ohne diesen Dienst kann Windows keinen Ton wiedergeben oder aufnehmen. Er heißt Windows-Audio."
+steps = "1. Starten Sie den Computer neu.\n2. Läuft der Dienst weiterhin nicht, suchen Sie im Startmenü nach Dienste, klicken Sie mit der rechten Maustaste darauf und wählen Sie Starten.\n3. Installieren Sie den neuesten Treiber von der Website des Computer- oder Geräteherstellers."
+
+[text.es]
+title = "El servicio de audio no está en ejecución"
+description = "Sin este servicio Windows no puede reproducir ni grabar sonido. Se llama Audio de Windows."
+steps = "1. Reinicia el equipo.\n2. Si sigue sin funcionar, busca Servicios en el menú Inicio, haz clic derecho en el servicio y elige Iniciar.\n3. Instala el controlador más reciente desde el sitio web del fabricante del equipo o del dispositivo."
+
+[text.fr]
+title = "Le service audio ne fonctionne pas"
+description = "Sans ce service, Windows ne peut ni lire ni enregistrer de son. Il s'appelle Audio Windows."
+steps = "1. Redémarrez l'ordinateur.\n2. S'il ne fonctionne toujours pas, cherchez Services dans le menu Démarrer, faites un clic droit sur le service et choisissez Démarrer.\n3. Installez le dernier pilote depuis le site du fabricant de l'ordinateur ou du périphérique."
+
+[text.ja]
+title = "オーディオ サービスが動いていません"
+description = "このサービスがないと、Windows は音の再生や録音ができません。サービス名は Windows Audio です。"
+steps = "1. パソコンを再起動してください。\n2. まだ動いていない場合は、スタート メニューで「サービス」を検索し、該当するサービスを右クリックして「開始」を選んでください。\n3. パソコンまたは機器のメーカーのサイトから最新のドライバーをインストールしてください。"
+
+[text.ko]
+title = "오디오 서비스가 실행되지 않음"
+description = "이 서비스가 없으면 Windows에서 소리를 재생하거나 녹음할 수 없습니다. 이름은 Windows Audio입니다."
+steps = "1. 컴퓨터를 다시 시작하세요.\n2. 여전히 실행되지 않으면 시작 메뉴에서 서비스를 검색하고 해당 서비스를 마우스 오른쪽 단추로 클릭하여 시작을 선택하세요.\n3. 컴퓨터 또는 장치 제조업체 웹사이트에서 최신 드라이버를 설치하세요."
+
+[text.pt]
+title = "O serviço de áudio não está em execução"
+description = "Sem este serviço o Windows não reproduz nem grava som. O nome dele é Áudio do Windows."
+steps = "1. Reinicie o computador.\n2. Se ainda não estiver em execução, procure Serviços no menu Iniciar, clique com o botão direito no serviço e escolha Iniciar.\n3. Instale o driver mais recente do site do fabricante do computador ou do dispositivo."
+
+[text.ru]
+title = "Служба звука не работает"
+description = "Без этой службы Windows не воспроизводит и не записывает звук. Она называется Windows Audio."
+steps = "1. Перезагрузите компьютер.\n2. Если служба всё ещё не работает, найдите в меню «Пуск» «Службы», щёлкните службу правой кнопкой и выберите «Запустить».\n3. Установите новейший драйвер с сайта производителя компьютера или устройства."
+
+[text.zh]
+title = "音频服务未运行"
+description = "没有此服务，Windows 无法播放或录制声音。服务名称是 Windows Audio。"
+steps = "1. 请重启电脑。\n2. 如果仍未运行，请在“开始”菜单中搜索“服务”，右键单击该服务并选择“启动”。\n3. 请从电脑或设备制造商的网站安装最新的驱动程序。"

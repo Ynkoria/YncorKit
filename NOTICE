@@ -1,8 +1,8 @@
 YncorKit
 Copyright 2026 YNCOR. See LICENSE.
 
-This product includes a modified copy of gpui-fast-d3d11, licensed under the
-Apache License, Version 2.0 (vendor/gpui-fast-d3d11, see LICENSE and CHANGES.md
-there).
+This product includes modified copies of gpui-fast and the gpui libraries it is
+made of, licensed under the Apache License, Version 2.0 (folders in vendor, see
+the license and CHANGES.md in each).
 
 The licenses of all libraries in the program are in THIRD-PARTY-LICENSES.txt.

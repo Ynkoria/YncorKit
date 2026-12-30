@@ -1,0 +1,63 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-Kernel-Power"]
+event_ids = [41]
+days = 30
+min_count = 1
+status = "manual"
+priority = 1
+
+[rule.data]
+index = 0
+values = ["35", "36", "119", "122", "123", "237"]
+equals = true
+
+[text.en]
+title = "Blue screen: disk problem"
+description = "Windows could not read data it needs from the disk. The disk, its cable or the file system may be damaged."
+steps = "1. Copy your important files to another disk first.\n2. In File Explorer, right-click the drive and choose Properties > Tools > Check.\n3. Shut down the computer, unplug it and check that the disk and its cable are firmly in place.\n4. Install all updates in Settings > Windows Update.\n5. If it happens again, have the disk replaced."
+
+[text.tr]
+title = "Mavi ekran: disk sorunu"
+description = "Windows gerekli verileri diskten okuyamadı. Disk, kablosu veya dosya sistemi hasarlı olabilir."
+steps = "1. Önce önemli dosyalarınızı başka bir diske kopyalayın.\n2. Dosya Gezgini'nde sürücüye sağ tıklayıp Özellikler > Araçlar > Denetle'yi seçin.\n3. Bilgisayarı kapatıp fişini çekin, diskin ve kablosunun yerine tam oturduğunu kontrol edin.\n4. Ayarlar > Windows Update bölümündeki tüm güncellemeleri yükleyin.\n5. Tekrarlarsa diski değiştirin."
+
+[text.de]
+title = "Bluescreen: Datenträgerproblem"
+description = "Windows konnte benötigte Daten nicht vom Datenträger lesen. Datenträger, Kabel oder Dateisystem können beschädigt sein."
+steps = "1. Kopieren Sie zuerst Ihre wichtigen Dateien auf einen anderen Datenträger.\n2. Klicken Sie im Explorer mit der rechten Maustaste auf das Laufwerk und wählen Sie Eigenschaften > Tools > Prüfen.\n3. Fahren Sie den Computer herunter, ziehen Sie den Netzstecker und prüfen Sie, ob Datenträger und Kabel fest sitzen.\n4. Installieren Sie alle Updates unter Einstellungen > Windows Update.\n5. Tritt es erneut auf, lassen Sie den Datenträger austauschen."
+
+[text.es]
+title = "Pantalla azul: problema de disco"
+description = "Windows no pudo leer del disco los datos que necesita. El disco, su cable o el sistema de archivos pueden estar dañados."
+steps = "1. Primero copia tus archivos importantes a otro disco.\n2. En el Explorador de archivos, haz clic derecho en la unidad y elige Propiedades > Herramientas > Comprobar.\n3. Apaga y desenchufa el equipo y comprueba que el disco y su cable estén bien conectados.\n4. Instala todas las actualizaciones en Configuración > Windows Update.\n5. Si vuelve a ocurrir, cambia el disco."
+
+[text.fr]
+title = "Écran bleu : problème de disque"
+description = "Windows n'a pas pu lire sur le disque des données nécessaires. Le disque, son câble ou le système de fichiers sont peut-être endommagés."
+steps = "1. Copiez d'abord vos fichiers importants sur un autre disque.\n2. Dans l'Explorateur, faites un clic droit sur le lecteur et choisissez Propriétés > Outils > Vérifier.\n3. Éteignez et débranchez l'ordinateur, puis vérifiez que le disque et son câble sont bien en place.\n4. Installez toutes les mises à jour dans Paramètres > Windows Update.\n5. Si cela se reproduit, faites remplacer le disque."
+
+[text.ja]
+title = "ブルースクリーン: ディスクの問題"
+description = "Windows が必要なデータをディスクから読み取れませんでした。ディスク、ケーブル、またはファイル システムが壊れている可能性があります。"
+steps = "1. まず大切なファイルを別のディスクにコピーしてください。\n2. エクスプローラーでドライブを右クリックし、プロパティ > ツール > チェック を選んでください。\n3. パソコンの電源を切ってコンセントを抜き、ディスクとケーブルがしっかり接続されているか確認してください。\n4. 設定 > Windows Update ですべての更新プログラムをインストールしてください。\n5. 再発する場合は、ディスクを交換してください。"
+
+[text.ko]
+title = "블루 스크린: 디스크 문제"
+description = "Windows가 필요한 데이터를 디스크에서 읽지 못했습니다. 디스크, 케이블 또는 파일 시스템이 손상되었을 수 있습니다."
+steps = "1. 먼저 중요한 파일을 다른 디스크에 복사하세요.\n2. 파일 탐색기에서 드라이브를 마우스 오른쪽 단추로 클릭하고 속성 > 도구 > 검사를 선택하세요.\n3. 컴퓨터를 끄고 전원 코드를 뽑은 다음 디스크와 케이블이 제대로 연결되어 있는지 확인하세요.\n4. 설정 > Windows 업데이트에서 모든 업데이트를 설치하세요.\n5. 다시 발생하면 디스크를 교체하세요."
+
+[text.pt]
+title = "Tela azul: problema de disco"
+description = "O Windows não conseguiu ler dados necessários do disco. O disco, o cabo ou o sistema de arquivos podem estar danificados."
+steps = "1. Primeiro copie seus arquivos importantes para outro disco.\n2. No Explorador de Arquivos, clique com o botão direito na unidade e escolha Propriedades > Ferramentas > Verificar.\n3. Desligue o computador da tomada e verifique se o disco e o cabo estão bem encaixados.\n4. Instale todas as atualizações em Configurações > Windows Update.\n5. Se acontecer de novo, troque o disco."
+
+[text.ru]
+title = "Синий экран: проблема с диском"
+description = "Windows не смогла прочитать нужные данные с диска. Возможно, повреждены диск, кабель или файловая система."
+steps = "1. Сначала скопируйте важные файлы на другой диск.\n2. В Проводнике щёлкните диск правой кнопкой и выберите Свойства > Сервис > Проверить.\n3. Выключите компьютер, отсоедините его от сети и проверьте, плотно ли подключены диск и кабель.\n4. Установите все обновления: Параметры > Центр обновления Windows.\n5. Если это повторится, замените диск."
+
+[text.zh]
+title = "蓝屏：磁盘问题"
+description = "Windows 无法从磁盘读取所需数据。磁盘、数据线或文件系统可能已损坏。"
+steps = "1. 请先将重要文件复制到其他磁盘。\n2. 在文件资源管理器中右键单击该驱动器，选择 属性 > 工具 > 检查。\n3. 请关闭电脑并拔下电源，检查磁盘及其数据线是否连接牢固。\n4. 请在 设置 > Windows 更新 中安装所有更新。\n5. 如果再次出现，请更换磁盘。"

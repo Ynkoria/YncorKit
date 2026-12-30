@@ -1,0 +1,58 @@
+[rule]
+channel = "Application"
+sources = ["MsiInstaller"]
+event_ids = [11303, 11321, 11730, 11925]
+days = 7
+min_count = 1
+status = "manual"
+priority = 7
+
+[text.en]
+title = "A program could not be installed or removed without administrator permission"
+description = "The installer was not allowed to change a folder, a file or a setting that belongs to all users."
+steps = "Sign in with an administrator account. Right-click the installer and choose Run as administrator, or remove the program in Settings > Apps."
+
+[text.tr]
+title = "Bir program yönetici izni olmadığı için kurulamadı veya kaldırılamadı"
+description = "Kurulum programının bir klasörü, bir dosyayı veya bütün kullanıcılara ait bir ayarı değiştirmesine izin verilmedi."
+steps = "Yönetici hesabıyla oturum açın. Kurulum dosyasına sağ tıklayıp Yönetici olarak çalıştır'ı seçin veya programı Ayarlar > Uygulamalar bölümünden kaldırın."
+
+[text.de]
+title = "Ein Programm konnte ohne Administratorrechte nicht installiert oder entfernt werden"
+description = "Das Installationsprogramm durfte einen Ordner, eine Datei oder eine Einstellung für alle Benutzer nicht ändern."
+steps = "Melden Sie sich mit einem Administratorkonto an. Klicken Sie mit der rechten Maustaste auf das Installationsprogramm und wählen Sie Als Administrator ausführen, oder entfernen Sie das Programm unter Einstellungen > Apps."
+
+[text.es]
+title = "No se pudo instalar o quitar un programa sin permiso de administrador"
+description = "El instalador no tenía permiso para cambiar una carpeta, un archivo o un ajuste de todos los usuarios."
+steps = "Inicia sesión con una cuenta de administrador. Haz clic derecho en el instalador y elige Ejecutar como administrador, o quita el programa en Configuración > Aplicaciones."
+
+[text.fr]
+title = "Un programme n'a pas pu être installé ou supprimé sans autorisation d'administrateur"
+description = "Le programme d'installation n'avait pas le droit de modifier un dossier, un fichier ou un réglage commun à tous les utilisateurs."
+steps = "Connectez-vous avec un compte administrateur. Faites un clic droit sur le programme d'installation et choisissez Exécuter en tant qu'administrateur, ou supprimez le programme dans Paramètres > Applications."
+
+[text.ja]
+title = "管理者の許可がないため、プログラムをインストールまたは削除できませんでした"
+description = "インストーラーに、フォルダー、ファイル、または全ユーザー共通の設定を変更する許可がありませんでした。"
+steps = "管理者アカウントでサインインしてください。インストーラーを右クリックして [管理者として実行] を選ぶか、[設定] > [アプリ] からプログラムを削除してください。"
+
+[text.ko]
+title = "관리자 권한이 없어 프로그램을 설치하거나 제거하지 못했습니다"
+description = "설치 프로그램이 폴더나 파일 또는 모든 사용자의 설정을 바꿀 권한이 없었습니다."
+steps = "관리자 계정으로 로그인하세요. 설치 파일을 마우스 오른쪽 단추로 클릭해 관리자 권한으로 실행을 선택하거나 설정 > 앱에서 프로그램을 제거하세요."
+
+[text.pt]
+title = "Um programa não pôde ser instalado ou removido sem permissão de administrador"
+description = "O instalador não tinha permissão para alterar uma pasta, um arquivo ou uma configuração de todos os usuários."
+steps = "Entre com uma conta de administrador. Clique com o botão direito no instalador e escolha Executar como administrador, ou remova o programa em Configurações > Aplicativos."
+
+[text.ru]
+title = "Программу не удалось установить или удалить без прав администратора"
+description = "Установщику не разрешили изменить папку, файл или настройку, общую для всех пользователей."
+steps = "Войдите с учётной записью администратора. Щёлкните установщик правой кнопкой мыши и выберите Запуск от имени администратора или удалите программу в разделе Параметры > Приложения."
+
+[text.zh]
+title = "由于没有管理员权限，某个程序无法安装或卸载"
+description = "安装程序无权更改某个文件夹、文件或所有用户共用的设置。"
+steps = "使用管理员帐户登录。右键单击安装程序并选择“以管理员身份运行”，或在“设置”>“应用”中卸载该程序。"

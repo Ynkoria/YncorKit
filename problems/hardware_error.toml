@@ -1,0 +1,57 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-WHEA-Logger"]
+days = 30
+min_count = 2
+status = "manual"
+priority = 2
+
+[text.en]
+title = "Hardware error reported"
+description = "The processor, memory or another part reported errors more than once."
+steps = "1. If you use overclocking, turn it off.\n2. If it continues, contact the computer's manufacturer."
+
+[text.tr]
+title = "Donanım hatası bildirildi"
+description = "İşlemci, bellek veya başka bir donanım birden çok kez hata bildirdi."
+steps = "1. Hız aşırtma kullanıyorsanız kapatın.\n2. Sürerse bilgisayarın üreticisinden destek alın."
+
+[text.de]
+title = "Hardwarefehler gemeldet"
+description = "Prozessor, Arbeitsspeicher oder ein anderes Bauteil hat mehrmals Fehler gemeldet."
+steps = "1. Falls Sie übertakten, schalten Sie es aus.\n2. Bleibt der Fehler, wenden Sie sich an den Hersteller des Computers."
+
+[text.es]
+title = "Error de hardware notificado"
+description = "El procesador, la memoria u otra pieza notificó errores más de una vez."
+steps = "1. Si usas overclocking, desactívalo.\n2. Si continúa, contacta con el fabricante del equipo."
+
+[text.fr]
+title = "Erreur matérielle signalée"
+description = "Le processeur, la mémoire ou une autre pièce a signalé des erreurs plusieurs fois."
+steps = "1. Si vous utilisez l'overclocking, désactivez-le.\n2. Si cela continue, contactez le fabricant de l'ordinateur."
+
+[text.ja]
+title = "ハードウェアエラーが報告されました"
+description = "プロセッサ、メモリなどの部品が複数回エラーを報告しました。"
+steps = "1. オーバークロックをしている場合は解除してください。\n2. 続く場合は、パソコンのメーカーに問い合わせてください。"
+
+[text.ko]
+title = "하드웨어 오류가 보고됨"
+description = "프로세서, 메모리 또는 다른 부품이 두 번 이상 오류를 보고했습니다."
+steps = "1. 오버클러킹을 사용한다면 끄세요.\n2. 계속되면 컴퓨터 제조사에 문의하세요."
+
+[text.pt]
+title = "Erro de hardware informado"
+description = "O processador, a memória ou outra peça informou erros mais de uma vez."
+steps = "1. Se você usa overclocking, desligue-o.\n2. Se continuar, fale com o fabricante do computador."
+
+[text.ru]
+title = "Сообщение об ошибке оборудования"
+description = "Процессор, память или другая деталь сообщали об ошибках больше одного раза."
+steps = "1. Если вы используете разгон, отключите его.\n2. Если ошибки продолжаются, обратитесь к производителю компьютера."
+
+[text.zh]
+title = "报告了硬件错误"
+description = "处理器、内存或其他部件多次报告错误。"
+steps = "1. 如果您在使用超频，请将其关闭。\n2. 如果问题仍然存在，请联系电脑厂商。"

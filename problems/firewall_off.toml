@@ -1,0 +1,49 @@
+[text.en]
+title = "The firewall is off"
+description = "Other devices on the network can reach this computer more easily. Turn it on in Windows Security > Firewall & network protection."
+steps = "Open Windows Security and follow the suggestion it shows."
+
+[text.tr]
+title = "Güvenlik duvarı kapalı"
+description = "Ağdaki diğer aygıtlar bu bilgisayara daha kolay ulaşabilir. Windows Güvenliği > Güvenlik duvarı ve ağ koruması bölümünden açın."
+steps = "Windows Güvenliği'ni açıp gösterdiği öneriyi uygulayın."
+
+[text.de]
+title = "Die Firewall ist ausgeschaltet"
+description = "Andere Geräte im Netzwerk erreichen diesen Computer leichter. Schalten Sie sie unter Windows-Sicherheit > Firewall- & Netzwerkschutz ein."
+steps = "Öffnen Sie Windows-Sicherheit und folgen Sie der angezeigten Empfehlung."
+
+[text.es]
+title = "El firewall está desactivado"
+description = "Otros dispositivos de la red pueden acceder más fácilmente a este equipo. Actívalo en Seguridad de Windows > Firewall y protección de red."
+steps = "Abre Seguridad de Windows y sigue la recomendación que muestra."
+
+[text.fr]
+title = "Le pare-feu est désactivé"
+description = "D'autres appareils du réseau accèdent plus facilement à cet ordinateur. Activez-le dans Sécurité Windows > Pare-feu et protection du réseau."
+steps = "Ouvrez Sécurité Windows et suivez la recommandation affichée."
+
+[text.ja]
+title = "ファイアウォールが無効です"
+description = "ネットワーク上の他の機器から接続されやすくなっています。Windows セキュリティ > ファイアウォールとネットワーク保護 で有効にしてください。"
+steps = "Windows セキュリティを開き、表示される提案に従ってください。"
+
+[text.ko]
+title = "방화벽이 꺼져 있음"
+description = "네트워크의 다른 장치가 이 컴퓨터에 더 쉽게 접근할 수 있습니다. Windows 보안 > 방화벽 및 네트워크 보호에서 켜세요."
+steps = "Windows 보안을 열고 표시되는 권장 사항을 따르세요."
+
+[text.pt]
+title = "O firewall está desligado"
+description = "Outros dispositivos da rede acessam este computador com mais facilidade. Ligue em Segurança do Windows > Firewall e proteção de rede."
+steps = "Abra a Segurança do Windows e siga a recomendação exibida."
+
+[text.ru]
+title = "Брандмауэр отключён"
+description = "Другим устройствам в сети проще добраться до этого компьютера. Включите его: Безопасность Windows > Брандмауэр и защита сети."
+steps = "Откройте Безопасность Windows и выполните предложенную рекомендацию."
+
+[text.zh]
+title = "防火墙已关闭"
+description = "网络中的其他设备更容易访问这台电脑。请在 Windows 安全中心 > 防火墙和网络保护 中开启。"
+steps = "请打开 Windows 安全中心，按照显示的建议操作。"

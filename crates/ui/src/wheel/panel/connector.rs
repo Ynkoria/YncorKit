@@ -114,7 +114,7 @@ mod tests {
     #[test]
     fn the_line_never_crosses_the_wheel() {
         for count in [4, 6, 8] {
-            let shape = Shape { count, radius: 190. };
+            let shape = Shape { count, radius: 190., center: 1. };
             for (slice, target) in (0..count).flat_map(|slice| [(slice, 460.), (slice, -40.)]) {
                 let line = rounded(&route(shape, slice, (212., 250.), (target, 94.)));
                 for spot in &line {

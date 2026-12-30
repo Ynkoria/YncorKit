@@ -1,0 +1,58 @@
+[rule]
+channel = "Application"
+sources = ["Microsoft-Windows-RestartManager"]
+event_ids = [10006, 10007, 10009, 10010]
+days = 7
+min_count = 1
+status = "unknown"
+priority = 9
+
+[text.en]
+title = "An installer could not close or reopen a program"
+description = "No reliable source confirms that this record is harmless, and no certain solution is known."
+steps = "If you don't notice a problem, you don't need to do anything."
+
+[text.tr]
+title = "Bir kurulum, bir programı kapatamadı veya yeniden açamadı"
+description = "Güvenilir bir kaynak bu kaydın zararsız olduğunu doğrulamıyor, kesin bir çözümü de bilinmiyor."
+steps = "Bilgisayarınızda bir sorun fark etmiyorsanız bir şey yapmanız gerekmez."
+
+[text.de]
+title = "Ein Installationsprogramm konnte ein Programm nicht schließen oder wieder öffnen"
+description = "Keine verlässliche Quelle bestätigt, dass dieser Eintrag harmlos ist, und eine sichere Lösung ist nicht bekannt."
+steps = "Wenn Sie kein Problem bemerken, müssen Sie nichts tun."
+
+[text.es]
+title = "Un instalador no pudo cerrar o reabrir un programa"
+description = "Ninguna fuente fiable confirma que este registro sea inofensivo y no se conoce una solución segura."
+steps = "Si no notas ningún problema, no tienes que hacer nada."
+
+[text.fr]
+title = "Un installateur n'a pas pu fermer ou rouvrir un programme"
+description = "Aucune source fiable ne confirme que cette entrée est sans danger, et aucune solution sûre n'est connue."
+steps = "Si vous ne remarquez aucun problème, vous n'avez rien à faire."
+
+[text.ja]
+title = "インストーラーがプログラムを終了または再起動できませんでした"
+description = "この記録が無害だと確認できる信頼できる情報源はなく、確実な解決方法もわかっていません。"
+steps = "困っていることがなければ、対応は不要です。"
+
+[text.ko]
+title = "설치 프로그램이 프로그램을 닫거나 다시 열지 못함"
+description = "이 기록이 해롭지 않다고 확인해 주는 믿을 만한 출처가 없고 확실한 해결 방법도 알려져 있지 않습니다."
+steps = "문제가 느껴지지 않으면 아무것도 하지 않아도 됩니다."
+
+[text.pt]
+title = "Um instalador não conseguiu fechar ou reabrir um programa"
+description = "Nenhuma fonte confiável confirma que este registro é inofensivo, e não se conhece uma solução certa."
+steps = "Se você não notar nenhum problema, não precisa fazer nada."
+
+[text.ru]
+title = "Установщик не смог закрыть или снова открыть программу"
+description = "Ни один надёжный источник не подтверждает, что эта запись безвредна, и точное решение неизвестно."
+steps = "Если вы не замечаете проблем, ничего делать не нужно."
+
+[text.zh]
+title = "安装程序无法关闭或重新打开某个程序"
+description = "没有可靠来源确认此记录无害，也没有已知的确定解决方法。"
+steps = "如果您没有遇到问题，则无需处理。"

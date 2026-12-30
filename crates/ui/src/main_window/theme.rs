@@ -18,6 +18,7 @@ pub struct ThemeEditor {
     pub draft: Theme,
     pub fonts: Option<Vec<&'static str>>,
     pub copied: Option<&'static str>,
+    _copied: Option<Task<()>>,
     pub shows_chooser: bool,
     pub accent: Entity<ColorChooser>,
     pub custom: Entity<ColorChooser>,
@@ -50,6 +51,7 @@ impl ThemeEditor {
             draft: saved.clone(),
             fonts: None,
             copied: None,
+            _copied: None,
             shows_chooser: true,
             accent,
             custom,
@@ -64,6 +66,12 @@ impl MainWindow {
         change(&mut self.theme.draft);
         self.wheel.just_saved = false;
         self.show_theme(cx);
+    }
+
+    pub fn change_saved_theme(&mut self, change: &dyn Fn(&mut Theme), cx: &mut Context<Self>) {
+        change(&mut self.settings.theme);
+        self.save_settings(cx);
+        self.change_theme(change, cx);
     }
 
     fn show_theme(&self, cx: &mut Context<Self>) {
@@ -110,14 +118,13 @@ impl MainWindow {
     pub fn copy_color(&mut self, name: &'static str, text: String, cx: &mut Context<Self>) {
         cx.write_to_clipboard(ClipboardItem::new_string(text));
         self.theme.copied = Some(name);
-        cx.spawn(async move |this, cx| {
+        self.theme._copied = Some(cx.spawn(async move |this, cx| {
             cx.background_executor().timer(COPIED_TIME).await;
             let _ = this.update(cx, |this, cx| {
                 this.theme.copied = None;
                 cx.notify();
             });
-        })
-        .detach();
+        }));
         cx.notify();
     }
 

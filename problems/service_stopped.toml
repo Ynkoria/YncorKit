@@ -1,0 +1,69 @@
+[rule]
+channel = "System"
+sources = ["Service Control Manager"]
+event_ids = [7000, 7023, 7031, 7034, 7024]
+days = 7
+min_count = 3
+status = "manual"
+priority = 6
+group_by = 0
+
+[text.en]
+title = "The {subject} service keeps stopping"
+description = "This background service stopped or failed to start several times."
+steps = "1. If it belongs to a program you know, update that program.\n2. If it belongs to Windows and you notice no problem, you don't need to do anything."
+private = "hidden"
+
+[text.tr]
+title = "{subject} servisi sık sık duruyor"
+description = "Arka planda çalışan bu servis birkaç kez durdu veya başlayamadı."
+steps = "1. Tanıdığınız bir programa aitse programı güncelleyin.\n2. Windows'a aitse ve bir sorun yaşamıyorsanız bir şey yapmanız gerekmez."
+private = "Bir programın"
+
+[text.de]
+title = "Dienst wird immer wieder beendet: {subject}"
+description = "Dieser Hintergrunddienst wurde mehrmals beendet oder konnte nicht starten."
+steps = "1. Gehört er zu einem Programm, das Sie kennen, aktualisieren Sie dieses Programm.\n2. Gehört er zu Windows und Sie bemerken kein Problem, müssen Sie nichts tun."
+private = "verborgen"
+
+[text.es]
+title = "Un servicio se detiene a menudo: {subject}"
+description = "Este servicio en segundo plano se detuvo o no pudo iniciarse varias veces."
+steps = "1. Si es de un programa que conoces, actualiza ese programa.\n2. Si es de Windows y no notas ningún problema, no tienes que hacer nada."
+private = "oculto"
+
+[text.fr]
+title = "Un service s'arrête sans cesse : {subject}"
+description = "Ce service d'arrière-plan s'est arrêté ou n'a pas pu démarrer plusieurs fois."
+steps = "1. S'il appartient à un programme que vous connaissez, mettez ce programme à jour.\n2. S'il appartient à Windows et que vous ne remarquez aucun problème, vous n'avez rien à faire."
+private = "masqué"
+
+[text.ja]
+title = "サービスがたびたび停止しています: {subject}"
+description = "このバックグラウンドサービスが何度か停止したか、開始に失敗しました。"
+steps = "1. 知っているプログラムのものなら、そのプログラムを更新してください。\n2. Windows のもので、困っていることがなければ対応は不要です。"
+private = "非公開"
+
+[text.ko]
+title = "서비스가 계속 중지됨: {subject}"
+description = "이 백그라운드 서비스가 여러 번 중지되었거나 시작하지 못했습니다."
+steps = "1. 아는 프로그램의 서비스라면 그 프로그램을 업데이트하세요.\n2. Windows의 서비스이고 문제가 느껴지지 않으면 아무것도 하지 않아도 됩니다."
+private = "숨김"
+
+[text.pt]
+title = "Um serviço para com frequência: {subject}"
+description = "Este serviço em segundo plano parou ou não conseguiu iniciar várias vezes."
+steps = "1. Se ele for de um programa que você conhece, atualize esse programa.\n2. Se for do Windows e você não notar nenhum problema, não precisa fazer nada."
+private = "oculto"
+
+[text.ru]
+title = "Служба часто останавливается: {subject}"
+description = "Эта фоновая служба несколько раз остановилась или не запустилась."
+steps = "1. Если она относится к знакомой вам программе, обновите эту программу.\n2. Если она относится к Windows и проблем вы не замечаете, ничего делать не нужно."
+private = "скрыто"
+
+[text.zh]
+title = "服务反复停止: {subject}"
+description = "此后台服务多次停止或无法启动。"
+steps = "1. 如果它属于您熟悉的程序，请更新该程序。\n2. 如果它属于 Windows 且您没有遇到问题，则无需处理。"
+private = "已隐藏"

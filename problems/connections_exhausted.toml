@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Tcpip"]
+event_ids = [4227, 4231, 4266]
+days = 7
+min_count = 3
+status = "manual"
+priority = 5
+
+[text.en]
+title = "A program uses up all network connections"
+description = "Websites and other programs may fail to connect until it stops. Download, VPN and server programs often cause this."
+steps = "1. Restart the computer.\n2. Close programs you do not use, especially those with many tabs or large files open.\n3. Open Windows Security > Virus & threat protection and run a full scan."
+
+[text.tr]
+title = "Bir program bütün ağ bağlantılarını tüketiyor"
+description = "O durana kadar web siteleri ve diğer programlar bağlanamayabilir. Buna sıkça indirme, VPN ve sunucu programları yol açar."
+steps = "1. Bilgisayarı yeniden başlatın.\n2. Kullanmadığınız programları, özellikle çok sekmesi veya büyük dosyaları açık olanları kapatın.\n3. Windows Güvenliği > Virüs ve tehdit koruması bölümünü açıp tam tarama yapın."
+
+[text.de]
+title = "Ein Programm verbraucht alle Netzwerkverbindungen"
+description = "Websites und andere Programme können sich dann nicht verbinden. Oft liegt es an Download-, VPN- oder Serverprogrammen."
+steps = "1. Starten Sie den Computer neu.\n2. Schließen Sie nicht benötigte Programme, vor allem solche mit vielen Tabs oder großen Dateien.\n3. Öffnen Sie Windows-Sicherheit > Viren- & Bedrohungsschutz und führen Sie eine vollständige Überprüfung aus."
+
+[text.es]
+title = "Un programa agota todas las conexiones de red"
+description = "Hasta que pare, las webs y otros programas pueden no conectar. Suelen causarlo programas de descargas, VPN o servidores."
+steps = "1. Reinicia el equipo.\n2. Cierra los programas que no uses, sobre todo los que tengan muchas pestañas o archivos grandes abiertos.\n3. Abre Seguridad de Windows > Protección contra virus y amenazas y haz un examen completo."
+
+[text.fr]
+title = "Un programme épuise toutes les connexions réseau"
+description = "Sites et autres programmes peuvent ne plus se connecter. Les logiciels de téléchargement, VPN ou serveurs en sont souvent la cause."
+steps = "1. Redémarrez l'ordinateur.\n2. Fermez les programmes inutilisés, surtout ceux avec beaucoup d'onglets ou de gros fichiers ouverts.\n3. Ouvrez Sécurité Windows > Protection contre les virus et menaces et lancez une analyse complète."
+
+[text.ja]
+title = "プログラムがネットワーク接続を使い切っています"
+description = "止まるまで、Web サイトや他のプログラムが接続できないことがあります。ダウンロード、VPN、サーバーのプログラムが主な原因です。"
+steps = "1. パソコンを再起動してください。\n2. 使っていないプログラム、特に多くのタブや大きなファイルを開いているものを閉じてください。\n3. Windows セキュリティ > ウイルスと脅威の防止 を開き、フル スキャンを実行してください。"
+
+[text.ko]
+title = "프로그램이 모든 네트워크 연결을 사용함"
+description = "멈출 때까지 웹사이트와 다른 프로그램이 연결되지 않을 수 있습니다. 다운로드, VPN, 서버 프로그램이 흔한 원인입니다."
+steps = "1. 컴퓨터를 다시 시작하세요.\n2. 사용하지 않는 프로그램, 특히 탭이 많거나 큰 파일을 연 프로그램을 닫으세요.\n3. Windows 보안 > 바이러스 및 위협 방지를 열고 전체 검사를 실행하세요."
+
+[text.pt]
+title = "Um programa esgota todas as conexões de rede"
+description = "Sites e outros programas podem não conectar até ele parar. Programas de download, VPN e servidores costumam causar isso."
+steps = "1. Reinicie o computador.\n2. Feche programas que não usa, principalmente os com muitas abas ou arquivos grandes abertos.\n3. Abra Segurança do Windows > Proteção contra vírus e ameaças e faça uma verificação completa."
+
+[text.ru]
+title = "Программа занимает все сетевые соединения"
+description = "Пока она работает, сайты и другие программы могут не подключаться. Частая причина в программах загрузки, VPN и серверах."
+steps = "1. Перезагрузите компьютер.\n2. Закройте ненужные программы, особенно с множеством вкладок или большими файлами.\n3. Откройте Безопасность Windows > Защита от вирусов и угроз и запустите полную проверку."
+
+[text.zh]
+title = "某个程序耗尽了所有网络连接"
+description = "在它停止之前，网站和其他程序可能无法连接。常见原因是下载、VPN 或服务器程序。"
+steps = "1. 请重启电脑。\n2. 请关闭不使用的程序，尤其是打开了大量标签页或大文件的程序。\n3. 请打开 Windows 安全中心 > 病毒和威胁防护，运行完全扫描。"

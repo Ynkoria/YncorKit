@@ -1,0 +1,74 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-WindowsUpdateClient"]
+event_ids = [20]
+days = 7
+min_count = 1
+status = "manual"
+priority = 5
+contains_any = ["0x80070422", "0x80248014"]
+group_by = 1
+
+[rule.resolved_by]
+event_id = 19
+index = 0
+
+[text.en]
+title = "The Windows Update service is not running"
+description = "{subject}\nThe update could not be installed because a service it needs is turned off."
+steps = "1. Restart the computer.\n2. If it is still not running, search for Services in the Start menu, right-click the service and choose Start.\n3. Try the update again in Settings > Windows Update."
+private = "An update"
+
+[text.tr]
+title = "Windows Update servisi çalışmıyor"
+description = "{subject}\nGereken bir servis kapalı olduğu için güncelleme yüklenemedi."
+steps = "1. Bilgisayarı yeniden başlatın.\n2. Hâlâ çalışmıyorsa Başlat menüsünde Hizmetler'i aratın, servise sağ tıklayıp Başlat'ı seçin.\n3. Güncellemeyi Ayarlar > Windows Update üzerinden yeniden deneyin."
+private = "Bir güncelleme"
+
+[text.de]
+title = "Der Windows Update-Dienst läuft nicht"
+description = "{subject}\nDas Update konnte nicht installiert werden, weil ein benötigter Dienst ausgeschaltet ist."
+steps = "1. Starten Sie den Computer neu.\n2. Läuft der Dienst weiterhin nicht, suchen Sie im Startmenü nach Dienste, klicken Sie mit der rechten Maustaste darauf und wählen Sie Starten.\n3. Versuchen Sie das Update unter Einstellungen > Windows Update erneut."
+private = "Ein Update"
+
+[text.es]
+title = "El servicio Windows Update no está en ejecución"
+description = "{subject}\nNo se pudo instalar porque un servicio necesario está desactivado."
+steps = "1. Reinicia el equipo.\n2. Si sigue sin funcionar, busca Servicios en el menú Inicio, haz clic derecho en el servicio y elige Iniciar.\n3. Vuelve a intentar la actualización en Configuración > Windows Update."
+private = "Una actualización"
+
+[text.fr]
+title = "Le service Windows Update ne fonctionne pas"
+description = "{subject}\nL'installation a échoué car un service nécessaire est désactivé."
+steps = "1. Redémarrez l'ordinateur.\n2. S'il ne fonctionne toujours pas, cherchez Services dans le menu Démarrer, faites un clic droit sur le service et choisissez Démarrer.\n3. Réessayez la mise à jour dans Paramètres > Windows Update."
+private = "Une mise à jour"
+
+[text.ja]
+title = "Windows Update サービスが動いていません"
+description = "{subject}\n必要なサービスが無効になっているため、更新をインストールできませんでした。"
+steps = "1. パソコンを再起動してください。\n2. まだ動いていない場合は、スタート メニューで「サービス」を検索し、該当するサービスを右クリックして「開始」を選んでください。\n3. 設定 > Windows Update で更新をもう一度試してください。"
+private = "更新プログラム"
+
+[text.ko]
+title = "Windows Update 서비스가 실행되지 않음"
+description = "{subject}\n필요한 서비스가 꺼져 있어 업데이트를 설치하지 못했습니다."
+steps = "1. 컴퓨터를 다시 시작하세요.\n2. 여전히 실행되지 않으면 시작 메뉴에서 서비스를 검색하고 해당 서비스를 마우스 오른쪽 단추로 클릭하여 시작을 선택하세요.\n3. 설정 > Windows 업데이트에서 업데이트를 다시 시도하세요."
+private = "업데이트"
+
+[text.pt]
+title = "O serviço Windows Update não está em execução"
+description = "{subject}\nNão foi possível instalar porque um serviço necessário está desativado."
+steps = "1. Reinicie o computador.\n2. Se ainda não estiver em execução, procure Serviços no menu Iniciar, clique com o botão direito no serviço e escolha Iniciar.\n3. Tente a atualização de novo em Configurações > Windows Update."
+private = "Uma atualização"
+
+[text.ru]
+title = "Служба Windows Update не работает"
+description = "{subject}\nОбновление не установлено, потому что нужная служба отключена."
+steps = "1. Перезагрузите компьютер.\n2. Если служба всё ещё не работает, найдите в меню «Пуск» «Службы», щёлкните службу правой кнопкой и выберите «Запустить».\n3. Повторите обновление: Параметры > Центр обновления Windows."
+private = "Обновление"
+
+[text.zh]
+title = "Windows Update 服务未运行"
+description = "{subject}\n由于所需的服务已关闭，无法安装更新。"
+steps = "1. 请重启电脑。\n2. 如果仍未运行，请在“开始”菜单中搜索“服务”，右键单击该服务并选择“启动”。\n3. 请在 设置 > Windows 更新 中重试更新。"
+private = "某个更新"

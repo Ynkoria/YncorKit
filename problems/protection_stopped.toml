@@ -1,0 +1,58 @@
+[rule]
+channel = "Microsoft-Windows-Windows Defender/Operational"
+sources = ["Microsoft-Windows-Windows Defender"]
+event_ids = [3002, 5008]
+days = 7
+min_count = 1
+status = "manual"
+priority = 1
+
+[text.en]
+title = "Virus protection stopped because of an error"
+description = "Windows usually starts it again by itself. Check that real-time protection is on."
+steps = "1. Restart the computer.\n2. Open Windows Security and follow the suggestion it shows.\n3. Install all updates in Settings > Windows Update.\n4. Open Terminal as administrator and run these two commands in order: DISM /Online /Cleanup-Image /RestoreHealth and sfc /scannow"
+
+[text.tr]
+title = "Virüs koruması bir hata yüzünden durdu"
+description = "Windows onu genellikle kendiliğinden yeniden başlatır. Gerçek zamanlı korumanın açık olduğunu kontrol edin."
+steps = "1. Bilgisayarı yeniden başlatın.\n2. Windows Güvenliği'ni açıp gösterdiği öneriyi uygulayın.\n3. Ayarlar > Windows Update bölümündeki tüm güncellemeleri yükleyin.\n4. Terminal'i yönetici olarak açıp şu iki komutu sırayla çalıştırın: DISM /Online /Cleanup-Image /RestoreHealth ve sfc /scannow"
+
+[text.de]
+title = "Der Virenschutz wurde durch einen Fehler beendet"
+description = "Windows startet ihn meist selbst neu. Prüfen Sie, ob der Echtzeitschutz eingeschaltet ist."
+steps = "1. Starten Sie den Computer neu.\n2. Öffnen Sie Windows-Sicherheit und folgen Sie der angezeigten Empfehlung.\n3. Installieren Sie alle Updates unter Einstellungen > Windows Update.\n4. Öffnen Sie das Terminal als Administrator und führen Sie nacheinander diese zwei Befehle aus: DISM /Online /Cleanup-Image /RestoreHealth und sfc /scannow"
+
+[text.es]
+title = "La protección antivirus se detuvo por un error"
+description = "Windows suele reiniciarla solo. Comprueba que la protección en tiempo real esté activada."
+steps = "1. Reinicia el equipo.\n2. Abre Seguridad de Windows y sigue la recomendación que muestra.\n3. Instala todas las actualizaciones en Configuración > Windows Update.\n4. Abre Terminal como administrador y ejecuta estos dos comandos en orden: DISM /Online /Cleanup-Image /RestoreHealth y sfc /scannow"
+
+[text.fr]
+title = "La protection antivirus s'est arrêtée à cause d'une erreur"
+description = "Windows la relance en général. Vérifiez que la protection en temps réel est activée."
+steps = "1. Redémarrez l'ordinateur.\n2. Ouvrez Sécurité Windows et suivez la recommandation affichée.\n3. Installez toutes les mises à jour dans Paramètres > Windows Update.\n4. Ouvrez le Terminal en tant qu'administrateur et exécutez ces deux commandes dans l'ordre : DISM /Online /Cleanup-Image /RestoreHealth et sfc /scannow"
+
+[text.ja]
+title = "エラーのためウイルス対策が停止しました"
+description = "通常は Windows が自動的に再開します。リアルタイム保護が有効か確認してください。"
+steps = "1. パソコンを再起動してください。\n2. Windows セキュリティを開き、表示される提案に従ってください。\n3. 設定 > Windows Update ですべての更新プログラムをインストールしてください。\n4. ターミナルを管理者として開き、次の 2 つのコマンドを順に実行してください: DISM /Online /Cleanup-Image /RestoreHealth と sfc /scannow"
+
+[text.ko]
+title = "오류로 바이러스 방지가 중지됨"
+description = "대개 Windows가 스스로 다시 시작합니다. 실시간 보호가 켜져 있는지 확인하세요."
+steps = "1. 컴퓨터를 다시 시작하세요.\n2. Windows 보안을 열고 표시되는 권장 사항을 따르세요.\n3. 설정 > Windows 업데이트에서 모든 업데이트를 설치하세요.\n4. 터미널을 관리자 권한으로 열고 다음 두 명령을 순서대로 실행하세요: DISM /Online /Cleanup-Image /RestoreHealth 및 sfc /scannow"
+
+[text.pt]
+title = "A proteção contra vírus parou por um erro"
+description = "O Windows costuma reiniciá-la sozinho. Veja se a proteção em tempo real está ligada."
+steps = "1. Reinicie o computador.\n2. Abra a Segurança do Windows e siga a recomendação exibida.\n3. Instale todas as atualizações em Configurações > Windows Update.\n4. Abra o Terminal como administrador e execute estes dois comandos em ordem: DISM /Online /Cleanup-Image /RestoreHealth e sfc /scannow"
+
+[text.ru]
+title = "Защита от вирусов остановилась из-за ошибки"
+description = "Обычно Windows запускает её снова сама. Проверьте, включена ли защита в реальном времени."
+steps = "1. Перезагрузите компьютер.\n2. Откройте Безопасность Windows и выполните предложенную рекомендацию.\n3. Установите все обновления: Параметры > Центр обновления Windows.\n4. Откройте Терминал от имени администратора и выполните по очереди две команды: DISM /Online /Cleanup-Image /RestoreHealth и sfc /scannow"
+
+[text.zh]
+title = "病毒防护因错误而停止"
+description = "Windows 通常会自动重新启动它。请确认实时保护已开启。"
+steps = "1. 请重启电脑。\n2. 请打开 Windows 安全中心，按照显示的建议操作。\n3. 请在 设置 > Windows 更新 中安装所有更新。\n4. 请以管理员身份打开终端，依次运行以下两条命令：DISM /Online /Cleanup-Image /RestoreHealth 和 sfc /scannow"

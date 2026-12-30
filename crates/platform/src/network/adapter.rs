@@ -24,6 +24,12 @@ pub struct Adapter {
     index: u32,
 }
 
+#[derive(Clone, Copy, Debug)]
+pub struct Traffic {
+    pub received: u64,
+    pub sent: u64,
+}
+
 impl Adapter {
     pub fn active() -> Result<Self> {
         let mut route = MIB_IPFORWARD_ROW2::default();
@@ -42,8 +48,17 @@ impl Adapter {
     }
 
     pub fn transferred_bytes(&self) -> Result<u64> {
+        let traffic = self.traffic()?;
+        Ok(traffic.received + traffic.sent)
+    }
+
+    pub fn traffic(&self) -> Result<Traffic> {
         let entry = entry(self.index)?;
-        Ok(entry.InOctets + entry.OutOctets)
+        Ok(Traffic { received: entry.InOctets, sent: entry.OutOctets })
+    }
+
+    pub fn is_same(&self, other: &Self) -> bool {
+        self.index == other.index
     }
 }
 

@@ -1,0 +1,49 @@
+[text.en]
+title = "The print queue is stuck"
+description = "At least one document has been waiting to print for more than 10 minutes."
+steps = "Check that the printer is on, connected and has paper."
+
+[text.tr]
+title = "Yazdırma kuyruğu takıldı"
+description = "En az bir belge 10 dakikadan uzun süredir yazdırılmayı bekliyor."
+steps = "Yazıcının açık, bağlı ve kâğıdının dolu olduğunu kontrol edin."
+
+[text.de]
+title = "Die Druckwarteschlange hängt"
+description = "Mindestens ein Dokument wartet seit mehr als 10 Minuten auf den Druck."
+steps = "Prüfen Sie, ob der Drucker eingeschaltet und verbunden ist und Papier hat."
+
+[text.es]
+title = "La cola de impresión está atascada"
+description = "Al menos un documento lleva más de 10 minutos esperando para imprimirse."
+steps = "Comprueba que la impresora esté encendida, conectada y con papel."
+
+[text.fr]
+title = "La file d'impression est bloquée"
+description = "Au moins un document attend d'être imprimé depuis plus de 10 minutes."
+steps = "Vérifiez que l'imprimante est allumée, connectée et contient du papier."
+
+[text.ja]
+title = "印刷キューが止まっています"
+description = "10 分以上印刷を待っている文書が 1 つ以上あります。"
+steps = "プリンターの電源、接続、用紙を確認してください。"
+
+[text.ko]
+title = "인쇄 대기열이 멈춤"
+description = "10분 넘게 인쇄를 기다리는 문서가 하나 이상 있습니다."
+steps = "프린터가 켜져 있고 연결되어 있으며 용지가 있는지 확인하세요."
+
+[text.pt]
+title = "A fila de impressão está travada"
+description = "Pelo menos um documento espera para ser impresso há mais de 10 minutos."
+steps = "Verifique se a impressora está ligada, conectada e com papel."
+
+[text.ru]
+title = "Очередь печати застряла"
+description = "Как минимум один документ ждёт печати больше 10 минут."
+steps = "Проверьте, что принтер включён, подключён и в нём есть бумага."
+
+[text.zh]
+title = "打印队列卡住了"
+description = "至少有一个文档等待打印超过 10 分钟。"
+steps = "请检查打印机是否已开机、已连接并且有纸。"

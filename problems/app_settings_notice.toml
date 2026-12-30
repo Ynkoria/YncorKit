@@ -1,0 +1,58 @@
+[rule]
+channel = "Application"
+sources = ["Microsoft-Windows-AppModel-State"]
+event_ids = [20, 21, 22, 23, 24]
+days = 7
+min_count = 1
+status = "unknown"
+priority = 9
+
+[text.en]
+title = "An app's settings gave an error and Windows tried to repair them"
+description = "No reliable source confirms that this record is harmless, and no certain solution is known."
+steps = "If you don't notice a problem, you don't need to do anything."
+
+[text.tr]
+title = "Bir uygulamanın ayarları hata verdi, Windows onarmayı denedi"
+description = "Güvenilir bir kaynak bu kaydın zararsız olduğunu doğrulamıyor, kesin bir çözümü de bilinmiyor."
+steps = "Bilgisayarınızda bir sorun fark etmiyorsanız bir şey yapmanız gerekmez."
+
+[text.de]
+title = "Die Einstellungen einer App waren fehlerhaft, Windows versuchte sie zu reparieren"
+description = "Keine verlässliche Quelle bestätigt, dass dieser Eintrag harmlos ist, und eine sichere Lösung ist nicht bekannt."
+steps = "Wenn Sie kein Problem bemerken, müssen Sie nichts tun."
+
+[text.es]
+title = "Los ajustes de una aplicación dieron error y Windows intentó repararlos"
+description = "Ninguna fuente fiable confirma que este registro sea inofensivo y no se conoce una solución segura."
+steps = "Si no notas ningún problema, no tienes que hacer nada."
+
+[text.fr]
+title = "Les réglages d'une application ont causé une erreur, Windows a tenté de les réparer"
+description = "Aucune source fiable ne confirme que cette entrée est sans danger, et aucune solution sûre n'est connue."
+steps = "Si vous ne remarquez aucun problème, vous n'avez rien à faire."
+
+[text.ja]
+title = "アプリの設定でエラーが発生し、Windows が修復を試みました"
+description = "この記録が無害だと確認できる信頼できる情報源はなく、確実な解決方法もわかっていません。"
+steps = "困っていることがなければ、対応は不要です。"
+
+[text.ko]
+title = "앱 설정에서 오류가 발생하여 Windows가 복구를 시도함"
+description = "이 기록이 해롭지 않다고 확인해 주는 믿을 만한 출처가 없고 확실한 해결 방법도 알려져 있지 않습니다."
+steps = "문제가 느껴지지 않으면 아무것도 하지 않아도 됩니다."
+
+[text.pt]
+title = "As configurações de um aplicativo deram erro e o Windows tentou repará-las"
+description = "Nenhuma fonte confiável confirma que este registro é inofensivo, e não se conhece uma solução certa."
+steps = "Se você não notar nenhum problema, não precisa fazer nada."
+
+[text.ru]
+title = "В настройках приложения возникла ошибка, Windows попыталась их исправить"
+description = "Ни один надёжный источник не подтверждает, что эта запись безвредна, и точное решение неизвестно."
+steps = "Если вы не замечаете проблем, ничего делать не нужно."
+
+[text.zh]
+title = "某个应用的设置出错，Windows 已尝试修复"
+description = "没有可靠来源确认此记录无害，也没有已知的确定解决方法。"
+steps = "如果您没有遇到问题，则无需处理。"

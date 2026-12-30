@@ -4,11 +4,11 @@ mod value;
 
 pub use description::description;
 
-use crate::{Result, time};
+use crate::{Error, Result, time};
 use handle::Handle;
 use std::time::SystemTime;
 use value::Values;
-use windows::Win32::Foundation::ERROR_NO_MORE_ITEMS;
+use windows::Win32::Foundation::{ERROR_EVT_CHANNEL_NOT_FOUND, ERROR_FILE_CORRUPT, ERROR_NO_MORE_ITEMS};
 use windows::Win32::System::EventLog::{
     EvtCreateRenderContext, EvtNext, EvtQuery, EvtQueryChannelPath, EvtQueryReverseDirection,
     EvtRenderContextUser, EvtRenderContextValues,
@@ -77,6 +77,18 @@ pub fn read(channel: &str, query: &str) -> Result<Vec<Record>> {
             }
         }
     }
+}
+
+pub fn exists(channel: &str) -> Result<bool> {
+    match search(channel, "*[System[EventRecordID=0]]") {
+        Ok(_) => Ok(true),
+        Err(error) if error.code() == ERROR_EVT_CHANNEL_NOT_FOUND.to_hresult() => Ok(false),
+        Err(error) => Err(error),
+    }
+}
+
+pub fn unreadable() -> Error {
+    ERROR_FILE_CORRUPT.to_hresult().into()
 }
 
 fn search(channel: &str, query: &str) -> Result<Handle> {

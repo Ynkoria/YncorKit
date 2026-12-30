@@ -1,0 +1,69 @@
+[rule]
+channel = "Microsoft-Windows-SmbClient/Security"
+sources = ["Microsoft-Windows-SMBClient"]
+event_ids = [31017]
+days = 7
+min_count = 1
+status = "manual"
+priority = 6
+group_by = 3
+
+[text.en]
+title = "Windows did not open a shared folder that has no password"
+description = "{subject}\nThe other side wanted to let you in as a guest. Windows refuses this, because others could read or change such a connection."
+steps = "1. In the settings of that device or computer, create a user with a password, then use this name and password to open the folder.\n2. Install the newest software for that device from the website of its maker. If there is none, consider replacing the device."
+private = "A network device"
+
+[text.tr]
+title = "Windows parolasız bir paylaşılan klasörü açmadı"
+description = "{subject}\nKarşı taraf sizi misafir olarak almak istedi. Windows bunu reddeder, çünkü böyle bir bağlantıyı başkaları okuyabilir veya değiştirebilir."
+steps = "1. O aygıtın veya bilgisayarın ayarlarında parolalı bir kullanıcı oluşturun, sonra klasörü bu ad ve parolayla açın.\n2. O aygıtın en yeni yazılımını üreticisinin sitesinden yükleyin. Yeni yazılımı yoksa aygıtı değiştirmeyi düşünün."
+private = "Bir ağ aygıtı"
+
+[text.de]
+title = "Windows hat einen freigegebenen Ordner ohne Kennwort nicht geöffnet"
+description = "{subject}\nDie Gegenseite wollte Sie als Gast anmelden. Windows lehnt das ab, weil andere eine solche Verbindung lesen oder verändern könnten."
+steps = "1. Legen Sie in den Einstellungen dieses Geräts oder Computers einen Benutzer mit Kennwort an und öffnen Sie den Ordner mit diesen Daten.\n2. Installieren Sie die neueste Software für dieses Gerät von der Website des Herstellers. Gibt es keine, ziehen Sie einen Austausch in Betracht."
+private = "Ein Netzwerkgerät"
+
+[text.es]
+title = "Windows no abrió una carpeta compartida sin contraseña"
+description = "{subject}\nEl otro extremo quiso dejarte entrar como invitado. Windows lo rechaza porque otros podrían leer o modificar esa conexión."
+steps = "1. En los ajustes de ese dispositivo o equipo, crea un usuario con contraseña y abre la carpeta con ese nombre y contraseña.\n2. Instala el software más reciente de ese dispositivo desde el sitio de su fabricante. Si no hay ninguno, plantéate cambiarlo."
+private = "Un dispositivo de red"
+
+[text.fr]
+title = "Windows n'a pas ouvert un dossier partagé sans mot de passe"
+description = "{subject}\nL'autre côté voulait vous connecter en tant qu'invité. Windows refuse, car d'autres pourraient lire ou modifier une telle connexion."
+steps = "1. Dans les réglages de cet appareil ou ordinateur, créez un utilisateur avec mot de passe, puis ouvrez le dossier avec ce nom et ce mot de passe.\n2. Installez le logiciel le plus récent de cet appareil depuis le site de son fabricant. S'il n'y en a pas, envisagez de le remplacer."
+private = "Un appareil du réseau"
+
+[text.ja]
+title = "Windows がパスワードのない共有フォルダーを開きませんでした"
+description = "{subject}\n相手側がゲストとして接続させようとしました。このような接続は他人に読み取られたり改ざんされたりするおそれがあるため、Windows は拒否します。"
+steps = "1. その機器またはパソコンの設定でパスワード付きのユーザーを作成し、その名前とパスワードでフォルダーを開いてください。\n2. その機器の最新のソフトウェアをメーカーのサイトから入手して更新してください。提供されていない場合は、買い替えを検討してください。"
+private = "ネットワーク機器"
+
+[text.ko]
+title = "Windows가 암호 없는 공유 폴더를 열지 않았습니다"
+description = "{subject}\n상대 쪽에서 게스트로 연결하려고 했습니다. 이런 연결은 다른 사람이 읽거나 바꿀 수 있어 Windows가 거부합니다."
+steps = "1. 그 장치나 컴퓨터의 설정에서 암호가 있는 사용자를 만든 뒤 그 이름과 암호로 폴더를 여세요.\n2. 그 장치의 최신 소프트웨어를 제조사 웹사이트에서 설치하세요. 없다면 장치 교체를 고려하세요."
+private = "네트워크 장치"
+
+[text.pt]
+title = "O Windows não abriu uma pasta compartilhada sem senha"
+description = "{subject}\nO outro lado quis deixar você entrar como convidado. O Windows recusa, porque outras pessoas poderiam ler ou alterar essa conexão."
+steps = "1. Nas configurações desse dispositivo ou computador, crie um usuário com senha e abra a pasta com esse nome e senha.\n2. Instale o software mais recente desse dispositivo pelo site do fabricante. Se não houver, considere trocá-lo."
+private = "Um dispositivo de rede"
+
+[text.ru]
+title = "Windows не открыла общую папку без пароля"
+description = "{subject}\nДругая сторона хотела впустить вас как гостя. Windows отказывает, потому что такое соединение могут прочитать или изменить посторонние."
+steps = "1. В настройках этого устройства или компьютера создайте пользователя с паролем и откройте папку с этими именем и паролем.\n2. Установите новейшее ПО этого устройства с сайта производителя. Если его нет, подумайте о замене устройства."
+private = "Сетевое устройство"
+
+[text.zh]
+title = "Windows 未打开没有密码的共享文件夹"
+description = "{subject}\n对方想让您以来宾身份进入。Windows 会拒绝，因为他人可能读取或篡改这种连接。"
+steps = "1. 在该设备或电脑的设置中创建一个带密码的用户，然后用该用户名和密码打开文件夹。\n2. 从制造商网站为该设备安装最新软件。如果没有更新，请考虑更换设备。"
+private = "某个网络设备"

@@ -1,0 +1,49 @@
+[text.en]
+title = "Virus protection is off or out of date"
+description = "Windows reports that this computer is not well protected right now."
+steps = "Open Windows Security and follow the suggestion it shows."
+
+[text.tr]
+title = "Virüs koruması kapalı veya güncel değil"
+description = "Windows, bu bilgisayarın şu anda iyi korunmadığını bildiriyor."
+steps = "Windows Güvenliği'ni açıp gösterdiği öneriyi uygulayın."
+
+[text.de]
+title = "Der Virenschutz ist aus oder veraltet"
+description = "Windows meldet, dass dieser Computer zurzeit nicht gut geschützt ist."
+steps = "Öffnen Sie Windows-Sicherheit und folgen Sie der angezeigten Empfehlung."
+
+[text.es]
+title = "La protección antivirus está desactivada u obsoleta"
+description = "Windows indica que este equipo no está bien protegido ahora."
+steps = "Abre Seguridad de Windows y sigue la recomendación que muestra."
+
+[text.fr]
+title = "La protection antivirus est désactivée ou obsolète"
+description = "Windows signale que cet ordinateur est actuellement mal protégé."
+steps = "Ouvrez Sécurité Windows et suivez la recommandation affichée."
+
+[text.ja]
+title = "ウイルス対策が無効か、古くなっています"
+description = "現在このパソコンは十分に保護されていないと報告されています。"
+steps = "Windows セキュリティを開き、表示される提案に従ってください。"
+
+[text.ko]
+title = "바이러스 방지가 꺼져 있거나 오래됨"
+description = "Windows에서 이 컴퓨터가 현재 제대로 보호되지 않는다고 보고합니다."
+steps = "Windows 보안을 열고 표시되는 권장 사항을 따르세요."
+
+[text.pt]
+title = "A proteção contra vírus está desligada ou desatualizada"
+description = "O Windows informa que este computador não está bem protegido agora."
+steps = "Abra a Segurança do Windows e siga a recomendação exibida."
+
+[text.ru]
+title = "Защита от вирусов отключена или устарела"
+description = "Windows сообщает, что сейчас компьютер защищён недостаточно."
+steps = "Откройте Безопасность Windows и выполните предложенную рекомендацию."
+
+[text.zh]
+title = "病毒防护已关闭或已过期"
+description = "Windows 报告这台电脑目前没有得到良好保护。"
+steps = "请打开 Windows 安全中心，按照显示的建议操作。"

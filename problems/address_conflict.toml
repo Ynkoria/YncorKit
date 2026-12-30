@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Tcpip"]
+event_ids = [4199]
+days = 7
+min_count = 1
+status = "manual"
+priority = 3
+
+[text.en]
+title = "Another device uses the same network address"
+description = "The internet connection can drop because of this. If you entered the IP address by hand, change it back to automatic."
+steps = "1. Turn the modem and router off, wait 30 seconds and turn them on again.\n2. Restart the computer."
+
+[text.tr]
+title = "Başka bir aygıt aynı ağ adresini kullanıyor"
+description = "İnternet bağlantısı bu yüzden kopabilir. IP adresini elle girdiyseniz otomatiğe geri alın."
+steps = "1. Modemi ve yönlendiriciyi kapatın, 30 saniye bekleyip yeniden açın.\n2. Bilgisayarı yeniden başlatın."
+
+[text.de]
+title = "Ein anderes Gerät verwendet dieselbe Netzwerkadresse"
+description = "Dadurch kann die Internetverbindung abbrechen. Haben Sie die IP-Adresse von Hand eingetragen, stellen Sie sie auf automatisch."
+steps = "1. Schalten Sie Modem und Router aus, warten Sie 30 Sekunden und schalten Sie sie wieder ein.\n2. Starten Sie den Computer neu."
+
+[text.es]
+title = "Otro dispositivo usa la misma dirección de red"
+description = "La conexión puede cortarse por esto. Si escribiste la dirección IP a mano, vuelve a ponerla en automático."
+steps = "1. Apaga el módem y el router, espera 30 segundos y vuelve a encenderlos.\n2. Reinicia el equipo."
+
+[text.fr]
+title = "Un autre appareil utilise la même adresse réseau"
+description = "La connexion peut se couper. Si vous avez saisi l'adresse IP à la main, remettez-la en automatique."
+steps = "1. Éteignez le modem et le routeur, attendez 30 secondes et rallumez-les.\n2. Redémarrez l'ordinateur."
+
+[text.ja]
+title = "別の機器が同じネットワーク アドレスを使っています"
+description = "このためインターネット接続が切れることがあります。IP アドレスを手動で設定した場合は、自動に戻してください。"
+steps = "1. モデムとルーターの電源を切り、30 秒待ってから入れ直してください。\n2. パソコンを再起動してください。"
+
+[text.ko]
+title = "다른 장치가 같은 네트워크 주소를 사용함"
+description = "이로 인해 인터넷 연결이 끊길 수 있습니다. IP 주소를 직접 입력했다면 자동으로 되돌리세요."
+steps = "1. 모뎀과 공유기를 끄고 30초 기다린 후 다시 켜세요.\n2. 컴퓨터를 다시 시작하세요."
+
+[text.pt]
+title = "Outro dispositivo usa o mesmo endereço de rede"
+description = "A conexão pode cair por isso. Se você digitou o endereço IP à mão, volte para automático."
+steps = "1. Desligue o modem e o roteador, espere 30 segundos e ligue de novo.\n2. Reinicie o computador."
+
+[text.ru]
+title = "Другое устройство использует тот же сетевой адрес"
+description = "Из-за этого соединение может обрываться. Если IP-адрес введён вручную, верните автоматический."
+steps = "1. Выключите модем и роутер, подождите 30 секунд и включите снова.\n2. Перезагрузите компьютер."
+
+[text.zh]
+title = "另一台设备使用了相同的网络地址"
+description = "网络连接可能因此中断。如果您手动设置了 IP 地址，请改回自动。"
+steps = "1. 请关闭调制解调器和路由器，等待 30 秒后重新打开。\n2. 请重启电脑。"

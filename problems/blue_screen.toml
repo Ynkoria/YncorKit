@@ -1,0 +1,63 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-Kernel-Power"]
+event_ids = [41]
+days = 30
+min_count = 1
+status = "manual"
+priority = 2
+
+[rule.data]
+index = 0
+values = ["0"]
+equals = false
+
+[text.en]
+title = "A blue screen error occurred"
+description = "Windows stopped because of a serious error and restarted."
+steps = "1. Install Windows updates and drivers.\n2. If you recently added hardware or a program, try removing it."
+
+[text.tr]
+title = "Mavi ekran hatası oluştu"
+description = "Windows ciddi bir hata yüzünden durdu ve yeniden başladı."
+steps = "1. Windows güncellemelerini ve sürücüleri yükleyin.\n2. Yeni taktığınız bir donanım veya kurduğunuz bir program varsa kaldırıp deneyin."
+
+[text.de]
+title = "Ein Bluescreen-Fehler ist aufgetreten"
+description = "Windows wurde wegen eines schweren Fehlers angehalten und neu gestartet."
+steps = "1. Installieren Sie Windows-Updates und Treiber.\n2. Haben Sie kürzlich Hardware oder ein Programm hinzugefügt, entfernen Sie es versuchsweise."
+
+[text.es]
+title = "Se produjo un error de pantalla azul"
+description = "Windows se detuvo por un error grave y se reinició."
+steps = "1. Instala las actualizaciones de Windows y los controladores.\n2. Si añadiste hace poco un dispositivo o un programa, prueba a quitarlo."
+
+[text.fr]
+title = "Une erreur d'écran bleu s'est produite"
+description = "Windows s'est arrêté à cause d'une erreur grave et a redémarré."
+steps = "1. Installez les mises à jour Windows et les pilotes.\n2. Si vous avez récemment ajouté du matériel ou un programme, essayez de le retirer."
+
+[text.ja]
+title = "ブルースクリーンエラーが発生しました"
+description = "重大なエラーのため Windows が停止し、再起動しました。"
+steps = "1. Windows の更新とドライバーをインストールしてください。\n2. 最近追加した機器やプログラムがあれば、取り外すか削除してみてください。"
+
+[text.ko]
+title = "블루 스크린 오류가 발생함"
+description = "심각한 오류로 Windows가 중지되고 다시 시작되었습니다."
+steps = "1. Windows 업데이트와 드라이버를 설치하세요.\n2. 최근에 장치나 프로그램을 추가했다면 제거해 보세요."
+
+[text.pt]
+title = "Ocorreu um erro de tela azul"
+description = "O Windows parou por causa de um erro grave e reiniciou."
+steps = "1. Instale as atualizações do Windows e os drivers.\n2. Se você adicionou uma peça ou um programa há pouco tempo, tente removê-lo."
+
+[text.ru]
+title = "Произошла ошибка с синим экраном"
+description = "Windows остановилась из-за серьёзной ошибки и перезапустилась."
+steps = "1. Установите обновления Windows и драйверы.\n2. Если вы недавно добавили устройство или программу, попробуйте их убрать."
+
+[text.zh]
+title = "发生了蓝屏错误"
+description = "Windows 因严重错误停止并重新启动。"
+steps = "1. 请安装 Windows 更新和驱动程序。\n2. 如果最近添加了硬件或程序，请尝试将其移除。"

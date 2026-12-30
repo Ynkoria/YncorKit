@@ -5,6 +5,7 @@ use gpui::prelude::*;
 use gpui::*;
 use std::path::PathBuf;
 use yncorkit_notebook::{Day, Note, notes_folder};
+use yncorkit_platform::journal;
 use yncorkit_platform::shell;
 
 impl MainWindow {
@@ -13,12 +14,13 @@ impl MainWindow {
         if self.streaming() {
             return area.child(muted(13.).child(self.text("privacy.hidden_while_streaming")));
         }
-        let days: Vec<_> = self.notes.iter().filter_map(|day| self.day(day, cx)).collect();
-        let empty = match (self.notes.is_empty(), days.is_empty()) {
+        let days: Vec<_> = self.notes.iter().flatten().filter_map(|day| self.day(day, cx)).collect();
+        let empty = match (self.notes.as_ref().map(Vec::is_empty), days.is_empty()) {
+            (None, _) => None,
             _ if self.unreadable_notes => {
                 Some(muted(13.).child(self.text("notes.unreadable")))
             }
-            (true, _) => Some(muted(13.).child(self.text("notes.no_notes"))),
+            (Some(true), _) => Some(muted(13.).child(self.text("notes.no_notes"))),
             (_, true) => Some(self.no_results()),
             _ => None,
         };
@@ -31,18 +33,19 @@ impl MainWindow {
         folder: fn() -> std::io::Result<PathBuf>,
         cx: &mut Context<Self>,
     ) -> Div {
-        let open = button("open_folder", ButtonKind::Plain, None, self.text("notes.open_folder"))
+        let open = button("open_folder", ButtonKind::Plain, Some(icon!("folder")), self.text("notes.open_folder"))
             .on_click(cx.listener(move |_, _, _, cx| {
                 if let Ok(folder) = folder() {
                     open_path(folder, cx);
                 }
             }));
+        let stays = if name == "menu.videos" { "video.stay_here" } else { "notes.stay_here" };
         let texts = div()
             .flex()
             .flex_col()
             .gap(px(6.))
             .child(title(22., self.text(name)))
-            .child(muted(12.5).child(self.text("notes.stay_here")));
+            .child(muted(12.5).child(self.text(stays)));
         div()
             .flex()
             .flex_shrink_0()
@@ -53,7 +56,7 @@ impl MainWindow {
             .child(open)
     }
 
-    fn note_message(&self, cx: &mut Context<Self>) -> Option<Div> {
+    pub fn note_message(&self, cx: &mut Context<Self>) -> Option<Div> {
         let undo = (!self.removed_notes.is_empty()).then(|| {
             button("undo", ButtonKind::Plain, None, self.text("notes.undo"))
                 .on_click(cx.listener(|this, _, _, cx| this.restore_note(cx)))
@@ -112,7 +115,7 @@ impl MainWindow {
 pub fn open_path(path: PathBuf, cx: &App) {
     cx.background_spawn(async move {
         if let Err(error) = shell::open(&path.to_string_lossy(), None) {
-            eprintln!("Could not open {}: {error}", path.display());
+            journal::note(format_args!("Could not open a file or folder: {error}"));
         }
     })
     .detach();

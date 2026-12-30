@@ -18,9 +18,11 @@ impl WheelWindow {
     ) -> Div {
         let accent = self.light();
         let main = panel.main.read(cx);
-        let heading = rows::heading(main.text(&format!("wheel.tool.{}", panel.tool.name())), None);
+        let heading = rows::heading(main.text(&format!("wheel.tool.{}", panel.tool.name())), None)
+            .min_h(px(46.));
         let texts: Vec<_> = actions
             .iter()
+            .filter(|action| action.is_available() && main.allows(**action))
             .map(|action| {
                 let name = action.name();
                 let running = main.jobs.is_running(*action);

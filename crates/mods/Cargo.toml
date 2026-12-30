@@ -1,0 +1,16 @@
+[package]
+name = "yncorkit-mods"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde.workspace = true
+toml.workspace = true
+yncorkit-platform.workspace = true
+yncorkit-plugins.workspace = true
+yncorkit-risk.workspace = true

@@ -1,0 +1,25 @@
+[package]
+name = "gpui_sum_tree"
+version = "0.3.0"
+edition = "2024"
+build = false
+publish = false
+autobins = false
+autotests = false
+autobenches = false
+autoexamples = false
+description = "A sum tree data structure, a concurrency-friendly B-tree"
+license = "Apache-2.0"
+repository = "https://github.com/zed-industries/gpui"
+
+[lib]
+name = "sum_tree"
+path = "src/sum_tree.rs"
+doctest = false
+
+[dependencies]
+yncorkit-base = { path = "../../crates/base" }
+
+[lints.rust.unexpected_cfgs]
+level = "allow"
+priority = 0

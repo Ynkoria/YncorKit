@@ -1,0 +1,69 @@
+[rule]
+channel = "System"
+sources = ["Service Control Manager"]
+event_ids = [7001, 7003]
+days = 7
+min_count = 1
+status = "manual"
+priority = 6
+group_by = 0
+
+[text.en]
+title = "A service is waiting for another one that does not work"
+description = "{subject}\nIt could not start because a service it depends on is missing or stopped."
+steps = "1. Restart the computer.\n2. Update or reinstall the program it belongs to. If you no longer need it, uninstall it in Settings > Apps.\n3. Open Terminal as administrator and run these two commands in order: DISM /Online /Cleanup-Image /RestoreHealth and sfc /scannow"
+private = "A service"
+
+[text.tr]
+title = "Bir servis, çalışmayan başka bir servisi bekliyor"
+description = "{subject}\nBağlı olduğu servis eksik veya durmuş olduğu için başlayamadı."
+steps = "1. Bilgisayarı yeniden başlatın.\n2. Ait olduğu programı güncelleyin veya yeniden kurun. Artık gerekmiyorsa Ayarlar > Uygulamalar bölümünden kaldırın.\n3. Terminal'i yönetici olarak açıp şu iki komutu sırayla çalıştırın: DISM /Online /Cleanup-Image /RestoreHealth ve sfc /scannow"
+private = "Bir servis"
+
+[text.de]
+title = "Ein Dienst wartet auf einen anderen, der nicht funktioniert"
+description = "{subject}\nEr konnte nicht starten, weil ein benötigter Dienst fehlt oder beendet ist."
+steps = "1. Starten Sie den Computer neu.\n2. Aktualisieren oder installieren Sie das zugehörige Programm neu. Brauchen Sie es nicht mehr, deinstallieren Sie es unter Einstellungen > Apps.\n3. Öffnen Sie das Terminal als Administrator und führen Sie nacheinander diese zwei Befehle aus: DISM /Online /Cleanup-Image /RestoreHealth und sfc /scannow"
+private = "Ein Dienst"
+
+[text.es]
+title = "Un servicio espera a otro que no funciona"
+description = "{subject}\nNo pudo iniciarse porque falta o está detenido un servicio del que depende."
+steps = "1. Reinicia el equipo.\n2. Actualiza o reinstala el programa al que pertenece. Si ya no lo necesitas, desinstálalo en Configuración > Aplicaciones.\n3. Abre Terminal como administrador y ejecuta estos dos comandos en orden: DISM /Online /Cleanup-Image /RestoreHealth y sfc /scannow"
+private = "Un servicio"
+
+[text.fr]
+title = "Un service attend un autre service qui ne fonctionne pas"
+description = "{subject}\nIl n'a pas pu démarrer car un service dont il dépend est absent ou arrêté."
+steps = "1. Redémarrez l'ordinateur.\n2. Mettez à jour ou réinstallez le programme concerné. Si vous n'en avez plus besoin, désinstallez-le dans Paramètres > Applications.\n3. Ouvrez le Terminal en tant qu'administrateur et exécutez ces deux commandes dans l'ordre : DISM /Online /Cleanup-Image /RestoreHealth et sfc /scannow"
+private = "Un service"
+
+[text.ja]
+title = "動いていない別のサービスを待っているサービスがあります"
+description = "{subject}\n依存しているサービスがないか停止しているため、開始できませんでした。"
+steps = "1. パソコンを再起動してください。\n2. 該当するプログラムを更新するか、再インストールしてください。不要な場合は、設定 > アプリ でアンインストールしてください。\n3. ターミナルを管理者として開き、次の 2 つのコマンドを順に実行してください: DISM /Online /Cleanup-Image /RestoreHealth と sfc /scannow"
+private = "サービス"
+
+[text.ko]
+title = "작동하지 않는 다른 서비스를 기다리는 서비스가 있음"
+description = "{subject}\n의존하는 서비스가 없거나 중지되어 시작하지 못했습니다."
+steps = "1. 컴퓨터를 다시 시작하세요.\n2. 해당 프로그램을 업데이트하거나 다시 설치하세요. 더 이상 필요 없으면 설정 > 앱에서 제거하세요.\n3. 터미널을 관리자 권한으로 열고 다음 두 명령을 순서대로 실행하세요: DISM /Online /Cleanup-Image /RestoreHealth 및 sfc /scannow"
+private = "서비스"
+
+[text.pt]
+title = "Um serviço espera por outro que não funciona"
+description = "{subject}\nNão pôde iniciar porque um serviço do qual depende está ausente ou parado."
+steps = "1. Reinicie o computador.\n2. Atualize ou reinstale o programa correspondente. Se não precisar mais dele, desinstale em Configurações > Aplicativos.\n3. Abra o Terminal como administrador e execute estes dois comandos em ordem: DISM /Online /Cleanup-Image /RestoreHealth e sfc /scannow"
+private = "Um serviço"
+
+[text.ru]
+title = "Служба ждёт другую, которая не работает"
+description = "{subject}\nОна не запустилась, потому что нужная ей служба отсутствует или остановлена."
+steps = "1. Перезагрузите компьютер.\n2. Обновите или переустановите соответствующую программу. Если она больше не нужна, удалите её: Параметры > Приложения.\n3. Откройте Терминал от имени администратора и выполните по очереди две команды: DISM /Online /Cleanup-Image /RestoreHealth и sfc /scannow"
+private = "Служба"
+
+[text.zh]
+title = "某个服务在等待另一个无法工作的服务"
+description = "{subject}\n由于它所依赖的服务缺失或已停止，无法启动。"
+steps = "1. 请重启电脑。\n2. 请更新或重新安装所属的程序。如果不再需要，请在 设置 > 应用 中卸载。\n3. 请以管理员身份打开终端，依次运行以下两条命令：DISM /Online /Cleanup-Image /RestoreHealth 和 sfc /scannow"
+private = "某个服务"

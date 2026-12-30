@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-Hyper-V-Hypervisor"]
+event_ids = [41, 42]
+days = 7
+min_count = 1
+status = "manual"
+priority = 6
+
+[text.en]
+title = "Virtualization is turned off in the BIOS"
+description = "Virtual machines and some security features cannot start until virtualization is turned on."
+steps = "1. Before you change anything in the BIOS, save your BitLocker recovery key.\n2. Open the BIOS settings, turn on Intel VT-x (Virtualization Technology) or AMD SVM and save.\n3. Shut the computer down completely and turn it on again. A restart is not enough."
+
+[text.tr]
+title = "Sanallaştırma BIOS'ta kapalı"
+description = "Sanallaştırma açılana kadar sanal makineler ve bazı güvenlik özellikleri başlayamaz."
+steps = "1. BIOS'ta bir şey değiştirmeden önce BitLocker kurtarma anahtarınızı kaydedin.\n2. BIOS ayarlarını açın, Intel VT-x (Virtualization Technology) veya AMD SVM seçeneğini etkinleştirip kaydedin.\n3. Bilgisayarı tamamen kapatıp yeniden açın. Yeniden başlatmak yeterli değildir."
+
+[text.de]
+title = "Die Virtualisierung ist im BIOS ausgeschaltet"
+description = "Virtuelle Computer und einige Sicherheitsfunktionen können erst starten, wenn die Virtualisierung eingeschaltet ist."
+steps = "1. Sichern Sie Ihren BitLocker-Wiederherstellungsschlüssel, bevor Sie etwas im BIOS ändern.\n2. Öffnen Sie die BIOS-Einstellungen, schalten Sie Intel VT-x (Virtualization Technology) oder AMD SVM ein und speichern Sie.\n3. Fahren Sie den Computer ganz herunter und schalten Sie ihn wieder ein. Ein Neustart reicht nicht."
+
+[text.es]
+title = "La virtualización está desactivada en la BIOS"
+description = "Las máquinas virtuales y algunas funciones de seguridad no pueden iniciarse hasta activar la virtualización."
+steps = "1. Antes de cambiar algo en la BIOS, guarda tu clave de recuperación de BitLocker.\n2. Abre la configuración de la BIOS, activa Intel VT-x (Virtualization Technology) o AMD SVM y guarda.\n3. Apaga el equipo por completo y vuelve a encenderlo. No basta con reiniciar."
+
+[text.fr]
+title = "La virtualisation est désactivée dans le BIOS"
+description = "Les machines virtuelles et certaines protections ne peuvent pas démarrer tant que la virtualisation est désactivée."
+steps = "1. Avant de modifier quoi que ce soit dans le BIOS, enregistrez votre clé de récupération BitLocker.\n2. Ouvrez les réglages du BIOS, activez Intel VT-x (Virtualization Technology) ou AMD SVM, puis enregistrez.\n3. Éteignez complètement l'ordinateur, puis rallumez-le. Un redémarrage ne suffit pas."
+
+[text.ja]
+title = "BIOS で仮想化が無効になっています"
+description = "仮想化を有効にするまで、仮想マシンや一部のセキュリティ機能を開始できません。"
+steps = "1. BIOS の設定を変更する前に、BitLocker の回復キーを保存してください。\n2. BIOS 設定を開き、Intel VT-x (Virtualization Technology) または AMD SVM を有効にして保存します。\n3. パソコンの電源を完全に切ってから入れ直してください。再起動では不十分です。"
+
+[text.ko]
+title = "BIOS에서 가상화가 꺼져 있음"
+description = "가상화를 켤 때까지 가상 컴퓨터와 일부 보안 기능을 시작할 수 없습니다."
+steps = "1. BIOS에서 무언가를 변경하기 전에 BitLocker 복구 키를 저장하세요.\n2. BIOS 설정을 열고 Intel VT-x(Virtualization Technology) 또는 AMD SVM을 켠 후 저장하세요.\n3. 컴퓨터를 완전히 종료한 후 다시 켜세요. 다시 시작만으로는 충분하지 않습니다."
+
+[text.pt]
+title = "A virtualização está desligada na BIOS"
+description = "Máquinas virtuais e alguns recursos de segurança não iniciam enquanto a virtualização estiver desligada."
+steps = "1. Antes de mudar algo na BIOS, guarde a chave de recuperação do BitLocker.\n2. Abra as configurações da BIOS, ative Intel VT-x (Virtualization Technology) ou AMD SVM e salve.\n3. Desligue totalmente o computador e ligue-o de novo. Reiniciar não basta."
+
+[text.ru]
+title = "Виртуализация отключена в BIOS"
+description = "Виртуальные машины и некоторые средства защиты не запустятся, пока виртуализация выключена."
+steps = "1. Прежде чем что-либо менять в BIOS, сохраните ключ восстановления BitLocker.\n2. Откройте настройки BIOS, включите Intel VT-x (Virtualization Technology) или AMD SVM и сохраните.\n3. Полностью выключите компьютер и включите снова. Перезагрузки недостаточно."
+
+[text.zh]
+title = "BIOS 中的虚拟化已关闭"
+description = "在开启虚拟化之前，虚拟机和部分安全功能无法启动。"
+steps = "1. 在更改 BIOS 设置之前，请保存 BitLocker 恢复密钥。\n2. 打开 BIOS 设置，开启 Intel VT-x（Virtualization Technology）或 AMD SVM 并保存。\n3. 请完全关机后再开机，仅重启是不够的。"

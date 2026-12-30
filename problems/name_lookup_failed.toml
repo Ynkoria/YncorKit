@@ -1,0 +1,49 @@
+[text.en]
+title = "Connected, but internet addresses can't be found"
+description = "The computer is on a network, but looking up an internet address got no answer."
+steps = "Turn the modem off and back on after 30 seconds."
+
+[text.tr]
+title = "Bağlantı var ama internet adresleri bulunamıyor"
+description = "Bilgisayar ağa bağlı, ancak internet adresi araması yanıt vermedi."
+steps = "Modemi kapatıp 30 saniye sonra yeniden açın."
+
+[text.de]
+title = "Verbunden, aber Internetadressen werden nicht gefunden"
+description = "Der Computer ist mit einem Netzwerk verbunden, aber die Suche nach einer Internetadresse blieb ohne Antwort."
+steps = "Schalten Sie das Modem aus und nach 30 Sekunden wieder ein."
+
+[text.es]
+title = "Conectado, pero no se encuentran direcciones de internet"
+description = "El equipo está en una red, pero la búsqueda de una dirección de internet no tuvo respuesta."
+steps = "Apaga el módem y vuelve a encenderlo a los 30 segundos."
+
+[text.fr]
+title = "Connecté, mais les adresses internet sont introuvables"
+description = "L'ordinateur est relié à un réseau, mais la recherche d'une adresse internet est restée sans réponse."
+steps = "Éteignez le modem et rallumez-le après 30 secondes."
+
+[text.ja]
+title = "接続されていますが、インターネットのアドレスが見つかりません"
+description = "パソコンはネットワークに接続されていますが、アドレスの検索に応答がありませんでした。"
+steps = "モデムの電源を切り、30 秒後に入れ直してください。"
+
+[text.ko]
+title = "연결되어 있지만 인터넷 주소를 찾을 수 없음"
+description = "컴퓨터가 네트워크에 연결되어 있지만 인터넷 주소 조회에 응답이 없었습니다."
+steps = "모뎀을 끄고 30초 후에 다시 켜세요."
+
+[text.pt]
+title = "Conectado, mas os endereços da internet não são encontrados"
+description = "O computador está em uma rede, mas a busca por um endereço da internet ficou sem resposta."
+steps = "Desligue o modem e ligue de novo após 30 segundos."
+
+[text.ru]
+title = "Сеть есть, но адреса в интернете не находятся"
+description = "Компьютер подключён к сети, но поиск адреса в интернете остался без ответа."
+steps = "Выключите модем и включите его снова через 30 секунд."
+
+[text.zh]
+title = "已连接，但找不到互联网地址"
+description = "电脑已连接网络，但查询互联网地址没有得到响应。"
+steps = "关闭调制解调器，30 秒后重新打开。"

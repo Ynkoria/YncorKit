@@ -12,13 +12,14 @@ use super::control::native_window;
 use super::cover::open_popup;
 use super::{ColorFormat, Tool, cover};
 use yncorkit_colors::{Color, Palette, Rule};
+use yncorkit_platform::journal;
 use yncorkit_platform::overlay::{Dock, self};
 use yncorkit_platform::screen;
 use yncorkit_platform::shortcut::ScreenPoint;
 
 const TOP: f32 = 44.;
-const STRIP: (f32, f32) = (240., 26.);
-const OPEN: (f32, f32) = (380., 640.);
+const STRIP: (f32, f32) = (260., 46.);
+const OPEN: (f32, f32) = (380., 660.);
 
 #[derive(Clone, Copy, PartialEq)]
 enum Tab {
@@ -149,7 +150,7 @@ impl ColorPanel {
         if let Some(native) = native_window(window) {
             cx.spawn(async move |_, _| {
                 if let Err(error) = overlay::dock(native, at, dock(is_open, is_open)) {
-                    eprintln!("Could not move the color panel: {error}");
+                    journal::note(format_args!("Could not move the color panel: {error}"));
                 }
             })
             .detach();
@@ -297,7 +298,7 @@ impl Render for ColorPanel {
             .flex()
             .flex_col()
             .overflow_hidden()
-            .rounded_l(corner_size(if self.is_open { 12. } else { 8. }))
+            .rounded_l(corner_size(if self.is_open { 12. } else { 11. }))
             .border_1()
             .border_r_0()
             .border_color(faded(highlight_color(), 0x80))

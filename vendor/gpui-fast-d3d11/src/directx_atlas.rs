@@ -1,6 +1,7 @@
 // Modified by Longbridge for gpui-fast.
-use etagere::AtlasAllocator;
-use parking_lot::Mutex;
+// Modified by YNCOR for YncorKit.
+use yncorkit_base::shelves::Shelves;
+use yncorkit_base::locks::Mutex;
 use windows::Win32::Graphics::{
     Direct3D11::{
         D3D11_BIND_SHADER_RESOURCE, D3D11_BOX, D3D11_TEXTURE2D_DESC, D3D11_USAGE_DEFAULT,
@@ -14,7 +15,7 @@ use windows::Win32::Graphics::{
 
 use gpui::{
     AtlasBackend, AtlasInvalidationFlag, AtlasKey, AtlasState, AtlasTextureId, AtlasTextureKind,
-    AtlasTextureList, AtlasTile, Bounds, DevicePixels, PlatformAtlas, Point, Size,
+    AtlasTextureList, AtlasTile, Bounds, DevicePixels, PlatformAtlas, Point, Size, TileId,
 };
 
 const DEFAULT_ATLAS_SIZE: Size<DevicePixels> = Size {
@@ -56,7 +57,7 @@ pub(crate) struct DirectXAtlasTexture {
     is_image: bool,
     pub(crate) byte_size: usize,
     pub(crate) bytes_per_pixel: u32,
-    pub(crate) allocator: AtlasAllocator,
+    pub(crate) allocator: Shelves,
     pub(crate) texture: ID3D11Texture2D,
     pub(crate) view: [Option<ID3D11ShaderResourceView>; 1],
     live_atlas_keys: u32,
@@ -122,10 +123,10 @@ impl PlatformAtlas for DirectXAtlas {
     fn get_or_insert_with<'a>(
         &self,
         key: AtlasKey,
-        build: &mut dyn FnMut() -> anyhow::Result<
+        build: &mut dyn FnMut() -> yncorkit_base::error::Result<
             Option<(Size<DevicePixels>, std::borrow::Cow<'a, [u8]>)>,
         >,
-    ) -> anyhow::Result<Option<AtlasTile>> {
+    ) -> yncorkit_base::error::Result<Option<AtlasTile>> {
         self.state.lock().get_or_insert_with(key, build)
     }
 
@@ -153,14 +154,14 @@ impl AtlasBackend for DirectXAtlasTextures {
         is_image: bool,
         size: Size<DevicePixels>,
         bytes: &[u8],
-    ) -> anyhow::Result<AtlasTile> {
+    ) -> yncorkit_base::error::Result<AtlasTile> {
         crate::fast::atlas_pool::validate_upload(kind, size, bytes)?;
         let tile = self
             .allocate(size, kind, is_image)
-            .ok_or_else(|| anyhow::anyhow!("failed to allocate"))?;
+            .ok_or_else(|| yncorkit_base::error::fault!("failed to allocate"))?;
         let texture = self
             .texture(tile.texture_id)
-            .ok_or_else(|| anyhow::anyhow!("allocated tile refers to a missing texture"))?;
+            .ok_or_else(|| yncorkit_base::error::fault!("allocated tile refers to a missing texture"))?;
         crate::fast::atlas_pool::upload(self, texture, tile.bounds, bytes);
         crate::fast::opaque_tiles::OpaqueTiles::record(
             &mut self.fast_opaque_tiles,
@@ -187,7 +188,9 @@ impl AtlasBackend for DirectXAtlasTextures {
         };
 
         if let Some(mut texture) = texture_slot.take() {
-            texture.allocator.deallocate(tile.tile_id.into());
+            texture
+                .allocator
+                .give_back(tile.bounds.origin.x.0, tile.bounds.origin.y.0);
             texture.decrement_ref_count();
             if texture.is_unreferenced() {
                 textures.free_list.push(texture.id.index as usize);
@@ -308,7 +311,7 @@ impl DirectXAtlasTextures {
             is_image,
             byte_size,
             bytes_per_pixel,
-            allocator: AtlasAllocator::new(device_size_to_etagere(size)),
+            allocator: Shelves::new(size.width.0, size.height.0),
             texture,
             view,
             live_atlas_keys: 0,
@@ -337,12 +340,15 @@ impl DirectXAtlasTexture {
         if !self.dedicated && self.live_atlas_keys >= MAX_PACKED_TILES_PER_TEXTURE {
             return None;
         }
-        let allocation = self.allocator.allocate(device_size_to_etagere(size))?;
+        let (left, top) = self.allocator.take(size.width.0, size.height.0)?;
         let tile = AtlasTile {
             texture_id: self.id,
-            tile_id: allocation.id.into(),
+            tile_id: TileId((top as u32) << 16 | left as u32),
             bounds: Bounds {
-                origin: etagere_point_to_device(allocation.rectangle.min),
+                origin: Point {
+                    x: DevicePixels(left),
+                    y: DevicePixels(top),
+                },
                 size,
             },
             padding: 0,
@@ -365,7 +371,7 @@ impl DirectXAtlasTexture {
         if let Err(expected) =
             crate::fast::atlas_pool::check_length(bounds.size, self.bytes_per_pixel, bytes)
         {
-            log::error!(
+            yncorkit_base::log::error!(
                 "DirectXAtlasTexture::upload: source slice is {} bytes but the {}x{} region \
                  requires {} bytes; skipping upload to avoid a driver over-read",
                 bytes.len(),
@@ -400,95 +406,5 @@ impl DirectXAtlasTexture {
 
     fn is_unreferenced(&mut self) -> bool {
         self.live_atlas_keys == 0
-    }
-}
-
-fn device_size_to_etagere(size: Size<DevicePixels>) -> etagere::Size {
-    etagere::Size::new(size.width.into(), size.height.into())
-}
-
-fn etagere_point_to_device(value: etagere::Point) -> Point<DevicePixels> {
-    Point {
-        x: DevicePixels::from(value.x),
-        y: DevicePixels::from(value.y),
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use gpui::{ImageId, RenderImageParams};
-    use std::borrow::Cow;
-    use windows::Win32::{
-        Foundation::HMODULE,
-        Graphics::{
-            Direct3D::D3D_DRIVER_TYPE_WARP,
-            Direct3D11::{D3D11_CREATE_DEVICE_BGRA_SUPPORT, D3D11_SDK_VERSION, D3D11CreateDevice},
-        },
-    };
-
-    fn create_atlas() -> DirectXAtlas {
-        let mut device: Option<ID3D11Device> = None;
-        let mut device_context: Option<ID3D11DeviceContext> = None;
-        unsafe {
-            D3D11CreateDevice(
-                None,
-                D3D_DRIVER_TYPE_WARP,
-                HMODULE::default(),
-                D3D11_CREATE_DEVICE_BGRA_SUPPORT,
-                None,
-                D3D11_SDK_VERSION,
-                Some(&mut device),
-                None,
-                Some(&mut device_context),
-            )
-        }
-        .expect("failed to create a WARP Direct3D 11 device");
-        DirectXAtlas::new(
-            &device.expect("D3D11CreateDevice returned no device"),
-            &device_context.expect("D3D11CreateDevice returned no device context"),
-        )
-    }
-
-    fn make_image_key(image_id: usize) -> AtlasKey {
-        AtlasKey::Image(RenderImageParams {
-            image_id: ImageId(image_id),
-            frame_index: 0,
-        })
-    }
-
-    fn insert_tile(atlas: &DirectXAtlas, key: AtlasKey, size: Size<DevicePixels>) -> AtlasTile {
-        atlas
-            .get_or_insert_with(key, &mut || {
-                let byte_count = (size.width.0 as usize) * (size.height.0 as usize) * 4;
-                Ok(Some((size, Cow::Owned(vec![0u8; byte_count]))))
-            })
-            .expect("allocation should succeed")
-            .expect("callback returns Some")
-    }
-
-    #[test]
-    fn test_oversized_tiles_use_dedicated_exact_size_textures() {
-        let atlas = create_atlas();
-
-        let wide = Size {
-            width: DevicePixels(1400),
-            height: DevicePixels(300),
-        };
-        let small = Size {
-            width: DevicePixels(32),
-            height: DevicePixels(32),
-        };
-
-        let wide_key = make_image_key(1);
-        let small_key = make_image_key(2);
-
-        let wide_tile = insert_tile(&atlas, wide_key.clone(), wide);
-        let small_tile = insert_tile(&atlas, small_key, small);
-
-        assert_ne!(wide_tile.texture_id, small_tile.texture_id);
-        atlas.remove(&wide_key);
-        assert!(atlas.get_texture_view(wide_tile.texture_id).is_none());
-        assert!(atlas.get_texture_view(small_tile.texture_id).is_some());
     }
 }

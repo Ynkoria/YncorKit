@@ -1,0 +1,59 @@
+[rule]
+channel = "Application"
+sources = ["Microsoft-Windows-CertificateServicesClient-CertEnroll"]
+event_ids = [57]
+days = 7
+min_count = 1
+status = "manual"
+priority = 9
+contains_any = ["Microsoft Pluton Cryptographic Provider"]
+
+[text.en]
+title = "Windows could not start an unfinished security feature"
+description = "Microsoft says that this record does no harm and that an update removes it."
+steps = "Install all updates in Settings > Windows Update."
+
+[text.tr]
+title = "Windows henüz tamamlanmamış bir güvenlik özelliğini başlatamadı"
+description = "Microsoft bu kaydın zarar vermediğini ve bir güncellemeyle giderildiğini bildiriyor."
+steps = "Ayarlar > Windows Update bölümündeki tüm güncellemeleri yükleyin."
+
+[text.de]
+title = "Windows konnte eine unfertige Sicherheitsfunktion nicht starten"
+description = "Laut Microsoft ist dieser Eintrag harmlos und wird durch ein Update behoben."
+steps = "Installieren Sie alle Updates unter Einstellungen > Windows Update."
+
+[text.es]
+title = "Windows no pudo iniciar una función de seguridad sin terminar"
+description = "Microsoft indica que este registro no causa daño y que una actualización lo elimina."
+steps = "Instala todas las actualizaciones en Configuración > Windows Update."
+
+[text.fr]
+title = "Windows n'a pas pu démarrer une fonction de sécurité inachevée"
+description = "Microsoft indique que cette entrée est sans danger et qu'une mise à jour la supprime."
+steps = "Installez toutes les mises à jour dans Paramètres > Windows Update."
+
+[text.ja]
+title = "Windows が開発途中のセキュリティ機能を開始できませんでした"
+description = "Microsoft によると、この記録に害はなく、更新プログラムで解消されます。"
+steps = "設定 > Windows Update ですべての更新プログラムをインストールしてください。"
+
+[text.ko]
+title = "Windows가 아직 완성되지 않은 보안 기능을 시작하지 못했습니다"
+description = "Microsoft에 따르면 이 기록은 해가 없으며 업데이트로 해결됩니다."
+steps = "설정 > Windows 업데이트에서 모든 업데이트를 설치하세요."
+
+[text.pt]
+title = "O Windows não conseguiu iniciar um recurso de segurança inacabado"
+description = "A Microsoft informa que este registro não causa danos e que uma atualização o elimina."
+steps = "Instale todas as atualizações em Configurações > Windows Update."
+
+[text.ru]
+title = "Windows не удалось запустить незавершённую функцию безопасности"
+description = "По данным Microsoft, эта запись безвредна и устраняется обновлением."
+steps = "Установите все обновления: Параметры > Центр обновления Windows."
+
+[text.zh]
+title = "Windows 无法启动一项尚未完成的安全功能"
+description = "Microsoft 表示此记录无害，并可通过更新消除。"
+steps = "请在 设置 > Windows 更新 中安装所有更新。"

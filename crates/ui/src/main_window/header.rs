@@ -10,7 +10,7 @@ impl MainWindow {
             (div().child(self.shortcut_button(cx)), self.wheel_buttons(cx))
         } else {
             let buttons = div()
-                .children(self.warning_badge())
+                .child(self.bell(cx))
                 .child(self.streaming_button(cx));
             (div().w(px(340.)).child(self.search.clone()), buttons)
         };
@@ -114,7 +114,7 @@ impl MainWindow {
                 Page::Theme => this.reset_theme(cx),
                 _ => this.reset_wheel(cx),
             }));
-        div().child(save).child(reset)
+        div().child(self.bell(cx)).child(save).child(reset)
     }
 
     fn streaming_button(&self, cx: &mut Context<Self>) -> Stateful<Div> {
@@ -125,16 +125,5 @@ impl MainWindow {
         };
         button("streaming", kind, Some(icon!("eye-off")), self.text(name))
             .on_click(cx.listener(|this, _, _, cx| this.toggle_streaming(cx)))
-    }
-
-    fn warning_badge(&self) -> Option<Div> {
-        let count = self.scan.problems().count();
-        (count > 0).then(|| {
-            badge(
-                caution_color(),
-                Some(icon!("warning")),
-                self.counted_text("header.warnings_found", count),
-            )
-        })
     }
 }

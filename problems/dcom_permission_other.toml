@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-DistributedCOM"]
+event_ids = [10016]
+days = 7
+min_count = 1
+status = "unknown"
+priority = 9
+
+[text.en]
+title = "Windows component permission record"
+description = "Microsoft says this record can be ignored for certain components. The component here is not one it names, and no certain solution is known."
+steps = "If you don't notice a problem, you don't need to do anything."
+
+[text.tr]
+title = "Windows bileşeni izin kaydı"
+description = "Microsoft bu kaydın belirli bileşenler için yok sayılabileceğini belirtiyor. Buradaki bileşen, adını verdikleri arasında değil ve kesin bir çözümü bilinmiyor."
+steps = "Bilgisayarınızda bir sorun fark etmiyorsanız bir şey yapmanız gerekmez."
+
+[text.de]
+title = "Eintrag zu einer Berechtigung von Windows-Komponenten"
+description = "Microsoft erklärt, dass dieser Eintrag bei bestimmten Komponenten ignoriert werden kann. Die Komponente hier gehört nicht zu den genannten, und eine sichere Lösung ist nicht bekannt."
+steps = "Wenn Sie kein Problem bemerken, müssen Sie nichts tun."
+
+[text.es]
+title = "Registro de permisos de un componente de Windows"
+description = "Microsoft indica que este registro puede ignorarse para ciertos componentes. El de aquí no está entre los que nombra y no se conoce una solución segura."
+steps = "Si no notas ningún problema, no tienes que hacer nada."
+
+[text.fr]
+title = "Trace d'autorisation d'un composant Windows"
+description = "Microsoft indique que cette entrée peut être ignorée pour certains composants. Celui-ci ne figure pas parmi ceux cités et aucune solution sûre n'est connue."
+steps = "Si vous ne remarquez aucun problème, vous n'avez rien à faire."
+
+[text.ja]
+title = "Windows コンポーネントのアクセス許可の記録"
+description = "Microsoft は、特定のコンポーネントについてはこの記録を無視できるとしています。ここでのコンポーネントはその中に含まれておらず、確実な解決方法もわかっていません。"
+steps = "困っていることがなければ、対応は不要です。"
+
+[text.ko]
+title = "Windows 구성 요소 권한 기록"
+description = "Microsoft는 특정 구성 요소의 경우 이 기록을 무시해도 된다고 설명합니다. 여기의 구성 요소는 언급된 목록에 없으며 확실한 해결 방법도 알려져 있지 않습니다."
+steps = "문제가 느껴지지 않으면 아무것도 하지 않아도 됩니다."
+
+[text.pt]
+title = "Registro de permissão de um componente do Windows"
+description = "A Microsoft diz que este registro pode ser ignorado para certos componentes. O componente aqui não está entre os citados e não há solução certa conhecida."
+steps = "Se você não notar nenhum problema, não precisa fazer nada."
+
+[text.ru]
+title = "Запись о разрешениях компонента Windows"
+description = "Microsoft сообщает, что для некоторых компонентов эту запись можно игнорировать. Этот компонент среди названных отсутствует, и точное решение неизвестно."
+steps = "Если вы не замечаете проблем, ничего делать не нужно."
+
+[text.zh]
+title = "Windows 组件权限记录"
+description = "Microsoft 说明对于某些组件可以忽略此记录。这里的组件不在其列出的范围内，也没有已知的确切解决方法。"
+steps = "如果您没有遇到问题，则无需处理。"

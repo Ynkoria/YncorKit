@@ -1,0 +1,63 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-Kernel-PnP"]
+event_ids = [219]
+days = 7
+min_count = 1
+status = "hidden"
+priority = 9
+
+[rule.data]
+index = 4
+values = ["\\Driver\\WudfRd"]
+equals = true
+
+[text.en]
+title = "A device driver started late"
+description = "Windows tried to load the driver before its service was ready and tried again later."
+steps = "You do not need to do anything."
+
+[text.tr]
+title = "Bir aygıt sürücüsü geç başladı"
+description = "Windows, sürücüyü servisi hazır olmadan yüklemeye çalıştı ve sonra yeniden denedi."
+steps = "Bir şey yapmanız gerekmez."
+
+[text.de]
+title = "Ein Gerätetreiber wurde verspätet gestartet"
+description = "Windows wollte den Treiber laden, bevor sein Dienst bereit war, und versuchte es später erneut."
+steps = "Sie müssen nichts tun."
+
+[text.es]
+title = "Un controlador se inició tarde"
+description = "Windows intentó cargar el controlador antes de que su servicio estuviera listo y lo reintentó después."
+steps = "No tienes que hacer nada."
+
+[text.fr]
+title = "Un pilote a démarré en retard"
+description = "Windows a tenté de charger le pilote avant que son service soit prêt, puis a réessayé."
+steps = "Vous n'avez rien à faire."
+
+[text.ja]
+title = "デバイス ドライバーの開始が遅れました"
+description = "サービスの準備ができる前にドライバーを読み込もうとし、後でもう一度試みました。"
+steps = "何もする必要はありません。"
+
+[text.ko]
+title = "장치 드라이버가 늦게 시작됨"
+description = "서비스가 준비되기 전에 드라이버를 로드하려 했고 나중에 다시 시도했습니다."
+steps = "아무것도 하지 않아도 됩니다."
+
+[text.pt]
+title = "Um driver iniciou com atraso"
+description = "O Windows tentou carregar o driver antes de o serviço estar pronto e tentou de novo depois."
+steps = "Você não precisa fazer nada."
+
+[text.ru]
+title = "Драйвер устройства запустился с задержкой"
+description = "Windows пыталась загрузить драйвер до готовности его службы и повторила попытку позже."
+steps = "Ничего делать не нужно."
+
+[text.zh]
+title = "某个设备驱动程序启动较晚"
+description = "Windows 在驱动程序的服务就绪之前尝试加载它，并在稍后重试。"
+steps = "无需任何操作。"

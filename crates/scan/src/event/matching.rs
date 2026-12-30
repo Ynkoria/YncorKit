@@ -1,6 +1,7 @@
 use crate::finding::{Finding, RecordAddress, Status};
 use crate::period::Period;
-use crate::rule::{Rule, self};
+use crate::rule::{self, Rule};
+use super::resolved::Resolved;
 use std::collections::HashMap;
 use std::time::{Duration, SystemTime};
 use yncorkit_platform::Private;
@@ -12,7 +13,7 @@ const UNRECOGNIZED_WARNING_PRIORITY: u8 = 9;
 const DAY: Duration = Duration::from_secs(24 * 60 * 60);
 
 struct Group<'a> {
-    rule: Option<&'a Rule>,
+    rule: Option<Rule>,
     subject: String,
     first: &'a Record,
     count: usize,
@@ -35,25 +36,21 @@ pub fn findings(
     let now = SystemTime::now();
     let mut groups: Vec<Group> = Vec::new();
     let mut slots = HashMap::new();
+    let resolved = Resolved::new(channel, records);
     for record in records.iter().filter(|record| (1..=3).contains(&record.level)) {
         let rule = rule::find(channel, record);
-        if rule.is_some_and(|rule| rule.was_resolved(record, records)) {
+        if rule.as_ref().is_some_and(|rule| resolved.contains(rule, record)) {
             continue;
         }
-        let group = Group {
-            rule,
-            subject: subject(rule, record),
-            first: record,
-            count: 0,
-            recent: 0,
-        };
-        let key = (rule.map(|rule| rule.name), group.subject.clone());
+        let recent = usize::from(is_recent(rule.as_ref(), record, now));
+        let subject = subject(rule.as_ref(), record);
+        let key = (rule.as_ref().map(|rule| rule.name), subject.clone());
         let slot = *slots.entry(key).or_insert(groups.len());
         if slot == groups.len() {
-            groups.push(group);
+            groups.push(Group { rule, subject, first: record, count: 0, recent: 0 });
         }
         groups[slot].count += 1;
-        groups[slot].recent += usize::from(is_recent(rule, record, now));
+        groups[slot].recent += recent;
     }
     groups
         .into_iter()
@@ -85,7 +82,7 @@ fn subject(rule: Option<&Rule>, record: &Record) -> String {
 }
 
 fn finding(channel: &'static str, group: Group, current: impl Fn(&Rule) -> Status) -> Finding {
-    let (name, status, priority) = match group.rule {
+    let (name, status, priority) = match &group.rule {
         Some(rule) => {
             let status = rule_status(rule, &group, current);
             (rule.name, status, rule.priority)

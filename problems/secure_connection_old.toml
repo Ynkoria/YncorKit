@@ -1,0 +1,74 @@
+[rule]
+channel = "System"
+sources = ["Schannel"]
+event_ids = [36871]
+days = 7
+min_count = 1
+status = "manual"
+priority = 8
+group_by = 1
+
+[rule.data]
+index = 3
+values = ["10013"]
+equals = true
+
+[text.en]
+title = "A program tried to use an outdated secure connection"
+description = "{subject}\nWindows turns off the old connection types TLS 1.0 and 1.1. A program that only knows these usually leaves this record."
+steps = "1. Install the newest version of this program from the website of its maker.\n2. Do not turn the old connection type back on in Windows, because it is not secure."
+private = "A program"
+
+[text.tr]
+title = "Bir program eski bir güvenli bağlantı türünü kullanmak istedi"
+description = "{subject}\nWindows eski TLS 1.0 ve 1.1 bağlantı türlerini kapatır. Bu kaydı çoğunlukla yalnızca bunları bilen bir program bırakır."
+steps = "1. Bu programın en yeni sürümünü üreticisinin sitesinden yükleyin.\n2. Eski bağlantı türünü Windows'ta yeniden açmayın, çünkü güvenli değildir."
+private = "Bir program"
+
+[text.de]
+title = "Ein Programm wollte eine veraltete sichere Verbindung nutzen"
+description = "{subject}\nWindows schaltet die alten Verbindungstypen TLS 1.0 und 1.1 ab. Diesen Eintrag hinterlässt meist ein Programm, das nur diese kennt."
+steps = "1. Installieren Sie die neueste Version dieses Programms von der Website des Herstellers.\n2. Schalten Sie den alten Verbindungstyp in Windows nicht wieder ein, denn er ist unsicher."
+private = "Ein Programm"
+
+[text.es]
+title = "Un programa intentó usar una conexión segura obsoleta"
+description = "{subject}\nWindows desactiva los tipos de conexión antiguos TLS 1.0 y 1.1. Este registro suele dejarlo un programa que solo conoce esos."
+steps = "1. Instala la versión más reciente de este programa desde el sitio de su fabricante.\n2. No vuelvas a activar en Windows el tipo de conexión antiguo, porque no es seguro."
+private = "Un programa"
+
+[text.fr]
+title = "Un programme a tenté d'utiliser une connexion sécurisée obsolète"
+description = "{subject}\nWindows désactive les anciens types de connexion TLS 1.0 et 1.1. Cette entrée vient le plus souvent d'un programme qui ne connaît que ceux-là."
+steps = "1. Installez la dernière version de ce programme depuis le site de son éditeur.\n2. Ne réactivez pas l'ancien type de connexion dans Windows, car il n'est pas sûr."
+private = "Un programme"
+
+[text.ja]
+title = "プログラムが古い方式の安全な接続を使おうとしました"
+description = "{subject}\nWindows は古い接続方式の TLS 1.0 と 1.1 を無効にします。この記録は、それらにしか対応していないプログラムが残すことがほとんどです。"
+steps = "1. 開発元のサイトから、このプログラムの最新版をインストールしてください。\n2. 古い接続方式は安全ではないため、Windows で有効に戻さないでください。"
+private = "プログラム"
+
+[text.ko]
+title = "프로그램이 오래된 보안 연결을 사용하려고 했습니다"
+description = "{subject}\nWindows는 이전 연결 방식인 TLS 1.0과 1.1을 끕니다. 이 기록은 대개 이 방식만 아는 프로그램이 남깁니다."
+steps = "1. 제작사 웹사이트에서 이 프로그램의 최신 버전을 설치하세요.\n2. 이전 연결 방식은 안전하지 않으므로 Windows에서 다시 켜지 마세요."
+private = "프로그램"
+
+[text.pt]
+title = "Um programa tentou usar uma conexão segura desatualizada"
+description = "{subject}\nO Windows desativa os tipos antigos de conexão TLS 1.0 e 1.1. Este registro costuma vir de um programa que só conhece esses."
+steps = "1. Instale a versão mais recente deste programa pelo site do fabricante.\n2. Não reative no Windows o tipo antigo de conexão, porque ele não é seguro."
+private = "Um programa"
+
+[text.ru]
+title = "Программа пыталась использовать устаревшее защищённое соединение"
+description = "{subject}\nWindows отключает старые типы соединения TLS 1.0 и 1.1. Такую запись обычно оставляет программа, которая знает только их."
+steps = "1. Установите последнюю версию этой программы с сайта разработчика.\n2. Не включайте старый тип соединения в Windows снова: он небезопасен."
+private = "Программа"
+
+[text.zh]
+title = "某个程序尝试使用过时的安全连接"
+description = "{subject}\nWindows 会关闭旧的连接方式 TLS 1.0 和 1.1。此记录通常来自只支持这些方式的程序。"
+steps = "1. 从开发商网站安装该程序的最新版本。\n2. 请勿在 Windows 中重新启用旧的连接方式，因为它不安全。"
+private = "某个程序"

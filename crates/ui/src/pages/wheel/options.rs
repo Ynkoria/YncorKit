@@ -61,6 +61,39 @@ fn main_option(tool: Tool, used: &ToolOptions) -> Main {
             ("two_seconds", used.system_seconds == 2, |tools, _| tools.system_seconds = 2),
             ("five_seconds", used.system_seconds == 5, |tools, _| tools.system_seconds = 5),
         ]),
+        Tool::Clipboard => ("clipboard_history", vec![
+            ("off", !used.clipboard_history, |tools, _| tools.clipboard_history = false),
+            ("on", used.clipboard_history, |tools, _| tools.clipboard_history = true),
+        ]),
+        Tool::Stopwatch => ("stopwatch_shows", vec![
+            ("hundredths", !used.stopwatch_seconds, |tools, _| tools.stopwatch_seconds = false),
+            ("seconds", used.stopwatch_seconds, |tools, _| tools.stopwatch_seconds = true),
+        ]),
+        Tool::Converter => ("converter_start", vec![
+            ("length", used.converter_start == "length", |tools, _| {
+                tools.converter_start = "length".to_owned();
+            }),
+            ("mass", used.converter_start == "mass", |tools, _| {
+                tools.converter_start = "mass".to_owned();
+            }),
+            ("temperature", used.converter_start == "temperature", |tools, _| {
+                tools.converter_start = "temperature".to_owned();
+            }),
+        ]),
+        Tool::Media => ("media_shows", vec![
+            ("all_players", !used.media_playing, |tools, _| tools.media_playing = false),
+            ("only_playing", used.media_playing, |tools, _| tools.media_playing = true),
+        ]),
+        Tool::Brightness => ("brightness_step", vec![
+            ("two", used.brightness_step == 2, |tools, _| tools.brightness_step = 2),
+            ("five", used.brightness_step == 5, |tools, _| tools.brightness_step = 5),
+            ("ten", used.brightness_step == 10, |tools, _| tools.brightness_step = 10),
+        ]),
+        Tool::VideoRecorder => ("video_rate", vec![
+            ("fps30", used.video.rate() == 30, |tools, _| tools.video.rate = 30),
+            ("fps60", used.video.rate() == 60, |tools, _| tools.video.rate = 60),
+            ("fps120", used.video.rate() == 120, |tools, _| tools.video.rate = 120),
+        ]),
         _ => {
             let in_app = used.in_app.contains(&tool);
             ("place", vec![
@@ -78,6 +111,7 @@ fn main_option(tool: Tool, used: &ToolOptions) -> Main {
 
 fn switches(tool: Tool) -> &'static [Switch] {
     match tool {
+        Tool::QuickNote => &[("note_kept", |tools| &mut tools.note_kept)],
         Tool::Scan => &[("rescan", |tools| &mut tools.rescan)],
         Tool::Calculator => &[
             ("calculator_copies", |tools| &mut tools.calculator_copies),
@@ -95,7 +129,7 @@ impl MainWindow {
     pub fn tool_options(&self, cx: &mut Context<Self>) -> Div {
         let slice = self.wheel.slice;
         let tool = self.wheel.draft.slices.get(slice).copied().unwrap_or(Tool::Settings);
-        let more = (!switches(tool).is_empty()).then(|| {
+        let more = (switches(tool).len() > 1).then(|| {
             div()
                 .id("more_options")
                 .role(Role::Button)
@@ -112,27 +146,45 @@ impl MainWindow {
                 }))
         });
         let main = main_option(tool, &self.settings.tools);
+        let first = switches(tool).first().map(|(name, value)| {
+            let text = self.text(&format!("tool_options.{name}"));
+            let is_on = *value(&mut self.settings.tools.clone());
+            let switch = switch(*name, is_on, text.clone()).on_click(cx.listener(|this, _, _, cx| {
+                this.change_tools(|tools| *value(tools) ^= true, cx);
+            }));
+            div()
+                .flex()
+                .items_center()
+                .justify_between()
+                .gap(px(8.))
+                .h(px(26.))
+                .mt(px(14.))
+                .child(muted(13.).min_w_0().truncate().child(text))
+                .child(switch)
+        });
         panel()
             .flex_shrink_0()
-            .w(px(238.))
-            .pt(px(13.))
+            .w(px(237.))
+            .pt(px(14.))
             .px(px(16.))
             .child(
                 div()
                     .flex()
                     .items_center()
                     .justify_between()
-                    .h(px(21.))
+                    .h(px(23.))
                     .child(title(14.5, self.tool_heading(tool)).min_w_0().truncate())
                     .children(more),
             )
             .child(
                 muted(13.)
-                    .mt(px(6.))
-                    .mb(px(6.))
+                    .mt(px(7.))
+                    .h(px(20.))
+                    .truncate()
                     .child(self.text(&format!("tool_options.{}", main.name))),
             )
             .child(self.main_choices(tool, main.choices, cx))
+            .children(first)
     }
 
     pub fn tool_heading(&self, tool: Tool) -> SharedString {
@@ -160,9 +212,14 @@ impl MainWindow {
         }))
     }
 
-    fn change_tools(&mut self, change: impl FnOnce(&mut ToolOptions), cx: &mut Context<Self>) {
+    pub fn change_tools(
+        &mut self,
+        change: impl FnOnce(&mut ToolOptions),
+        cx: &mut Context<Self>,
+    ) {
         change(&mut self.settings.tools);
         self.save_settings(cx);
+        self.update_copies(cx);
         cx.notify();
     }
 

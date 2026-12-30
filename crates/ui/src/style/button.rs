@@ -23,6 +23,12 @@ pub fn button(
         .child(text)
 }
 
+pub fn icon_button(id: impl Into<ElementId>, icon: Svg, name: SharedString) -> Stateful<Div> {
+    base_button(id, ButtonKind::Plain, name)
+        .px(px(8.))
+        .child(icon.size(px(17.)).text_color(Palette::choose(ButtonKind::Plain).text))
+}
+
 struct Palette {
     fill: Background,
     hovered: Background,

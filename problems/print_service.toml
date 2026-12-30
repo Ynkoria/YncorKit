@@ -1,0 +1,60 @@
+[rule]
+channel = "System"
+sources = ["Service Control Manager"]
+event_ids = [7000, 7009, 7023, 7031, 7034]
+days = 7
+min_count = 1
+status = "fixable"
+priority = 3
+contains_any = ["Spooler"]
+check_service = true
+
+[text.en]
+title = "The print service is not running"
+description = "The Windows service that manages printers stopped and is not running now."
+steps = "Restarting the computer is often enough."
+
+[text.tr]
+title = "Yazdırma servisi çalışmıyor"
+description = "Yazıcıları yöneten Windows servisi durdu ve şu an çalışmıyor."
+steps = "Bilgisayarı yeniden başlatmak çoğu zaman yeterli olur."
+
+[text.de]
+title = "Der Druckdienst läuft nicht"
+description = "Der Windows-Dienst, der Drucker verwaltet, wurde beendet und läuft gerade nicht."
+steps = "Oft reicht ein Neustart des Computers."
+
+[text.es]
+title = "El servicio de impresión no está en marcha"
+description = "El servicio de Windows que gestiona las impresoras se detuvo y ahora no está en marcha."
+steps = "A menudo basta con reiniciar el equipo."
+
+[text.fr]
+title = "Le service d'impression ne fonctionne pas"
+description = "Le service Windows qui gère les imprimantes s'est arrêté et ne fonctionne pas actuellement."
+steps = "Redémarrer l'ordinateur suffit souvent."
+
+[text.ja]
+title = "印刷サービスが動作していません"
+description = "プリンターを管理する Windows サービスが停止し、現在動作していません。"
+steps = "多くの場合、パソコンの再起動で解決します。"
+
+[text.ko]
+title = "인쇄 서비스가 실행되지 않음"
+description = "프린터를 관리하는 Windows 서비스가 중지되어 현재 실행되지 않습니다."
+steps = "컴퓨터를 다시 시작하면 해결되는 경우가 많습니다."
+
+[text.pt]
+title = "O serviço de impressão não está funcionando"
+description = "O serviço do Windows que gerencia as impressoras parou e não está funcionando agora."
+steps = "Reiniciar o computador costuma bastar."
+
+[text.ru]
+title = "Служба печати не работает"
+description = "Служба Windows, управляющая принтерами, остановилась и сейчас не работает."
+steps = "Часто достаточно перезагрузить компьютер."
+
+[text.zh]
+title = "打印服务未运行"
+description = "管理打印机的 Windows 服务已停止，目前未运行。"
+steps = "通常重启电脑即可解决。"

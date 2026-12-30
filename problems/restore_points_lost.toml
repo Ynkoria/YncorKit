@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Volsnap"]
+event_ids = [14, 16, 24, 25, 27, 35, 36]
+days = 30
+min_count = 1
+status = "manual"
+priority = 7
+
+[text.en]
+title = "Restore points were deleted or paused"
+description = "The space reserved for restore points was not enough. Your files are not affected."
+steps = "1. Free up space in Settings > System > Storage.\n2. Search for Create a restore point in the Start menu, choose Configure for the drive and raise the maximum usage."
+
+[text.tr]
+title = "Geri yükleme noktaları silindi veya durduruldu"
+description = "Geri yükleme noktaları için ayrılan alan yetmedi. Dosyalarınız bundan etkilenmez."
+steps = "1. Ayarlar > Sistem > Depolama bölümünden yer açın.\n2. Başlat menüsünde Geri yükleme noktası oluştur'u aratın, sürücü için Yapılandır'ı seçip en fazla kullanımı artırın."
+
+[text.de]
+title = "Wiederherstellungspunkte wurden gelöscht oder angehalten"
+description = "Der reservierte Platz für Wiederherstellungspunkte reichte nicht aus. Ihre Dateien sind nicht betroffen."
+steps = "1. Geben Sie unter Einstellungen > System > Speicher Platz frei.\n2. Suchen Sie im Startmenü nach Wiederherstellungspunkt erstellen, wählen Sie für das Laufwerk Konfigurieren und erhöhen Sie die maximale Belegung."
+
+[text.es]
+title = "Se eliminaron o detuvieron puntos de restauración"
+description = "El espacio reservado para puntos de restauración no fue suficiente. Tus archivos no se ven afectados."
+steps = "1. Libera espacio en Configuración > Sistema > Almacenamiento.\n2. Busca Crear un punto de restauración en el menú Inicio, elige Configurar para la unidad y aumenta el uso máximo."
+
+[text.fr]
+title = "Des points de restauration ont été supprimés ou suspendus"
+description = "L'espace réservé aux points de restauration était insuffisant. Vos fichiers ne sont pas touchés."
+steps = "1. Libérez de l'espace dans Paramètres > Système > Stockage.\n2. Cherchez Créer un point de restauration dans le menu Démarrer, choisissez Configurer pour le lecteur et augmentez l'utilisation maximale."
+
+[text.ja]
+title = "復元ポイントが削除または停止されました"
+description = "復元ポイント用の領域が足りませんでした。ファイルには影響ありません。"
+steps = "1. 設定 > システム > ストレージ で空き容量を増やしてください。\n2. スタート メニューで「復元ポイントの作成」を検索し、ドライブの「構成」を選んで最大使用量を増やしてください。"
+
+[text.ko]
+title = "복원 지점이 삭제되거나 중지됨"
+description = "복원 지점용 공간이 부족했습니다. 파일에는 영향이 없습니다."
+steps = "1. 설정 > 시스템 > 저장소에서 공간을 확보하세요.\n2. 시작 메뉴에서 복원 지점 만들기를 검색하고 드라이브의 구성을 선택하여 최대 사용량을 늘리세요."
+
+[text.pt]
+title = "Pontos de restauração foram excluídos ou pausados"
+description = "O espaço reservado para pontos de restauração não foi suficiente. Seus arquivos não são afetados."
+steps = "1. Libere espaço em Configurações > Sistema > Armazenamento.\n2. Procure Criar um ponto de restauração no menu Iniciar, escolha Configurar para a unidade e aumente o uso máximo."
+
+[text.ru]
+title = "Точки восстановления удалены или приостановлены"
+description = "Места для точек восстановления не хватило. Ваши файлы не затронуты."
+steps = "1. Освободите место: Параметры > Система > Память.\n2. Найдите в меню «Пуск» «Создание точки восстановления», выберите «Настроить» для диска и увеличьте максимальный объём."
+
+[text.zh]
+title = "还原点已被删除或暂停"
+description = "为还原点预留的空间不足。您的文件不受影响。"
+steps = "1. 请在 设置 > 系统 > 存储 中释放空间。\n2. 在“开始”菜单中搜索“创建还原点”，为该驱动器选择“配置”并提高最大使用量。"

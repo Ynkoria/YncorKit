@@ -3,7 +3,7 @@ mod contents;
 mod send;
 
 pub use contents::{BinItem, contents};
-pub use send::{Sent, send};
+pub use send::{Sent, send, send_folder};
 
 use crate::Result;
 use windows::Win32::System::Com::COINIT_APARTMENTTHREADED;

@@ -1,4 +1,5 @@
 // Modified by Longbridge for gpui-fast.
+// Modified by YNCOR for YncorKit.
 #![allow(clippy::disallowed_methods, reason = "build scripts are exempt")]
 
 #[path = "src/fast/rounded_clip_shader_build.rs"]
@@ -50,19 +51,8 @@ fn main() {
     if let Some(shaders_dir) = env::var_os("GPUI_SHADERS_DIR") {
         copy_precompiled_shaders(Path::new(&shaders_dir), &out_dir);
     } else {
-        #[cfg(windows)]
         shader_compilation::compile_shaders(&out_dir, debug_assertions);
 
-        #[cfg(not(windows))]
-        if debug_assertions {
-            write_placeholder_shaders(&out_dir);
-        } else {
-            panic!(
-                "Release builds for Windows compile shaders with fxc.exe, which only runs on Windows. \
-                 Set GPUI_SHADERS_DIR to a directory containing the .cso files from gpui_renderer_d3d11's \
-                 OUT_DIR in a Windows build."
-            );
-        }
     }
 }
 
@@ -82,20 +72,6 @@ fn copy_precompiled_shaders(shaders_dir: &Path, out_dir: &Path) {
     }
 }
 
-/// Lets debug builds for Windows (e.g. `cargo check`) succeed on hosts without `fxc.exe`.
-/// The resulting binary cannot create a D3D11 renderer.
-#[cfg(not(windows))]
-fn write_placeholder_shaders(out_dir: &Path) {
-    for module in SHADER_MODULES {
-        for (_, file_suffix) in SHADER_STAGES {
-            let path = out_dir.join(shader_object_name(module, file_suffix));
-            fs::write(&path, [])
-                .unwrap_or_else(|e| panic!("Failed to write {}: {e}", path.display()));
-        }
-    }
-}
-
-#[cfg(windows)]
 mod shader_compilation {
     use std::{
         path::{Path, PathBuf},

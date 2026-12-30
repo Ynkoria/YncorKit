@@ -36,16 +36,24 @@ fn changed() -> Settings {
         language: Some("tr".to_owned()),
         period: Period::All,
         streaming_mode: true,
+        developer: true,
+        closed_groups: vec!["menu.saved".to_owned()],
+        closed_features: vec![crate::feature::Feature::Editor],
+        closed_tools: vec![crate::module::Module::Proxy],
+        saved_as_list: true,
+        sounds: SoundSettings { enabled: false, volume: 70 },
         wheel: WheelSettings::default(),
         theme: Theme { accent: 0x123456, motion: Motion::Off, ..Theme::default() },
         tools: ToolOptions { in_app: vec![Tool::Speed], ..ToolOptions::default() },
+        paused: crate::safety::Paused { taskbar: true, ..Default::default() },
+        taskbar: BarSettings { enabled: true, ..BarSettings::default() },
     }
 }
 
 #[test]
 fn settings_survive_a_round_trip() {
     let folder = Folder::new("round");
-    assert!(changed().save_to(&folder.0).is_ok());
+    assert!(write_to(&folder.0, &changed().written().unwrap_or_default()).is_ok());
     let loaded = load_from(&folder.0);
     assert_eq!(loaded.settings, changed());
     assert!(loaded.can_save && loaded.problem.is_none() && folder.damaged().is_none());

@@ -1,0 +1,63 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-Kernel-Power"]
+event_ids = [41]
+days = 30
+min_count = 1
+status = "manual"
+priority = 1
+
+[rule.data]
+index = 0
+values = ["239", "244", "3221226010"]
+equals = true
+
+[text.en]
+title = "Blue screen: a Windows component closed"
+description = "A program that Windows cannot run without closed unexpectedly. Damaged system files, malware or a disk problem can cause this."
+steps = "1. Open Terminal as administrator and run these two commands in order: DISM /Online /Cleanup-Image /RestoreHealth and sfc /scannow\n2. Open Windows Security > Virus & threat protection and run a full scan.\n3. In File Explorer, right-click the drive and choose Properties > Tools > Check.\n4. Install all updates in Settings > Windows Update."
+
+[text.tr]
+title = "Mavi ekran: bir Windows bileşeni kapandı"
+description = "Windows'un onsuz çalışamadığı bir program beklenmedik biçimde kapandı. Buna bozuk sistem dosyaları, zararlı yazılım veya disk sorunu yol açabilir."
+steps = "1. Terminal'i yönetici olarak açıp şu iki komutu sırayla çalıştırın: DISM /Online /Cleanup-Image /RestoreHealth ve sfc /scannow\n2. Windows Güvenliği > Virüs ve tehdit koruması bölümünü açıp tam tarama yapın.\n3. Dosya Gezgini'nde sürücüye sağ tıklayıp Özellikler > Araçlar > Denetle'yi seçin.\n4. Ayarlar > Windows Update bölümündeki tüm güncellemeleri yükleyin."
+
+[text.de]
+title = "Bluescreen: Eine Windows-Komponente wurde beendet"
+description = "Ein für Windows unverzichtbares Programm wurde unerwartet beendet. Beschädigte Systemdateien, Schadsoftware oder ein Datenträgerproblem können die Ursache sein."
+steps = "1. Öffnen Sie das Terminal als Administrator und führen Sie nacheinander diese zwei Befehle aus: DISM /Online /Cleanup-Image /RestoreHealth und sfc /scannow\n2. Öffnen Sie Windows-Sicherheit > Viren- & Bedrohungsschutz und führen Sie eine vollständige Überprüfung aus.\n3. Klicken Sie im Explorer mit der rechten Maustaste auf das Laufwerk und wählen Sie Eigenschaften > Tools > Prüfen.\n4. Installieren Sie alle Updates unter Einstellungen > Windows Update."
+
+[text.es]
+title = "Pantalla azul: se cerró un componente de Windows"
+description = "Se cerró inesperadamente un programa imprescindible para Windows. Puede deberse a archivos de sistema dañados, malware o un problema de disco."
+steps = "1. Abre Terminal como administrador y ejecuta estos dos comandos en orden: DISM /Online /Cleanup-Image /RestoreHealth y sfc /scannow\n2. Abre Seguridad de Windows > Protección contra virus y amenazas y haz un examen completo.\n3. En el Explorador de archivos, haz clic derecho en la unidad y elige Propiedades > Herramientas > Comprobar.\n4. Instala todas las actualizaciones en Configuración > Windows Update."
+
+[text.fr]
+title = "Écran bleu : un composant de Windows s'est fermé"
+description = "Un programme indispensable à Windows s'est fermé de façon inattendue. Des fichiers système endommagés, un logiciel malveillant ou un problème de disque peuvent en être la cause."
+steps = "1. Ouvrez le Terminal en tant qu'administrateur et exécutez ces deux commandes dans l'ordre : DISM /Online /Cleanup-Image /RestoreHealth et sfc /scannow\n2. Ouvrez Sécurité Windows > Protection contre les virus et menaces et lancez une analyse complète.\n3. Dans l'Explorateur, faites un clic droit sur le lecteur et choisissez Propriétés > Outils > Vérifier.\n4. Installez toutes les mises à jour dans Paramètres > Windows Update."
+
+[text.ja]
+title = "ブルースクリーン: Windows の部品が終了しました"
+description = "Windows に不可欠なプログラムが予期せず終了しました。システム ファイルの破損、マルウェア、ディスクの問題が原因になります。"
+steps = "1. ターミナルを管理者として開き、次の 2 つのコマンドを順に実行してください: DISM /Online /Cleanup-Image /RestoreHealth と sfc /scannow\n2. Windows セキュリティ > ウイルスと脅威の防止 を開き、フル スキャンを実行してください。\n3. エクスプローラーでドライブを右クリックし、プロパティ > ツール > チェック を選んでください。\n4. 設定 > Windows Update ですべての更新プログラムをインストールしてください。"
+
+[text.ko]
+title = "블루 스크린: Windows 구성 요소가 종료됨"
+description = "Windows에 꼭 필요한 프로그램이 예기치 않게 종료되었습니다. 손상된 시스템 파일, 악성 코드 또는 디스크 문제가 원인일 수 있습니다."
+steps = "1. 터미널을 관리자 권한으로 열고 다음 두 명령을 순서대로 실행하세요: DISM /Online /Cleanup-Image /RestoreHealth 및 sfc /scannow\n2. Windows 보안 > 바이러스 및 위협 방지를 열고 전체 검사를 실행하세요.\n3. 파일 탐색기에서 드라이브를 마우스 오른쪽 단추로 클릭하고 속성 > 도구 > 검사를 선택하세요.\n4. 설정 > Windows 업데이트에서 모든 업데이트를 설치하세요."
+
+[text.pt]
+title = "Tela azul: um componente do Windows foi encerrado"
+description = "Um programa essencial ao Windows foi encerrado inesperadamente. Arquivos de sistema danificados, malware ou um problema de disco podem causar isso."
+steps = "1. Abra o Terminal como administrador e execute estes dois comandos em ordem: DISM /Online /Cleanup-Image /RestoreHealth e sfc /scannow\n2. Abra Segurança do Windows > Proteção contra vírus e ameaças e faça uma verificação completa.\n3. No Explorador de Arquivos, clique com o botão direito na unidade e escolha Propriedades > Ferramentas > Verificar.\n4. Instale todas as atualizações em Configurações > Windows Update."
+
+[text.ru]
+title = "Синий экран: завершился компонент Windows"
+description = "Неожиданно завершилась программа, без которой Windows не работает. Причиной могут быть повреждённые системные файлы, вредоносная программа или диск."
+steps = "1. Откройте Терминал от имени администратора и выполните по очереди две команды: DISM /Online /Cleanup-Image /RestoreHealth и sfc /scannow\n2. Откройте Безопасность Windows > Защита от вирусов и угроз и запустите полную проверку.\n3. В Проводнике щёлкните диск правой кнопкой и выберите Свойства > Сервис > Проверить.\n4. Установите все обновления: Параметры > Центр обновления Windows."
+
+[text.zh]
+title = "蓝屏：某个 Windows 组件已关闭"
+description = "Windows 必需的某个程序意外关闭。系统文件损坏、恶意软件或磁盘问题都可能导致此问题。"
+steps = "1. 请以管理员身份打开终端，依次运行以下两条命令：DISM /Online /Cleanup-Image /RestoreHealth 和 sfc /scannow\n2. 请打开 Windows 安全中心 > 病毒和威胁防护，运行完全扫描。\n3. 在文件资源管理器中右键单击该驱动器，选择 属性 > 工具 > 检查。\n4. 请在 设置 > Windows 更新 中安装所有更新。"

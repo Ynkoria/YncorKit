@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-GroupPolicy"]
+event_ids = [1097]
+days = 7
+min_count = 1
+status = "manual"
+priority = 7
+
+[text.en]
+title = "A wrong clock may block the settings of your workplace or school"
+description = "The server of the organization does not recognize this computer. A difference of more than five minutes is enough for that."
+steps = "1. Connect the computer to the network of your workplace or school, directly or with its VPN.\n2. In Settings > Time & language > Date & time, check the time zone and press Sync now.\n3. Restart the computer.\n4. If it continues, tell the person who manages the computers there."
+
+[text.tr]
+title = "Yanlış saat, iş yerinizin veya okulunuzun ayarlarını engelliyor olabilir"
+description = "Kurumun sunucusu bu bilgisayarı tanımıyor. Beş dakikadan fazla saat farkı buna yeter."
+steps = "1. Bilgisayarı doğrudan veya kurumun VPN'iyle iş yerinizin ya da okulunuzun ağına bağlayın.\n2. Ayarlar > Saat ve dil > Tarih ve saat bölümünde saat dilimini kontrol edip Şimdi eşitle'ye basın.\n3. Bilgisayarı yeniden başlatın.\n4. Devam ederse oradaki bilgisayarları yöneten kişiye haber verin."
+
+[text.de]
+title = "Eine falsche Uhrzeit blockiert vielleicht die Einstellungen Ihrer Firma oder Schule"
+description = "Der Server der Organisation erkennt diesen Computer nicht. Dafür genügt eine Abweichung von mehr als fünf Minuten."
+steps = "1. Verbinden Sie den Computer direkt oder über das VPN mit dem Netzwerk Ihrer Firma oder Schule.\n2. Prüfen Sie unter Einstellungen > Zeit und Sprache > Datum und Uhrzeit die Zeitzone und wählen Sie Jetzt synchronisieren.\n3. Starten Sie den Computer neu.\n4. Besteht das Problem weiter, informieren Sie die dortige IT-Betreuung."
+
+[text.es]
+title = "Una hora incorrecta puede bloquear la configuración de tu empresa o centro educativo"
+description = "El servidor de la organización no reconoce este equipo. Para ello basta una diferencia de más de cinco minutos."
+steps = "1. Conecta el equipo a la red de tu empresa o centro educativo, directamente o con su VPN.\n2. En Configuración > Hora e idioma > Fecha y hora, comprueba la zona horaria y pulsa Sincronizar ahora.\n3. Reinicia el equipo.\n4. Si continúa, avisa a la persona que administra los equipos allí."
+
+[text.fr]
+title = "Une mauvaise heure bloque peut-être les réglages de votre entreprise ou école"
+description = "Le serveur de l'organisation ne reconnaît pas cet ordinateur. Un écart de plus de cinq minutes suffit."
+steps = "1. Connectez l'ordinateur au réseau de votre entreprise ou école, directement ou par son VPN.\n2. Dans Paramètres > Heure et langue > Date et heure, vérifiez le fuseau horaire et appuyez sur Synchroniser maintenant.\n3. Redémarrez l'ordinateur.\n4. Si cela continue, prévenez la personne qui y gère les ordinateurs."
+
+[text.ja]
+title = "時刻のずれが、会社や学校の設定を妨げている可能性があります"
+description = "組織のサーバーがこのパソコンを認識できません。5 分を超える時刻のずれでも起こります。"
+steps = "1. パソコンを会社や学校のネットワークに、直接または VPN で接続してください。\n2. 設定 > 時刻と言語 > 日付と時刻 でタイム ゾーンを確認し、「今すぐ同期」を押してください。\n3. パソコンを再起動してください。\n4. 解決しない場合は、そこのコンピューター管理者に伝えてください。"
+
+[text.ko]
+title = "잘못된 시계 때문에 회사나 학교의 설정이 적용되지 않을 수 있습니다"
+description = "조직의 서버가 이 컴퓨터를 인식하지 못합니다. 5분 넘게 차이 나면 이런 일이 생길 수 있습니다."
+steps = "1. 컴퓨터를 직접 또는 VPN으로 회사나 학교 네트워크에 연결하세요.\n2. 설정 > 시간 및 언어 > 날짜 및 시간에서 표준 시간대를 확인하고 지금 동기화를 누르세요.\n3. 컴퓨터를 다시 시작하세요.\n4. 계속되면 그곳의 컴퓨터 관리자에게 알리세요."
+
+[text.pt]
+title = "Um relógio errado pode estar bloqueando as configurações da sua empresa ou escola"
+description = "O servidor da organização não reconhece este computador. Uma diferença de mais de cinco minutos já basta."
+steps = "1. Conecte o computador à rede da empresa ou escola, diretamente ou pela VPN dela.\n2. Em Configurações > Hora e idioma > Data e hora, confira o fuso horário e clique em Sincronizar agora.\n3. Reinicie o computador.\n4. Se continuar, avise a pessoa que administra os computadores de lá."
+
+[text.ru]
+title = "Неверное время может мешать настройкам вашей организации или учебного заведения"
+description = "Сервер организации не распознаёт этот компьютер. Для этого достаточно расхождения более чем в пять минут."
+steps = "1. Подключите компьютер к сети вашей организации или учебного заведения напрямую или через её VPN.\n2. В разделе Параметры > Время и язык > Дата и время проверьте часовой пояс и нажмите «Синхронизировать».\n3. Перезагрузите компьютер.\n4. Если проблема остаётся, сообщите администратору компьютеров этой организации."
+
+[text.zh]
+title = "时间不正确可能导致单位或学校的设置无法应用"
+description = "组织的服务器无法识别此电脑。时间相差超过五分钟就会导致这种情况。"
+steps = "1. 将电脑直接或通过 VPN 连接到单位或学校的网络。\n2. 在 设置 > 时间和语言 > 日期和时间 中检查时区，然后点击“立即同步”。\n3. 请重启电脑。\n4. 如果问题仍然存在，请告知那里的电脑管理员。"

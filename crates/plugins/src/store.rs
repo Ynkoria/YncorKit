@@ -44,7 +44,7 @@ fn save(id: &str, content: &[u8]) -> io::Result<()> {
     fs::rename(unfinished, path)
 }
 
-fn built_in() -> Vec<Plugin> {
+pub fn built_in() -> Vec<Plugin> {
     let files = BUILT_IN.iter().map(|files| {
         let files = files.iter().map(|(name, content)| ((*name).to_owned(), content.to_vec()));
         files.collect()

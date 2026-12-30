@@ -1,0 +1,59 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-WindowsUpdateClient"]
+event_ids = [20]
+days = 7
+min_count = 1
+status = "manual"
+priority = 5
+contains_any = ["0x80246017"]
+
+[text.en]
+title = "An update needs an administrator account"
+description = "The account that was signed in was not allowed to download the update."
+steps = "Sign in with an administrator account and install the update in Settings > Windows Update."
+
+[text.tr]
+title = "Bir güncelleme için yönetici hesabı gerekiyor"
+description = "Oturumu açık olan hesabın güncellemeyi indirme izni yoktu."
+steps = "Yönetici hesabıyla oturum açıp güncellemeyi Ayarlar > Windows Update bölümünden yükleyin."
+
+[text.de]
+title = "Ein Update braucht ein Administratorkonto"
+description = "Das angemeldete Konto durfte das Update nicht herunterladen."
+steps = "Melden Sie sich mit einem Administratorkonto an und installieren Sie das Update unter Einstellungen > Windows Update."
+
+[text.es]
+title = "Una actualización necesita una cuenta de administrador"
+description = "La cuenta que tenía la sesión iniciada no podía descargar la actualización."
+steps = "Inicia sesión con una cuenta de administrador e instala la actualización en Configuración > Windows Update."
+
+[text.fr]
+title = "Une mise à jour nécessite un compte administrateur"
+description = "Le compte connecté n'avait pas le droit de télécharger la mise à jour."
+steps = "Connectez-vous avec un compte administrateur et installez la mise à jour dans Paramètres > Windows Update."
+
+[text.ja]
+title = "更新プログラムには管理者アカウントが必要です"
+description = "サインインしていたアカウントに、更新プログラムをダウンロードする許可がありませんでした。"
+steps = "管理者アカウントでサインインし、[設定] > [Windows Update] から更新プログラムをインストールしてください。"
+
+[text.ko]
+title = "업데이트에 관리자 계정이 필요합니다"
+description = "로그인한 계정에 업데이트를 다운로드할 권한이 없었습니다."
+steps = "관리자 계정으로 로그인하고 설정 > Windows 업데이트에서 업데이트를 설치하세요."
+
+[text.pt]
+title = "Uma atualização precisa de uma conta de administrador"
+description = "A conta conectada não tinha permissão para baixar a atualização."
+steps = "Entre com uma conta de administrador e instale a atualização em Configurações > Windows Update."
+
+[text.ru]
+title = "Для обновления нужна учётная запись администратора"
+description = "Учётной записи, под которой выполнен вход, не разрешено скачивать обновление."
+steps = "Войдите с учётной записью администратора и установите обновление в разделе Параметры > Центр обновления Windows."
+
+[text.zh]
+title = "某个更新需要管理员帐户"
+description = "当时登录的帐户无权下载该更新。"
+steps = "使用管理员帐户登录，在“设置”>“Windows 更新”中安装该更新。"

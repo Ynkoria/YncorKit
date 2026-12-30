@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-WER-SystemErrorReporting"]
+event_ids = [1000, 1001]
+days = 30
+min_count = 1
+status = "manual"
+priority = 3
+
+[text.en]
+title = "Blue screen report"
+description = "Windows restarted after a blue screen and recorded it. The same blue screen may also appear separately in this list."
+steps = "1. Install Windows updates and drivers.\n2. If you recently added hardware or a program, try removing it."
+
+[text.tr]
+title = "Mavi ekran raporu"
+description = "Windows bir mavi ekrandan sonra yeniden başladı ve bunu kaydetti. Aynı mavi ekran bu listede ayrıca da görünebilir."
+steps = "1. Windows güncellemelerini ve sürücüleri yükleyin.\n2. Yeni taktığınız bir donanım veya kurduğunuz bir program varsa kaldırıp deneyin."
+
+[text.de]
+title = "Bluescreen-Bericht"
+description = "Windows hat nach einem Bluescreen neu gestartet und dies aufgezeichnet. Derselbe Bluescreen kann in dieser Liste noch einmal erscheinen."
+steps = "1. Installieren Sie Windows-Updates und Treiber.\n2. Haben Sie kürzlich Hardware oder ein Programm hinzugefügt, entfernen Sie es versuchsweise."
+
+[text.es]
+title = "Informe de pantalla azul"
+description = "Windows se reinició tras una pantalla azul y lo registró. La misma pantalla azul puede aparecer también aparte en esta lista."
+steps = "1. Instala las actualizaciones de Windows y los controladores.\n2. Si añadiste hace poco un dispositivo o un programa, prueba a quitarlo."
+
+[text.fr]
+title = "Rapport d'écran bleu"
+description = "Windows a redémarré après un écran bleu et l'a enregistré. Le même écran bleu peut aussi apparaître séparément dans cette liste."
+steps = "1. Installez les mises à jour Windows et les pilotes.\n2. Si vous avez récemment ajouté du matériel ou un programme, essayez de le retirer."
+
+[text.ja]
+title = "ブルースクリーンの報告"
+description = "ブルー スクリーンの後に Windows が再起動し、記録しました。同じブルー スクリーンが一覧に別に表示されることがあります。"
+steps = "1. Windows の更新とドライバーをインストールしてください。\n2. 最近追加した機器やプログラムがあれば、取り外すか削除してみてください。"
+
+[text.ko]
+title = "블루 스크린 보고서"
+description = "블루 스크린 후 Windows가 다시 시작되어 이를 기록했습니다. 같은 블루 스크린이 이 목록에 따로 표시될 수도 있습니다."
+steps = "1. Windows 업데이트와 드라이버를 설치하세요.\n2. 최근에 장치나 프로그램을 추가했다면 제거해 보세요."
+
+[text.pt]
+title = "Relatório de tela azul"
+description = "O Windows reiniciou após uma tela azul e registrou isso. A mesma tela azul também pode aparecer separadamente nesta lista."
+steps = "1. Instale as atualizações do Windows e os drivers.\n2. Se você adicionou uma peça ou um programa há pouco tempo, tente removê-lo."
+
+[text.ru]
+title = "Отчёт о синем экране"
+description = "Windows перезапустилась после синего экрана и записала это. Тот же синий экран может быть показан в списке отдельно."
+steps = "1. Установите обновления Windows и драйверы.\n2. Если вы недавно добавили устройство или программу, попробуйте их убрать."
+
+[text.zh]
+title = "蓝屏报告"
+description = "Windows 在蓝屏后重新启动并记录了此事。同一次蓝屏也可能在列表中单独显示。"
+steps = "1. 请安装 Windows 更新和驱动程序。\n2. 如果最近添加了硬件或程序，请尝试将其移除。"

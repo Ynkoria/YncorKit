@@ -1,0 +1,63 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-Kernel-Power"]
+event_ids = [41]
+days = 30
+min_count = 1
+status = "manual"
+priority = 1
+
+[rule.data]
+index = 0
+values = ["196", "201", "230"]
+equals = true
+
+[text.en]
+title = "Blue screen caused by the driver test tool"
+description = "Driver Verifier is turned on. It stops Windows on purpose when it finds a faulty driver, and ordinary use does not need it."
+steps = "1. Open a Command Prompt as administrator, run verifier /reset and restart the computer.\n2. Install the latest driver from the website of the computer or device manufacturer."
+
+[text.tr]
+title = "Sürücü sınama aracının yol açtığı mavi ekran"
+description = "Driver Verifier açık. Bu araç hatalı bir sürücü bulunca Windows'u bilerek durdurur ve günlük kullanımda gerekmez."
+steps = "1. Komut İstemi'ni yönetici olarak açıp verifier /reset komutunu çalıştırın ve bilgisayarı yeniden başlatın.\n2. Bilgisayarın veya aygıtın üreticisinin sitesinden en yeni sürücüyü yükleyin."
+
+[text.de]
+title = "Bluescreen durch das Treiberprüfprogramm"
+description = "Driver Verifier ist eingeschaltet. Es hält Windows bei einem fehlerhaften Treiber absichtlich an und wird im Alltag nicht benötigt."
+steps = "1. Öffnen Sie die Eingabeaufforderung als Administrator, führen Sie verifier /reset aus und starten Sie den Computer neu.\n2. Installieren Sie den neuesten Treiber von der Website des Computer- oder Geräteherstellers."
+
+[text.es]
+title = "Pantalla azul causada por el comprobador de controladores"
+description = "Driver Verifier está activado. Detiene Windows a propósito al hallar un controlador defectuoso y no hace falta en el uso normal."
+steps = "1. Abre el Símbolo del sistema como administrador, ejecuta verifier /reset y reinicia el equipo.\n2. Instala el controlador más reciente desde el sitio web del fabricante del equipo o del dispositivo."
+
+[text.fr]
+title = "Écran bleu provoqué par l'outil de test des pilotes"
+description = "Driver Verifier est activé. Il arrête volontairement Windows lorsqu'il trouve un pilote défectueux et n'est pas nécessaire au quotidien."
+steps = "1. Ouvrez l'invite de commandes en tant qu'administrateur, exécutez verifier /reset et redémarrez l'ordinateur.\n2. Installez le dernier pilote depuis le site du fabricant de l'ordinateur ou du périphérique."
+
+[text.ja]
+title = "ドライバー検証ツールによるブルースクリーン"
+description = "Driver Verifier が有効です。問題のあるドライバーを見つけると意図的に Windows を停止させるもので、普段の使用には不要です。"
+steps = "1. コマンド プロンプトを管理者として開き、verifier /reset を実行してパソコンを再起動してください。\n2. パソコンまたは機器のメーカーのサイトから最新のドライバーをインストールしてください。"
+
+[text.ko]
+title = "드라이버 검사 도구로 인한 블루 스크린"
+description = "Driver Verifier가 켜져 있습니다. 결함 있는 드라이버를 찾으면 일부러 Windows를 중지하며 일반적인 사용에는 필요하지 않습니다."
+steps = "1. 명령 프롬프트를 관리자 권한으로 열고 verifier /reset을 실행한 뒤 컴퓨터를 다시 시작하세요.\n2. 컴퓨터 또는 장치 제조업체 웹사이트에서 최신 드라이버를 설치하세요."
+
+[text.pt]
+title = "Tela azul causada pela ferramenta de teste de drivers"
+description = "O Driver Verifier está ativado. Ele para o Windows de propósito ao achar um driver com defeito e não é necessário no uso comum."
+steps = "1. Abra o Prompt de Comando como administrador, execute verifier /reset e reinicie o computador.\n2. Instale o driver mais recente do site do fabricante do computador ou do dispositivo."
+
+[text.ru]
+title = "Синий экран из-за средства проверки драйверов"
+description = "Включено средство Driver Verifier. Найдя неисправный драйвер, оно намеренно останавливает Windows, и в обычной работе оно не нужно."
+steps = "1. Откройте командную строку от имени администратора, выполните verifier /reset и перезагрузите компьютер.\n2. Установите новейший драйвер с сайта производителя компьютера или устройства."
+
+[text.zh]
+title = "由驱动程序测试工具引起的蓝屏"
+description = "Driver Verifier 已开启。它在发现有问题的驱动程序时会故意停止 Windows，日常使用并不需要。"
+steps = "1. 请以管理员身份打开命令提示符，运行 verifier /reset，然后重启电脑。\n2. 请从电脑或设备制造商的网站安装最新的驱动程序。"

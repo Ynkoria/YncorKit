@@ -1,0 +1,74 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-WindowsUpdateClient"]
+event_ids = [20]
+days = 7
+min_count = 1
+status = "manual"
+priority = 5
+contains_any = ["0x80072ee2", "0x80072ee7", "0x80072efd", "0x8024401c", "0x8024402c", "0x80240438", "0x80072efe", "0x80d02002", "0x8024001f", "0x80246005", "0x80240021", "0x80244022", "0x8024401b"]
+group_by = 1
+
+[rule.resolved_by]
+event_id = 19
+index = 0
+
+[text.en]
+title = "An update failed because of the connection"
+description = "{subject}\nWindows could not reach the update server."
+steps = "Check your internet connection and try the update again."
+private = "An update"
+
+[text.tr]
+title = "Güncelleme bağlantı yüzünden yüklenemedi"
+description = "{subject}\nWindows, güncelleme sunucusuna ulaşamadı."
+steps = "İnternet bağlantınızı kontrol edip güncellemeyi yeniden deneyin."
+private = "Bir güncelleme"
+
+[text.de]
+title = "Ein Update ist wegen der Verbindung fehlgeschlagen"
+description = "{subject}\nWindows konnte den Update-Server nicht erreichen."
+steps = "Prüfen Sie die Internetverbindung und versuchen Sie das Update erneut."
+private = "Ein Update"
+
+[text.es]
+title = "Una actualización falló por la conexión"
+description = "{subject}\nWindows no pudo conectar con el servidor de actualizaciones."
+steps = "Comprueba la conexión a internet y vuelve a intentar la actualización."
+private = "Una actualización"
+
+[text.fr]
+title = "Une mise à jour a échoué à cause de la connexion"
+description = "{subject}\nWindows n'a pas pu joindre le serveur de mise à jour."
+steps = "Vérifiez la connexion internet et relancez la mise à jour."
+private = "Une mise à jour"
+
+[text.ja]
+title = "接続の問題で更新に失敗しました"
+description = "{subject}\nWindows が更新サーバーに接続できませんでした。"
+steps = "インターネット接続を確認し、もう一度更新してください。"
+private = "更新プログラム"
+
+[text.ko]
+title = "연결 문제로 업데이트 실패"
+description = "{subject}\nWindows가 업데이트 서버에 연결하지 못했습니다."
+steps = "인터넷 연결을 확인하고 업데이트를 다시 시도하세요."
+private = "업데이트"
+
+[text.pt]
+title = "Uma atualização falhou por causa da conexão"
+description = "{subject}\nO Windows não conseguiu acessar o servidor de atualização."
+steps = "Verifique a conexão com a internet e tente a atualização de novo."
+private = "Uma atualização"
+
+[text.ru]
+title = "Обновление не удалось из-за подключения"
+description = "{subject}\nWindows не смогла связаться с сервером обновлений."
+steps = "Проверьте подключение к интернету и повторите обновление."
+private = "Обновление"
+
+[text.zh]
+title = "由于连接问题，更新失败"
+description = "{subject}\nWindows 无法连接到更新服务器。"
+steps = "请检查互联网连接，然后重试更新。"
+private = "某个更新"

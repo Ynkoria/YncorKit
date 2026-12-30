@@ -1,0 +1,49 @@
+[text.en]
+title = "No internet connection"
+description = "The computer does not appear to be connected to a network."
+steps = "Check your Wi-Fi or network cable."
+
+[text.tr]
+title = "İnternet bağlantısı yok"
+description = "Bilgisayar şu an bir ağa bağlı görünmüyor."
+steps = "Wi-Fi'yi veya ağ kablosunu kontrol edin."
+
+[text.de]
+title = "Keine Internetverbindung"
+description = "Der Computer scheint mit keinem Netzwerk verbunden zu sein."
+steps = "Prüfen Sie das WLAN oder das Netzwerkkabel."
+
+[text.es]
+title = "Sin conexión a internet"
+description = "El equipo no parece estar conectado a una red."
+steps = "Comprueba el Wi-Fi o el cable de red."
+
+[text.fr]
+title = "Pas de connexion internet"
+description = "L'ordinateur ne semble relié à aucun réseau."
+steps = "Vérifiez le Wi-Fi ou le câble réseau."
+
+[text.ja]
+title = "インターネットに接続されていません"
+description = "パソコンがネットワークに接続されていないようです。"
+steps = "Wi-Fi またはネットワークケーブルを確認してください。"
+
+[text.ko]
+title = "인터넷에 연결되지 않음"
+description = "컴퓨터가 네트워크에 연결되어 있지 않은 것 같습니다."
+steps = "Wi-Fi나 네트워크 케이블을 확인하세요."
+
+[text.pt]
+title = "Sem conexão com a internet"
+description = "O computador não parece estar conectado a uma rede."
+steps = "Verifique o Wi-Fi ou o cabo de rede."
+
+[text.ru]
+title = "Нет подключения к интернету"
+description = "Похоже, компьютер не подключён к сети."
+steps = "Проверьте Wi-Fi или сетевой кабель."
+
+[text.zh]
+title = "没有互联网连接"
+description = "电脑似乎没有连接到网络。"
+steps = "请检查 Wi-Fi 或网线。"

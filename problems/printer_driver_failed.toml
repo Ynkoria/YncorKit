@@ -1,0 +1,58 @@
+[rule]
+channel = "Microsoft-Windows-PrintService/Admin"
+sources = ["Microsoft-Windows-PrintService"]
+event_ids = [215, 225, 226, 227, 228, 319, 348, 364, 365, 367]
+days = 7
+min_count = 1
+status = "manual"
+priority = 4
+
+[text.en]
+title = "A printer driver does not work"
+description = "Remove the printer in Settings > Bluetooth & devices > Printers & scanners, then add it again with the newest driver."
+steps = "1. Install the latest driver from the website of the computer or device manufacturer.\n2. In Settings > Bluetooth & devices > Printers & scanners, remove the printer and add it again.\n3. Restart the computer."
+
+[text.tr]
+title = "Bir yazıcı sürücüsü çalışmıyor"
+description = "Yazıcıyı Ayarlar > Bluetooth ve cihazlar > Yazıcılar ve tarayıcılar bölümünden kaldırıp en yeni sürücüyle yeniden ekleyin."
+steps = "1. Bilgisayarın veya aygıtın üreticisinin sitesinden en yeni sürücüyü yükleyin.\n2. Ayarlar > Bluetooth ve cihazlar > Yazıcılar ve tarayıcılar bölümünde yazıcıyı kaldırıp yeniden ekleyin.\n3. Bilgisayarı yeniden başlatın."
+
+[text.de]
+title = "Ein Druckertreiber funktioniert nicht"
+description = "Entfernen Sie den Drucker unter Einstellungen > Bluetooth und Geräte > Drucker und Scanner und fügen Sie ihn mit dem neuesten Treiber wieder hinzu."
+steps = "1. Installieren Sie den neuesten Treiber von der Website des Computer- oder Geräteherstellers.\n2. Entfernen Sie den Drucker unter Einstellungen > Bluetooth und Geräte > Drucker & Scanner und fügen Sie ihn erneut hinzu.\n3. Starten Sie den Computer neu."
+
+[text.es]
+title = "Un controlador de impresora no funciona"
+description = "Quita la impresora en Configuración > Bluetooth y dispositivos > Impresoras y escáneres y vuelve a añadirla con el controlador más reciente."
+steps = "1. Instala el controlador más reciente desde el sitio web del fabricante del equipo o del dispositivo.\n2. En Configuración > Bluetooth y dispositivos > Impresoras y escáneres, quita la impresora y vuelve a agregarla.\n3. Reinicia el equipo."
+
+[text.fr]
+title = "Un pilote d'imprimante ne fonctionne pas"
+description = "Supprimez l'imprimante dans Paramètres > Bluetooth et appareils > Imprimantes et scanners, puis ajoutez-la avec le dernier pilote."
+steps = "1. Installez le dernier pilote depuis le site du fabricant de l'ordinateur ou du périphérique.\n2. Dans Paramètres > Bluetooth et appareils > Imprimantes et scanners, supprimez l'imprimante puis ajoutez-la à nouveau.\n3. Redémarrez l'ordinateur."
+
+[text.ja]
+title = "プリンター ドライバーが動作していません"
+description = "設定 > Bluetooth とデバイス > プリンターとスキャナー でプリンターを削除し、最新のドライバーで追加し直してください。"
+steps = "1. パソコンまたは機器のメーカーのサイトから最新のドライバーをインストールしてください。\n2. [設定] > [Bluetooth とデバイス] > [プリンターとスキャナー] でプリンターを削除し、もう一度追加してください。\n3. パソコンを再起動してください。"
+
+[text.ko]
+title = "프린터 드라이버가 작동하지 않음"
+description = "설정 > Bluetooth 및 장치 > 프린터 및 스캐너에서 프린터를 제거하고 최신 드라이버로 다시 추가하세요."
+steps = "1. 컴퓨터 또는 장치 제조업체 웹사이트에서 최신 드라이버를 설치하세요.\n2. 설정 > Bluetooth 및 장치 > 프린터 및 스캐너에서 프린터를 제거한 후 다시 추가하세요.\n3. 컴퓨터를 다시 시작하세요."
+
+[text.pt]
+title = "Um driver de impressora não funciona"
+description = "Remova a impressora em Configurações > Bluetooth e dispositivos > Impressoras e scanners e adicione-a de novo com o driver mais recente."
+steps = "1. Instale o driver mais recente do site do fabricante do computador ou do dispositivo.\n2. Em Configurações > Bluetooth e dispositivos > Impressoras e scanners, remova a impressora e adicione-a novamente.\n3. Reinicie o computador."
+
+[text.ru]
+title = "Драйвер принтера не работает"
+description = "Удалите принтер: Параметры > Bluetooth и устройства > Принтеры и сканеры, затем добавьте его снова с новейшим драйвером."
+steps = "1. Установите новейший драйвер с сайта производителя компьютера или устройства.\n2. В разделе Параметры > Bluetooth и устройства > Принтеры и сканеры удалите принтер и добавьте его снова.\n3. Перезагрузите компьютер."
+
+[text.zh]
+title = "打印机驱动程序无法工作"
+description = "请在 设置 > 蓝牙和其他设备 > 打印机和扫描仪 中删除该打印机，然后用最新驱动程序重新添加。"
+steps = "1. 请从电脑或设备制造商的网站安装最新的驱动程序。\n2. 在“设置”>“蓝牙和其他设备”>“打印机和扫描仪”中删除该打印机，然后重新添加。\n3. 请重启电脑。"

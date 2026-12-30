@@ -1,0 +1,63 @@
+[rule]
+channel = "System"
+sources = ["Microsoft-Windows-Kernel-Power"]
+event_ids = [41]
+days = 30
+min_count = 1
+status = "manual"
+priority = 1
+
+[rule.data]
+index = 0
+values = ["159", "160"]
+equals = true
+
+[text.en]
+title = "Blue screen while entering or leaving sleep"
+description = "A device driver could not complete a power change such as sleep, wake-up or shutdown."
+steps = "1. Install all updates in Settings > Windows Update.\n2. Install the latest driver from the website of the computer or device manufacturer.\n3. Before you change anything in the BIOS, save your BitLocker recovery key.\n4. Look for a BIOS update on the website of the computer or motherboard manufacturer and follow its instructions.\n5. Hold Shift while you choose Shut down, so that Windows closes completely, then turn the computer on again."
+
+[text.tr]
+title = "Uykuya girerken veya uykudan çıkarken mavi ekran"
+description = "Bir aygıt sürücüsü uyku, uyanma veya kapanma gibi bir güç geçişini tamamlayamadı."
+steps = "1. Ayarlar > Windows Update bölümündeki tüm güncellemeleri yükleyin.\n2. Bilgisayarın veya aygıtın üreticisinin sitesinden en yeni sürücüyü yükleyin.\n3. BIOS'ta bir şey değiştirmeden önce BitLocker kurtarma anahtarınızı kaydedin.\n4. Bilgisayar veya anakart üreticisinin sitesinde BIOS güncellemesi arayın ve oradaki yönergeleri izleyin.\n5. Kapat'ı seçerken Shift tuşunu basılı tutun, böylece Windows tamamen kapanır. Sonra bilgisayarı yeniden açın."
+
+[text.de]
+title = "Bluescreen beim Wechsel in den oder aus dem Energiesparmodus"
+description = "Ein Gerätetreiber konnte einen Energiewechsel wie Schlafen, Aufwachen oder Herunterfahren nicht abschließen."
+steps = "1. Installieren Sie alle Updates unter Einstellungen > Windows Update.\n2. Installieren Sie den neuesten Treiber von der Website des Computer- oder Geräteherstellers.\n3. Sichern Sie Ihren BitLocker-Wiederherstellungsschlüssel, bevor Sie etwas im BIOS ändern.\n4. Suchen Sie auf der Website des Computer- oder Mainboardherstellers nach einem BIOS-Update und folgen Sie der Anleitung.\n5. Halten Sie die Umschalttaste gedrückt, während Sie Herunterfahren wählen, damit Windows vollständig beendet wird, und schalten Sie den Computer wieder ein."
+
+[text.es]
+title = "Pantalla azul al entrar o salir de la suspensión"
+description = "Un controlador no pudo completar un cambio de energía, como suspender, reactivar o apagar."
+steps = "1. Instala todas las actualizaciones en Configuración > Windows Update.\n2. Instala el controlador más reciente desde el sitio web del fabricante del equipo o del dispositivo.\n3. Antes de cambiar algo en la BIOS, guarda tu clave de recuperación de BitLocker.\n4. Busca una actualización de BIOS en el sitio web del fabricante del equipo o de la placa base y sigue sus instrucciones.\n5. Mantén pulsada la tecla Mayús al elegir Apagar para que Windows se cierre por completo y vuelve a encender el equipo."
+
+[text.fr]
+title = "Écran bleu lors de la mise en veille ou du réveil"
+description = "Un pilote n'a pas pu terminer un changement d'alimentation comme la veille, le réveil ou l'arrêt."
+steps = "1. Installez toutes les mises à jour dans Paramètres > Windows Update.\n2. Installez le dernier pilote depuis le site du fabricant de l'ordinateur ou du périphérique.\n3. Avant de modifier quoi que ce soit dans le BIOS, enregistrez votre clé de récupération BitLocker.\n4. Cherchez une mise à jour du BIOS sur le site du fabricant de l'ordinateur ou de la carte mère et suivez ses instructions.\n5. Maintenez la touche Maj enfoncée en choisissant Arrêter pour fermer complètement Windows, puis rallumez l'ordinateur."
+
+[text.ja]
+title = "スリープの開始時または復帰時のブルースクリーン"
+description = "デバイス ドライバーが、スリープ、復帰、シャットダウンなどの電源の切り替えを完了できませんでした。"
+steps = "1. 設定 > Windows Update ですべての更新プログラムをインストールしてください。\n2. パソコンまたは機器のメーカーのサイトから最新のドライバーをインストールしてください。\n3. BIOS の設定を変更する前に、BitLocker の回復キーを保存してください。\n4. パソコンまたはマザーボードのメーカーのサイトで BIOS の更新を探し、その手順に従ってください。\n5. Shift キーを押しながら「シャットダウン」を選んで Windows を完全に終了し、もう一度電源を入れてください。"
+
+[text.ko]
+title = "절전 모드로 들어가거나 나올 때 블루 스크린"
+description = "장치 드라이버가 절전, 해제, 종료 같은 전원 전환을 완료하지 못했습니다."
+steps = "1. 설정 > Windows 업데이트에서 모든 업데이트를 설치하세요.\n2. 컴퓨터 또는 장치 제조업체 웹사이트에서 최신 드라이버를 설치하세요.\n3. BIOS에서 무언가를 변경하기 전에 BitLocker 복구 키를 저장하세요.\n4. 컴퓨터 또는 메인보드 제조업체 웹사이트에서 BIOS 업데이트를 찾아 안내에 따르세요.\n5. Shift 키를 누른 채 시스템 종료를 선택하여 Windows를 완전히 종료한 다음 다시 켜세요."
+
+[text.pt]
+title = "Tela azul ao entrar ou sair da suspensão"
+description = "Um driver não conseguiu concluir uma mudança de energia, como suspender, retomar ou desligar."
+steps = "1. Instale todas as atualizações em Configurações > Windows Update.\n2. Instale o driver mais recente do site do fabricante do computador ou do dispositivo.\n3. Antes de mudar algo na BIOS, guarde a chave de recuperação do BitLocker.\n4. Procure uma atualização de BIOS no site do fabricante do computador ou da placa-mãe e siga as instruções.\n5. Segure Shift ao escolher Desligar para que o Windows feche por completo e ligue o computador de novo."
+
+[text.ru]
+title = "Синий экран при переходе в сон или выходе из него"
+description = "Драйвер устройства не смог завершить смену режима питания: сон, пробуждение или выключение."
+steps = "1. Установите все обновления: Параметры > Центр обновления Windows.\n2. Установите новейший драйвер с сайта производителя компьютера или устройства.\n3. Прежде чем что-либо менять в BIOS, сохраните ключ восстановления BitLocker.\n4. Найдите обновление BIOS на сайте производителя компьютера или материнской платы и следуйте его инструкции.\n5. Удерживая Shift, выберите «Завершение работы», чтобы Windows выключилась полностью, затем включите компьютер снова."
+
+[text.zh]
+title = "进入或退出睡眠时蓝屏"
+description = "某个设备驱动程序无法完成睡眠、唤醒或关机等电源切换。"
+steps = "1. 请在 设置 > Windows 更新 中安装所有更新。\n2. 请从电脑或设备制造商的网站安装最新的驱动程序。\n3. 在更改 BIOS 设置之前，请保存 BitLocker 恢复密钥。\n4. 请在电脑或主板制造商的网站查找 BIOS 更新，并按照说明操作。\n5. 按住 Shift 键再选择“关机”，让 Windows 完全关闭，然后重新开机。"

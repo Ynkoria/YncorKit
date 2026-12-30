@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["disk", "storahci", "stornvme", "atapi", "iaStorA", "iaStorAC", "iaStorVD", "amd_sata"]
+event_ids = [11]
+days = 30
+min_count = 2
+status = "manual"
+priority = 2
+
+[text.en]
+title = "The connection to a disk fails from time to time"
+description = "Windows reported a controller error. A loose cable, a weak USB connection or a failing disk is the usual cause."
+steps = "1. Copy your important files to another disk first.\n2. Shut down the computer, unplug it and check that the disk and its cable are firmly in place.\n3. Install the latest driver from the website of the computer or device manufacturer.\n4. Before you change anything in the BIOS, save your BitLocker recovery key.\n5. Look for a BIOS update on the website of the computer or motherboard manufacturer and follow its instructions.\n6. If it happens again, have the disk replaced."
+
+[text.tr]
+title = "Bir diskle bağlantı ara ara kopuyor"
+description = "Windows bir denetleyici hatası bildirdi. Neden genellikle gevşek bir kablo, zayıf bir USB bağlantısı veya bozulmakta olan bir disktir."
+steps = "1. Önce önemli dosyalarınızı başka bir diske kopyalayın.\n2. Bilgisayarı kapatıp fişini çekin, diskin ve kablosunun yerine tam oturduğunu kontrol edin.\n3. Bilgisayarın veya aygıtın üreticisinin sitesinden en yeni sürücüyü yükleyin.\n4. BIOS'ta bir şey değiştirmeden önce BitLocker kurtarma anahtarınızı kaydedin.\n5. Bilgisayar veya anakart üreticisinin sitesinde BIOS güncellemesi arayın ve oradaki yönergeleri izleyin.\n6. Tekrarlarsa diski değiştirin."
+
+[text.de]
+title = "Die Verbindung zu einem Datenträger bricht zeitweise ab"
+description = "Windows meldete einen Controllerfehler. Meist liegt es an einem losen Kabel, einer schwachen USB-Verbindung oder einem defekten Datenträger."
+steps = "1. Kopieren Sie zuerst Ihre wichtigen Dateien auf einen anderen Datenträger.\n2. Fahren Sie den Computer herunter, ziehen Sie den Netzstecker und prüfen Sie, ob Datenträger und Kabel fest sitzen.\n3. Installieren Sie den neuesten Treiber von der Website des Computer- oder Geräteherstellers.\n4. Sichern Sie Ihren BitLocker-Wiederherstellungsschlüssel, bevor Sie etwas im BIOS ändern.\n5. Suchen Sie auf der Website des Computer- oder Mainboardherstellers nach einem BIOS-Update und folgen Sie der Anleitung.\n6. Tritt es erneut auf, lassen Sie den Datenträger austauschen."
+
+[text.es]
+title = "La conexión con un disco falla de vez en cuando"
+description = "Windows informó de un error del controlador del disco. Suele deberse a un cable suelto, una mala conexión USB o un disco que falla."
+steps = "1. Primero copia tus archivos importantes a otro disco.\n2. Apaga y desenchufa el equipo y comprueba que el disco y su cable estén bien conectados.\n3. Instala el controlador más reciente desde el sitio web del fabricante del equipo o del dispositivo.\n4. Antes de cambiar algo en la BIOS, guarda tu clave de recuperación de BitLocker.\n5. Busca una actualización de BIOS en el sitio web del fabricante del equipo o de la placa base y sigue sus instrucciones.\n6. Si vuelve a ocurrir, cambia el disco."
+
+[text.fr]
+title = "La connexion avec un disque échoue par moments"
+description = "Windows a signalé une erreur de contrôleur. Un câble mal branché, une mauvaise connexion USB ou un disque en fin de vie en sont souvent la cause."
+steps = "1. Copiez d'abord vos fichiers importants sur un autre disque.\n2. Éteignez et débranchez l'ordinateur, puis vérifiez que le disque et son câble sont bien en place.\n3. Installez le dernier pilote depuis le site du fabricant de l'ordinateur ou du périphérique.\n4. Avant de modifier quoi que ce soit dans le BIOS, enregistrez votre clé de récupération BitLocker.\n5. Cherchez une mise à jour du BIOS sur le site du fabricant de l'ordinateur ou de la carte mère et suivez ses instructions.\n6. Si cela se reproduit, faites remplacer le disque."
+
+[text.ja]
+title = "ディスクとの接続がときどき失敗します"
+description = "コントローラー エラーが報告されました。多くはケーブルの緩み、USB 接続の不良、ディスクの故障が原因です。"
+steps = "1. まず大切なファイルを別のディスクにコピーしてください。\n2. パソコンの電源を切ってコンセントを抜き、ディスクとケーブルがしっかり接続されているか確認してください。\n3. パソコンまたは機器のメーカーのサイトから最新のドライバーをインストールしてください。\n4. BIOS の設定を変更する前に、BitLocker の回復キーを保存してください。\n5. パソコンまたはマザーボードのメーカーのサイトで BIOS の更新を探し、その手順に従ってください。\n6. 再発する場合は、ディスクを交換してください。"
+
+[text.ko]
+title = "디스크와의 연결이 가끔 실패함"
+description = "컨트롤러 오류가 보고되었습니다. 대개 느슨한 케이블, 불안정한 USB 연결 또는 고장 나는 디스크가 원인입니다."
+steps = "1. 먼저 중요한 파일을 다른 디스크에 복사하세요.\n2. 컴퓨터를 끄고 전원 코드를 뽑은 다음 디스크와 케이블이 제대로 연결되어 있는지 확인하세요.\n3. 컴퓨터 또는 장치 제조업체 웹사이트에서 최신 드라이버를 설치하세요.\n4. BIOS에서 무언가를 변경하기 전에 BitLocker 복구 키를 저장하세요.\n5. 컴퓨터 또는 메인보드 제조업체 웹사이트에서 BIOS 업데이트를 찾아 안내에 따르세요.\n6. 다시 발생하면 디스크를 교체하세요."
+
+[text.pt]
+title = "A conexão com um disco falha às vezes"
+description = "O Windows relatou um erro do controlador. Em geral é um cabo solto, uma conexão USB fraca ou um disco falhando."
+steps = "1. Primeiro copie seus arquivos importantes para outro disco.\n2. Desligue o computador da tomada e verifique se o disco e o cabo estão bem encaixados.\n3. Instale o driver mais recente do site do fabricante do computador ou do dispositivo.\n4. Antes de mudar algo na BIOS, guarde a chave de recuperação do BitLocker.\n5. Procure uma atualização de BIOS no site do fabricante do computador ou da placa-mãe e siga as instruções.\n6. Se acontecer de novo, troque o disco."
+
+[text.ru]
+title = "Связь с диском иногда прерывается"
+description = "Windows сообщила об ошибке контроллера. Обычно причина в плохо вставленном кабеле, слабом USB-соединении или неисправном диске."
+steps = "1. Сначала скопируйте важные файлы на другой диск.\n2. Выключите компьютер, отсоедините его от сети и проверьте, плотно ли подключены диск и кабель.\n3. Установите новейший драйвер с сайта производителя компьютера или устройства.\n4. Прежде чем что-либо менять в BIOS, сохраните ключ восстановления BitLocker.\n5. Найдите обновление BIOS на сайте производителя компьютера или материнской платы и следуйте его инструкции.\n6. Если это повторится, замените диск."
+
+[text.zh]
+title = "与磁盘的连接时有中断"
+description = "Windows 报告了控制器错误。原因通常是数据线松动、USB 连接不稳或磁盘即将损坏。"
+steps = "1. 请先将重要文件复制到其他磁盘。\n2. 请关闭电脑并拔下电源，检查磁盘及其数据线是否连接牢固。\n3. 请从电脑或设备制造商的网站安装最新的驱动程序。\n4. 在更改 BIOS 设置之前，请保存 BitLocker 恢复密钥。\n5. 请在电脑或主板制造商的网站查找 BIOS 更新，并按照说明操作。\n6. 如果再次出现，请更换磁盘。"

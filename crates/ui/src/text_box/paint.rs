@@ -1,6 +1,7 @@
 use crate::style::*;
 use gpui::*;
 use super::{LINE_HEIGHT, Row, TextBox};
+use yncorkit_platform::journal;
 
 struct Prepared {
     rows: Vec<Row>,
@@ -98,7 +99,7 @@ fn paint(prepared: Prepared, focused: bool, window: &mut Window, cx: &mut App) {
     for (number, row) in prepared.rows.iter().enumerate() {
         let origin = prepared.origin + point(px(0.), height * number as f32);
         if let Err(error) = row.line.paint(origin, height, TextAlign::Left, None, window, cx) {
-            eprintln!("Could not draw the text: {error}");
+            journal::note(format_args!("Could not draw the text: {error}"));
         }
     }
     if focused {

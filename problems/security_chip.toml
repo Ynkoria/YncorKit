@@ -1,0 +1,58 @@
+[rule]
+channel = "System"
+sources = ["TPM"]
+event_ids = [12, 14, 15, 16, 27, 36]
+days = 7
+min_count = 3
+status = "manual"
+priority = 4
+
+[text.en]
+title = "The security chip (TPM) reports errors"
+description = "Windows Hello, BitLocker and some games use this chip. Do not clear the TPM unless you have your BitLocker recovery key."
+steps = "1. Hold Shift while you choose Shut down, so that Windows closes completely, then turn the computer on again.\n2. Before you change anything in the BIOS, save your BitLocker recovery key.\n3. Look for a BIOS update on the website of the computer or motherboard manufacturer and follow its instructions.\n4. If it continues, contact the manufacturer or a repair service."
+
+[text.tr]
+title = "Güvenlik yongası (TPM) hata bildiriyor"
+description = "Windows Hello, BitLocker ve bazı oyunlar bu yongayı kullanır. BitLocker kurtarma anahtarınız elinizde değilse TPM'yi temizlemeyin."
+steps = "1. Kapat'ı seçerken Shift tuşunu basılı tutun, böylece Windows tamamen kapanır. Sonra bilgisayarı yeniden açın.\n2. BIOS'ta bir şey değiştirmeden önce BitLocker kurtarma anahtarınızı kaydedin.\n3. Bilgisayar veya anakart üreticisinin sitesinde BIOS güncellemesi arayın ve oradaki yönergeleri izleyin.\n4. Devam ederse üreticiye veya bir servise başvurun."
+
+[text.de]
+title = "Der Sicherheitschip (TPM) meldet Fehler"
+description = "Windows Hello, BitLocker und einige Spiele nutzen diesen Chip. Löschen Sie das TPM nicht ohne Ihren BitLocker-Wiederherstellungsschlüssel."
+steps = "1. Halten Sie die Umschalttaste gedrückt, während Sie Herunterfahren wählen, damit Windows vollständig beendet wird, und schalten Sie den Computer wieder ein.\n2. Sichern Sie Ihren BitLocker-Wiederherstellungsschlüssel, bevor Sie etwas im BIOS ändern.\n3. Suchen Sie auf der Website des Computer- oder Mainboardherstellers nach einem BIOS-Update und folgen Sie der Anleitung.\n4. Bleibt das Problem bestehen, wenden Sie sich an den Hersteller oder eine Werkstatt."
+
+[text.es]
+title = "El chip de seguridad (TPM) informa de errores"
+description = "Windows Hello, BitLocker y algunos juegos usan este chip. No borres el TPM si no tienes la clave de recuperación de BitLocker."
+steps = "1. Mantén pulsada la tecla Mayús al elegir Apagar para que Windows se cierre por completo y vuelve a encender el equipo.\n2. Antes de cambiar algo en la BIOS, guarda tu clave de recuperación de BitLocker.\n3. Busca una actualización de BIOS en el sitio web del fabricante del equipo o de la placa base y sigue sus instrucciones.\n4. Si continúa, contacta con el fabricante o un servicio técnico."
+
+[text.fr]
+title = "La puce de sécurité (TPM) signale des erreurs"
+description = "Windows Hello, BitLocker et certains jeux utilisent cette puce. N'effacez pas le TPM sans votre clé de récupération BitLocker."
+steps = "1. Maintenez la touche Maj enfoncée en choisissant Arrêter pour fermer complètement Windows, puis rallumez l'ordinateur.\n2. Avant de modifier quoi que ce soit dans le BIOS, enregistrez votre clé de récupération BitLocker.\n3. Cherchez une mise à jour du BIOS sur le site du fabricant de l'ordinateur ou de la carte mère et suivez ses instructions.\n4. Si cela continue, contactez le fabricant ou un réparateur."
+
+[text.ja]
+title = "セキュリティ チップ (TPM) がエラーを報告しています"
+description = "Windows Hello、BitLocker、一部のゲームがこのチップを使います。BitLocker の回復キーがない場合は TPM をクリアしないでください。"
+steps = "1. Shift キーを押しながら「シャットダウン」を選んで Windows を完全に終了し、もう一度電源を入れてください。\n2. BIOS の設定を変更する前に、BitLocker の回復キーを保存してください。\n3. パソコンまたはマザーボードのメーカーのサイトで BIOS の更新を探し、その手順に従ってください。\n4. 続く場合は、メーカーまたは修理業者に相談してください。"
+
+[text.ko]
+title = "보안 칩(TPM)이 오류를 보고함"
+description = "Windows Hello, BitLocker, 일부 게임이 이 칩을 사용합니다. BitLocker 복구 키가 없으면 TPM을 지우지 마세요."
+steps = "1. Shift 키를 누른 채 시스템 종료를 선택하여 Windows를 완전히 종료한 다음 다시 켜세요.\n2. BIOS에서 무언가를 변경하기 전에 BitLocker 복구 키를 저장하세요.\n3. 컴퓨터 또는 메인보드 제조업체 웹사이트에서 BIOS 업데이트를 찾아 안내에 따르세요.\n4. 계속되면 제조업체나 수리점에 문의하세요."
+
+[text.pt]
+title = "O chip de segurança (TPM) relata erros"
+description = "Windows Hello, BitLocker e alguns jogos usam este chip. Não limpe o TPM sem ter a chave de recuperação do BitLocker."
+steps = "1. Segure Shift ao escolher Desligar para que o Windows feche por completo e ligue o computador de novo.\n2. Antes de mudar algo na BIOS, guarde a chave de recuperação do BitLocker.\n3. Procure uma atualização de BIOS no site do fabricante do computador ou da placa-mãe e siga as instruções.\n4. Se continuar, procure o fabricante ou uma assistência técnica."
+
+[text.ru]
+title = "Чип безопасности (TPM) сообщает об ошибках"
+description = "Этот чип используют Windows Hello, BitLocker и некоторые игры. Не очищайте TPM без ключа восстановления BitLocker."
+steps = "1. Удерживая Shift, выберите «Завершение работы», чтобы Windows выключилась полностью, затем включите компьютер снова.\n2. Прежде чем что-либо менять в BIOS, сохраните ключ восстановления BitLocker.\n3. Найдите обновление BIOS на сайте производителя компьютера или материнской платы и следуйте его инструкции.\n4. Если проблема сохраняется, обратитесь к производителю или в сервис."
+
+[text.zh]
+title = "安全芯片 (TPM) 报告错误"
+description = "Windows Hello、BitLocker 和部分游戏会使用此芯片。如果没有 BitLocker 恢复密钥，请不要清除 TPM。"
+steps = "1. 按住 Shift 键再选择“关机”，让 Windows 完全关闭，然后重新开机。\n2. 在更改 BIOS 设置之前，请保存 BitLocker 恢复密钥。\n3. 请在电脑或主板制造商的网站查找 BIOS 更新，并按照说明操作。\n4. 如果问题持续，请联系制造商或维修服务。"

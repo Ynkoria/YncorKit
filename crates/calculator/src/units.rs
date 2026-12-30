@@ -9,6 +9,13 @@ pub struct Category {
     pub units: &'static [Unit],
 }
 
+impl Category {
+    pub fn usual(&self) -> usize {
+        let is_usual = |unit: &Unit| unit.factor == 1. && unit.offset == 0.;
+        self.units.iter().position(is_usual).unwrap_or(0)
+    }
+}
+
 const fn unit(name: &'static str, factor: f64) -> Unit {
     Unit { name, factor, offset: 0. }
 }
